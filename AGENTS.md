@@ -1,8 +1,21 @@
 <!-- BEGIN:nextjs-agent-rules -->
+
 # This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+## Brand Architecture
+
+The public-facing brand is Luxa.
+
+Do not create separate product brands like Luxa Edu, Luxa Health, Luxa Ops, or Luxa SaaS unless explicitly requested.
+
+Use one Luxa brand with vertical-specific pages:
+
+- Luxa for Education
+- Luxa for Healthcare Training
+- Luxa for Business Operations
+- Luxa for SaaS Founders
+
+The main conversion action across all pages is booking a Platform Audit.
 
 ## Project context
 
@@ -73,3 +86,7 @@ Luxa is the public brand for a marketing funnel that sells custom platform work 
 - Run build or typecheck when available.
 - Check that every core route has metadata, a semantic heading, and Luxa-aligned placeholder copy.
 - Confirm the protected Next.js instructions block in this file remains intact.
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+
+<!-- END:nextjs-agent-rules -->
