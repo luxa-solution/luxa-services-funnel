@@ -1,31 +1,16 @@
-import type { Metadata } from "next"
+import type { Metadata } from 'next';
 
-import { BookingCTA } from "@/components/marketing/booking-cta"
-import { HeroSection } from "@/components/marketing/hero-section"
-import { SectionWrapper } from "@/components/marketing/section-wrapper"
-import { industries } from "@/data/industries"
-import { site } from "@/data/site"
+import { IndustryPage } from '@/components/marketing/industry-page';
+import { industries } from '@/data/industries';
 
-const industry = industries.find((item) => item.slug === "education")!
+const industry = industries.find((item) => item.slug === 'education')!;
 
 export const metadata: Metadata = {
-  title: industry.title,
-  description: industry.summary,
-}
+	title: 'Luxa for Education',
+	description:
+		'Custom learning platforms for education businesses — student portals, paid enrollment, course delivery, instructor tools, and admin operations built around your program.',
+};
 
 export default function EducationIndustryPage() {
-  return (
-    <>
-      <HeroSection
-        eyebrow="Industry"
-        title={industry.title}
-        description={industry.summary}
-        primaryCTA={site.primaryCTA}
-        secondaryCTA={site.secondaryCTA}
-      />
-      <SectionWrapper className="pt-0">
-        <BookingCTA description="Use the Platform Audit to map learner, instructor, and admin workflows before choosing what to build." />
-      </SectionWrapper>
-    </>
-  )
+	return <IndustryPage industry={industry} />;
 }

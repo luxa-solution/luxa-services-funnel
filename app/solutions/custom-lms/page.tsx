@@ -1,31 +1,16 @@
-import type { Metadata } from "next"
+import type { Metadata } from 'next';
 
-import { BookingCTA } from "@/components/marketing/booking-cta"
-import { HeroSection } from "@/components/marketing/hero-section"
-import { SectionWrapper } from "@/components/marketing/section-wrapper"
-import { solutions } from "@/data/solutions"
-import { site } from "@/data/site"
+import { SolutionPage } from '@/components/marketing/solution-page';
+import { solutions } from '@/data/solutions';
 
-const solution = solutions.find((item) => item.slug === "custom-lms")!
+const solution = solutions.find((item) => item.slug === 'custom-lms')!;
 
 export const metadata: Metadata = {
-  title: solution.title,
-  description: solution.summary,
-}
+	title: 'Custom LMS Platforms',
+	description:
+		'Luxa builds custom LMS platforms for course businesses, academies, and training companies — student portals, paid enrollment, course delivery, and admin operations.',
+};
 
 export default function CustomLMSPage() {
-  return (
-    <>
-      <HeroSection
-        eyebrow="Solution"
-        title={solution.title}
-        description={solution.summary}
-        primaryCTA={site.primaryCTA}
-        secondaryCTA={site.secondaryCTA}
-      />
-      <SectionWrapper className="pt-0">
-        <BookingCTA description="Use the Platform Audit to clarify learner roles, content structure, admin workflows, and the right LMS build scope." />
-      </SectionWrapper>
-    </>
-  )
+	return <SolutionPage solution={solution} />;
 }

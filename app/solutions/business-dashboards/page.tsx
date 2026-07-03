@@ -1,31 +1,16 @@
-import type { Metadata } from "next"
+import type { Metadata } from 'next';
 
-import { BookingCTA } from "@/components/marketing/booking-cta"
-import { HeroSection } from "@/components/marketing/hero-section"
-import { SectionWrapper } from "@/components/marketing/section-wrapper"
-import { solutions } from "@/data/solutions"
-import { site } from "@/data/site"
+import { SolutionPage } from '@/components/marketing/solution-page';
+import { solutions } from '@/data/solutions';
 
-const solution = solutions.find((item) => item.slug === "business-dashboards")!
+const solution = solutions.find((item) => item.slug === 'business-dashboards')!;
 
 export const metadata: Metadata = {
-  title: solution.title,
-  description: solution.summary,
-}
+	title: 'Business Dashboards',
+	description:
+		'Luxa builds operational dashboards — executive overviews, approval workflows, payments, audit logs, and role-based reporting for teams replacing manual coordination.',
+};
 
 export default function BusinessDashboardsPage() {
-  return (
-    <>
-      <HeroSection
-        eyebrow="Solution"
-        title={solution.title}
-        description={solution.summary}
-        primaryCTA={site.primaryCTA}
-        secondaryCTA={site.secondaryCTA}
-      />
-      <SectionWrapper className="pt-0">
-        <BookingCTA description="Use the Platform Audit to identify the decisions, sources, and workflows your dashboard should support first." />
-      </SectionWrapper>
-    </>
-  )
+	return <SolutionPage solution={solution} />;
 }

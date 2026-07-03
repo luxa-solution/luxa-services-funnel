@@ -1,31 +1,16 @@
-import type { Metadata } from "next"
+import type { Metadata } from 'next';
 
-import { BookingCTA } from "@/components/marketing/booking-cta"
-import { HeroSection } from "@/components/marketing/hero-section"
-import { SectionWrapper } from "@/components/marketing/section-wrapper"
-import { industries } from "@/data/industries"
-import { site } from "@/data/site"
+import { IndustryPage } from '@/components/marketing/industry-page';
+import { industries } from '@/data/industries';
 
-const industry = industries.find((item) => item.slug === "saas-founders")!
+const industry = industries.find((item) => item.slug === 'saas-founders')!;
 
 export const metadata: Metadata = {
-  title: industry.title,
-  description: industry.summary,
-}
+	title: 'Luxa for SaaS Founders',
+	description:
+		'Portal and platform builds for SaaS founders — auth, billing, customer dashboards, and admin consoles engineered from validated MVP to scalable platform.',
+};
 
 export default function SaaSFoundersIndustryPage() {
-  return (
-    <>
-      <HeroSection
-        eyebrow="Industry"
-        title={industry.title}
-        description={industry.summary}
-        primaryCTA={site.primaryCTA}
-        secondaryCTA={site.secondaryCTA}
-      />
-      <SectionWrapper className="pt-0">
-        <BookingCTA description="Use the Platform Audit to define the portal, admin surface, or MVP workflow that should come next." />
-      </SectionWrapper>
-    </>
-  )
+	return <IndustryPage industry={industry} />;
 }

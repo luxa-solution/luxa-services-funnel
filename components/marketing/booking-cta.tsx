@@ -1,26 +1,42 @@
-import Link from "next/link"
-
-import { Button } from "@/components/ui/button"
-import { site } from "@/data/site"
+import { CTAButtonGroup } from '@/components/marketing/cta-button-group';
+import { site } from '@/data/site';
+import { cn } from '@/lib/utils';
 
 type BookingCTAProps = {
-  title?: string
-  description?: string
-}
+	title?: string;
+	description?: string;
+	showSecondary?: boolean;
+	className?: string;
+};
 
 export function BookingCTA({
-  title = "Start with a Platform Audit",
-  description = "Map the platform gap, clarify scope, and decide the smartest next build step.",
+	title = 'Not sure what your system needs yet?',
+	description = "Book a Platform Audit and we'll help you map the right build plan — workflows, roles, scope, and a realistic investment range before any code is written.",
+	showSecondary = true,
+	className,
 }: BookingCTAProps) {
-  return (
-    <div className="rounded-lg border border-border bg-card p-6">
-      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-        {description}
-      </p>
-      <Button className="mt-5" render={<Link href={site.primaryCTA.href} />}>
-        {site.primaryCTA.label}
-      </Button>
-    </div>
-  )
+	return (
+		<div
+			className={cn(
+				'relative overflow-hidden rounded-3xl border border-primary/20 bg-card p-8 md:p-12',
+				className,
+			)}>
+			<div
+				aria-hidden
+				className='pointer-events-none absolute inset-0 bg-[radial-gradient(36rem_18rem_at_50%_-20%,rgba(56,189,248,0.14),transparent_65%)]'
+			/>
+			<div className='relative flex flex-col items-start gap-6 md:max-w-2xl'>
+				<h2 className='text-2xl font-semibold tracking-tight text-balance md:text-3xl'>
+					{title}
+				</h2>
+				<p className='text-base leading-7 text-muted-foreground'>
+					{description}
+				</p>
+				<CTAButtonGroup
+					primaryCTA={site.primaryCTA}
+					secondaryCTA={showSecondary ? site.secondaryCTA : undefined}
+				/>
+			</div>
+		</div>
+	);
 }

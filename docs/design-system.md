@@ -1,3 +1,5 @@
+> Current direction: dark enterprise base, refined multi-accent system (cyan primary, indigo/violet secondary, teal/emerald tertiary), selective glass/liquid-glass surfaces, restrained premium motion, subtle patterned backgrounds, and minimal use of non-human visuals only.
+
 # Luxa Design System
 
 ## Direction

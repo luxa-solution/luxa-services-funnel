@@ -1,63 +1,194 @@
-import type { Metadata } from "next"
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { CheckIcon } from 'lucide-react';
 
-import { BookingCTA } from "@/components/marketing/booking-cta"
-import { SectionWrapper } from "@/components/marketing/section-wrapper"
-import { Badge } from "@/components/ui/badge"
-import { caseStudies } from "@/data/case-studies"
+import { BookingCTA } from '@/components/marketing/booking-cta';
+import { Container } from '@/components/marketing/container';
+import { Eyebrow } from '@/components/marketing/section-heading';
+import { SectionWrapper } from '@/components/marketing/section-wrapper';
+import { Badge } from '@/components/ui/badge';
+import { caseStudies } from '@/data/case-studies';
 
 type CaseStudyPageProps = {
-  params: Promise<{ slug: string }>
-}
+	params: Promise<{ slug: string }>;
+};
 
 export function generateStaticParams() {
-  return caseStudies.map((caseStudy) => ({ slug: caseStudy.slug }))
+	return caseStudies.map((caseStudy) => ({ slug: caseStudy.slug }));
 }
 
 export async function generateMetadata({
-  params,
+	params,
 }: CaseStudyPageProps): Promise<Metadata> {
-  const { slug } = await params
-  const caseStudy = caseStudies.find((item) => item.slug === slug)
+	const { slug } = await params;
+	const caseStudy = caseStudies.find((item) => item.slug === slug);
 
-  return {
-    title: caseStudy?.title ?? "Case Study Draft",
-    description:
-      caseStudy?.summary ??
-      "A Luxa case study draft placeholder for future proof content.",
-  }
+	return {
+		title: caseStudy ? `${caseStudy.title} — Case Study` : 'Case Study',
+		description: caseStudy?.summary ?? 'A Luxa platform case study.',
+	};
 }
 
-export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
-  const { slug } = await params
-  const caseStudy = caseStudies.find((item) => item.slug === slug)
+function DetailSection({
+	title,
+	children,
+}: {
+	title: string;
+	children: React.ReactNode;
+}) {
+	return (
+		<section className='space-y-3'>
+			<h2 className='text-xl font-semibold tracking-tight md:text-2xl'>
+				{title}
+			</h2>
+			{children}
+		</section>
+	);
+}
 
-  return (
-    <SectionWrapper className="space-y-8">
-      <div className="max-w-3xl space-y-4">
-        <Badge variant="outline">{caseStudy?.industry ?? "Draft"}</Badge>
-        <h1 className="text-4xl font-semibold tracking-tight">
-          {caseStudy?.title ?? "Case study draft"}
-        </h1>
-        <p className="text-lg leading-8 text-muted-foreground">
-          {caseStudy?.summary ??
-            `This placeholder route is ready for the future ${slug} case study.`}
-        </p>
-      </div>
-      <section aria-labelledby="outcomes-heading" className="space-y-3">
-        <h2 id="outcomes-heading" className="text-xl font-semibold">
-          Qualitative outcomes
-        </h2>
-        <ul className="space-y-2 text-sm text-muted-foreground">
-          {(caseStudy?.outcomes ?? [
-            "Client context to be documented.",
-            "Platform approach to be documented.",
-            "Qualitative outcome to be documented.",
-          ]).map((outcome) => (
-            <li key={outcome}>{outcome}</li>
-          ))}
-        </ul>
-      </section>
-      <BookingCTA />
-    </SectionWrapper>
-  )
+export default async function CaseStudyDetailPage({
+	params,
+}: CaseStudyPageProps) {
+	const { slug } = await params;
+	const caseStudy = caseStudies.find((item) => item.slug === slug);
+
+	if (!caseStudy) {
+		notFound();
+	}
+
+	return (
+		<>
+			<header className='relative overflow-hidden border-b border-border/60 bg-hero-glow'>
+				<div
+					aria-hidden
+					className='pointer-events-none absolute inset-0 bg-grid-lines'
+				/>
+				<Container className='relative flex flex-col gap-6 py-16 md:py-24'>
+					<Eyebrow>Case study</Eyebrow>
+					<div className='flex flex-wrap gap-2'>
+						<Badge className='bg-primary/10 text-primary'>
+							{caseStudy.projectType}
+						</Badge>
+						<Badge variant='outline'>{caseStudy.industry}</Badge>
+					</div>
+					<h1 className='max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-5xl'>
+						{caseStudy.title}
+					</h1>
+					<p className='max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
+						{caseStudy.summary}
+					</p>
+				</Container>
+			</header>
+
+			<SectionWrapper className='grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16'>
+				{/* Narrative */}
+				<div className='space-y-12'>
+					<DetailSection title='Context'>
+						<p className='leading-7 text-muted-foreground'>
+							{caseStudy.context}
+						</p>
+					</DetailSection>
+
+					<DetailSection title='The problem'>
+						<p className='leading-7 text-muted-foreground'>
+							{caseStudy.problem}
+						</p>
+					</DetailSection>
+
+					<DetailSection title='Constraints'>
+						<ul className='space-y-2.5'>
+							{caseStudy.constraints.map((constraint) => (
+								<li
+									key={constraint}
+									className='flex items-start gap-3 leading-7 text-muted-foreground'>
+									<span
+										aria-hidden
+										className='mt-2.5 size-1.5 shrink-0 rounded-full bg-chart-4'
+									/>
+									{constraint}
+								</li>
+							))}
+						</ul>
+					</DetailSection>
+
+					<DetailSection title='What Luxa designed'>
+						<p className='leading-7 text-muted-foreground'>
+							{caseStudy.designed}
+						</p>
+					</DetailSection>
+
+					<DetailSection title='What Luxa built'>
+						<p className='leading-7 text-muted-foreground'>{caseStudy.built}</p>
+					</DetailSection>
+
+					<DetailSection title='Qualitative outcome'>
+						<ul className='space-y-2.5'>
+							{caseStudy.outcomes.map((outcome) => (
+								<li
+									key={outcome}
+									className='flex items-start gap-3 leading-7'>
+									<CheckIcon
+										className='mt-1.5 size-4 shrink-0 text-chart-2'
+										aria-hidden
+									/>
+									{outcome}
+								</li>
+							))}
+						</ul>
+					</DetailSection>
+
+					<DetailSection title='What this means for similar businesses'>
+						<p className='leading-7 text-muted-foreground'>
+							{caseStudy.meaning}
+						</p>
+					</DetailSection>
+				</div>
+
+				{/* Facts sidebar */}
+				<aside className='h-fit space-y-6 lg:sticky lg:top-24'>
+					<div className='rounded-2xl border border-border/80 bg-card p-6'>
+						<h2 className='text-xs font-semibold tracking-[0.14em] text-secondary-foreground uppercase'>
+							Key modules
+						</h2>
+						<ul className='mt-4 space-y-2 text-sm text-muted-foreground'>
+							{caseStudy.modules.map((module) => (
+								<li
+									key={module}
+									className='flex items-center gap-2'>
+									<span
+										aria-hidden
+										className='size-1 rounded-full bg-primary/70'
+									/>
+									{module}
+								</li>
+							))}
+						</ul>
+					</div>
+					<div className='rounded-2xl border border-border/80 bg-card p-6'>
+						<h2 className='text-xs font-semibold tracking-[0.14em] text-secondary-foreground uppercase'>
+							Stack
+						</h2>
+						<ul className='mt-4 flex flex-wrap gap-2'>
+							{caseStudy.stack.map((item) => (
+								<li
+									key={item}
+									className='rounded-full border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground'>
+									{item}
+								</li>
+							))}
+						</ul>
+					</div>
+				</aside>
+			</SectionWrapper>
+
+			<SectionWrapper
+				spacing='compact'
+				className='pt-0'>
+				<BookingCTA
+					title='Working through a similar problem?'
+					description="Book a Platform Audit and we'll map the workflow, the platform gap, and the right build plan for your situation."
+				/>
+			</SectionWrapper>
+		</>
+	);
 }

@@ -1,24 +1,76 @@
-import Link from "next/link"
+import Link from 'next/link';
+import { ArrowRightIcon } from 'lucide-react';
 
-import { footerNavigation } from "@/data/navigation"
-import { site } from "@/data/site"
+import { footerGroups } from '@/data/navigation';
+import { site } from '@/data/site';
 
 export function SiteFooter() {
-  return (
-    <footer className="border-t border-border/70">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-10 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
-        <p>
-          {site.name} builds custom platforms for teams that have outgrown
-          generic tools.
-        </p>
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-4">
-          {footerNavigation.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:text-foreground">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-    </footer>
-  )
+	return (
+		<footer className='border-t border-border/70 bg-card/30'>
+			<div className='mx-auto w-full max-w-6xl px-6 py-14 md:py-16'>
+				<div className='grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16'>
+					{/* Positioning */}
+					<div className='max-w-sm space-y-4'>
+						<Link
+							href='/'
+							className='inline-flex items-center gap-2 text-lg font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
+							<span
+								aria-hidden
+								className='inline-flex size-6 items-center justify-center rounded-md bg-primary/15 font-mono text-xs font-bold text-primary'>
+								L
+							</span>
+							{site.name}
+						</Link>
+						<p className='text-sm leading-6 text-muted-foreground'>
+							Luxa designs and builds secure business systems — custom
+							dashboards, LMS platforms, internal tools, and SaaS portals —
+							tailored to your workflow, users, and growth plan.
+						</p>
+						<Link
+							href={site.primaryCTA.href}
+							className='inline-flex items-center gap-1.5 text-sm font-semibold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
+							{site.primaryCTA.label}
+							<ArrowRightIcon
+								className='size-4'
+								aria-hidden
+							/>
+						</Link>
+					</div>
+
+					{/* Link groups */}
+					<nav
+						aria-label='Footer navigation'
+						className='grid grid-cols-2 gap-8 sm:grid-cols-3'>
+						{footerGroups.map((group) => (
+							<div key={group.label}>
+								<p className='text-xs font-semibold tracking-[0.14em] text-secondary-foreground uppercase'>
+									{group.label}
+								</p>
+								<ul className='mt-4 space-y-2.5'>
+									{group.items.map((item) => (
+										<li key={item.href}>
+											<Link
+												href={item.href}
+												className='text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
+												{item.label}
+											</Link>
+										</li>
+									))}
+								</ul>
+							</div>
+						))}
+					</nav>
+				</div>
+
+				<div className='mt-12 flex flex-col gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between'>
+					<p>
+						&copy; {new Date().getFullYear()} {site.name}. All rights reserved.
+					</p>
+					<p>
+						Custom dashboards, LMS platforms, internal tools, and SaaS portals.
+					</p>
+				</div>
+			</div>
+		</footer>
+	);
 }
