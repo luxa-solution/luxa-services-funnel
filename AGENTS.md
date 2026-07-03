@@ -3,3 +3,73 @@
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
+
+## Project context
+
+Luxa is the public brand for a marketing funnel that sells custom platform work across education, healthcare training, business operations, and SaaS founder use cases. The primary conversion action is booking a Platform Audit.
+
+## Tech stack
+
+- Next.js App Router with TypeScript.
+- Tailwind CSS v4 and shadcn/ui components.
+- Root-level `app/` structure is the current convention for this repo; do not introduce `src/app` unless the whole app is intentionally migrated.
+
+## Design direction
+
+- Dark enterprise SaaS: precise, modern, high-trust, and operational.
+- Use restrained surfaces, strong typography, and purposeful contrast.
+- Avoid fake metrics, over-branded vertical names, and decorative UI that implies finished product depth before it exists.
+
+## Core routes
+
+- `/`
+- `/solutions/custom-lms`
+- `/solutions/business-dashboards`
+- `/solutions/internal-tools`
+- `/solutions/saas-portals`
+- `/industries/education`
+- `/industries/healthcare-training`
+- `/industries/business-operations`
+- `/industries/saas-founders`
+- `/case-studies`
+- `/case-studies/[slug]`
+- `/pricing`
+- `/audit`
+- `/book-call`
+- `/about`
+
+## Component rules
+
+- Keep reusable marketing UI in `components/marketing`.
+- Keep audit-specific UI in `components/audit`.
+- Keep analytics provider wrappers in `components/analytics`.
+- Prefer shadcn/ui primitives for forms, cards, buttons, disclosure, tabs, and sheets.
+
+## Content rules
+
+- Public brand name is Luxa only.
+- Vertical copy should use phrases like "Luxa for Education" rather than creating new public brands.
+- Primary CTA: Book a Platform Audit.
+- Secondary CTA: View Case Studies.
+- Pricing is guidance only, not fixed packages.
+
+## Accessibility rules
+
+- Use semantic headings and landmarks.
+- Maintain keyboard-accessible controls and visible focus states.
+- Do not rely on color alone to communicate meaning.
+- Keep placeholder copy concrete and free of lorem ipsum.
+
+## Implementation rules
+
+- Read the relevant local Next.js docs before changing App Router files.
+- Do not add Supabase, email, analytics, or CRM integrations until the backend phase.
+- Prefer typed data exports from `data/` for marketing content.
+- Keep foundation pages minimal until the full funnel UI phase begins.
+
+## Testing checklist
+
+- Run lint after changes.
+- Run build or typecheck when available.
+- Check that every core route has metadata, a semantic heading, and Luxa-aligned placeholder copy.
+- Confirm the protected Next.js instructions block in this file remains intact.
