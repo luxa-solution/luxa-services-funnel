@@ -78,6 +78,9 @@ export default function AuditPage() {
 						actually operates — and where a custom system would change that. It
 						ends with a clear recommendation, not a sales pitch.
 					</p>
+					<p className='text-sm font-medium text-secondary-foreground'>
+						Five short steps — about three minutes.
+					</p>
 				</Container>
 			</header>
 

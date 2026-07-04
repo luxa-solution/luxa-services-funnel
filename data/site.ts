@@ -3,9 +3,17 @@ import type { CTA } from '@/types/marketing';
 export const site = {
 	name: 'Luxa',
 	description:
-		'Luxa designs and builds secure business systems — custom dashboards, LMS platforms, internal tools, and SaaS portals — tailored to your workflow, users, and growth plan.',
+		'Luxa designs dashboards, LMS platforms, and internal systems that bring workflows, reporting, users, and payments into one operating layer.',
+	/**
+	 * Contact placeholders — swap these two values when the real inbox and
+	 * scheduling link exist. Everything on the site reads from here.
+	 */
+	contact: {
+		email: 'hello@luxa.example',
+		calendlyUrl: 'https://calendly.com/luxa/consultation',
+	},
 	primaryCTA: {
-		label: 'Book a Platform Audit',
+		label: 'Start Your Audit',
 		href: '/audit',
 	} satisfies CTA,
 	secondaryCTA: {
@@ -29,3 +37,5 @@ export const site = {
 		'Workflow automation',
 	],
 } as const;
+
+export const mailtoHref = `mailto:${site.contact.email}`;

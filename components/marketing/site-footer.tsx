@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRightIcon } from 'lucide-react';
 
 import { footerGroups } from '@/data/navigation';
-import { site } from '@/data/site';
+import { mailtoHref, site } from '@/data/site';
 
 export function SiteFooter() {
 	return (
@@ -30,19 +30,37 @@ export function SiteFooter() {
 							{site.name}
 						</Link>
 						<p className='text-sm leading-6 text-muted-foreground'>
-							Luxa designs and builds secure business systems — custom
-							dashboards, LMS platforms, internal tools, and SaaS portals —
-							tailored to your workflow, users, and growth plan.
+							Business systems, built for control. Dashboards, LMS platforms,
+							internal tools, and SaaS portals — designed around your workflow,
+							not the other way around.
 						</p>
-						<Link
-							href={site.primaryCTA.href}
-							className='inline-flex items-center gap-1.5 text-sm font-semibold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
-							{site.primaryCTA.label}
-							<ArrowRightIcon
-								className='size-4'
-								aria-hidden
-							/>
-						</Link>
+						<div className='space-y-2 text-sm'>
+							<Link
+								href={site.primaryCTA.href}
+								className='inline-flex items-center gap-1.5 font-semibold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
+								{site.primaryCTA.label}
+								<ArrowRightIcon
+									className='size-4'
+									aria-hidden
+								/>
+							</Link>
+							<p>
+								<a
+									href={mailtoHref}
+									className='text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
+									{site.contact.email}
+								</a>
+							</p>
+							<p>
+								<a
+									href={site.contact.calendlyUrl}
+									target='_blank'
+									rel='noopener noreferrer'
+									className='text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
+									Schedule a call
+								</a>
+							</p>
+						</div>
 					</div>
 
 					{/* Link groups */}

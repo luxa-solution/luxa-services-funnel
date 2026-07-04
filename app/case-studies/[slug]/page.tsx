@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { CheckIcon } from 'lucide-react';
 
@@ -81,6 +82,22 @@ export default async function CaseStudyDetailPage({
 					<p className='max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
 						{caseStudy.summary}
 					</p>
+
+					<figure className='surface-glass mt-4 rounded-2xl p-1.5 md:p-2'>
+						<div className='screenshot-veil relative aspect-[16/8] overflow-hidden rounded-xl border border-border/60'>
+							<Image
+								src={caseStudy.image.src}
+								alt={caseStudy.image.alt}
+								fill
+								priority
+								sizes='(max-width: 1024px) 100vw, 960px'
+								className='object-cover object-top'
+							/>
+						</div>
+						<figcaption className='px-3 py-2.5 text-xs text-muted-foreground'>
+							{caseStudy.image.alt}
+						</figcaption>
+					</figure>
 				</Container>
 			</header>
 

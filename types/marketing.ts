@@ -81,6 +81,11 @@ export type CaseStudy = {
 	modules: string[];
 	stack: string[];
 	meaning: string;
+	/** Product screenshot used as visual proof (cards + detail page). */
+	image: {
+		src: string;
+		alt: string;
+	};
 };
 
 export type PricingRange = {

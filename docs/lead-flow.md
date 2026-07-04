@@ -1,21 +1,29 @@
 # Luxa Lead Flow
 
-## Audit form fields
+## Contact placeholders (swap before launch)
 
-- Name
-- Work email
-- Company or organization
-- Website
-- Role
-- Industry
-- Platform need
-- Current tools or workflow
-- Main operational pain
-- Budget range
-- Timeline
-- Decision stage
-- Preferred next step
-- Additional context
+- Email: `hello@luxa.example` (exported from `data/site.ts` as `site.contact.email` / `mailtoHref`)
+- Scheduling: `https://calendly.com/luxa/consultation` (`site.contact.calendlyUrl`)
+- Surfaced in: hero, homepage conversion panel, booking CTA, book-call page, audit success state, footer.
+
+## Conversion entry points
+
+1. **Hero** — Start Your Audit (primary), Schedule a Call (Calendly), quiet mailto link.
+2. **Conversion panel** (directly under hero) — "Ready to map the system?" with audit / schedule / email actions. No scrolling required to convert.
+3. **Booking CTA** (every route) — audit + case studies, plus schedule/email contact row.
+4. **Book-call page** — schedule + email actions with audit-form fallback.
+
+## Audit form (multi-step)
+
+Five steps, one topic each, progress bar, back/continue navigation, per-step validation:
+
+1. **Your business** — name, work email, company, website (optional)
+2. **What you need** — project type, segment, current system status
+3. **What's broken** — main operational pain (textarea), what to improve first
+4. **Scope & timing** — budget range, timeline, decision stage
+5. **Final context** — additional context (optional), preferred next step (email / call / next steps)
+
+Success state confirms receipt, echoes the preferred next step, and offers: schedule the call, email Luxa, see what the call covers.
 
 ## Lead qualification flow
 
@@ -44,8 +52,8 @@ Timeline options:
 
 ## Post-submit flow
 
-1. Show a confirmation state with what happens next.
-2. Invite qualified leads to book a Platform Audit.
+1. Show a confirmation state with what happens next (implemented in the audit form success panel).
+2. Invite qualified leads to schedule the audit call (Calendly placeholder) or email directly.
 3. Send confirmation email in a future email phase.
 4. Store lead details in a future database or CRM phase.
 5. Notify Luxa internally in a future operations phase.

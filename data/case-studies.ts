@@ -38,6 +38,10 @@ export const caseStudies: CaseStudy[] = [
 		stack: ['Next.js', 'TypeScript', 'Supabase/Postgres', 'Vercel'],
 		meaning:
 			"Training teams with role-specific requirements don't need a bigger LMS — they need a system modeled on their actual workflow. The audit-first approach surfaced that before any code was written.",
+		image: {
+			src: '/images/luxa-showcase2.png',
+			alt: 'Learning platform interface designed and built by Luxa',
+		},
 	},
 	{
 		slug: 'operations-dashboard-system',
@@ -76,6 +80,10 @@ export const caseStudies: CaseStudy[] = [
 		stack: ['Next.js', 'TypeScript', 'Supabase/Postgres', 'Stripe', 'Vercel'],
 		meaning:
 			"Most operations teams don't need more SaaS subscriptions — they need one system shaped around their own workflow. Visibility and accountability were design decisions, not features bolted on later.",
+		image: {
+			src: '/images/luxa-showcase1.png',
+			alt: 'Operations admin dashboard designed and built by Luxa',
+		},
 	},
 	{
 		slug: 'founder-portal-mvp',
@@ -114,5 +122,9 @@ export const caseStudies: CaseStudy[] = [
 		stack: ['Next.js', 'TypeScript', 'Supabase/Postgres', 'Stripe', 'Vercel'],
 		meaning:
 			'The jump from MVP to platform is a scoping problem before it is an engineering problem. A blueprint-first build let the founder invest in foundations once, not repeatedly.',
+		image: {
+			src: '/images/luxa-showcase3.png',
+			alt: 'Customer-facing product site designed and built by Luxa',
+		},
 	},
 ];

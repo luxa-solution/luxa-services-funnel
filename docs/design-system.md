@@ -62,6 +62,7 @@ Restrained and precise — motion supports hierarchy, never entertains:
 ## Typography
 
 - Geist Sans for UI and headings; Geist Mono for numeric/system chips.
+- **Instrument Serif italic (`.serif-accent`, token `--font-serif`) as a display accent** — one word per major heading at most (e.g. "control", "route", "workflow"). It signals craft, never decoration; body copy and UI never use it.
 - Hierarchy through size, weight, and tracking — not decorative effects.
 - Hero: 4xl–6xl semibold, tight tracking, balanced wrapping.
 - Body copy concise, concrete, and hype-free. Every line earns its place.
@@ -69,9 +70,13 @@ Restrained and precise — motion supports hierarchy, never entertains:
 ## Imagery
 
 - No stock photos of people.
-- Prefer CSS/SVG product visuals: dashboard mockups, LMS previews, workflow diagrams, role-access indicators.
+- **Real product screenshots** (`public/images/luxa-showcase*.png`) are the primary proof asset. Rules:
+  - Always framed: `.surface-glass` frame with a caption, or a card image header.
+  - Always veiled: `.screenshot-veil` dark gradient (or an explicit `bg-linear-to-*` overlay) keeps bright screenshots inside the dark palette.
+  - Always contextual: hero proof, blurred conversion-panel backdrop, case-study evidence — never a raw gallery dump.
+  - Captions state ownership plainly ("designed & built by Luxa") — no fake client attribution.
+- CSS/SVG product visuals (dashboard mockups, LMS previews, workflow diagrams) remain for solution pages.
 - Illustrative labels must be clearly generic (e.g. "Active workflows", "Pending approvals") — never fake metrics.
-- Future generated assets should be abstract/branded product visuals, specified per section before generation.
 
 ## Layout rules
 
@@ -82,16 +87,21 @@ Restrained and precise — motion supports hierarchy, never entertains:
 ## Component list
 
 - Marketing navbar (glass, scroll-aware sticky)
-- Site footer (patterned premium surface)
+- Site footer (patterned premium surface, contact links)
 - Section wrapper (default / tinted / glow / glow-violet / glow-teal)
-- Hero section (layered product visual + floating glass panels)
+- Hero section (real screenshot proof + floating glass panels)
+- Conversion panel (full-width strip: audit / schedule / email over blurred product backdrop)
 - Surfaces: PremiumSurface, GlassCard, FloatingGlassPanel
-- Feature card, solution card, industry card, case study card
-- Process timeline, workflow preview, trust strip
-- Pricing range card (liquid-glass highlight variant)
-- Dashboard mockup frame, LMS preview frame
-- Booking CTA (animated gradient border panel)
-- Audit form (premium surface, radio card fields)
+- Product showcase (veiled screenshot figures with captions)
+- Card variants — each purpose gets its own shape:
+  - **Solution card**: gradient icon marker + module chips (offer)
+  - **Industry card**: per-vertical accent hairline + dot color (vertical)
+  - **Case study card**: screenshot header under veil + outcome checklist (proof)
+  - **Pricing range card**: large mono range, "Best for" line, consultative footer (investment)
+- Process timeline (numbered)
+- Booking CTA (animated gradient border panel + schedule/email contact row)
+- Multi-step audit form (5 steps, progress bar, success state with next actions)
+- 404 / error pages (branded, drifting orb ambience, recovery actions)
 
 ## Accessibility expectations
 

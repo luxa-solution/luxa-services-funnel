@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRightIcon, CalendarClockIcon, CheckIcon } from 'lucide-react';
+import {
+	ArrowRightIcon,
+	CalendarClockIcon,
+	CheckIcon,
+	MailIcon,
+} from 'lucide-react';
 
 import { Container } from '@/components/marketing/container';
 import { Eyebrow } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { Button } from '@/components/ui/button';
+import { mailtoHref, site } from '@/data/site';
 
 export const metadata: Metadata = {
 	title: 'Book a Call',
@@ -109,9 +115,8 @@ export default function BookCallPage() {
 					</section>
 				</div>
 
-				{/* TODO(scheduling): replace this placeholder panel with the calendar
-				    embed (e.g. Cal.com/Calendly) once the backend phase begins. Keep the
-				    /audit fallback link for unscheduled visitors. */}
+				{/* TODO(scheduling): replace the external Calendly link with an embedded
+				    calendar (Cal.com/Calendly embed) once the backend phase begins. */}
 				<aside className='gradient-border-panel surface-liquid-glass h-fit rounded-2xl p-8 text-center lg:sticky lg:top-24'>
 					<span className='mx-auto flex size-12 items-center justify-center rounded-xl border border-primary/25 bg-accent/60 text-primary'>
 						<CalendarClockIcon
@@ -120,19 +125,37 @@ export default function BookCallPage() {
 						/>
 					</span>
 					<h2 className='mt-5 text-lg font-semibold tracking-tight'>
-						Scheduling opens soon
+						Choose a time
 					</h2>
 					<p className='mt-2 text-sm leading-6 text-muted-foreground'>
-						Direct calendar booking is being connected. Until then, submit the
-						Platform Audit form and we&apos;ll coordinate a time with you
-						directly.
+						Pick a slot that works for you, or email us and we&apos;ll
+						coordinate directly. Either way, you&apos;ll get a confirmation and
+						a short prep note.
 					</p>
-					<Button
-						className='mt-6 h-11 w-full shadow-[0_0_24px_-8px_var(--color-primary)]'
-						render={<Link href='/audit' />}>
-						Request my Platform Audit
-						<ArrowRightIcon aria-hidden />
-					</Button>
+					<div className='mt-6 flex flex-col gap-3'>
+						<Button
+							className='h-11 w-full shadow-[0_0_24px_-8px_var(--color-primary)]'
+							render={
+								<a
+									href={site.contact.calendlyUrl}
+									target='_blank'
+									rel='noopener noreferrer'
+								/>
+							}>
+							Schedule the audit call
+							<ArrowRightIcon aria-hidden />
+						</Button>
+						<Button
+							variant='outline'
+							className='h-11 w-full'
+							render={<a href={mailtoHref} />}>
+							<MailIcon aria-hidden />
+							Email {site.contact.email}
+						</Button>
+					</div>
+					<p className='mt-4 text-xs text-muted-foreground'>
+						No pitch, no obligation — a working session on your system.
+					</p>
 				</aside>
 			</SectionWrapper>
 		</>

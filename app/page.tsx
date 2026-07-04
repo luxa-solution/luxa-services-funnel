@@ -1,28 +1,18 @@
 import type { Metadata } from 'next';
-import {
-	ClipboardListIcon,
-	FileWarningIcon,
-	LayersIcon,
-	TableIcon,
-	UsersIcon,
-	WalletIcon,
-} from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRightIcon } from 'lucide-react';
 
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { CaseStudyCard } from '@/components/marketing/case-study-card';
-import { CTAButtonGroup } from '@/components/marketing/cta-button-group';
-import { FeatureGrid } from '@/components/marketing/feature-grid';
+import { ConversionPanel } from '@/components/marketing/conversion-panel';
 import { HeroSection } from '@/components/marketing/hero-section';
 import { IndustryCard } from '@/components/marketing/industry-card';
-import { LMSPreviewFrame } from '@/components/marketing/lms-preview-frame';
-import { PricingRangeCard } from '@/components/marketing/pricing-range-card';
 import { ProcessTimeline } from '@/components/marketing/process-timeline';
+import { ProductShowcase } from '@/components/marketing/product-showcase';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { SolutionCard } from '@/components/marketing/solution-card';
-import { StackSecurityGrid } from '@/components/marketing/stack-security-grid';
-import { TrustStrip } from '@/components/marketing/trust-strip';
-import { WorkflowPreview } from '@/components/marketing/workflow-preview';
+import { Button } from '@/components/ui/button';
 import { caseStudies } from '@/data/case-studies';
 import { industries } from '@/data/industries';
 import { pricingRanges } from '@/data/pricing';
@@ -31,69 +21,28 @@ import { site } from '@/data/site';
 import { solutions } from '@/data/solutions';
 
 export const metadata: Metadata = {
-	title: 'Luxa — Custom Dashboards and LMS Platforms',
-	description:
-		'Luxa designs and builds secure business systems — custom dashboards, LMS platforms, internal tools, and SaaS portals — tailored to your workflow, users, and growth plan.',
+	title: 'Luxa — Business Systems, Built for Control',
+	description: site.description,
 };
 
 const problems = [
 	{
+		number: '01',
 		title: 'Operations run on spreadsheets',
 		description:
-			'Teams depend on shared files and manual updates. The real system of record is fragile — and only a few people know how to maintain it.',
-		icon: TableIcon,
+			'The real system of record is a shared file only a few people know how to maintain. Every handoff is manual, and every mistake is invisible until it costs something.',
 	},
 	{
-		title: "Admins can't see the whole operation",
+		number: '02',
+		title: 'Nobody can see the whole operation',
 		description:
-			'Customers, staff, payments, and work status live in separate tools. Every status question means asking someone and waiting.',
-		icon: LayersIcon,
+			'Customers, staff, payments, and work status live in separate tools. Status questions mean asking someone and waiting — reporting means hours of manual assembly.',
 	},
 	{
-		title: 'Customers get a weak digital experience',
+		number: '03',
+		title: 'The tools dictate the workflow',
 		description:
-			"Students and clients interact with template portals that don't match the quality of what you actually deliver.",
-		icon: UsersIcon,
-	},
-	{
-		title: 'Reporting is slow or unreliable',
-		description:
-			'Monthly reports mean hours of manual assembly — and the numbers are already stale by the time anyone reads them.',
-		icon: FileWarningIcon,
-	},
-	{
-		title: "Tools don't match the workflow",
-		description:
-			"Off-the-shelf software forces your process into someone else's structure, so the real work happens around the tool.",
-		icon: ClipboardListIcon,
-	},
-	{
-		title: 'Paying for SaaS, still working manually',
-		description:
-			'Multiple subscriptions, and the coordination that actually runs the business still happens in chat threads and inboxes.',
-		icon: WalletIcon,
-	},
-];
-
-const approvalWorkflow = [
-	{
-		label: 'Request submitted',
-		detail:
-			'Structured intake replaces messages — no missing fields, clear ownership.',
-	},
-	{
-		label: 'Role-based review',
-		detail:
-			'Reviewers see context, history, and impact scoped to their permissions.',
-	},
-	{
-		label: 'Decision logged',
-		detail: 'Approvals are recorded with a timestamped, audit-ready trail.',
-	},
-	{
-		label: 'Reporting updates',
-		detail:
-			'Dashboards and exports reflect the change instantly — no manual steps.',
+			"Off-the-shelf software forces your process into someone else's structure. The real work happens around the tool, in chat threads and inboxes you still pay to avoid.",
 	},
 ];
 
@@ -103,24 +52,47 @@ export default function HomePage() {
 			{/* 1. Hero */}
 			<HeroSection
 				eyebrow='Custom business systems'
-				title='Custom dashboards and LMS platforms for businesses that have outgrown manual operations.'
-				description='Luxa designs and builds secure business systems — from course platforms to admin dashboards — tailored to your workflow, users, and growth plan.'
-				primaryCTA={site.primaryCTA}
-				secondaryCTA={site.secondaryCTA}
+				title={
+					<>
+						Business systems, built for{' '}
+						<em className='serif-accent text-primary'>control</em>.
+					</>
+				}
+				description='Luxa designs dashboards, LMS platforms, and internal systems that bring your workflows, reporting, users, and payments into one operating layer.'
 			/>
 
-			{/* 2. Trust / positioning strip */}
-			<TrustStrip items={site.capabilities} />
+			{/* 2. Immediate conversion panel */}
+			<ConversionPanel />
 
-			{/* 3. Problem section */}
+			{/* 3. Problem framing — editorial, not cards */}
 			<SectionWrapper>
-				<SectionHeading
-					eyebrow='The operational problem'
-					title="You didn't hire your team to babysit spreadsheets."
-					description="Most businesses don't have a software problem — they have a workflow visibility problem. These are the patterns we see before every build."
-				/>
-				<div className='mt-12'>
-					<FeatureGrid features={problems} />
+				<div className='grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16'>
+					<SectionHeading
+						eyebrow='The operational problem'
+						title="You didn't hire your team to babysit spreadsheets."
+						description='Most businesses don&rsquo;t have a software problem — they have a visibility problem. Three patterns show up before every build.'
+					/>
+					<div className='divide-y divide-border/60'>
+						{problems.map((problem) => (
+							<div
+								key={problem.number}
+								className='group flex gap-6 py-6 first:pt-0 last:pb-0'>
+								<span
+									aria-hidden
+									className='font-mono text-sm font-semibold text-primary/70 transition-colors group-hover:text-primary'>
+									{problem.number}
+								</span>
+								<div>
+									<h3 className='text-base font-semibold tracking-tight'>
+										{problem.title}
+									</h3>
+									<p className='mt-2 text-sm leading-6 text-muted-foreground'>
+										{problem.description}
+									</p>
+								</div>
+							</div>
+						))}
+					</div>
 				</div>
 			</SectionWrapper>
 
@@ -141,8 +113,18 @@ export default function HomePage() {
 				</div>
 			</SectionWrapper>
 
-			{/* 5. Industries */}
-			<SectionWrapper>
+			{/* 5. Product showcase — real work */}
+			<SectionWrapper variant='glow-violet'>
+				<SectionHeading
+					eyebrow='Built by Luxa'
+					title='Real systems, in production.'
+					description='Not mockups — platforms and product surfaces running for real teams.'
+				/>
+				<ProductShowcase className='mt-12' />
+			</SectionWrapper>
+
+			{/* 6. Industries */}
+			<SectionWrapper variant='tinted'>
 				<SectionHeading
 					eyebrow="Who it's for"
 					title='One Luxa. Built for your vertical.'
@@ -158,29 +140,12 @@ export default function HomePage() {
 				</div>
 			</SectionWrapper>
 
-			{/* 6. Dashboard / LMS preview */}
-			<SectionWrapper variant='glow-violet'>
-				<SectionHeading
-					eyebrow='Systems thinking'
-					title='We design the system, not just the screens.'
-					description='Learner portals, admin dashboards, approval workflows, and role-based access — connected as one platform your team can actually operate.'
-					align='center'
-				/>
-				<div className='mt-12 grid items-start gap-6 lg:grid-cols-2'>
-					<LMSPreviewFrame />
-					<WorkflowPreview
-						title='Approval workflow'
-						steps={approvalWorkflow}
-					/>
-				</div>
-			</SectionWrapper>
-
 			{/* 7. Process */}
-			<SectionWrapper variant='tinted'>
+			<SectionWrapper>
 				<SectionHeading
 					eyebrow='How we work'
 					title='A controlled process, from audit to launch.'
-					description='Diagnosis before development. Each phase produces a concrete deliverable you can evaluate before the next begins.'
+					description='Diagnosis before development. Each phase produces a deliverable you can evaluate before the next begins.'
 				/>
 				<div className='mt-12'>
 					<ProcessTimeline steps={processSteps} />
@@ -188,14 +153,12 @@ export default function HomePage() {
 			</SectionWrapper>
 
 			{/* 8. Case studies preview */}
-			<SectionWrapper>
-				<div className='flex flex-col gap-6 md:flex-row md:items-end md:justify-between'>
-					<SectionHeading
-						eyebrow='Proof of approach'
-						title='Recent platform work.'
-						description='Qualitative outcomes from real engagements — no inflated metrics, just what changed.'
-					/>
-				</div>
+			<SectionWrapper variant='tinted'>
+				<SectionHeading
+					eyebrow='Proof of approach'
+					title='Recent platform work.'
+					description='Qualitative outcomes from real engagements — no inflated metrics, just what changed.'
+				/>
 				<div className='mt-12 grid gap-4 md:grid-cols-3'>
 					{caseStudies.map((caseStudy) => (
 						<CaseStudyCard
@@ -206,42 +169,41 @@ export default function HomePage() {
 				</div>
 			</SectionWrapper>
 
-			{/* 9. Pricing guidance */}
-			<SectionWrapper variant='tinted'>
-				<SectionHeading
-					eyebrow='Investment guidance'
-					title='Ranges, not packages.'
-					description='Custom platforms depend on scope. These ranges help you plan — the Platform Audit turns them into a concrete number for your build.'
-				/>
-				<div className='mt-12 grid gap-4 md:grid-cols-2'>
-					{pricingRanges.map((pricingRange) => (
-						<PricingRangeCard
-							key={pricingRange.name}
-							pricingRange={pricingRange}
-							highlighted={pricingRange.name === 'Focused Platform'}
-						/>
-					))}
-				</div>
-				<CTAButtonGroup
-					className='mt-10'
-					primaryCTA={site.primaryCTA}
-					secondaryCTA={{ label: 'See pricing details', href: '/pricing' }}
-				/>
-			</SectionWrapper>
-
-			{/* 10. Stack / security */}
+			{/* 9. Investment guidance — compact band, details live on /pricing */}
 			<SectionWrapper variant='glow-teal'>
-				<SectionHeading
-					eyebrow='Engineering you can trust'
-					title='Built on proven technology, engineered for the long run.'
-					description="Your platform should be maintainable years from now — by us, your team, or anyone you hire. That's a design constraint, not an afterthought."
-				/>
-				<div className='mt-12'>
-					<StackSecurityGrid />
+				<div className='grid items-start gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16'>
+					<SectionHeading
+						eyebrow='Investment guidance'
+						title='Ranges, not packages.'
+						description='Custom platforms depend on scope. The Platform Audit turns these ranges into a concrete number for your build.'
+					/>
+					<div className='surface-premium rounded-2xl p-6 md:p-7'>
+						<dl className='divide-y divide-border/60'>
+							{pricingRanges.map((pricingRange) => (
+								<div
+									key={pricingRange.name}
+									className='flex items-baseline justify-between gap-4 py-3.5 first:pt-0 last:pb-0'>
+									<dt className='text-sm font-medium text-secondary-foreground'>
+										{pricingRange.name}
+									</dt>
+									<dd className='font-mono text-sm font-semibold text-foreground'>
+										{pricingRange.range}
+									</dd>
+								</div>
+							))}
+						</dl>
+						<Button
+							variant='outline'
+							className='mt-6 h-10 w-full sm:w-auto'
+							render={<Link href='/pricing' />}>
+							See what shapes the range
+							<ArrowRightIcon data-icon='inline-end' />
+						</Button>
+					</div>
 				</div>
 			</SectionWrapper>
 
-			{/* 11. Final CTA */}
+			{/* 10. Final CTA */}
 			<SectionWrapper spacing='compact'>
 				<BookingCTA />
 			</SectionWrapper>

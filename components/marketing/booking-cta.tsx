@@ -1,5 +1,7 @@
+import { CalendarClockIcon, MailIcon } from 'lucide-react';
+
 import { CTAButtonGroup } from '@/components/marketing/cta-button-group';
-import { site } from '@/data/site';
+import { mailtoHref, site } from '@/data/site';
 import { cn } from '@/lib/utils';
 
 type BookingCTAProps = {
@@ -40,6 +42,28 @@ export function BookingCTA({
 					primaryCTA={site.primaryCTA}
 					secondaryCTA={showSecondary ? site.secondaryCTA : undefined}
 				/>
+				<p className='flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground'>
+					<a
+						href={site.contact.calendlyUrl}
+						target='_blank'
+						rel='noopener noreferrer'
+						className='inline-flex items-center gap-1.5 font-medium text-secondary-foreground underline-offset-4 transition-colors hover:text-primary hover:underline'>
+						<CalendarClockIcon
+							className='size-3.5'
+							aria-hidden
+						/>
+						Schedule a call
+					</a>
+					<a
+						href={mailtoHref}
+						className='inline-flex items-center gap-1.5 font-medium text-secondary-foreground underline-offset-4 transition-colors hover:text-primary hover:underline'>
+						<MailIcon
+							className='size-3.5'
+							aria-hidden
+						/>
+						{site.contact.email}
+					</a>
+				</p>
 			</div>
 		</div>
 	);
