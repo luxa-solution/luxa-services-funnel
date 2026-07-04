@@ -18,11 +18,11 @@ export function FeatureCard({
 	return (
 		<article
 			className={cn(
-				'group relative rounded-2xl border border-border/80 bg-card p-6 transition-colors hover:border-primary/30',
+				'group surface-elevated card-lift relative rounded-2xl p-6 hover:border-primary/35',
 				className,
 			)}>
 			{Icon ? (
-				<div className='mb-4 inline-flex size-10 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary'>
+				<div className='mb-4 inline-flex size-10 items-center justify-center rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 to-accent-violet/10 text-primary transition-colors group-hover:border-primary/35'>
 					<Icon
 						className='size-5'
 						aria-hidden

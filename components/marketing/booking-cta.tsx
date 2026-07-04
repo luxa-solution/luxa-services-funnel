@@ -18,12 +18,16 @@ export function BookingCTA({
 	return (
 		<div
 			className={cn(
-				'relative overflow-hidden rounded-3xl border border-primary/20 bg-card p-8 md:p-12',
+				'gradient-border-panel surface-liquid-glass relative overflow-hidden rounded-3xl p-8 md:p-12',
 				className,
 			)}>
 			<div
 				aria-hidden
-				className='pointer-events-none absolute inset-0 bg-[radial-gradient(36rem_18rem_at_50%_-20%,rgba(56,189,248,0.14),transparent_65%)]'
+				className='pointer-events-none absolute inset-0 bg-[radial-gradient(36rem_18rem_at_50%_-20%,rgba(56,189,248,0.16),transparent_65%),radial-gradient(28rem_14rem_at_85%_110%,rgba(99,102,241,0.1),transparent_70%)]'
+			/>
+			<div
+				aria-hidden
+				className='pointer-events-none absolute inset-0 bg-dot-matrix mask-fade-b opacity-40'
 			/>
 			<div className='relative flex flex-col items-start gap-6 md:max-w-2xl'>
 				<h2 className='text-2xl font-semibold tracking-tight text-balance md:text-3xl'>

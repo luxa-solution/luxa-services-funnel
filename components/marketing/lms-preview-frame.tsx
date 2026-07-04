@@ -25,7 +25,7 @@ export function LMSPreviewFrame({ className }: LMSPreviewFrameProps) {
 			role='img'
 			aria-label='Illustrative learner portal interface with course modules, video lesson, progress tracking, and certificate status'
 			className={cn(
-				'overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_24px_80px_-32px_rgba(2,132,199,0.35)]',
+				'overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_24px_80px_-32px_rgba(2,132,199,0.4),0_12px_48px_-24px_rgba(99,102,241,0.25)] ring-1 ring-white/5 ring-inset',
 				className,
 			)}>
 			<div className='flex items-center justify-between border-b border-border/70 bg-popover/70 px-4 py-2.5'>
@@ -62,7 +62,7 @@ export function LMSPreviewFrame({ className }: LMSPreviewFrameProps) {
 								)}>
 								{module.done ? (
 									<CheckCircle2Icon
-										className='size-3.5 shrink-0 text-chart-2'
+										className='size-3.5 shrink-0 text-accent-teal'
 										aria-hidden
 									/>
 								) : (
@@ -95,7 +95,7 @@ export function LMSPreviewFrame({ className }: LMSPreviewFrameProps) {
 						<div
 							className='mt-2 h-1.5 overflow-hidden rounded-full bg-muted'
 							aria-hidden>
-							<div className='h-full w-[62%] rounded-full bg-primary' />
+							<div className='h-full w-[62%] rounded-full bg-linear-to-r from-primary to-accent-teal' />
 						</div>
 					</div>
 					<div className='flex items-center justify-between rounded-xl border border-border/70 bg-background/60 px-3 py-2.5'>

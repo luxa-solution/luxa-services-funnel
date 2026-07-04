@@ -15,11 +15,7 @@ export function WorkflowPreview({
 	className,
 }: WorkflowPreviewProps) {
 	return (
-		<div
-			className={cn(
-				'rounded-2xl border border-border/80 bg-card p-6 md:p-8',
-				className,
-			)}>
+		<div className={cn('surface-premium rounded-2xl p-6 md:p-8', className)}>
 			<h3 className='text-sm font-semibold tracking-[0.14em] text-muted-foreground uppercase'>
 				{title}
 			</h3>
@@ -31,13 +27,18 @@ export function WorkflowPreview({
 						<div className='flex items-center gap-2 md:w-full'>
 							<span
 								aria-hidden
-								className='inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 font-mono text-xs font-semibold text-primary'>
+								className={cn(
+									'inline-flex size-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold',
+									index === steps.length - 1
+										? 'border-accent-teal/35 bg-accent-teal/10 text-accent-teal'
+										: 'border-primary/30 bg-primary/10 text-primary',
+								)}>
 								{index + 1}
 							</span>
 							{index < steps.length - 1 ? (
 								<span
 									aria-hidden
-									className='hidden h-px flex-1 bg-gradient-to-r from-border to-transparent md:block'
+									className='hidden h-px flex-1 bg-linear-to-r from-border to-transparent md:block'
 								/>
 							) : null}
 							{index < steps.length - 1 ? (

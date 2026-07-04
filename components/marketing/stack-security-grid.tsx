@@ -31,8 +31,8 @@ export function StackSecurityGrid() {
 				return (
 					<article
 						key={item.title}
-						className='rounded-2xl border border-border/80 bg-card p-5 transition-colors hover:border-primary/30'>
-						<div className='mb-3 inline-flex size-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary'>
+						className='surface-elevated card-lift rounded-2xl p-5 hover:border-primary/35'>
+						<div className='mb-3 inline-flex size-9 items-center justify-center rounded-lg border border-primary/20 bg-linear-to-br from-primary/15 to-accent-violet/10 text-primary'>
 							<Icon
 								className='size-4'
 								aria-hidden

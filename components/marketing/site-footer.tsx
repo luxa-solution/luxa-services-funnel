@@ -6,8 +6,16 @@ import { site } from '@/data/site';
 
 export function SiteFooter() {
 	return (
-		<footer className='border-t border-border/70 bg-card/30'>
-			<div className='mx-auto w-full max-w-6xl px-6 py-14 md:py-16'>
+		<footer className='relative overflow-hidden border-t border-border/70 bg-card/30'>
+			<div
+				aria-hidden
+				className='pointer-events-none absolute inset-0 bg-dot-matrix mask-fade-b opacity-60'
+			/>
+			<div
+				aria-hidden
+				className='pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/30 to-transparent'
+			/>
+			<div className='relative mx-auto w-full max-w-6xl px-6 py-14 md:py-16'>
 				<div className='grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16'>
 					{/* Positioning */}
 					<div className='max-w-sm space-y-4'>
@@ -16,7 +24,7 @@ export function SiteFooter() {
 							className='inline-flex items-center gap-2 text-lg font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
 							<span
 								aria-hidden
-								className='inline-flex size-6 items-center justify-center rounded-md bg-primary/15 font-mono text-xs font-bold text-primary'>
+								className='inline-flex size-6 items-center justify-center rounded-md bg-linear-to-br from-primary/25 to-accent-violet/25 font-mono text-xs font-bold text-primary ring-1 ring-primary/30 ring-inset'>
 								L
 							</span>
 							{site.name}

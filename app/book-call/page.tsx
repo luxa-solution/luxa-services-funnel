@@ -32,7 +32,11 @@ export default function BookCallPage() {
 			<header className='relative overflow-hidden border-b border-border/60 bg-hero-glow'>
 				<div
 					aria-hidden
-					className='pointer-events-none absolute inset-0 bg-grid-lines'
+					className='pointer-events-none absolute inset-0 bg-grid-lines mask-fade-radial'
+				/>
+				<div
+					aria-hidden
+					className='pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent'
 				/>
 				<Container className='relative flex flex-col gap-5 py-16 md:py-24'>
 					<Eyebrow>Book your audit call</Eyebrow>
@@ -59,7 +63,7 @@ export default function BookCallPage() {
 									key={item}
 									className='flex items-start gap-3 leading-7'>
 									<CheckIcon
-										className='mt-1.5 size-4 shrink-0 text-chart-2'
+										className='mt-1.5 size-4 shrink-0 text-accent-teal'
 										aria-hidden
 									/>
 									{item}
@@ -87,7 +91,7 @@ export default function BookCallPage() {
 						</ul>
 					</section>
 
-					<section className='rounded-2xl border border-border/80 bg-card p-6'>
+					<section className='surface-elevated rounded-2xl p-6'>
 						<h2 className='text-sm font-semibold tracking-tight'>
 							Haven&apos;t submitted the audit form yet?
 						</h2>
@@ -105,7 +109,10 @@ export default function BookCallPage() {
 					</section>
 				</div>
 
-				<aside className='h-fit rounded-2xl border border-primary/25 bg-card p-8 text-center lg:sticky lg:top-24'>
+				{/* TODO(scheduling): replace this placeholder panel with the calendar
+				    embed (e.g. Cal.com/Calendly) once the backend phase begins. Keep the
+				    /audit fallback link for unscheduled visitors. */}
+				<aside className='gradient-border-panel surface-liquid-glass h-fit rounded-2xl p-8 text-center lg:sticky lg:top-24'>
 					<span className='mx-auto flex size-12 items-center justify-center rounded-xl border border-primary/25 bg-accent/60 text-primary'>
 						<CalendarClockIcon
 							className='size-5'

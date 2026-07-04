@@ -26,7 +26,11 @@ export function MarketingNavbar() {
 	const [mobileOpen, setMobileOpen] = React.useState(false);
 
 	return (
-		<header className='sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md'>
+		<header className='sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl supports-backdrop-filter:bg-background/60'>
+			<div
+				aria-hidden
+				className='pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-primary/25 to-transparent'
+			/>
 			<nav
 				aria-label='Main navigation'
 				className='mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-6'>
@@ -35,7 +39,7 @@ export function MarketingNavbar() {
 					className='flex items-center gap-2 text-lg font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
 					<span
 						aria-hidden
-						className='inline-flex size-6 items-center justify-center rounded-md bg-primary/15 font-mono text-xs font-bold text-primary'>
+						className='inline-flex size-6 items-center justify-center rounded-md bg-linear-to-br from-primary/25 to-accent-violet/25 font-mono text-xs font-bold text-primary ring-1 ring-primary/30 ring-inset'>
 						L
 					</span>
 					{site.name}
@@ -93,7 +97,7 @@ export function MarketingNavbar() {
 
 				<div className='flex items-center gap-2'>
 					<Button
-						className='hidden h-9 px-4 text-sm font-semibold sm:inline-flex'
+						className='hidden h-9 px-4 text-sm font-semibold shadow-[0_0_20px_-6px_rgba(56,189,248,0.55)] sm:inline-flex'
 						render={<Link href={site.primaryCTA.href} />}>
 						{site.primaryCTA.label}
 					</Button>

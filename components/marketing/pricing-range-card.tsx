@@ -15,17 +15,17 @@ export function PricingRangeCard({
 	return (
 		<article
 			className={cn(
-				'flex flex-col rounded-2xl border bg-card p-6 md:p-7',
+				'card-lift flex flex-col rounded-2xl p-6 md:p-7',
 				highlighted
-					? 'border-primary/40 shadow-[0_0_40px_-16px_rgba(56,189,248,0.35)]'
-					: 'border-border/80',
+					? 'surface-liquid-glass border-primary/35 shadow-[0_0_48px_-16px_rgba(56,189,248,0.4)] hover:border-primary/50'
+					: 'surface-elevated hover:border-primary/30',
 			)}>
 			<div className='flex items-baseline justify-between gap-3'>
 				<h3 className='text-base font-semibold tracking-tight'>
 					{pricingRange.name}
 				</h3>
 				{highlighted ? (
-					<span className='rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary'>
+					<span className='rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary'>
 						Most common
 					</span>
 				) : null}
@@ -64,7 +64,7 @@ export function PricingRangeCard({
 								key={item}
 								className='flex items-start gap-2'>
 								<CheckIcon
-									className='mt-0.5 size-4 shrink-0 text-chart-2'
+									className='mt-0.5 size-4 shrink-0 text-accent-teal'
 									aria-hidden
 								/>
 								{item}

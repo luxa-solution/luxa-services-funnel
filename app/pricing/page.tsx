@@ -70,7 +70,7 @@ export default function PricingPage() {
 
 			<SectionWrapper spacing='compact'>
 				<div className='grid gap-4 md:grid-cols-2'>
-					<div className='rounded-2xl border border-border/80 bg-card p-6 md:p-8'>
+					<div className='surface-elevated rounded-2xl p-6 md:p-8'>
 						<h2 className='text-lg font-semibold tracking-tight'>
 							Included in every engagement
 						</h2>
@@ -80,7 +80,7 @@ export default function PricingPage() {
 									key={item}
 									className='flex items-start gap-3'>
 									<CheckIcon
-										className='mt-0.5 size-4 shrink-0 text-chart-2'
+										className='mt-0.5 size-4 shrink-0 text-accent-teal'
 										aria-hidden
 									/>
 									{item}
@@ -88,7 +88,7 @@ export default function PricingPage() {
 							))}
 						</ul>
 					</div>
-					<div className='rounded-2xl border border-border/80 bg-card p-6 md:p-8'>
+					<div className='surface-elevated rounded-2xl p-6 md:p-8'>
 						<h2 className='text-lg font-semibold tracking-tight'>
 							Not included by default
 						</h2>
@@ -116,7 +116,7 @@ export default function PricingPage() {
 						title='Pricing and process, answered.'
 						description="If your question isn't here, the fastest way to get a real answer is the Platform Audit."
 					/>
-					<Accordion className='rounded-2xl border border-border/80 bg-card px-6'>
+					<Accordion className='surface-elevated rounded-2xl px-6'>
 						{faqs.map((faq) => (
 							<AccordionItem
 								key={faq.question}

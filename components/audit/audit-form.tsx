@@ -76,9 +76,9 @@ export function AuditForm() {
 		return (
 			<div
 				role='status'
-				className='rounded-2xl border border-primary/25 bg-card p-8 md:p-10'>
+				className='surface-liquid-glass rounded-2xl border-primary/25 p-8 md:p-10'>
 				<CheckCircle2Icon
-					className='size-8 text-chart-2'
+					className='size-8 text-accent-teal'
 					aria-hidden
 				/>
 				<h2 className='mt-4 text-2xl font-semibold tracking-tight'>
@@ -110,7 +110,7 @@ export function AuditForm() {
 	return (
 		<form
 			onSubmit={handleSubmit}
-			className='space-y-8 rounded-2xl border border-border/80 bg-card p-6 md:p-10'>
+			className='surface-premium space-y-8 rounded-2xl p-6 md:p-10'>
 			<div className='grid gap-6 sm:grid-cols-2'>
 				<div className='space-y-2'>
 					<Label htmlFor='audit-name'>Full name</Label>

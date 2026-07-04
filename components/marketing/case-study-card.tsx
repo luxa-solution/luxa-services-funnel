@@ -10,7 +10,7 @@ type CaseStudyCardProps = {
 
 export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
 	return (
-		<article className='group relative flex flex-col rounded-2xl border border-border/80 bg-card p-6 transition-colors hover:border-primary/40'>
+		<article className='group surface-elevated card-lift relative flex flex-col rounded-2xl p-6 hover:border-primary/40'>
 			<div className='flex flex-wrap gap-2'>
 				<Badge className='bg-primary/10 text-primary'>
 					{caseStudy.projectType}
@@ -33,7 +33,7 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
 						key={outcome}
 						className='flex items-start gap-2'>
 						<CheckIcon
-							className='mt-0.5 size-4 shrink-0 text-chart-2'
+							className='mt-0.5 size-4 shrink-0 text-accent-teal'
 							aria-hidden
 						/>
 						{outcome}

@@ -159,7 +159,7 @@ export default function HomePage() {
 			</SectionWrapper>
 
 			{/* 6. Dashboard / LMS preview */}
-			<SectionWrapper variant='glow'>
+			<SectionWrapper variant='glow-violet'>
 				<SectionHeading
 					eyebrow='Systems thinking'
 					title='We design the system, not just the screens.'
@@ -230,7 +230,7 @@ export default function HomePage() {
 			</SectionWrapper>
 
 			{/* 10. Stack / security */}
-			<SectionWrapper>
+			<SectionWrapper variant='glow-teal'>
 				<SectionHeading
 					eyebrow='Engineering you can trust'
 					title='Built on proven technology, engineered for the long run.'

@@ -22,7 +22,11 @@ export function PageHeader({
 		<header className='relative overflow-hidden border-b border-border/60 bg-hero-glow'>
 			<div
 				aria-hidden
-				className='pointer-events-none absolute inset-0 bg-grid-lines'
+				className='pointer-events-none absolute inset-0 bg-grid-lines mask-fade-radial'
+			/>
+			<div
+				aria-hidden
+				className='pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent'
 			/>
 			<Container className='relative flex flex-col gap-6 py-16 md:py-24'>
 				{eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}

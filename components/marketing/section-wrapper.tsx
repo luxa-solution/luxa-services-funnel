@@ -6,7 +6,7 @@ type SectionWrapperProps = {
 	children: ReactNode;
 	className?: string;
 	/** Visual treatment for section rhythm */
-	variant?: 'default' | 'tinted' | 'glow';
+	variant?: 'default' | 'tinted' | 'glow' | 'glow-violet' | 'glow-teal';
 	/** Vertical spacing scale */
 	spacing?: 'default' | 'compact';
 	id?: string;
@@ -28,6 +28,8 @@ export function SectionWrapper({
 			className={cn(
 				variant === 'tinted' && 'border-y border-border/60 bg-card/40',
 				variant === 'glow' && 'bg-section-glow',
+				variant === 'glow-violet' && 'bg-section-glow-violet',
+				variant === 'glow-teal' && 'bg-section-glow-teal',
 			)}>
 			<div
 				className={cn(

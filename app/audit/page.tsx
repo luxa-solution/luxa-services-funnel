@@ -62,7 +62,11 @@ export default function AuditPage() {
 			<header className='relative overflow-hidden border-b border-border/60 bg-hero-glow'>
 				<div
 					aria-hidden
-					className='pointer-events-none absolute inset-0 bg-grid-lines'
+					className='pointer-events-none absolute inset-0 bg-grid-lines mask-fade-radial'
+				/>
+				<div
+					aria-hidden
+					className='pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent'
 				/>
 				<Container className='relative flex flex-col gap-5 py-16 md:py-24'>
 					<Eyebrow>Platform Audit</Eyebrow>
@@ -115,7 +119,7 @@ export default function AuditPage() {
 						</ol>
 					</section>
 
-					<section className='rounded-2xl border border-border/80 bg-card p-6'>
+					<section className='surface-elevated rounded-2xl p-6'>
 						<h2 className='flex items-center gap-2 text-sm font-semibold tracking-tight'>
 							<ClipboardCheckIcon
 								className='size-4 text-primary'

@@ -9,7 +9,7 @@ type SolutionCardProps = {
 
 export function SolutionCard({ solution }: SolutionCardProps) {
 	return (
-		<article className='group relative flex flex-col rounded-2xl border border-border/80 bg-card p-6 transition-colors hover:border-primary/40 md:p-7'>
+		<article className='group surface-elevated card-lift relative flex flex-col rounded-2xl p-6 hover:border-primary/40 md:p-7'>
 			<h3 className='text-lg font-semibold tracking-tight'>
 				<Link
 					href={solution.href}

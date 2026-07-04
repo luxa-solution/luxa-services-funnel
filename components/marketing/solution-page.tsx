@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/marketing/page-header';
 import { ProcessTimeline } from '@/components/marketing/process-timeline';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
+import { PremiumSurface } from '@/components/marketing/surfaces';
 import { WorkflowPreview } from '@/components/marketing/workflow-preview';
 import { processSteps } from '@/data/process';
 import { site } from '@/data/site';
@@ -106,14 +107,14 @@ export function SolutionPage({ solution }: SolutionPageProps) {
 
 			{/* 7. Pricing guidance */}
 			<SectionWrapper spacing='compact'>
-				<div className='rounded-2xl border border-border/80 bg-card p-6 md:p-8'>
+				<PremiumSurface className='p-6 md:p-8'>
 					<h2 className='text-lg font-semibold tracking-tight'>
 						Investment guidance
 					</h2>
 					<p className='mt-2 max-w-2xl text-sm leading-6 text-muted-foreground'>
 						{solution.pricingNote}
 					</p>
-				</div>
+				</PremiumSurface>
 			</SectionWrapper>
 
 			{/* 8. CTA */}

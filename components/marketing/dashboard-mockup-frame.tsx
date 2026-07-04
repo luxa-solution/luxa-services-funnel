@@ -30,9 +30,9 @@ const workflows = [
 
 const statusStyles: Record<string, string> = {
 	'In review': 'bg-chart-4/15 text-chart-4',
-	Approved: 'bg-chart-2/15 text-chart-2',
+	Approved: 'bg-accent-teal/15 text-accent-teal',
 	Scheduled: 'bg-primary/15 text-primary',
-	'In progress': 'bg-chart-3/15 text-chart-3',
+	'In progress': 'bg-accent-violet/15 text-accent-violet',
 };
 
 type DashboardMockupFrameProps = {
@@ -45,10 +45,10 @@ export function DashboardMockupFrame({ className }: DashboardMockupFrameProps) {
 			role='img'
 			aria-label='Illustrative admin dashboard interface with workflow metrics, approval statuses, and role-based access indicators'
 			className={cn(
-				'overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_24px_80px_-32px_rgba(2,132,199,0.35)]',
+				'overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_24px_80px_-32px_rgba(2,132,199,0.4),0_12px_48px_-24px_rgba(99,102,241,0.25)] ring-1 ring-white/5 ring-inset',
 				className,
 			)}>
-			<div className='flex items-center justify-between border-b border-border/70 bg-popover/70 px-4 py-2.5'>
+			<div className='flex items-center justify-between border-b border-border/70 bg-popover/70 px-4 py-2.5 backdrop-blur-sm'>
 				<div
 					className='flex items-center gap-1.5'
 					aria-hidden>

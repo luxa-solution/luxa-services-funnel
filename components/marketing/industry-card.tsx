@@ -9,7 +9,7 @@ type IndustryCardProps = {
 
 export function IndustryCard({ industry }: IndustryCardProps) {
 	return (
-		<article className='group relative flex flex-col rounded-2xl border border-border/80 bg-card p-6 transition-colors hover:border-primary/40'>
+		<article className='group surface-elevated card-lift relative flex flex-col rounded-2xl p-6 hover:border-primary/40'>
 			<h3 className='text-base font-semibold tracking-tight'>
 				<Link
 					href={industry.href}
