@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
 	ArrowRightIcon,
@@ -10,6 +9,7 @@ import {
 } from 'lucide-react';
 
 import { Container } from '@/components/marketing/container';
+import { DashboardMockupFrame } from '@/components/marketing/dashboard-mockup-frame';
 import { Eyebrow } from '@/components/marketing/section-heading';
 import { FloatingGlassPanel, GlassCard } from '@/components/marketing/surfaces';
 import { Button } from '@/components/ui/button';
@@ -82,32 +82,13 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 					</div>
 				</div>
 
-				{/* Real product evidence — a Luxa-built admin platform */}
+				{/* Designed product visual — illustrative admin dashboard */}
 				<div className='animate-rise animate-rise-delay-2 relative'>
 					<div
 						aria-hidden
 						className='absolute -inset-10 rounded-[2.5rem] bg-[radial-gradient(60%_60%_at_60%_30%,rgba(56,189,248,0.14),transparent_70%),radial-gradient(50%_50%_at_20%_80%,rgba(99,102,241,0.12),transparent_70%)] blur-2xl'
 					/>
-					<figure className='surface-glass relative overflow-hidden rounded-2xl border-border/70 p-1.5'>
-						<div className='relative overflow-hidden rounded-xl'>
-							<Image
-								src='/images/luxa-showcase1.png'
-								alt='Admin dashboard from an operations platform designed and built by Luxa'
-								width={1920}
-								height={1440}
-								priority
-								sizes='(max-width: 1024px) 100vw, 45vw'
-								className='h-auto w-full object-cover'
-							/>
-							<div
-								aria-hidden
-								className='pointer-events-none absolute inset-0 bg-linear-to-t from-background/70 via-transparent to-transparent'
-							/>
-						</div>
-						<figcaption className='pointer-events-none absolute bottom-4 left-4 rounded-full border border-border/60 bg-background/70 px-3 py-1 text-[11px] font-medium text-secondary-foreground backdrop-blur-sm'>
-							Operations platform — designed &amp; built by Luxa
-						</figcaption>
-					</figure>
+					<DashboardMockupFrame className='relative' />
 
 					{/* Floating glass accents */}
 					<FloatingGlassPanel
