@@ -17,7 +17,7 @@ export const site = {
 		href: '/audit',
 	} satisfies CTA,
 	secondaryCTA: {
-		label: 'View Case Studies',
+		label: 'View Selected Work',
 		href: '/case-studies',
 	} satisfies CTA,
 	verticals: [

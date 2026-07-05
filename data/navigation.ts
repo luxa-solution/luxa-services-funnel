@@ -53,7 +53,7 @@ export const mainNavigation: NavItem[] = [
 			},
 		],
 	},
-	{ label: 'Case Studies', href: '/case-studies' },
+	{ label: 'Selected Work', href: '/case-studies' },
 	{ label: 'Pricing', href: '/pricing' },
 	{ label: 'About', href: '/about' },
 ];
@@ -81,7 +81,7 @@ export const footerGroups: FooterGroup[] = [
 		label: 'Company',
 		items: [
 			{ label: 'About', href: '/about' },
-			{ label: 'Case Studies', href: '/case-studies' },
+			{ label: 'Selected Work', href: '/case-studies' },
 			{ label: 'Pricing', href: '/pricing' },
 			{ label: 'Book a Call', href: '/book-call' },
 		],
@@ -91,5 +91,5 @@ export const footerGroups: FooterGroup[] = [
 export const footerNavigation: NavItem[] = [
 	{ label: 'Platform Audit', href: '/audit' },
 	{ label: 'Book a Call', href: '/book-call' },
-	{ label: 'Case Studies', href: '/case-studies' },
+	{ label: 'Selected Work', href: '/case-studies' },
 ];

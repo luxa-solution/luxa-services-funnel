@@ -28,10 +28,13 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
 	title: {
-		default: 'Luxa | Business Systems, Built for Control',
+		default: 'Luxa | Bespoke Business Systems, Shaped for Control',
 		template: '%s | Luxa',
 	},
 	description: site.description,
+	icons: {
+		icon: '/favicon.ico',
+	},
 };
 
 export default function RootLayout({

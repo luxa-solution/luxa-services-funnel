@@ -15,13 +15,12 @@ import { SolutionCard } from '@/components/marketing/solution-card';
 import { Button } from '@/components/ui/button';
 import { caseStudies } from '@/data/case-studies';
 import { industries } from '@/data/industries';
-import { pricingRanges } from '@/data/pricing';
 import { processSteps } from '@/data/process';
 import { site } from '@/data/site';
 import { solutions } from '@/data/solutions';
 
 export const metadata: Metadata = {
-	title: 'Luxa — Business Systems, Built for Control',
+	title: 'Luxa | Bespoke Business Systems, Shaped for Control',
 	description: site.description,
 };
 
@@ -54,11 +53,11 @@ export default function HomePage() {
 				eyebrow='Custom business systems'
 				title={
 					<>
-						Business systems, built for{' '}
+						Bespoke systems, shaped for{' '}
 						<em className='serif-accent text-primary'>control</em>.
 					</>
 				}
-				description='Luxa designs dashboards, LMS platforms, and internal systems that bring your workflows, reporting, users, and payments into one operating layer.'
+				description='Luxa designs custom LMS platforms, operations dashboards, and internal business systems that connect your workflows, reporting, users, and payments into one controlled operating layer.'
 			/>
 
 			{/* 2. Immediate conversion panel */}
@@ -152,12 +151,12 @@ export default function HomePage() {
 				</div>
 			</SectionWrapper>
 
-			{/* 8. Case studies preview */}
+			{/* 8. Selected Work preview */}
 			<SectionWrapper variant='tinted'>
 				<SectionHeading
-					eyebrow='Proof of approach'
-					title='Recent platform work.'
-					description='Qualitative outcomes from real engagements — no inflated metrics, just what changed.'
+					eyebrow='Selected Work'
+					title='Recent platform proof.'
+					description='Qualitative outcomes from real engagements: no inflated metrics, just what changed.'
 				/>
 				<div className='mt-12 grid gap-4 md:grid-cols-3'>
 					{caseStudies.map((caseStudy) => (
@@ -179,18 +178,30 @@ export default function HomePage() {
 					/>
 					<div className='surface-premium rounded-2xl p-6 md:p-7'>
 						<dl className='divide-y divide-border/60'>
-							{pricingRanges.map((pricingRange) => (
-								<div
-									key={pricingRange.name}
-									className='flex items-baseline justify-between gap-4 py-3.5 first:pt-0 last:pb-0'>
-									<dt className='text-sm font-medium text-secondary-foreground'>
-										{pricingRange.name}
-									</dt>
-									<dd className='font-mono text-sm font-semibold text-foreground'>
-										{pricingRange.range}
-									</dd>
-								</div>
-							))}
+							<div className='flex items-baseline justify-between gap-4 py-3.5 first:pt-0'>
+								<dt className='text-sm font-medium text-secondary-foreground'>
+									Starter Build
+								</dt>
+								<dd className='font-mono text-sm font-semibold text-foreground'>
+									From $8k
+								</dd>
+							</div>
+							<div className='flex items-baseline justify-between gap-4 py-3.5'>
+								<dt className='text-sm font-medium text-secondary-foreground'>
+									Focused Platform
+								</dt>
+								<dd className='font-mono text-sm font-semibold text-foreground'>
+									From $15k
+								</dd>
+							</div>
+							<div className='flex items-baseline justify-between gap-4 py-3.5 last:pb-0'>
+								<dt className='text-sm font-medium text-secondary-foreground'>
+									Expanded Platform
+								</dt>
+								<dd className='font-mono text-sm font-semibold text-foreground'>
+									From $35k
+								</dd>
+							</div>
 						</dl>
 						<Button
 							variant='outline'

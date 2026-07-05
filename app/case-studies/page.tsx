@@ -8,18 +8,18 @@ import { caseStudies } from '@/data/case-studies';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
-	title: 'Case Studies',
+	title: 'Selected Work',
 	description:
-		'How teams replaced spreadsheets, template LMS tools, and prototype platforms with custom systems built by Luxa — told through qualitative outcomes.',
+		'How teams replaced spreadsheets, template LMS tools, and prototype platforms with custom systems built by Luxa: told through qualitative outcomes.',
 };
 
 export default function CaseStudiesPage() {
 	return (
 		<>
 			<PageHeader
-				eyebrow='Proof of approach'
+				eyebrow='Selected Work'
 				title='What changed when the system matched the workflow.'
-				description='Real engagement patterns and qualitative outcomes — no invented metrics, no inflated claims. Just what the problem was, what we built, and what it changed.'
+				description='Real engagement patterns and qualitative outcomes: no invented metrics, no inflated claims. Just what the problem was, what we built, and what it changed.'
 				primaryCTA={site.primaryCTA}
 			/>
 			<SectionWrapper>

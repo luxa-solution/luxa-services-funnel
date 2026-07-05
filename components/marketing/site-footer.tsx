@@ -31,7 +31,7 @@ export function SiteFooter() {
 						</Link>
 						<p className='text-sm leading-6 text-muted-foreground'>
 							Business systems, built for control. Dashboards, LMS platforms,
-							internal tools, and SaaS portals — designed around your workflow,
+							internal tools, and SaaS portals, designed around your workflow,
 							not the other way around.
 						</p>
 						<div className='space-y-2 text-sm'>

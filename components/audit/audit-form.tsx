@@ -50,11 +50,11 @@ const improveFirstOptions = [
 	'Manual admin work',
 	'Customer or learner experience',
 	'Payments and billing',
-	'All of it — needs mapping',
+	'All of it: needs mapping',
 ];
 
 const budgetRanges = [
-	'Exploring — audit first',
+	'Exploring: audit first',
 	'$8k–$15k',
 	'$15k–$35k',
 	'$35k+',
@@ -116,7 +116,7 @@ const initialData: FormData = {
 const steps = [
 	{ label: 'Your business', hint: 'Who we should reply to.' },
 	{ label: 'What you need', hint: 'The kind of system on your mind.' },
-	{ label: "What's broken", hint: 'In your own words — no jargon needed.' },
+	{ label: "What's broken", hint: 'In your own words, no jargon needed.' },
 	{ label: 'Scope & timing', hint: 'Guidance, not commitment.' },
 	{ label: 'Final context', hint: 'How you want to move next.' },
 ] as const;
@@ -187,7 +187,7 @@ export function AuditForm() {
 		const missing = requiredByStep[index].filter((key) => !data[key].trim());
 		if (missing.length === 0) {
 			if (index === 0 && !/^\S+@\S+\.\S+$/.test(data.email)) {
-				return "That email doesn't look complete — mind checking it?";
+				return "That email doesn't look complete. Mind checking it?";
 			}
 			return null;
 		}
@@ -244,7 +244,7 @@ export function AuditForm() {
 					{data.nextStep === 'Schedule a call'
 						? ' with call times'
 						: ' by email'}{' '}
-					— usually within one working day. If you&apos;d rather not wait, pick
+					, usually within one working day. If you&apos;d rather not wait, pick
 					a time now.
 				</p>
 				<div className='mt-6 flex flex-wrap gap-3'>
@@ -296,7 +296,7 @@ export function AuditForm() {
 						<span className='font-mono text-xs text-primary'>
 							Step {step + 1} of {steps.length}
 						</span>
-						<span className='mx-2 text-border'>—</span>
+						<span className='mx-2 text-border/60'>|</span>
 						{steps[step].label}
 					</p>
 					<p className='hidden text-xs text-muted-foreground sm:block'>
@@ -416,8 +416,7 @@ export function AuditForm() {
 								required
 							/>
 							<p className='text-xs leading-5 text-muted-foreground'>
-								Plain language is perfect — this is what we read before the
-								call.
+								Plain language is perfect; this is what we read before the call.
 							</p>
 						</div>
 						<RadioCards
@@ -451,8 +450,7 @@ export function AuditForm() {
 							columns={1}
 						/>
 						<p className='text-xs leading-5 text-muted-foreground'>
-							Ranges are guidance only — the audit turns them into a real
-							number.
+							Ranges are guidance only. The audit turns them into a real number.
 						</p>
 					</>
 				) : null}
@@ -505,7 +503,7 @@ export function AuditForm() {
 					</Button>
 				) : (
 					<p className='text-xs leading-5 text-muted-foreground'>
-						No commitment — we reply with honest guidance either way.
+						No commitment. We reply with honest guidance either way.
 					</p>
 				)}
 				{isLastStep ? (

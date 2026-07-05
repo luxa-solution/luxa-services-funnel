@@ -30,7 +30,7 @@ export default function ErrorPage({
 			/>
 
 			<div className='relative mx-auto w-full max-w-2xl px-6 py-24 text-center'>
-				<p className='font-mono text-sm font-semibold tracking-[0.2em] text-accent-teal'>
+				<p className='font-mono text-xs font-semibold tracking-[0.2em] text-accent-teal'>
 					UNEXPECTED ERROR
 				</p>
 				<h1 className='mt-6 text-4xl font-semibold tracking-tight text-balance md:text-5xl'>
@@ -38,7 +38,7 @@ export default function ErrorPage({
 					<em className='serif-accent text-primary'>workflow</em>.
 				</h1>
 				<p className='mx-auto mt-5 max-w-md text-base leading-7 text-muted-foreground'>
-					An unexpected error occurred. Try again — or head back and we&apos;ll
+					An unexpected error occurred. Try again, or head back and we&apos;ll
 					keep the rest of the system running.
 				</p>
 				{error.digest ? (
@@ -48,16 +48,22 @@ export default function ErrorPage({
 				) : null}
 				<div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
 					<Button
-						className='h-11 px-6 shadow-[0_0_24px_-8px_var(--color-primary)]'
+						className='h-11 px-6 shadow-[0_0_24px_-8px_rgba(56,189,248,0.4)]'
 						onClick={() => unstable_retry()}>
-						<RotateCcwIcon aria-hidden />
+						<RotateCcwIcon
+							aria-hidden
+							className='mr-1.5 size-4'
+						/>
 						Try again
 					</Button>
 					<Button
 						variant='outline'
 						className='h-11 px-6'
 						render={<Link href='/' />}>
-						<HomeIcon aria-hidden />
+						<HomeIcon
+							aria-hidden
+							className='mr-1.5 size-4'
+						/>
 						Return home
 					</Button>
 				</div>
