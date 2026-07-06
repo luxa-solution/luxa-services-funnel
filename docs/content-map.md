@@ -1,8 +1,8 @@
 # Luxa Content Map
 
-## Route-by-route plan
+## Route-By-Route Plan
 
-- `/`: brand positioning, primary verticals, solution overview, process, proof, pricing guidance, Platform Audit CTA.
+- `/`: form-first hero, selected work proof, core offers, served verticals, process, pricing guidance, final Platform Audit CTA.
 - `/solutions/custom-lms`: custom learning platforms, learner/admin workflows, cohort tracking, audit CTA.
 - `/solutions/business-dashboards`: operational dashboards, decision visibility, data clarity, audit CTA.
 - `/solutions/internal-tools`: internal workflow systems, role-based tools, process replacement, audit CTA.
@@ -11,43 +11,49 @@
 - `/industries/healthcare-training`: Luxa for Healthcare Training, training visibility and operational rigor.
 - `/industries/business-operations`: Luxa for Business Operations, workflow clarity and internal tooling.
 - `/industries/saas-founders`: Luxa for SaaS Founders, portal and MVP platform needs.
-- `/case-studies`: qualitative proof library with placeholder-safe summaries.
+- `/case-studies`: Selected Work page with qualitative proof and screenshot-led cards.
 - `/case-studies/[slug]`: individual case study structure.
-- `/pricing`: guidance ranges, what affects scope, audit CTA.
-- `/audit`: audit intake form in a later phase.
+- `/pricing`: premium investment guidance, scope factors, audit CTA.
+- `/audit`: guided multi-step audit intake.
 - `/book-call`: scheduling bridge and expectations.
 - `/about`: Luxa perspective, approach, and operating principles.
 
-## Homepage sections
+## Navigation Naming
 
-1. Hero with Luxa positioning and Platform Audit CTA.
-2. Problem framing for teams outgrowing generic tools.
-3. Solution categories.
-4. Industry paths.
-5. Process overview.
-6. Qualitative case study highlights.
-7. Pricing guidance.
-8. Final booking CTA.
+- Main nav label: Work.
+- Page and section heading: Selected Work.
+- Route remains `/case-studies`.
+- Individual project pages continue to behave like case studies.
 
-## Solution page sections
+## Homepage Sections
 
-1. Solution-specific hero.
-2. Problems this solution fixes.
-3. Typical users and workflows.
-4. What Luxa can build.
-5. Implementation process.
-6. Relevant case study cards.
-7. Platform Audit CTA.
+1. Hero with quick-start Platform Audit form, direct schedule action, direct email action, and screenshot atmosphere.
+2. Selected Work proof cards with product screenshots, project type, problem, what Luxa built, qualitative outcome, and similar-system CTA.
+3. Core offers for the four platform types.
+4. Who Luxa serves by vertical.
+5. Process overview with deliverables.
+6. Pricing guidance as ranges, not packages.
+7. Final booking CTA.
 
-## Industry page sections
+Removed or compressed:
 
-1. "Luxa for ..." hero using the single Luxa brand.
-2. Industry pains and workflow gaps.
-3. Relevant solution mapping.
-4. Trust-building proof or qualitative examples.
-5. Audit CTA focused on the industry context.
+- Repeated problem framing.
+- Duplicate conversion panel directly after the hero.
+- Long feature-list sections.
+- Generic proof blocks without screenshots.
 
-## Case study structure
+## Pricing Card Structure
+
+Each pricing card should include:
+
+- Label.
+- Figure, such as From $8k.
+- Range note, such as Typical builds: $8k to $15k.
+- Short "Best for" line.
+- Essential inclusions only.
+- Consultative footer: scope confirmed after audit.
+
+## Case Study Structure
 
 - Client context without private details.
 - Starting challenge.
@@ -56,11 +62,3 @@
 - Components or workflows delivered.
 - Lessons and next opportunities.
 - CTA to book a Platform Audit.
-
-## Pricing page structure
-
-- Guidance-first introduction.
-- Typical investment ranges by scope.
-- Factors that change price.
-- What the Platform Audit clarifies.
-- FAQ and booking CTA.

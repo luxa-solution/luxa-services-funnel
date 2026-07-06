@@ -4,7 +4,7 @@ import { ArrowRightIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Industry } from '@/types/marketing';
 
-/** Per-vertical accent — assigned, not decorative. */
+/** Per-vertical accent, assigned, not decorative. */
 const industryAccents: Record<string, { hairline: string; dot: string }> = {
 	education: { hairline: 'via-primary/50', dot: 'bg-primary/70' },
 	'healthcare-training': {

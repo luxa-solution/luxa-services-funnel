@@ -8,7 +8,7 @@ type SurfaceProps = ComponentPropsWithoutRef<'div'> & {
 };
 
 /**
- * Soft premium panel — gradient depth, inner edge highlight.
+ * Soft premium panel, gradient depth, inner edge highlight.
  * For large content panels, page-level emphasis, and structured groups.
  */
 export function PremiumSurface({
@@ -27,7 +27,7 @@ export function PremiumSurface({
 }
 
 /**
- * Glass surface — translucent blur with solid fallback.
+ * Glass surface, translucent blur with solid fallback.
  * For featured cards, nav-level overlays, and emphasis panels. Use selectively.
  */
 export function GlassCard({
@@ -46,7 +46,7 @@ export function GlassCard({
 }
 
 /**
- * Liquid-glass floating panel — highest-impact material.
+ * Liquid-glass floating panel, highest-impact material.
  * Reserved for hero overlays and the final CTA. Do not use broadly.
  */
 export function FloatingGlassPanel({

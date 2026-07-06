@@ -2,111 +2,104 @@
 
 ## Direction
 
-Luxa is a dark enterprise platform partner: precise, calm, technical, and commercial. The interface communicates trust, process, and serious engineering before spectacle. Visual richness is layered and controlled — never noisy.
+Luxa is a dark enterprise platform partner: precise, calm, technical, and commercial. The interface should now feel more like a premium product studio: richer color, better proof, direct conversion, and controlled motion without losing operational seriousness.
 
-## Color system
+## Color System
 
-Base:
+Base tokens use cool OKLCH-tinted neutrals in `app/globals.css`:
 
-- Background: `#070A12`
-- Surface (card): `#0D1220`
-- Surface elevated: `#111827`
-- Border: `#1F2937`
-- Text primary: `#F8FAFC`
-- Text secondary: `#CBD5E1`
-- Text muted: `#64748B`–`#94A3B8`
+- Background: deep luxury navy
+- Card: elevated dark blue surface
+- Surface elevated: slightly lighter operational surface
+- Text primary: warm off-white
+- Text secondary: cool blue-gray
+- Border: tinted navy-gray
 
-Accent families:
+Accent roles:
 
-- **Primary — cyan** (`#38BDF8`, dark `#0284C7`): CTAs, links, focus rings, primary emphasis. This is the dominant accent.
-- **Secondary — indigo/violet** (`#818CF8` / `#6366F1`, token `--accent-violet`): depth in gradients, badges, secondary highlights. Used tastefully, never equal to cyan.
-- **Tertiary — teal/emerald** (`#2DD4BF`, token `--accent-teal`): status, confidence, workflow completion, deliverable markers, positive indicators.
+- Cyan or blue: precision, primary CTAs, focus states, links, and system clarity.
+- Violet: premium creative depth, selected work atmosphere, hero depth, and high-value highlights.
+- Teal or emerald: trust, progress, completion, process markers, and positive states.
+- Warm accent: restrained CTA energy, investment cues, and pricing emphasis only.
 
-System colors:
+Rules:
 
-- Success: `#22C55E`
-- Warning: `#F59E0B`
-- Danger: `#EF4444`
+- Use the multi-accent palette by section and meaning, not randomly.
+- Cyan leads primary conversion. Violet adds depth. Teal supports progress and confidence. Warm accent is rare.
+- No rainbow UI, no single-color monotony, and no fake metric color coding.
 
-Rules: no rainbow UI. Cyan leads, violet adds premium depth, teal supports success/status. Accents are assigned by section, state, or hierarchy — not decoration.
+## Material System
 
-## Material system
+Surfaces have intentional hierarchy:
 
-Surfaces have intentional hierarchy (defined as utilities in `app/globals.css`):
+1. Base surface: open page background.
+2. Elevated surface (`.surface-elevated`): standard information cards.
+3. Premium surface (`.surface-premium`): larger panels, pricing support, form wrappers, and workflow previews.
+4. Glass surface (`.surface-glass`): image-led proof and selected featured moments.
+5. Liquid glass (`.surface-liquid-glass`): hero form, highlighted pricing, and final CTA only.
 
-1. **Base surface** — standard page sections on the deep navy background.
-2. **Elevated surface** (`.surface-elevated`) — standard cards: soft top edge highlight over `--card`.
-3. **Soft premium surface** (`.surface-premium`) — large content panels, workflow previews, forms: gradient depth plus inner glow.
-4. **Glass surface** (`.surface-glass`) — selected featured elements: translucent blur with a solid fallback via `@supports`.
-5. **Liquid glass** (`.surface-liquid-glass`) — high-impact moments only: hero floating panels, highlighted pricing, final CTA.
+Card variants must stay distinct:
 
-Component wrappers live in `components/marketing/surfaces.tsx` (`PremiumSurface`, `GlassCard`, `FloatingGlassPanel`). Most content stays on solid/elevated surfaces for readability; glass is for emphasis.
-
-## Background system
-
-- Faint grid lines (`.bg-grid-lines`) and dot matrix (`.bg-dot-matrix`) patterns, always masked (`.mask-fade-radial`, `.mask-fade-b`, `.mask-fade-y`).
-- Radial glow atmospheres per section: cyan (`.bg-section-glow`), violet (`.bg-section-glow-violet`), teal (`.bg-section-glow-teal`), and the layered hero glow (`.bg-hero-glow`).
-- Hairline gradient dividers (`via-primary/30`) mark hero, navbar, and footer boundaries.
-- Patterns are slightly visible, never loud; opacity is the primary control.
-
-## Motion
-
-Restrained and precise — motion supports hierarchy, never entertains:
-
-- Hover lift on cards (`.card-lift`), border glow on hover, arrow nudges.
-- One-time staggered rise reveal in heroes (`.animate-rise` + delay utilities).
-- Animated conic gradient border reserved for the single highest-emphasis panel (`.gradient-border-panel`).
-- All motion respects `prefers-reduced-motion` (global override in `globals.css`).
-- CSS transitions/keyframes only; no animation libraries.
+- Hero conversion card: form-first, atmospheric screenshot layer, direct schedule and email actions.
+- Pricing card: figure-first, short range note, "Best for" line, essential inclusions, consultative footer.
+- Work card: screenshot-led, problem, what Luxa built, qualitative outcome, and a similar-system CTA.
+- Solution card: offer-led with icons and module chips.
+- Industry card: compact vertical use case with assigned accent.
+- Process card: sequential, deliverable-focused, calm.
+- CTA card: radiant, concise, and action-heavy.
 
 ## Typography
 
-- Geist Sans for UI and headings; Geist Mono for numeric/system chips.
-- **Instrument Serif italic (`.serif-accent`, token `--font-serif`) as a display accent** — one word per major heading at most (e.g. "control", "route", "workflow"). It signals craft, never decoration; body copy and UI never use it.
-- Hierarchy through size, weight, and tracking — not decorative effects.
-- Hero: 4xl–6xl semibold, tight tracking, balanced wrapping.
-- Body copy concise, concrete, and hype-free. Every line earns its place.
+- Primary font: Plus Jakarta Sans via `next/font`, used for UI, body, and headings.
+- Numeric/system font: Geist Mono for structural numbers, ranges, and compact chips.
+- Display accent: Instrument Serif italic via `.serif-accent`.
+- Cursive or serif accents appear sparingly in high-impact areas only: hero accent, selected work label, final CTA, and occasional process or pricing details.
+- Do not use the accent font in nav, forms, dense UI, pricing details, or body copy.
+- Project rule: no negative letter spacing. Large headings should rely on size, line-height, weight, and composition.
+
+## Motion
+
+Motion is professional and restrained:
+
+- Hero elements use staggered rise reveals.
+- Cards use subtle lift, border glow, image reveal, and arrow movement.
+- Audit form steps use short guided transitions.
+- Pricing figures and structural proof numbers use count-up animation through `CountUpNumber`.
+- Section reveals use one calm entrance, without scroll-event handlers.
+- All motion respects `prefers-reduced-motion`.
+
+Count-up rules:
+
+- Use only real or structural numbers: 4 core systems, 5 audit steps, 3 selected builds, pricing ranges.
+- Do not animate fake client counts, fake revenue, or fake performance claims.
+- Keep numbers useful, calm, and sparse.
 
 ## Imagery
 
-- No stock photos of people.
-- **Real product screenshots** (`public/images/luxa-showcase*.png`) are the primary proof asset. Rules:
-  - Always framed: `.surface-glass` frame with a caption, or a card image header.
-  - Always veiled: `.screenshot-veil` dark gradient (or an explicit `bg-linear-to-*` overlay) keeps bright screenshots inside the dark palette.
-  - Always contextual: hero proof, blurred conversion-panel backdrop, case-study evidence — never a raw gallery dump.
-  - Captions state ownership plainly ("designed & built by Luxa") — no fake client attribution.
-- CSS/SVG product visuals (dashboard mockups, LMS previews, workflow diagrams) remain for solution pages.
-- Illustrative labels must be clearly generic (e.g. "Active workflows", "Pending approvals") — never fake metrics.
+- Use real product screenshots from `public/images/luxa-showcase*.png`.
+- Use screenshots as proof, not as a raw gallery.
+- Preferred treatments: framed image cards, dark veils, blurred atmosphere behind the hero form, gradient masks, and screenshot-led work cards.
+- Do not use people stock images.
+- Do not overpower the hero form with screenshots.
 
-## Layout rules
+## Logo And Icon
 
-- Max-width containers (max-w-6xl) with full-width atmospheric sections.
-- Alternate dense and spacious sections; tinted/glow variants create rhythm.
-- Mobile is designed, not merely stacked: readable headings, comfortable touch targets, no horizontal overflow.
+- Use `/public/images/luxa-logo.png` in the navbar and footer with fixed display boxes and `object-contain`.
+- Do not stretch, crop, recolor, or overwrite the logo.
+- Metadata points to the existing `/icon.svg` App Router icon.
+- Do not overwrite icon or logo assets.
 
-## Component list
+## Copy Rule
 
-- Marketing navbar (glass, scroll-aware sticky)
-- Site footer (patterned premium surface, contact links)
-- Section wrapper (default / tinted / glow / glow-violet / glow-teal)
-- Hero section (real screenshot proof + floating glass panels)
-- Conversion panel (full-width strip: audit / schedule / email over blurred product backdrop)
-- Surfaces: PremiumSurface, GlassCard, FloatingGlassPanel
-- Product showcase (veiled screenshot figures with captions)
-- Card variants — each purpose gets its own shape:
-  - **Solution card**: gradient icon marker + module chips (offer)
-  - **Industry card**: per-vertical accent hairline + dot color (vertical)
-  - **Case study card**: screenshot header under veil + outcome checklist (proof)
-  - **Pricing range card**: large mono range, "Best for" line, consultative footer (investment)
-- Process timeline (numbered)
-- Booking CTA (animated gradient border panel + schedule/email contact row)
-- Multi-step audit form (5 steps, progress bar, success state with next actions)
-- 404 / error pages (branded, drifting orb ambience, recovery actions)
+- Public-facing copy must not include em dash characters.
+- Replace em dashes with commas, colons, semicolons, periods, parentheses, line breaks, or simple hyphens where natural.
+- Do not alter slugs, file names, class names, package names, or code syntax for this rule.
 
-## Accessibility expectations
+## Accessibility Expectations
 
 - Semantic headings and landmarks on every route.
-- Visible focus states from shadcn/ui primitives.
 - Labeled form fields with useful error copy.
-- Color contrast meets WCAG AA; color is never the only signal.
-- All motion honors reduced-motion preferences.
+- Visible focus states from shadcn/ui primitives.
+- Contrast should meet WCAG AA.
+- Color is never the only signal.
+- Motion honors reduced-motion preferences.

@@ -16,7 +16,7 @@ export const processSteps: ProcessStep[] = [
 	{
 		title: 'UX/UI Design',
 		description:
-			'We design the actual screens your team and users will work in every day — admin views, portals, and reporting surfaces.',
+			'We design the actual screens your team and users will work in every day, admin views, portals, and reporting surfaces.',
 		deliverable: 'Clickable interface designs for every core workflow',
 	},
 	{

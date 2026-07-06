@@ -25,7 +25,7 @@ import { site } from '@/data/site';
 export const metadata: Metadata = {
 	title: 'Pricing Guidance',
 	description:
-		'Luxa pricing guidance for platform audits, starter builds, focused platforms, and expanded platform engagements — ranges, not fixed packages.',
+		'Luxa pricing guidance for platform audits, starter builds, focused platforms, and expanded platform engagements: ranges, not fixed packages.',
 };
 
 export default function PricingPage() {
@@ -34,7 +34,7 @@ export default function PricingPage() {
 			<PageHeader
 				eyebrow='Pricing guidance'
 				title='Guidance ranges, not fixed packages.'
-				description='Every platform is scoped around workflows, roles, integrations, and launch expectations. These ranges show what engagements typically look like — the Platform Audit confirms the right path before anything is built.'
+				description='Every platform is scoped around workflows, roles, integrations, and launch expectations. These ranges show what engagements typically look like. The Platform Audit confirms the right path before anything is built.'
 				primaryCTA={site.primaryCTA}
 			/>
 
@@ -136,7 +136,7 @@ export default function PricingPage() {
 			<SectionWrapper spacing='compact'>
 				<BookingCTA
 					title='Want a real number for your project?'
-					description="Book a Platform Audit. We'll scope your workflows, roles, and integrations, then give you a build plan with honest guidance — before any commitment."
+					description="Book a Platform Audit. We'll scope your workflows, roles, and integrations, then give you a build plan with honest guidance, before any commitment."
 				/>
 			</SectionWrapper>
 		</>

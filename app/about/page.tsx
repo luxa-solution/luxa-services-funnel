@@ -13,7 +13,7 @@ import { site } from '@/data/site';
 export const metadata: Metadata = {
 	title: 'About',
 	description:
-		'Luxa designs and builds custom business systems — dashboards, LMS platforms, internal tools, and SaaS portals — for teams that have outgrown generic software.',
+		'Luxa designs and builds custom business systems (dashboards, LMS platforms, internal tools, and SaaS portals) for teams that have outgrown generic software.',
 };
 
 const beliefs = [
@@ -25,7 +25,7 @@ const beliefs = [
 	{
 		title: 'Diagnosis before development',
 		description:
-			'Every engagement starts with a Platform Audit. Scoping failures kill platform projects — so we front-load the thinking, not the code.',
+			'Every engagement starts with a Platform Audit. Scoping failures kill platform projects, so we front-load the thinking, not the code.',
 	},
 	{
 		title: 'Scope honesty over scope creep',
@@ -58,7 +58,7 @@ const whatWeBuild = [
 	{
 		title: 'SaaS portals',
 		description:
-			'Auth, billing, customer dashboards, and admin consoles — engineered from validated MVP to scalable platform.',
+			'Auth, billing, customer dashboards, and admin consoles: engineered from validated MVP to scalable platform.',
 	},
 ];
 
@@ -104,7 +104,7 @@ export default function AboutPage() {
 				<SectionHeading
 					eyebrow='How we work'
 					title='A process built around clarity.'
-					description='Every engagement moves through the same phases — each one ends with a deliverable you keep, whether or not you continue.'
+					description='Every engagement moves through the same phases; each one ends with a deliverable you keep, whether or not you continue.'
 				/>
 				<div className='mt-12'>
 					<ProcessTimeline steps={processSteps} />

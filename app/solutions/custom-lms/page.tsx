@@ -8,7 +8,7 @@ const solution = solutions.find((item) => item.slug === 'custom-lms')!;
 export const metadata: Metadata = {
 	title: 'Custom LMS Platforms',
 	description:
-		'Luxa builds custom LMS platforms for course businesses, academies, and training companies — student portals, paid enrollment, course delivery, and admin operations.',
+		'Luxa builds custom LMS platforms for course businesses, academies, and training companies, student portals, paid enrollment, course delivery, and admin operations.',
 };
 
 export default function CustomLMSPage() {

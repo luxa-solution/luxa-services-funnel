@@ -17,26 +17,26 @@ import { SectionWrapper } from '@/components/marketing/section-wrapper';
 export const metadata: Metadata = {
 	title: 'Platform Audit',
 	description:
-		'Request a Luxa Platform Audit — a structured review of your workflows, tools, and platform gaps that produces a clear build recommendation before any commitment.',
+		'Request a Luxa Platform Audit, a structured review of your workflows, tools, and platform gaps that produces a clear build recommendation before any commitment.',
 };
 
 const afterSubmission = [
 	{
 		title: 'We review your context',
 		description:
-			'Your workflows, current tools, and problem description are reviewed before any call — so the conversation starts informed, not from zero.',
+			'Your workflows, current tools, and problem description are reviewed before any call so the conversation starts informed, not from zero.',
 		icon: FileSearchIcon,
 	},
 	{
 		title: 'You book the audit call',
 		description:
-			'A focused working session where we map your operations, roles, and the gaps between how work happens and what your tools support.',
+			'A focused working session where we map your operations, roles, and gaps between how work happens and what your tools support.',
 		icon: MessagesSquareIcon,
 	},
 	{
 		title: 'You get a recommendation',
 		description:
-			"A clear read on what to build, what to skip, and what it would take — including honest guidance if a custom platform isn't the right move yet.",
+			"A clear read on what to build, what to skip, and what it would take, including honest guidance if a custom platform isn't the right move yet.",
 		icon: CompassIcon,
 	},
 ];
@@ -46,14 +46,14 @@ const auditLooksFor = [
 	'Which workflows are held together by spreadsheets, chat threads, and memory',
 	'Where role confusion and missing permissions create risk or rework',
 	"What reporting your leadership needs but can't currently see",
-	'Which system — dashboard, LMS, internal tool, or portal — solves the most first',
+	'Which system (dashboard, LMS, internal tool, or portal) solves the most first',
 ];
 
 const whoItsFor = [
 	'Education and training businesses outgrowing template LMS tools',
 	'Operations teams coordinating real work through spreadsheets',
 	'Healthcare training providers who need progress visibility and records',
-	'SaaS founders deciding what to build next — or rebuild properly',
+	'SaaS founders deciding what to build next, or rebuild properly',
 ];
 
 export default function AuditPage() {
@@ -75,11 +75,11 @@ export default function AuditPage() {
 					</h1>
 					<p className='max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
 						The Platform Audit is a structured review of how your business
-						actually operates — and where a custom system would change that. It
+						actually operates, and where a custom system would change that. It
 						ends with a clear recommendation, not a sales pitch.
 					</p>
 					<p className='text-sm font-medium text-secondary-foreground'>
-						Five short steps — about three minutes.
+						Five short steps: about three minutes.
 					</p>
 				</Container>
 			</header>
@@ -172,7 +172,7 @@ export default function AuditPage() {
 				<SectionHeading
 					eyebrow='Why audit first'
 					title='Because building the wrong system costs more than diagnosing the right one.'
-					description='Most failed platform projects fail at scoping, not development. The audit forces clarity on workflows, roles, and priorities before a line of code is written — which is why every Luxa engagement starts here.'
+					description='Most failed platform projects fail at scoping, not development. The audit forces clarity on workflows, roles, and priorities before a line of code is written, which is why every Luxa engagement starts here.'
 				/>
 			</SectionWrapper>
 		</>

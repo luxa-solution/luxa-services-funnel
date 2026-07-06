@@ -8,7 +8,7 @@ const solution = solutions.find((item) => item.slug === 'internal-tools')!;
 export const metadata: Metadata = {
 	title: 'Internal Tools',
 	description:
-		'Luxa builds internal tools that replace spreadsheets and manual coordination — staff workflows, approvals, internal portals, and reporting with role-based permissions.',
+		'Luxa builds internal tools that replace spreadsheets and manual coordination, staff workflows, approvals, internal portals, and reporting with role-based permissions.',
 };
 
 export default function InternalToolsPage() {

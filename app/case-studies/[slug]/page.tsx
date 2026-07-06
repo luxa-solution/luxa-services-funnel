@@ -25,7 +25,7 @@ export async function generateMetadata({
 	const caseStudy = caseStudies.find((item) => item.slug === slug);
 
 	return {
-		title: caseStudy ? `${caseStudy.title} — Case Study` : 'Case Study',
+		title: caseStudy ? `${caseStudy.title} | Selected Work` : 'Selected Work',
 		description: caseStudy?.summary ?? 'A Luxa platform case study.',
 	};
 }

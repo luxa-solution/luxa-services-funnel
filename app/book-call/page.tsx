@@ -16,11 +16,11 @@ import { mailtoHref, site } from '@/data/site';
 export const metadata: Metadata = {
 	title: 'Book a Call',
 	description:
-		'Book your Luxa Platform Audit call — a focused working session on your workflows, platform gaps, and the right build plan.',
+		'Book your Luxa Platform Audit call, a focused working session on your workflows, platform gaps, and the right build plan.',
 };
 
 const callCovers = [
-	'Your current workflow — how work actually moves through your team today',
+	'Your current workflow: how work actually moves through your team today',
 	'Where tools, spreadsheets, and manual steps are creating friction or risk',
 	'The roles and permissions your system needs to support',
 	'What a right-sized build plan looks like, including honest scope guidance',
@@ -29,7 +29,7 @@ const callCovers = [
 const goodFit = [
 	'You have a real operational or platform problem, not just an idea',
 	"You're the decision maker, or you're preparing the case for one",
-	'You want a system matched to your workflow — not another template',
+	'You want a system matched to your workflow, not another template',
 ];
 
 export default function BookCallPage() {
@@ -51,7 +51,7 @@ export default function BookCallPage() {
 					</h1>
 					<p className='max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
 						The audit call is a working session, not a pitch. You bring the
-						workflow problem — we bring the questions that turn it into a build
+						workflow problem: we bring the questions that turn it into a build
 						recommendation.
 					</p>
 				</Container>
@@ -102,7 +102,7 @@ export default function BookCallPage() {
 							Haven&apos;t submitted the audit form yet?
 						</h2>
 						<p className='mt-2 text-sm leading-6 text-muted-foreground'>
-							Start there — it gives us the context to make the call productive
+							Start there, it gives us the context to make the call productive
 							from the first minute.
 						</p>
 						<Button
@@ -154,7 +154,7 @@ export default function BookCallPage() {
 						</Button>
 					</div>
 					<p className='mt-4 text-xs text-muted-foreground'>
-						No pitch, no obligation — a working session on your system.
+						No pitch, no obligation: a working session on your system.
 					</p>
 				</aside>
 			</SectionWrapper>

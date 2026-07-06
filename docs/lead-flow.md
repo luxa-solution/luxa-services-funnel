@@ -1,42 +1,72 @@
 # Luxa Lead Flow
 
-## Contact placeholders (swap before launch)
+## Contact Placeholders
 
-- Email: `hello@luxa.example` (exported from `data/site.ts` as `site.contact.email` / `mailtoHref`)
-- Scheduling: `https://calendly.com/luxa/consultation` (`site.contact.calendlyUrl`)
-- Surfaced in: hero, homepage conversion panel, booking CTA, book-call page, audit success state, footer.
+- Email: `hello@luxa.example` through `site.contact.email` and `mailtoHref`.
+- Scheduling: `https://calendly.com/luxa/consultation` through `site.contact.calendlyUrl`.
+- Surfaced in: hero quick-start form, audit success state, booking CTA, book-call page, footer, and direct email actions.
 
-## Conversion entry points
+## Conversion Entry Points
 
-1. **Hero** — Start Your Audit (primary), Schedule a Call (Calendly), quiet mailto link.
-2. **Conversion panel** (directly under hero) — "Ready to map the system?" with audit / schedule / email actions. No scrolling required to convert.
-3. **Booking CTA** (every route) — audit + case studies, plus schedule/email contact row.
-4. **Book-call page** — schedule + email actions with audit-form fallback.
+1. Hero quick-start form: Name, work email, company or project, and what the visitor needs.
+2. Hero direct actions: Schedule a Call and Email Luxa.
+3. Full `/audit` form: guided five-step intake for qualified prospects who want to provide more context.
+4. Booking CTA: Start Your Audit, View Selected Work, Schedule a Call, and Email Luxa.
+5. Book-call page: scheduling bridge with email fallback.
 
-## Audit form (multi-step)
+## Homepage Quick-Start Form
 
-Five steps, one topic each, progress bar, back/continue navigation, per-step validation:
+Fields:
 
-1. **Your business** — name, work email, company, website (optional)
-2. **What you need** — project type, segment, current system status
-3. **What's broken** — main operational pain (textarea), what to improve first
-4. **Scope & timing** — budget range, timeline, decision stage
-5. **Final context** — additional context (optional), preferred next step (email / call / next steps)
+- Name
+- Work email
+- Company or project
+- What do you need?
 
-Success state confirms receipt, echoes the preferred next step, and offers: schedule the call, email Luxa, see what the call covers.
+Primary CTA:
 
-## Lead qualification flow
+- Start My Audit
 
-1. Confirm the lead is seeking a custom platform, workflow system, dashboard, LMS, portal, or internal tool.
+Direct actions:
+
+- Schedule a Call
+- Email Luxa
+
+Success state:
+
+- Confirms the details were received.
+- Offers Schedule Audit Call.
+- Offers Email Luxa Directly.
+- Offers Continue to Full Audit.
+
+## Full Audit Form
+
+Five steps, one topic each, progress bar, back/continue navigation, per-step validation, and a polished success state:
+
+1. Your business: name, work email, company, website.
+2. What you need: project type, segment, current system status.
+3. What is broken: current problems, main operational pain, first improvement.
+4. Scope and timing: budget range, timeline, decision stage.
+5. Final context: extra details and preferred next step.
+
+Preferred next-step choices:
+
+- Email me first
+- Schedule a call
+- Send me next steps
+
+## Lead Qualification Flow
+
+1. Confirm the lead needs a custom platform, workflow system, dashboard, LMS, portal, or internal tool.
 2. Check vertical fit: education, healthcare training, operations, or SaaS.
 3. Qualify urgency through timeline and operational pain.
 4. Qualify scope through current tools, desired workflow, and user roles.
 5. Qualify commercial fit through budget range and decision readiness.
-6. Route qualified leads to booking and unready leads to a helpful follow-up path.
+6. Route qualified leads to booking and unready leads to helpful follow-up guidance.
 
-## Budget and timeline options
+## Budget And Timeline Options
 
-Budget ranges should be guidance only:
+Budget ranges are guidance only:
 
 - Exploring: needs audit before estimating.
 - Starter build: roughly $8k-$15k.
@@ -50,17 +80,10 @@ Timeline options:
 - Next quarter.
 - Researching for later.
 
-## Post-submit flow
+## Post-Submit Flow
 
-1. Show a confirmation state with what happens next (implemented in the audit form success panel).
-2. Invite qualified leads to schedule the audit call (Calendly placeholder) or email directly.
+1. Show a confirmation state with clear next actions.
+2. Invite qualified leads to schedule the audit call or email directly.
 3. Send confirmation email in a future email phase.
 4. Store lead details in a future database or CRM phase.
 5. Notify Luxa internally in a future operations phase.
-
-## Future Supabase/email/CRM notes
-
-- Supabase can store audit submissions, qualification status, and source attribution.
-- Resend or another email provider can send confirmation and internal notification emails.
-- CRM integration should wait until fields and qualification rules are validated.
-- Analytics should track route, CTA source, submission, and booking completion once a provider is chosen.

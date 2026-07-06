@@ -13,7 +13,7 @@ type BookingCTAProps = {
 
 export function BookingCTA({
 	title = 'Not sure what your system needs yet?',
-	description = "Book a Platform Audit and we'll help you map the right build plan — workflows, roles, scope, and a realistic investment range before any code is written.",
+	description = "Book a Platform Audit and we'll help you map the right build plan: workflows, roles, scope, and a realistic investment range before any code is written.",
 	showSecondary = true,
 	className,
 }: BookingCTAProps) {

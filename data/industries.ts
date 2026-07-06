@@ -18,7 +18,7 @@ export const industries: Industry[] = [
 			{
 				title: 'Template tools flatten your program',
 				description:
-					"Your delivery model — cohorts, live classes, assessments — gets forced into someone else's structure.",
+					"Your delivery model, cohorts, live classes, assessments, gets forced into someone else's structure.",
 			},
 			{
 				title: 'Enrollment operations are manual',
@@ -95,7 +95,7 @@ export const industries: Industry[] = [
 			{
 				title: 'Training records are fragile',
 				description:
-					'Completion evidence lives in spreadsheets and inboxes — hard to verify, easy to lose.',
+					'Completion evidence lives in spreadsheets and inboxes, hard to verify, easy to lose.',
 			},
 			{
 				title: 'Coordinators drown in follow-up',
@@ -183,7 +183,7 @@ export const industries: Industry[] = [
 			{
 				title: 'Reporting eats the calendar',
 				description:
-					'Leadership reporting means hours of manual assembly — every week, every month.',
+					'Leadership reporting means hours of manual assembly, every week, every month.',
 			},
 		],
 		solutionSlugs: ['business-dashboards', 'internal-tools'],
@@ -229,7 +229,7 @@ export const industries: Industry[] = [
 		title: 'Luxa for SaaS Founders',
 		href: '/industries/saas-founders',
 		summary:
-			'Portal and platform builds for founders who need a credible product surface — from validated MVP to scalable platform.',
+			'Portal and platform builds for founders who need a credible product surface, from validated MVP to scalable platform.',
 		commonNeeds: ['Customer portals', 'MVP workflows', 'Admin experiences'],
 		hero: {
 			eyebrow: 'Luxa for SaaS Founders',
