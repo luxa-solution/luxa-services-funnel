@@ -1,5 +1,6 @@
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { CaseStudyCard } from '@/components/marketing/case-study-card';
+import { DashboardMockupFrame } from '@/components/marketing/dashboard-mockup-frame';
 import { FeatureGrid } from '@/components/marketing/feature-grid';
 import { PageHeader } from '@/components/marketing/page-header';
 import { SectionHeading } from '@/components/marketing/section-heading';
@@ -22,6 +23,7 @@ export function IndustryPage({ industry }: IndustryPageProps) {
 	const caseStudy = industry.caseStudySlug
 		? caseStudies.find((item) => item.slug === industry.caseStudySlug)
 		: undefined;
+	const showOperationsMockup = industry.slug === 'business-operations';
 
 	return (
 		<>
@@ -89,10 +91,27 @@ export function IndustryPage({ industry }: IndustryPageProps) {
 			<SectionWrapper
 				variant='glow'
 				spacing='compact'>
-				<WorkflowPreview
-					title={industry.workflow.title}
-					steps={industry.workflow.steps}
-				/>
+				{showOperationsMockup ? (
+					<div className='grid items-center gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]'>
+						<div className='space-y-5'>
+							<SectionHeading
+								eyebrow='Operating layer'
+								title='What the workflow becomes.'
+								description='A business operations build should make work visible, approvals traceable, and reporting less dependent on manual assembly.'
+							/>
+							<WorkflowPreview
+								title={industry.workflow.title}
+								steps={industry.workflow.steps}
+							/>
+						</div>
+						<DashboardMockupFrame className='mx-auto w-full max-w-xl lg:max-w-none' />
+					</div>
+				) : (
+					<WorkflowPreview
+						title={industry.workflow.title}
+						steps={industry.workflow.steps}
+					/>
+				)}
 			</SectionWrapper>
 
 			{/* 6. Case study preview */}
