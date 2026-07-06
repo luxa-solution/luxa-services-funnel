@@ -9,8 +9,12 @@ type CaseStudyCardProps = {
 	caseStudy: CaseStudy;
 };
 
+function firstSentence(text: string) {
+	return text.match(/^[^.]+\.?/)?.[0] ?? text;
+}
+
 /**
- * Proof card — product screenshot under a dark veil, project type badges,
+ * Proof card, product screenshot under a dark veil, project type badges,
  * then the qualitative outcome. Visual evidence first, claims second.
  */
 export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
@@ -39,33 +43,47 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
 				<h3 className='text-lg font-semibold tracking-tight'>
 					<Link
 						href={caseStudy.href}
-						className='outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-3 focus-visible:after:ring-ring/50'>
+						className='rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50'>
 						{caseStudy.title}
 					</Link>
 				</h3>
-				<p className='mt-2 flex-1 text-sm leading-6 text-muted-foreground'>
+				<p className='mt-2 text-sm leading-6 text-muted-foreground'>
 					{caseStudy.summary}
 				</p>
-				<ul className='mt-4 space-y-2 text-sm text-secondary-foreground'>
-					{caseStudy.outcomes.slice(0, 2).map((outcome) => (
-						<li
-							key={outcome}
-							className='flex items-start gap-2'>
-							<CheckIcon
-								className='mt-0.5 size-4 shrink-0 text-accent-teal'
-								aria-hidden
-							/>
-							{outcome}
-						</li>
-					))}
-				</ul>
-				<p className='mt-5 flex items-center gap-1.5 border-t border-border/60 pt-4 text-sm font-medium text-primary'>
-					Read the case study
+				<div className='mt-4 flex-1 space-y-3 rounded-xl border border-border/60 bg-background/35 p-4 text-sm'>
+					<p>
+						<span className='block text-[10px] font-bold tracking-widest text-muted-foreground uppercase'>
+							Problem
+						</span>
+						<span className='mt-1 block leading-6 text-secondary-foreground'>
+							{firstSentence(caseStudy.problem)}
+						</span>
+					</p>
+					<p>
+						<span className='block text-[10px] font-bold tracking-widest text-muted-foreground uppercase'>
+							Built
+						</span>
+						<span className='mt-1 block leading-6 text-secondary-foreground'>
+							{firstSentence(caseStudy.built)}
+						</span>
+					</p>
+					<p className='flex items-start gap-2 leading-6 text-secondary-foreground'>
+						<CheckIcon
+							className='mt-1 size-4 shrink-0 text-accent-teal'
+							aria-hidden
+						/>
+						{caseStudy.outcomes[0]}
+					</p>
+				</div>
+				<Link
+					href='/audit'
+					className='mt-5 flex items-center gap-1.5 border-t border-border/60 pt-4 text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50'>
+					Discuss a similar system
 					<ArrowRightIcon
 						className='size-4 transition-transform group-hover:translate-x-0.5'
 						aria-hidden
 					/>
-				</p>
+				</Link>
 			</div>
 		</article>
 	);

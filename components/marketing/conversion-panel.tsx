@@ -11,7 +11,7 @@ type ConversionPanelProps = {
 };
 
 /**
- * Immediate conversion strip — three ways to act right now: start the audit,
+ * Immediate conversion strip, three ways to act right now: start the audit,
  * schedule a call, or email. Sits directly under the homepage hero. A blurred
  * product screenshot runs behind the glass for atmosphere.
  */

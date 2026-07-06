@@ -26,7 +26,11 @@ export default function ErrorPage({
 			/>
 			<div
 				aria-hidden
-				className='animate-orb-drift pointer-events-none absolute -top-24 right-[15%] size-72 rounded-full bg-accent-teal/10 blur-3xl'
+				className='pointer-events-none absolute left-0 top-20 h-px w-full bg-linear-to-r from-transparent via-accent-teal/35 to-transparent'
+			/>
+			<div
+				aria-hidden
+				className='pointer-events-none absolute bottom-20 left-0 h-px w-full bg-linear-to-r from-transparent via-primary/25 to-transparent'
 			/>
 
 			<div className='relative mx-auto w-full max-w-2xl px-6 py-24 text-center'>
@@ -38,8 +42,8 @@ export default function ErrorPage({
 					<em className='serif-accent text-primary'>workflow</em>.
 				</h1>
 				<p className='mx-auto mt-5 max-w-md text-base leading-7 text-muted-foreground'>
-					An unexpected error occurred. Try again, or head back and we&apos;ll
-					keep the rest of the system running.
+					A temporary issue stopped this page from loading. You can retry,
+					return home, or continue to the audit flow.
 				</p>
 				{error.digest ? (
 					<p className='mt-3 font-mono text-xs text-muted-foreground/70'>
@@ -64,7 +68,13 @@ export default function ErrorPage({
 							aria-hidden
 							className='mr-1.5 size-4'
 						/>
-						Return home
+						Return Home
+					</Button>
+					<Button
+						variant='ghost'
+						className='h-11 px-5 text-muted-foreground hover:text-foreground'
+						render={<Link href='/audit' />}>
+						Start Audit
 					</Button>
 				</div>
 			</div>

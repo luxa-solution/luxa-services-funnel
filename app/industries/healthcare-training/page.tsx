@@ -10,7 +10,7 @@ const industry = industries.find(
 export const metadata: Metadata = {
 	title: 'Luxa for Healthcare Training',
 	description:
-		'Training platforms for healthcare training teams — structured delivery, progress visibility, coordinator dashboards, and audit-ready training records.',
+		'Training platforms for healthcare training teams, structured delivery, progress visibility, coordinator dashboards, and audit-ready training records.',
 };
 
 export default function HealthcareTrainingIndustryPage() {

@@ -4,11 +4,9 @@ import { ArrowRightIcon } from 'lucide-react';
 
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { CaseStudyCard } from '@/components/marketing/case-study-card';
-import { ConversionPanel } from '@/components/marketing/conversion-panel';
 import { HeroSection } from '@/components/marketing/hero-section';
 import { IndustryCard } from '@/components/marketing/industry-card';
 import { ProcessTimeline } from '@/components/marketing/process-timeline';
-import { ProductShowcase } from '@/components/marketing/product-showcase';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { SolutionCard } from '@/components/marketing/solution-card';
@@ -20,87 +18,45 @@ import { site } from '@/data/site';
 import { solutions } from '@/data/solutions';
 
 export const metadata: Metadata = {
-	title: 'Luxa | Bespoke Business Systems, Shaped for Control',
+	title: 'Luxa | Operate with Clarity. Scale with Control.',
 	description: site.description,
 };
-
-const problems = [
-	{
-		number: '01',
-		title: 'Operations run on spreadsheets',
-		description:
-			'The real system of record is a shared file only a few people know how to maintain. Every handoff is manual, and every mistake is invisible until it costs something.',
-	},
-	{
-		number: '02',
-		title: 'Nobody can see the whole operation',
-		description:
-			'Customers, staff, payments, and work status live in separate tools. Status questions mean asking someone and waiting — reporting means hours of manual assembly.',
-	},
-	{
-		number: '03',
-		title: 'The tools dictate the workflow',
-		description:
-			"Off-the-shelf software forces your process into someone else's structure. The real work happens around the tool, in chat threads and inboxes you still pay to avoid.",
-	},
-];
 
 export default function HomePage() {
 	return (
 		<>
-			{/* 1. Hero */}
 			<HeroSection
 				eyebrow='Custom business systems'
 				title={
 					<>
-						Bespoke systems, shaped for{' '}
+						Operate with clarity. Scale with{' '}
 						<em className='serif-accent text-primary'>control</em>.
 					</>
 				}
-				description='Luxa designs custom LMS platforms, operations dashboards, and internal business systems that connect your workflows, reporting, users, and payments into one controlled operating layer.'
+				description='Luxa designs dashboards, LMS platforms, and internal systems that bring workflows, reporting, users, and payments into one operating layer.'
 			/>
 
-			{/* 2. Immediate conversion panel */}
-			<ConversionPanel />
-
-			{/* 3. Problem framing — editorial, not cards */}
-			<SectionWrapper>
-				<div className='grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16'>
-					<SectionHeading
-						eyebrow='The operational problem'
-						title="You didn't hire your team to babysit spreadsheets."
-						description='Most businesses don&rsquo;t have a software problem — they have a visibility problem. Three patterns show up before every build.'
-					/>
-					<div className='divide-y divide-border/60'>
-						{problems.map((problem) => (
-							<div
-								key={problem.number}
-								className='group flex gap-6 py-6 first:pt-0 last:pb-0'>
-								<span
-									aria-hidden
-									className='font-mono text-sm font-semibold text-primary/70 transition-colors group-hover:text-primary'>
-									{problem.number}
-								</span>
-								<div>
-									<h3 className='text-base font-semibold tracking-tight'>
-										{problem.title}
-									</h3>
-									<p className='mt-2 text-sm leading-6 text-muted-foreground'>
-										{problem.description}
-									</p>
-								</div>
-							</div>
-						))}
-					</div>
+			<SectionWrapper variant='glow-violet'>
+				<SectionHeading
+					eyebrow='Selected Work'
+					title='Proof you can inspect.'
+					description='Qualitative outcomes from real engagements: no inflated metrics, just what changed.'
+				/>
+				<div className='mt-12 grid gap-5 lg:grid-cols-3'>
+					{caseStudies.map((caseStudy) => (
+						<CaseStudyCard
+							key={caseStudy.slug}
+							caseStudy={caseStudy}
+						/>
+					))}
 				</div>
 			</SectionWrapper>
 
-			{/* 4. Solutions */}
 			<SectionWrapper variant='tinted'>
 				<SectionHeading
 					eyebrow='What Luxa builds'
 					title='Four platform types. One systems-first approach.'
-					description='Every build starts from your workflow, roles, and data — not from a template.'
+					description='Every build starts from your workflow, roles, and data, not from a template.'
 				/>
 				<div className='mt-12 grid gap-4 md:grid-cols-2'>
 					{solutions.map((solution) => (
@@ -112,18 +68,7 @@ export default function HomePage() {
 				</div>
 			</SectionWrapper>
 
-			{/* 5. Product showcase — real work */}
-			<SectionWrapper variant='glow-violet'>
-				<SectionHeading
-					eyebrow='Built by Luxa'
-					title='Real systems, in production.'
-					description='Not mockups — platforms and product surfaces running for real teams.'
-				/>
-				<ProductShowcase className='mt-12' />
-			</SectionWrapper>
-
-			{/* 6. Industries */}
-			<SectionWrapper variant='tinted'>
+			<SectionWrapper>
 				<SectionHeading
 					eyebrow="Who it's for"
 					title='One Luxa. Built for your vertical.'
@@ -139,8 +84,7 @@ export default function HomePage() {
 				</div>
 			</SectionWrapper>
 
-			{/* 7. Process */}
-			<SectionWrapper>
+			<SectionWrapper variant='glow'>
 				<SectionHeading
 					eyebrow='How we work'
 					title='A controlled process, from audit to launch.'
@@ -151,24 +95,6 @@ export default function HomePage() {
 				</div>
 			</SectionWrapper>
 
-			{/* 8. Selected Work preview */}
-			<SectionWrapper variant='tinted'>
-				<SectionHeading
-					eyebrow='Selected Work'
-					title='Recent platform proof.'
-					description='Qualitative outcomes from real engagements: no inflated metrics, just what changed.'
-				/>
-				<div className='mt-12 grid gap-4 md:grid-cols-3'>
-					{caseStudies.map((caseStudy) => (
-						<CaseStudyCard
-							key={caseStudy.slug}
-							caseStudy={caseStudy}
-						/>
-					))}
-				</div>
-			</SectionWrapper>
-
-			{/* 9. Investment guidance — compact band, details live on /pricing */}
 			<SectionWrapper variant='glow-teal'>
 				<div className='grid items-start gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16'>
 					<SectionHeading
@@ -214,7 +140,6 @@ export default function HomePage() {
 				</div>
 			</SectionWrapper>
 
-			{/* 10. Final CTA */}
 			<SectionWrapper spacing='compact'>
 				<BookingCTA />
 			</SectionWrapper>

@@ -11,7 +11,7 @@ export const solutions: Solution[] = [
 		idealFor: ['Cohort programs', 'Training portals', 'Learner dashboards'],
 		hero: {
 			eyebrow: 'Custom LMS Platforms',
-			title: 'A learning platform shaped around your program — not a template.',
+			title: 'A learning platform shaped around your program, not a template.',
 			description:
 				'Course businesses, academies, and training companies use Luxa to replace template LMS tools with a platform that matches their delivery model: cohorts, content, payments, staff workflows, and reporting in one system.',
 		},
@@ -101,7 +101,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			'Most custom LMS builds land in the Focused Platform range ($15k–$35k), depending on roles, payment model, and assessment complexity. A tightly scoped learner portal can start in the Starter Build range.',
+			'Most custom LMS builds land in the Focused Platform range ($15k-$35k), depending on roles, payment model, and assessment complexity. A tightly scoped learner portal can start in the Starter Build range.',
 		auditNote:
 			'Use the Platform Audit to map learner, instructor, and admin workflows before choosing what to build first.',
 	},
@@ -119,7 +119,7 @@ export const solutions: Solution[] = [
 		],
 		hero: {
 			eyebrow: 'Business Dashboards',
-			title: 'One live view of your operation — instead of asking around.',
+			title: 'One live view of your operation, instead of asking around.',
 			description:
 				'Operations teams use Luxa dashboards to replace status meetings, spreadsheet reports, and chat-thread approvals with a system that shows work, risk, and progress in real time.',
 		},
@@ -133,7 +133,7 @@ export const solutions: Solution[] = [
 			{
 				title: "Status lives in people's heads",
 				description:
-					'Knowing where anything stands means asking someone — and hoping their spreadsheet is current.',
+					'Knowing where anything stands means asking someone, and hoping their spreadsheet is current.',
 			},
 			{
 				title: 'Reporting is a weekly project',
@@ -148,7 +148,7 @@ export const solutions: Solution[] = [
 			{
 				title: "Tools don't share a picture",
 				description:
-					'CRM, billing, and project tools each hold a fragment — nobody sees the whole operation.',
+					'CRM, billing, and project tools each hold a fragment, nobody sees the whole operation.',
 			},
 		],
 		modules: [
@@ -160,7 +160,7 @@ export const solutions: Solution[] = [
 			{
 				title: 'Workflow tracking',
 				description:
-					'Structured records for the work your team runs — with owners, states, and due dates.',
+					'Structured records for the work your team runs, with owners, states, and due dates.',
 			},
 			{
 				title: 'Approval workflows',
@@ -175,7 +175,7 @@ export const solutions: Solution[] = [
 			{
 				title: 'Reports & export',
 				description:
-					'Scheduled and on-demand reporting with CSV export — no manual assembly.',
+					'Scheduled and on-demand reporting with CSV export, no manual assembly.',
 			},
 			{
 				title: 'Audit logs',
@@ -208,7 +208,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			'A focused dashboard for one team typically starts in the Starter Build range ($8k–$15k). Multi-role systems with approvals, payments, and reporting usually land in the Focused Platform range.',
+			'A focused dashboard for one team typically starts in the Starter Build range ($8k-$15k). Multi-role systems with approvals, payments, and reporting usually land in the Focused Platform range.',
 		auditNote:
 			'Use the Platform Audit to identify the decisions, sources, and workflows your dashboard should support first.',
 	},
@@ -224,7 +224,7 @@ export const solutions: Solution[] = [
 			eyebrow: 'Internal Tools',
 			title: 'Replace the spreadsheet that runs your business.',
 			description:
-				'Teams use Luxa internal tools to move critical processes out of spreadsheets, inboxes, and memory — into a system with roles, rules, and a reliable record of what happened.',
+				'Teams use Luxa internal tools to move critical processes out of spreadsheets, inboxes, and memory, into a system with roles, rules, and a reliable record of what happened.',
 		},
 		audience: [
 			'Teams running core processes on shared spreadsheets',
@@ -241,7 +241,7 @@ export const solutions: Solution[] = [
 			{
 				title: 'Shared spreadsheets break silently',
 				description:
-					'Overwrites, stale copies, and permission chaos — with no history of who changed what.',
+					'Overwrites, stale copies, and permission chaos, with no history of who changed what.',
 			},
 			{
 				title: 'Coordination eats management time',
@@ -273,7 +273,7 @@ export const solutions: Solution[] = [
 			{
 				title: 'Role-based permissions',
 				description:
-					'Every user sees and edits exactly what their role allows — nothing more.',
+					'Every user sees and edits exactly what their role allows, nothing more.',
 			},
 			{
 				title: 'Record management',
@@ -311,7 +311,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			'A single-workflow internal tool typically starts in the Starter Build range ($8k–$15k). Tools spanning multiple roles and processes usually land in the Focused Platform range.',
+			'A single-workflow internal tool typically starts in the Starter Build range ($8k-$15k). Tools spanning multiple roles and processes usually land in the Focused Platform range.',
 		auditNote:
 			'Use the Platform Audit to decide which manual process deserves a custom internal tool first.',
 	},
@@ -326,9 +326,9 @@ export const solutions: Solution[] = [
 		hero: {
 			eyebrow: 'SaaS Portals',
 			title:
-				'The platform surface your SaaS needs — engineered, not improvised.',
+				'The platform surface your SaaS needs, engineered, not improvised.',
 			description:
-				'Founders use Luxa to build the customer portals, admin consoles, and MVP platforms their product depends on — with auth, billing, and permissions done properly from the start.',
+				'Founders use Luxa to build the customer portals, admin consoles, and MVP platforms their product depends on, with auth, billing, and permissions done properly from the start.',
 		},
 		audience: [
 			'Founders taking a validated idea from prototype to real product',
@@ -340,7 +340,7 @@ export const solutions: Solution[] = [
 			{
 				title: 'The prototype became production',
 				description:
-					'What proved the idea now carries real customers — without the auth, billing, or structure to support them.',
+					'What proved the idea now carries real customers, without the auth, billing, or structure to support them.',
 			},
 			{
 				title: "Customers can't self-serve",
@@ -377,7 +377,7 @@ export const solutions: Solution[] = [
 			{
 				title: 'Admin console',
 				description:
-					'Internal tools for support, operations, and account management — no database spelunking.',
+					'Internal tools for support, operations, and account management, no database spelunking.',
 			},
 			{
 				title: 'Role & team management',
@@ -415,7 +415,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			'A focused portal MVP typically lands in the Focused Platform range ($15k–$35k). Larger multi-role platforms with integrations move into the Expanded Platform range.',
+			'A focused portal MVP typically lands in the Focused Platform range ($15k-$35k). Larger multi-role platforms with integrations move into the Expanded Platform range.',
 		auditNote:
 			'Use the Platform Audit to shape the customer, partner, or admin portal that supports your next SaaS milestone.',
 	},

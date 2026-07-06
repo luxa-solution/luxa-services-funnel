@@ -19,7 +19,7 @@ export const pricingRanges: PricingRange[] = [
 	},
 	{
 		name: 'Starter Build',
-		range: '$8k–$15k',
+		range: '$8k-$15k',
 		description:
 			'A focused platform surface: one core workflow, a tight dashboard, or a small internal tool done properly.',
 		bestFor: ['Single workflow', 'Small portal', 'Focused dashboard'],
@@ -31,7 +31,7 @@ export const pricingRanges: PricingRange[] = [
 	},
 	{
 		name: 'Focused Platform',
-		range: '$15k–$35k',
+		range: '$15k-$35k',
 		description:
 			'A fuller platform with multiple roles, workflows, payments, and a complete user experience.',
 		bestFor: ['Custom LMS', 'Internal operations system', 'SaaS portal MVP'],
@@ -59,7 +59,7 @@ export const pricingFactors = [
 	{
 		title: 'Roles and permissions',
 		description:
-			'Each user role — admin, manager, instructor, student, staff — adds screens, rules, and testing surface.',
+			'Each user role adds screens, rules, and testing surface: admin, manager, instructor, student, or staff.',
 	},
 	{
 		title: 'Workflow complexity',
@@ -74,7 +74,7 @@ export const pricingFactors = [
 	{
 		title: 'Integrations',
 		description:
-			'Connecting existing tools — CRMs, calendars, video, email — adds scope that the audit maps up front.',
+			'Connecting CRMs, calendars, video, email, or other existing tools adds scope that the audit maps up front.',
 	},
 	{
 		title: 'Data migration',

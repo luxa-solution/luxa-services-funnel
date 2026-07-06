@@ -55,8 +55,8 @@ const improveFirstOptions = [
 
 const budgetRanges = [
 	'Exploring: audit first',
-	'$8k–$15k',
-	'$15k–$35k',
+	'$8k-$15k',
+	'$15k-$35k',
 	'$35k+',
 ];
 
@@ -121,7 +121,7 @@ const steps = [
 	{ label: 'Final context', hint: 'How you want to move next.' },
 ] as const;
 
-/** Required fields per step — checked before advancing. */
+/** Required fields per step, checked before advancing. */
 const requiredByStep: Array<Array<keyof FormData>> = [
 	['name', 'email', 'company'],
 	['projectType', 'segment', 'systemStatus'],
@@ -410,7 +410,7 @@ export function AuditForm() {
 								id='audit-problems'
 								name='problems'
 								rows={5}
-								placeholder="Manual reporting, scattered spreadsheets, a template LMS you've outgrown…"
+								placeholder="Manual reporting, scattered spreadsheets, a template LMS you've outgrown."
 								value={data.problems}
 								onChange={(e) => set('problems', e.target.value)}
 								required
@@ -468,7 +468,7 @@ export function AuditForm() {
 								id='audit-context'
 								name='context'
 								rows={4}
-								placeholder='Existing tools, team size, deadlines, compliance requirements…'
+								placeholder='Existing tools, team size, deadlines, compliance requirements.'
 								value={data.context}
 								onChange={(e) => set('context', e.target.value)}
 							/>

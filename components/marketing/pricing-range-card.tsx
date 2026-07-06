@@ -1,5 +1,6 @@
 import { CheckIcon, SparklesIcon } from 'lucide-react';
 
+import { CountUpNumber } from '@/components/marketing/count-up-number';
 import { cn } from '@/lib/utils';
 import type { PricingRange } from '@/types/marketing';
 
@@ -8,41 +9,53 @@ type PricingRangeCardProps = {
 	highlighted?: boolean;
 };
 
-/**
- * Redesigned Investment range card - presents premium investment guidance
- * rather than a basic list. Figure-forward, beautifully typographed, with clear ranges
- * and consultative footers.
- */
 export function PricingRangeCard({
 	pricingRange,
 	highlighted = false,
 }: PricingRangeCardProps) {
-	// Derive premium figure and range note based on range data
-	let figureText = pricingRange.range;
-	let rangeNote = 'Confirmed via audit';
+	let figure:
+		| { kind: 'text'; label: string }
+		| { kind: 'money'; value: number; suffix: string };
+	let rangeNote = 'Scope confirmed after audit';
+	let bestFor = pricingRange.bestFor[0] ?? 'Custom platform planning';
 
 	if (pricingRange.name === 'Audit & Scope') {
-		figureText = 'Bespoke';
-		rangeNote = 'Operations-led audit';
+		figure = { kind: 'text', label: 'Audit first' };
+		rangeNote = 'Blueprint before build';
+		bestFor = 'For teams that need the right system mapped before spending on build.';
 	} else if (pricingRange.name === 'Starter Build') {
-		figureText = 'From $8k';
+		figure = { kind: 'money', value: 8, suffix: 'k' };
 		rangeNote = 'Typical builds: $8k to $15k';
+		bestFor = 'For teams replacing spreadsheets with one controlled operating view.';
 	} else if (pricingRange.name === 'Focused Platform') {
-		figureText = 'From $15k';
+		figure = { kind: 'money', value: 15, suffix: 'k' };
 		rangeNote = 'Typical builds: $15k to $35k';
+		bestFor = 'For businesses bringing users, workflows, payments, and reporting together.';
 	} else if (pricingRange.name === 'Expanded Platform') {
-		figureText = 'From $35k';
-		rangeNote = 'Typical builds: $35k++';
+		figure = { kind: 'money', value: 35, suffix: 'k+' };
+		rangeNote = 'Typical builds: $35k+';
+		bestFor = 'For complex platforms with multiple roles, integrations, or phases.';
+	} else {
+		figure = { kind: 'text', label: pricingRange.range };
 	}
 
 	return (
 		<article
 			className={cn(
-				'card-lift flex flex-col rounded-2xl p-6 md:p-8 transition-all',
+				'card-lift relative flex min-h-full flex-col overflow-hidden rounded-2xl p-6 transition-all md:p-8',
 				highlighted
-					? 'surface-liquid-glass border-primary/45 shadow-[0_0_48px_-16px_rgba(56,189,248,0.35)] hover:border-primary/60 hover:-translate-y-1.5'
-					: 'surface-premium border-border/80 hover:border-primary/40 hover:-translate-y-1',
+					? 'surface-liquid-glass border-primary/45 shadow-[0_0_48px_-16px_rgba(56,189,248,0.35)] hover:border-primary/60'
+					: 'surface-premium border-border/80 hover:border-accent-warm/35',
 			)}>
+			<div
+				aria-hidden
+				className={cn(
+					'absolute inset-x-0 top-0 h-1 bg-linear-to-r',
+					highlighted
+						? 'from-primary via-accent-violet to-accent-teal'
+						: 'from-accent-warm/80 via-primary/40 to-transparent',
+				)}
+			/>
 			<div className='flex items-center justify-between gap-3'>
 				<p className='text-xs font-semibold tracking-[0.16em] text-muted-foreground/90 uppercase'>
 					{pricingRange.name}
@@ -55,35 +68,41 @@ export function PricingRangeCard({
 				) : null}
 			</div>
 
-			{/* Beautiful figure typography */}
 			<div className='mt-5 flex flex-col gap-1.5'>
-				<span className='font-mono text-3xl font-bold tracking-tight text-foreground md:text-4xl bg-linear-to-r from-foreground via-foreground/90 to-muted-foreground bg-clip-text text-transparent'>
-					{figureText}
+				<span className='font-mono text-4xl font-bold text-foreground md:text-5xl'>
+					{figure.kind === 'money' ? (
+						<>
+							From $
+							<CountUpNumber
+								value={figure.value}
+								suffix={figure.suffix}
+								aria-label={`From ${figure.value}${figure.suffix}`}
+							/>
+						</>
+					) : (
+						figure.label
+					)}
 				</span>
-				<span className='text-xs font-semibold tracking-wide text-primary uppercase'>
+				<span className='text-xs font-semibold tracking-wide text-accent-warm uppercase'>
 					{rangeNote}
 				</span>
 			</div>
 
-			<p className='mt-4 text-sm leading-relaxed text-muted-foreground/90'>
-				{pricingRange.description}
-			</p>
-
-			<div className='mt-5 border-t border-border/40 pt-4 text-xs leading-relaxed'>
-				<p className='font-semibold text-secondary-foreground uppercase tracking-wider text-[11px] mb-1'>
-					Best for:
+			<div className='mt-5 rounded-xl border border-border/60 bg-background/35 p-4'>
+				<p className='text-[10px] font-bold tracking-widest text-muted-foreground uppercase'>
+					Best for
 				</p>
-				<p className='text-muted-foreground text-sm font-medium'>
-					{pricingRange.bestFor.join(', ')}
+				<p className='mt-2 text-sm font-medium leading-6 text-secondary-foreground'>
+					{bestFor}
 				</p>
 			</div>
 
-			<div className='mt-5 flex-1 space-y-3.5 border-t border-border/40 pt-4'>
+			<div className='mt-5 flex-1 space-y-3.5'>
 				<p className='text-[10px] font-bold tracking-widest text-muted-foreground uppercase'>
-					Core Deliverables:
+					Essentials
 				</p>
 				<ul className='space-y-2.5 text-sm text-muted-foreground'>
-					{pricingRange.includes.map((item) => (
+					{pricingRange.includes.slice(0, 4).map((item) => (
 						<li
 							key={item}
 							className='flex items-start gap-2.5'>
@@ -97,11 +116,10 @@ export function PricingRangeCard({
 				</ul>
 			</div>
 
-			{/* Consultative Footer */}
 			<div className='mt-8 border-t border-border/40 pt-4'>
 				<p className='text-[11px] font-medium leading-relaxed text-muted-foreground/80 italic'>
-					Scope finalized during the audit process, custom-modeled on your
-					precise workflows, roles, and integrations.
+					Scope confirmed after audit. Investment follows workflow reality,
+					not a fixed package grid.
 				</p>
 			</div>
 		</article>

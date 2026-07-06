@@ -31,7 +31,7 @@ type ProductShowcaseProps = {
 };
 
 /**
- * Real production work, framed — not a gallery dump. Two builds, dark veils,
+ * Real production work, framed, not a gallery dump. Two builds, dark veils,
  * captions, and a path to the case studies.
  */
 export function ProductShowcase({ className }: ProductShowcaseProps) {

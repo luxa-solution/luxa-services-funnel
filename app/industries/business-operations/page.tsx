@@ -10,7 +10,7 @@ const industry = industries.find(
 export const metadata: Metadata = {
 	title: 'Luxa for Business Operations',
 	description:
-		'Dashboards and internal systems for operations teams — executive overviews, approval workflows, audit logs, and reporting that replaces spreadsheet coordination.',
+		'Dashboards and internal systems for operations teams, executive overviews, approval workflows, audit logs, and reporting that replaces spreadsheet coordination.',
 };
 
 export default function BusinessOperationsIndustryPage() {

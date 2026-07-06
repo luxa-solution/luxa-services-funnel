@@ -14,7 +14,7 @@ export const stackItems: StackItem[] = [
 	{
 		title: 'Stripe payments',
 		description:
-			'Secure payment and enrollment flows — subscriptions, one-time purchases, and payout-ready records.',
+			'Secure payment and enrollment flows, subscriptions, one-time purchases, and payout-ready records.',
 	},
 	{
 		title: 'Vercel hosting',
@@ -24,7 +24,7 @@ export const stackItems: StackItem[] = [
 	{
 		title: 'Role-based access',
 		description:
-			'Admins, managers, instructors, students, and staff each see exactly what their role allows — enforced server-side.',
+			'Admins, managers, instructors, students, and staff each see exactly what their role allows, enforced server-side.',
 	},
 	{
 		title: 'Server-side auth',
@@ -39,6 +39,6 @@ export const stackItems: StackItem[] = [
 	{
 		title: 'Video delivery',
 		description:
-			'Bunny Stream integration for video-heavy LMS platforms — protected lessons without infrastructure headaches.',
+			'Bunny Stream integration for video-heavy LMS platforms, protected lessons without infrastructure headaches.',
 	},
 ];

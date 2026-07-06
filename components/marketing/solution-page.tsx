@@ -71,7 +71,7 @@ export function SolutionPage({ solution }: SolutionPageProps) {
 				<SectionHeading
 					eyebrow='Core modules'
 					title='What the platform typically includes.'
-					description='Scope is defined in the audit — these are the modules most builds draw from.'
+					description='Scope is defined in the audit, these are the modules most builds draw from.'
 				/>
 				<div className='mt-12'>
 					<FeatureGrid features={solution.modules} />

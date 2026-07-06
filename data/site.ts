@@ -5,7 +5,7 @@ export const site = {
 	description:
 		'Luxa designs dashboards, LMS platforms, and internal systems that bring workflows, reporting, users, and payments into one operating layer.',
 	/**
-	 * Contact placeholders — swap these two values when the real inbox and
+	 * Contact placeholders, swap these two values when the real inbox and
 	 * scheduling link exist. Everything on the site reads from here.
 	 */
 	contact: {

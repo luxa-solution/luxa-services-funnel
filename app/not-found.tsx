@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
 	title: 'Page Not Found',
-	description: 'This page is not available, but the path back is simple.',
+	description:
+		'This page is not available, but the path back to Luxa is simple.',
 };
 
 export default function NotFound() {
@@ -18,11 +19,11 @@ export default function NotFound() {
 			/>
 			<div
 				aria-hidden
-				className='animate-orb-drift pointer-events-none absolute -top-24 left-[12%] size-72 rounded-full bg-primary/10 blur-3xl'
+				className='pointer-events-none absolute left-0 top-20 h-px w-full bg-linear-to-r from-transparent via-primary/35 to-transparent'
 			/>
 			<div
 				aria-hidden
-				className='animate-orb-drift-late pointer-events-none absolute -bottom-32 right-[8%] size-80 rounded-full bg-accent-violet/10 blur-3xl'
+				className='pointer-events-none absolute bottom-20 left-0 h-px w-full bg-linear-to-r from-transparent via-accent-teal/25 to-transparent'
 			/>
 
 			<div className='relative mx-auto w-full max-w-2xl px-6 py-24 text-center'>
@@ -34,8 +35,8 @@ export default function NotFound() {
 					<em className='serif-accent text-primary'>route</em>.
 				</h1>
 				<p className='mx-auto mt-5 max-w-md text-base leading-7 text-muted-foreground'>
-					This page is not available, but the path back is simple. Return home,
-					start the audit, or explore selected work.
+					This page is not available, but the path back to Luxa is simple.
+					Return home, start the audit, or explore selected work.
 				</p>
 				<div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
 					<Button

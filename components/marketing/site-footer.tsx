@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRightIcon } from 'lucide-react';
 
 import { footerGroups } from '@/data/navigation';
@@ -21,11 +22,17 @@ export function SiteFooter() {
 					<div className='max-w-sm space-y-4'>
 						<Link
 							href='/'
-							className='inline-flex items-center gap-2 text-lg font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
+							className='inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
 							<span
 								aria-hidden
-								className='inline-flex size-6 items-center justify-center rounded-md bg-linear-to-br from-primary/25 to-accent-violet/25 font-mono text-xs font-bold text-primary ring-1 ring-primary/30 ring-inset'>
-								L
+								className='relative inline-flex h-8 w-8 overflow-hidden rounded-lg ring-1 ring-primary/25 ring-inset'>
+								<Image
+									src='/images/luxa-logo.png'
+									alt=''
+									fill
+									sizes='32px'
+									className='object-contain p-1'
+								/>
 							</span>
 							{site.name}
 						</Link>

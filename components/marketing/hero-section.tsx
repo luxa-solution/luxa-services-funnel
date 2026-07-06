@@ -1,17 +1,20 @@
 'use client';
 
 import * as React from 'react';
+import Image from 'next/image';
 import {
 	ArrowRightIcon,
+	Building2Icon,
 	CalendarClockIcon,
 	CheckCircle2Icon,
+	ClipboardCheckIcon,
 	MailIcon,
 	ShieldCheckIcon,
 	SparklesIcon,
 } from 'lucide-react';
 
 import { Container } from '@/components/marketing/container';
-import { DashboardMockupFrame } from '@/components/marketing/dashboard-mockup-frame';
+import { CountUpNumber } from '@/components/marketing/count-up-number';
 import { Eyebrow } from '@/components/marketing/section-heading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -57,8 +60,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 				aria-hidden
 				className='pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent'
 			/>
-			<Container className='relative grid items-center gap-12 py-16 md:py-20 lg:grid-cols-[minmax(0,10fr)_minmax(0,9fr)] lg:gap-16 lg:py-24'>
-				{/* Left column - Value proposition */}
+			<Container className='relative grid items-center gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,10fr)_minmax(0,9fr)] lg:gap-16 lg:py-20'>
 				<div className='flex flex-col gap-6'>
 					{eyebrow ? (
 						<div className='animate-rise'>
@@ -72,7 +74,6 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 						{description}
 					</p>
 
-					{/* Trust and positioning line */}
 					<div className='animate-rise animate-rise-delay-3 flex items-center gap-2 text-xs font-medium tracking-wide text-secondary-foreground/80 uppercase'>
 						<SparklesIcon className='size-3.5 text-primary' />
 						<span>
@@ -113,22 +114,45 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 							Email Luxa: {site.contact.email}
 						</a>
 					</div>
+
+					<dl className='animate-rise animate-rise-delay-3 grid max-w-xl grid-cols-3 gap-3 pt-2'>
+						{[
+							{ value: 4, label: 'Core systems' },
+							{ value: 5, label: 'Audit steps' },
+							{ value: 3, label: 'Selected builds' },
+						].map((stat) => (
+							<div
+								key={stat.label}
+								className='rounded-xl border border-border/60 bg-card/40 px-3 py-3'>
+								<dt className='text-[0.68rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase'>
+									{stat.label}
+								</dt>
+								<dd className='mt-1 font-mono text-2xl font-semibold text-foreground'>
+									<CountUpNumber value={stat.value} />
+								</dd>
+							</div>
+						))}
+					</dl>
 				</div>
 
-				{/* Right column - Premium Form Card with background mockup */}
 				<div className='relative animate-rise animate-rise-delay-2 flex justify-center lg:justify-end'>
-					{/* Blurred mockup atmosphere layered behind the form card */}
 					<div
 						aria-hidden
-						className='pointer-events-none absolute -right-12 top-6 hidden h-[110%] w-[110%] select-none opacity-[0.14] blur-sm transition-opacity duration-300 lg:block'>
-						<DashboardMockupFrame className='scale-90 object-cover' />
+						className='pointer-events-none absolute -inset-x-8 -inset-y-6 hidden overflow-hidden rounded-[2rem] opacity-30 blur-md lg:block'>
+						<Image
+							src='/images/luxa-showcase1.png'
+							alt=''
+							fill
+							sizes='48vw'
+							className='scale-105 object-cover object-top saturate-75'
+							priority
+						/>
+						<div className='absolute inset-0 bg-linear-to-br from-background via-background/65 to-background/20' />
 					</div>
 
 					<div className='relative w-full max-w-[26rem] shadow-2xl'>
-						{/* Background decorative glow */}
-						<div className='absolute -inset-0.5 rounded-2xl bg-linear-to-r from-primary/25 to-accent-violet/25 opacity-50 blur-sm' />
+						<div className='absolute -inset-0.5 rounded-2xl bg-linear-to-r from-primary/30 via-accent-violet/25 to-accent-teal/20 opacity-60 blur-sm' />
 
-						{/* Liquid-glass form block */}
 						<div className='relative surface-liquid-glass rounded-2xl border border-primary/20 p-6 md:p-8'>
 							{!isSubmitted ? (
 								<form
@@ -136,11 +160,14 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 									noValidate
 									className='space-y-4'>
 									<div className='space-y-1.5'>
+										<p className='serif-accent text-lg text-accent-teal'>
+											private build
+										</p>
 										<h2 className='text-xl font-semibold tracking-tight text-foreground'>
-											Map Your System
+											Start your Platform Audit
 										</h2>
 										<p className='text-xs text-muted-foreground'>
-											Get your custom architecture built by design.
+											Four fields. We map fit, scope, and the cleanest next move.
 										</p>
 									</div>
 
@@ -187,7 +214,11 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 										<div className='space-y-1'>
 											<Label
 												htmlFor='hero-company'
-												className='text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
+												className='flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
+												<Building2Icon
+													className='size-3 text-primary'
+													aria-hidden
+												/>
 												Company or project
 											</Label>
 											<Input
@@ -206,7 +237,11 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 										<div className='space-y-1'>
 											<Label
 												htmlFor='hero-need'
-												className='text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
+												className='flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
+												<ClipboardCheckIcon
+													className='size-3 text-accent-teal'
+													aria-hidden
+												/>
 												What do you need?
 											</Label>
 											<select
@@ -222,7 +257,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 													value=''
 													disabled
 													className='bg-[#0c1220] text-muted-foreground'>
-													Select your system...
+													Select your system
 												</option>
 												<option
 													value='LMS'
@@ -264,12 +299,36 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 									<Button
 										type='submit'
 										className='h-11 w-full text-sm font-semibold shadow-[0_0_24px_-6px_rgba(56,189,248,0.4)] mt-4 bg-primary hover:bg-primary/90 text-primary-foreground'>
-										Map My System
+										Start My Audit
 										<ArrowRightIcon
 											data-icon='inline-end'
 											className='ml-1 size-4'
 										/>
 									</Button>
+									<div className='grid gap-2 pt-1 sm:grid-cols-2'>
+										<Button
+											type='button'
+											variant='outline'
+											className='h-10 text-xs'
+											render={
+												<a
+													href={site.contact.calendlyUrl}
+													target='_blank'
+													rel='noopener noreferrer'
+												/>
+											}>
+											<CalendarClockIcon data-icon='inline-start' />
+											Schedule a Call
+										</Button>
+										<Button
+											type='button'
+											variant='ghost'
+											className='h-10 text-xs text-muted-foreground hover:text-foreground'
+											render={<a href={mailtoHref} />}>
+											<MailIcon data-icon='inline-start' />
+											Email Luxa
+										</Button>
+									</div>
 								</form>
 							) : (
 								<div className='flex flex-col items-center text-center py-6 px-2 animate-step-in'>
@@ -280,9 +339,8 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 										System mapping started
 									</h3>
 									<p className='mt-2.5 text-xs text-balance leading-relaxed text-muted-foreground'>
-										We&apos;ve received your parameters. To accelerate your
-										audit, book a direct operational workspace review session
-										below.
+										We&apos;ve received your details. You can book the audit call
+										now, email Luxa directly, or continue into the full audit.
 									</p>
 									<div className='mt-6 flex flex-col gap-2.5 w-full'>
 										<Button
@@ -310,6 +368,16 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 											/>
 											Email Luxa Directly
 										</Button>
+										<Button
+											variant='ghost'
+											className='h-11 w-full text-sm font-medium'
+											render={<a href='/audit' />}>
+											Continue to Full Audit
+											<ArrowRightIcon
+												data-icon='inline-end'
+												className='ml-1 size-4'
+											/>
+										</Button>
 									</div>
 									<p className='mt-4 text-[10px] text-muted-foreground tracking-wide uppercase'>
 										Replies within one business day
@@ -318,7 +386,6 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 							)}
 						</div>
 
-						{/* Floating subtle overlay proof marker below the form (desktop matching) */}
 						<div className='absolute -bottom-5 -left-3 hidden items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3 py-1.5 backdrop-blur-md sm:flex shadow-lg'>
 							<ShieldCheckIcon className='size-3.5 text-accent-teal' />
 							<span className='text-[10px] font-semibold tracking-wide text-secondary-foreground'>

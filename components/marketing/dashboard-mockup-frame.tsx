@@ -15,7 +15,7 @@ const metrics = [
 
 const workflows = [
 	{
-		name: 'Enrollment batch — March cohort',
+		name: 'Enrollment batch, March cohort',
 		owner: 'Admissions',
 		status: 'In review',
 	},

@@ -53,7 +53,7 @@ export const mainNavigation: NavItem[] = [
 			},
 		],
 	},
-	{ label: 'Selected Work', href: '/case-studies' },
+	{ label: 'Work', href: '/case-studies' },
 	{ label: 'Pricing', href: '/pricing' },
 	{ label: 'About', href: '/about' },
 ];

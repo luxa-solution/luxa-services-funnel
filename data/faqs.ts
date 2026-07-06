@@ -29,12 +29,12 @@ export const faqs: FAQ[] = [
 	{
 		question: 'Who owns the platform after launch?',
 		answer:
-			'You do. Luxa builds on standard, widely supported technology — Next.js, TypeScript, Postgres — and hands over code, documentation, and infrastructure access.',
+			'You do. Luxa builds on standard, widely supported technology, Next.js, TypeScript, Postgres, and hands over code, documentation, and infrastructure access.',
 	},
 	{
 		question: "What if we're not sure what we need yet?",
 		answer:
-			"That's exactly what the Platform Audit is for. Many teams arrive with a symptom — slow reporting, spreadsheet chaos, a limiting LMS — and leave with a mapped system and a phased plan.",
+			"That's exactly what the Platform Audit is for. Many teams arrive with a symptom, slow reporting, spreadsheet chaos, a limiting LMS, and leave with a mapped system and a phased plan.",
 	},
 	{
 		question: 'Do you provide support after launch?',
