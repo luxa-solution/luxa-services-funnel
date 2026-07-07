@@ -68,22 +68,29 @@ export function PricingRangeCard({
 				) : null}
 			</div>
 
-			<div className='mt-5 flex flex-col gap-1.5'>
-				<span className='font-mono text-4xl font-bold text-foreground md:text-5xl'>
+			<div className='mt-6 flex flex-col gap-2'>
+				<span className='flex min-h-14 items-baseline gap-2 text-foreground'>
 					{figure.kind === 'money' ? (
 						<>
-							From $
-							<CountUpNumber
-								value={figure.value}
-								suffix={figure.suffix}
-								aria-label={`From ${figure.value}${figure.suffix}`}
-							/>
+							<span className='serif-accent text-xl text-muted-foreground md:text-2xl'>
+								from
+							</span>
+							<span className='pricing-figure font-serif text-6xl leading-none font-normal italic tabular-nums text-foreground md:text-7xl'>
+								<CountUpNumber
+									value={figure.value}
+									prefix='$'
+									suffix={figure.suffix}
+									aria-label={`From $${figure.value}${figure.suffix}`}
+								/>
+							</span>
 						</>
 					) : (
-						figure.label
+						<span className='pricing-figure font-serif text-5xl leading-none font-normal italic text-foreground md:text-6xl'>
+							{figure.label}
+						</span>
 					)}
 				</span>
-				<span className='text-xs font-semibold tracking-wide text-accent-warm uppercase'>
+				<span className='text-xs font-semibold tracking-[0.14em] text-accent-warm uppercase'>
 					{rangeNote}
 				</span>
 			</div>
@@ -117,9 +124,12 @@ export function PricingRangeCard({
 			</div>
 
 			<div className='mt-8 border-t border-border/40 pt-4'>
-				<p className='text-[11px] font-medium leading-relaxed text-muted-foreground/80 italic'>
-					Scope confirmed after audit. Investment follows workflow reality,
-					not a fixed package grid.
+				<p className='text-[11px] leading-relaxed text-muted-foreground/80'>
+					<span className='serif-accent text-sm text-secondary-foreground'>
+						Scope follows reality.
+					</span>{' '}
+					Investment is confirmed after the workflow, roles, and integration
+					shape are clear.
 				</p>
 			</div>
 		</article>

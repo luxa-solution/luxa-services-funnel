@@ -26,7 +26,7 @@ export function CaseStudyFeature({ caseStudy, index }: CaseStudyFeatureProps) {
 	const visibleModules = caseStudy.modules.slice(0, 4);
 
 	return (
-		<article className='border-t border-border/60 py-10 first:border-t-0 first:pt-0 last:pb-0 md:py-14'>
+		<article className='group border-t border-border/60 py-10 first:border-t-0 first:pt-0 last:pb-0 md:py-14'>
 			<div className='grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12'>
 				<figure
 					className={cn(
@@ -37,14 +37,14 @@ export function CaseStudyFeature({ caseStudy, index }: CaseStudyFeatureProps) {
 						aria-hidden
 						className='absolute -inset-3 rounded-3xl bg-linear-to-br from-primary/12 via-accent-violet/8 to-accent-teal/10 blur-xl'
 					/>
-					<div className='surface-glass relative overflow-hidden rounded-2xl p-1.5'>
-						<div className='screenshot-veil relative aspect-[16/10] overflow-hidden rounded-xl border border-border/60'>
+					<div className='proof-media-frame relative overflow-hidden rounded-2xl p-1.5'>
+						<div className='relative aspect-[16/10] overflow-hidden rounded-xl border border-border/60 bg-background'>
 							<Image
 								src={caseStudy.image.src}
 								alt={caseStudy.image.alt}
 								fill
 								sizes='(max-width: 1024px) 100vw, 58vw'
-								className='object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.015]'
+								className='object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.01]'
 							/>
 						</div>
 					</div>
