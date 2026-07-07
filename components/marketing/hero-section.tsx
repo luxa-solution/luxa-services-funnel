@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 
 import { Container } from '@/components/marketing/container';
-import { CountUpNumber } from '@/components/marketing/count-up-number';
 import { Eyebrow } from '@/components/marketing/section-heading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -113,25 +112,6 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 							Email Luxa: {site.contact.email}
 						</a>
 					</div>
-
-					<dl className='animate-rise animate-rise-delay-3 grid max-w-xl grid-cols-3 gap-3 pt-2'>
-						{[
-							{ value: 4, label: 'Core systems' },
-							{ value: 5, label: 'Audit steps' },
-							{ value: 3, label: 'Selected builds' },
-						].map((stat) => (
-							<div
-								key={stat.label}
-								className='rounded-xl border border-border/60 bg-card/40 px-3 py-3'>
-								<dt className='text-[0.68rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase'>
-									{stat.label}
-								</dt>
-								<dd className='mt-1 font-mono text-2xl font-semibold text-foreground'>
-									<CountUpNumber value={stat.value} />
-								</dd>
-							</div>
-						))}
-					</dl>
 				</div>
 
 				<div className='relative animate-rise animate-rise-delay-2 flex justify-center lg:justify-end'>
