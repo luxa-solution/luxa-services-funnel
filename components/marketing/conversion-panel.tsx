@@ -11,7 +11,7 @@ type ConversionPanelProps = {
 };
 
 /**
- * Immediate conversion strip, three ways to act right now: start the audit,
+ * Immediate conversion strip, three ways to act right now: discuss the build,
  * schedule a call, or email. Sits directly under the homepage hero. A blurred
  * product screenshot runs behind the glass for atmosphere.
  */
@@ -44,14 +44,14 @@ export function ConversionPanel({ className }: ConversionPanelProps) {
 						Ready to map the system?
 					</h2>
 					<p className='mt-1 text-sm leading-6 text-muted-foreground'>
-						Send the first details, schedule a call, or start the guided audit.
+						Send the first details, schedule a call, or ask about a build.
 					</p>
 				</div>
 				<div className='flex flex-col gap-3 sm:flex-row sm:items-center'>
 					<Button
 						className='h-10 px-5 text-sm font-semibold shadow-[0_0_20px_-6px_rgba(56,189,248,0.5)]'
-						render={<Link href='/audit' />}>
-						Start your audit
+						render={<Link href={site.primaryCTA.href} />}>
+						{site.primaryCTA.label}
 						<ArrowRightIcon data-icon='inline-end' />
 					</Button>
 					<Button

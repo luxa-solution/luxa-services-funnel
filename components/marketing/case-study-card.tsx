@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRightIcon, CheckIcon } from 'lucide-react';
+import { ArrowRightIcon, CheckIcon, ExternalLinkIcon } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import type { CaseStudy } from '@/types/marketing';
@@ -76,14 +76,24 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
 					</p>
 				</div>
 				<Link
-					href='/audit'
+					href={caseStudy.href}
 					className='mt-5 flex items-center gap-1.5 border-t border-border/60 pt-4 text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50'>
-					Discuss a similar system
-					<ArrowRightIcon
-						className='size-4 transition-transform group-hover:translate-x-0.5'
-						aria-hidden
-					/>
+					View build details
+					<ArrowRightIcon data-icon='inline-end' />
 				</Link>
+				{caseStudy.liveUrl ? (
+					<a
+						href={caseStudy.liveUrl}
+						target='_blank'
+						rel='noreferrer'
+						className='mt-2 inline-flex w-fit items-center gap-1.5 rounded-md text-xs font-medium text-secondary-foreground outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50'>
+						Open live project
+						<ExternalLinkIcon
+							className='size-3.5'
+							aria-hidden
+						/>
+					</a>
+				) : null}
 			</div>
 		</article>
 	);

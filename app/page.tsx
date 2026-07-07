@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRightIcon } from 'lucide-react';
 
 import { BookingCTA } from '@/components/marketing/booking-cta';
-import { CaseStudyCard } from '@/components/marketing/case-study-card';
+import { CaseStudyFeature } from '@/components/marketing/case-study-feature';
 import { HeroSection } from '@/components/marketing/hero-section';
 import { IndustryCard } from '@/components/marketing/industry-card';
 import { ProcessTimeline } from '@/components/marketing/process-timeline';
@@ -40,13 +40,14 @@ export default function HomePage() {
 				<SectionHeading
 					eyebrow='Selected Work'
 					title='Proof you can inspect.'
-					description='Qualitative outcomes from real engagements: no inflated metrics, just what changed.'
+					description='Full product surfaces from real engagements: what the problem was, what Luxa built, and where the work now lives.'
 				/>
-				<div className='mt-12 grid gap-5 lg:grid-cols-3'>
-					{caseStudies.map((caseStudy) => (
-						<CaseStudyCard
+				<div className='mt-12'>
+					{caseStudies.map((caseStudy, index) => (
+						<CaseStudyFeature
 							key={caseStudy.slug}
 							caseStudy={caseStudy}
+							index={index}
 						/>
 					))}
 				</div>

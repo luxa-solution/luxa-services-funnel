@@ -113,8 +113,9 @@ export default function AboutPage() {
 
 			<SectionWrapper variant='tinted'>
 				<SectionHeading
-					eyebrow='Stack and security'
-					title='Engineered on a foundation you can trust.'
+					eyebrow='Engineering standards'
+					title='Built with the stack that fits the work.'
+					description='Luxa is not tied to one vendor recipe. We choose practical, widely supported tools around the workflow, risk, budget, and long-term maintainability of each platform.'
 				/>
 				<div className='mt-12'>
 					<StackSecurityGrid />

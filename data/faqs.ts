@@ -29,7 +29,7 @@ export const faqs: FAQ[] = [
 	{
 		question: 'Who owns the platform after launch?',
 		answer:
-			'You do. Luxa builds on standard, widely supported technology, Next.js, TypeScript, Postgres, and hands over code, documentation, and infrastructure access.',
+			'You do. Luxa builds on standard, widely supported technology chosen for your project, then hands over code, documentation, and infrastructure access.',
 	},
 	{
 		question: "What if we're not sure what we need yet?",

@@ -9,7 +9,6 @@ import {
 	CheckCircle2Icon,
 	ClipboardCheckIcon,
 	MailIcon,
-	ShieldCheckIcon,
 	SparklesIcon,
 } from 'lucide-react';
 
@@ -39,7 +38,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 	function handleHeroSubmit(e: React.FormEvent) {
 		e.preventDefault();
 		if (!name.trim() || !email.trim() || !company.trim() || !need) {
-			setError('Please complete all fields to map your system.');
+			setError('Please complete all fields so we know what you want to build.');
 			return;
 		}
 		if (!/^\S+@\S+\.\S+$/.test(email)) {
@@ -164,7 +163,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 											private build
 										</p>
 										<h2 className='text-xl font-semibold tracking-tight text-foreground'>
-											Start your Platform Audit
+											Tell us what you want to build
 										</h2>
 										<p className='text-xs text-muted-foreground'>
 											Four fields. We map fit, scope, and the cleanest next move.
@@ -299,7 +298,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 									<Button
 										type='submit'
 										className='h-11 w-full text-sm font-semibold shadow-[0_0_24px_-6px_rgba(56,189,248,0.4)] mt-4 bg-primary hover:bg-primary/90 text-primary-foreground'>
-										Start My Audit
+										Discuss My Build
 										<ArrowRightIcon
 											data-icon='inline-end'
 											className='ml-1 size-4'
@@ -339,8 +338,9 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 										System mapping started
 									</h3>
 									<p className='mt-2.5 text-xs text-balance leading-relaxed text-muted-foreground'>
-										We&apos;ve received your details. You can book the audit call
-										now, email Luxa directly, or continue into the full audit.
+										We&apos;ve received your details. You can book a call now,
+										email Luxa directly, or continue into the Platform Audit if
+										you want deeper scoping.
 									</p>
 									<div className='mt-6 flex flex-col gap-2.5 w-full'>
 										<Button
@@ -356,7 +356,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 												data-icon='inline-start'
 												className='mr-1.5 size-4'
 											/>
-											Schedule Audit Call
+											Schedule a Call
 										</Button>
 										<Button
 											variant='outline'
@@ -386,12 +386,12 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 							)}
 						</div>
 
-						<div className='absolute -bottom-5 -left-3 hidden items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3 py-1.5 backdrop-blur-md sm:flex shadow-lg'>
+						{/* <div className='absolute -bottom-5 -left-3 hidden items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3 py-1.5 backdrop-blur-md sm:flex shadow-lg'>
 							<ShieldCheckIcon className='size-3.5 text-accent-teal' />
 							<span className='text-[10px] font-semibold tracking-wide text-secondary-foreground'>
 								Role-based admin access
 							</span>
-						</div>
+						</div> */}
 					</div>
 				</div>
 			</Container>
