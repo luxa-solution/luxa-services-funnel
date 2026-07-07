@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { ArrowRightIcon } from 'lucide-react';
 
 import { BookingCTA } from '@/components/marketing/booking-cta';
-import { CaseStudyCard } from '@/components/marketing/case-study-card';
+import { CaseStudyFeature } from '@/components/marketing/case-study-feature';
+import { CountUpNumber } from '@/components/marketing/count-up-number';
 import { HeroSection } from '@/components/marketing/hero-section';
-import { IndustryCard } from '@/components/marketing/industry-card';
+import { IndustryPathways } from '@/components/marketing/industry-pathways';
 import { ProcessTimeline } from '@/components/marketing/process-timeline';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
@@ -40,13 +41,14 @@ export default function HomePage() {
 				<SectionHeading
 					eyebrow='Selected Work'
 					title='Proof you can inspect.'
-					description='Qualitative outcomes from real engagements: no inflated metrics, just what changed.'
+					description='Full product surfaces from real engagements: what the problem was, what Luxa built, and where the work now lives.'
 				/>
-				<div className='mt-12 grid gap-5 lg:grid-cols-3'>
-					{caseStudies.map((caseStudy) => (
-						<CaseStudyCard
+				<div className='mt-12'>
+					{caseStudies.map((caseStudy, index) => (
+						<CaseStudyFeature
 							key={caseStudy.slug}
 							caseStudy={caseStudy}
+							index={index}
 						/>
 					))}
 				</div>
@@ -74,13 +76,8 @@ export default function HomePage() {
 					title='One Luxa. Built for your vertical.'
 					description='The same disciplined platform approach, applied to the workflows that define your industry.'
 				/>
-				<div className='mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-					{industries.map((industry) => (
-						<IndustryCard
-							key={industry.slug}
-							industry={industry}
-						/>
-					))}
+				<div className='mt-12'>
+					<IndustryPathways industries={industries} />
 				</div>
 			</SectionWrapper>
 
@@ -108,24 +105,54 @@ export default function HomePage() {
 								<dt className='text-sm font-medium text-secondary-foreground'>
 									Starter Build
 								</dt>
-								<dd className='font-mono text-sm font-semibold text-foreground'>
-									From $8k
+								<dd className='flex items-baseline gap-1.5 text-foreground'>
+									<span className='serif-accent text-sm text-muted-foreground'>
+										from
+									</span>
+									<span className='font-serif text-3xl italic tabular-nums text-foreground'>
+										<CountUpNumber
+											value={8}
+											prefix='$'
+											suffix='k'
+											aria-label='From $8k'
+										/>
+									</span>
 								</dd>
 							</div>
 							<div className='flex items-baseline justify-between gap-4 py-3.5'>
 								<dt className='text-sm font-medium text-secondary-foreground'>
 									Focused Platform
 								</dt>
-								<dd className='font-mono text-sm font-semibold text-foreground'>
-									From $15k
+								<dd className='flex items-baseline gap-1.5 text-foreground'>
+									<span className='serif-accent text-sm text-muted-foreground'>
+										from
+									</span>
+									<span className='font-serif text-3xl italic tabular-nums text-foreground'>
+										<CountUpNumber
+											value={15}
+											prefix='$'
+											suffix='k'
+											aria-label='From $15k'
+										/>
+									</span>
 								</dd>
 							</div>
 							<div className='flex items-baseline justify-between gap-4 py-3.5 last:pb-0'>
 								<dt className='text-sm font-medium text-secondary-foreground'>
 									Expanded Platform
 								</dt>
-								<dd className='font-mono text-sm font-semibold text-foreground'>
-									From $35k
+								<dd className='flex items-baseline gap-1.5 text-foreground'>
+									<span className='serif-accent text-sm text-muted-foreground'>
+										from
+									</span>
+									<span className='font-serif text-3xl italic tabular-nums text-foreground'>
+										<CountUpNumber
+											value={35}
+											prefix='$'
+											suffix='k'
+											aria-label='From $35k'
+										/>
+									</span>
 								</dd>
 							</div>
 						</dl>

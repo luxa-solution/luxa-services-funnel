@@ -13,8 +13,8 @@ export const site = {
 		calendlyUrl: 'https://calendly.com/luxa/consultation',
 	},
 	primaryCTA: {
-		label: 'Start Your Audit',
-		href: '/audit',
+		label: 'Discuss Your Build',
+		href: '/book-call',
 	} satisfies CTA,
 	secondaryCTA: {
 		label: 'View Selected Work',

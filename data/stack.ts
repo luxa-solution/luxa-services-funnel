@@ -2,24 +2,24 @@ import type { StackItem } from '@/types/marketing';
 
 export const stackItems: StackItem[] = [
 	{
-		title: 'Next.js + TypeScript',
+		title: 'Fit-for-purpose stack',
 		description:
-			'A modern, typed foundation that keeps platforms fast, maintainable, and easy to extend as requirements grow.',
+			'We choose the stack around the job: speed, maintainability, integrations, budget, and the team that will live with the platform after launch.',
 	},
 	{
-		title: 'Supabase / Postgres',
+		title: 'Structured data model',
 		description:
-			'A proven relational database core with scalable schema design, so your data stays structured and reportable.',
+			'Your platform is designed around clear records, relationships, and reporting needs, so data stays usable as the business grows.',
 	},
 	{
-		title: 'Stripe payments',
+		title: 'Payment-ready workflows',
 		description:
-			'Secure payment and enrollment flows, subscriptions, one-time purchases, and payout-ready records.',
+			'When payments matter, we design the flow around the right provider, checkout model, access rules, and finance records.',
 	},
 	{
-		title: 'Vercel hosting',
+		title: 'Deployment that fits',
 		description:
-			'Reliable, globally distributed deployment with preview environments for every change before it ships.',
+			'Hosting, previews, environments, and release process are chosen for reliability, cost, and how your team needs to review changes.',
 	},
 	{
 		title: 'Role-based access',
@@ -27,18 +27,18 @@ export const stackItems: StackItem[] = [
 			'Admins, managers, instructors, students, and staff each see exactly what their role allows, enforced server-side.',
 	},
 	{
-		title: 'Server-side auth',
+		title: 'Secure authentication',
 		description:
-			'Authentication and permissions are validated on the server, not just hidden in the interface.',
+			'Authentication and permissions are validated where they matter, with clear boundaries between public, customer, staff, and admin surfaces.',
 	},
 	{
-		title: 'Audit-ready admin flows',
+		title: 'Traceable admin flows',
 		description:
 			'Approvals, status changes, and sensitive actions leave a trail your operations team can rely on.',
 	},
 	{
-		title: 'Video delivery',
+		title: 'Media and content delivery',
 		description:
-			'Bunny Stream integration for video-heavy LMS platforms, protected lessons without infrastructure headaches.',
+			'For video, files, lessons, or protected resources, we select delivery infrastructure that fits the content and access model.',
 	},
 ];

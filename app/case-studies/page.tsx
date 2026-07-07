@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { BookingCTA } from '@/components/marketing/booking-cta';
-import { CaseStudyCard } from '@/components/marketing/case-study-card';
+import { CaseStudyFeature } from '@/components/marketing/case-study-feature';
 import { PageHeader } from '@/components/marketing/page-header';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { caseStudies } from '@/data/case-studies';
@@ -23,11 +23,12 @@ export default function CaseStudiesPage() {
 				primaryCTA={site.primaryCTA}
 			/>
 			<SectionWrapper>
-				<div className='grid gap-4 md:grid-cols-3'>
-					{caseStudies.map((caseStudy) => (
-						<CaseStudyCard
+				<div>
+					{caseStudies.map((caseStudy, index) => (
+						<CaseStudyFeature
 							key={caseStudy.slug}
 							caseStudy={caseStudy}
+							index={index}
 						/>
 					))}
 				</div>
@@ -37,7 +38,7 @@ export default function CaseStudiesPage() {
 				className='pt-0'>
 				<BookingCTA
 					title='Facing a similar problem?'
-					description="Book a Platform Audit and we'll map how your workflow could run on a system built for it."
+					description="Bring the workflow problem or build idea. We'll help you decide whether it needs a new build, a rebuild, or a deeper Platform Audit."
 					showSecondary={false}
 				/>
 			</SectionWrapper>

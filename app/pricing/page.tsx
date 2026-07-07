@@ -136,7 +136,7 @@ export default function PricingPage() {
 			<SectionWrapper spacing='compact'>
 				<BookingCTA
 					title='Want a real number for your project?'
-					description="Book a Platform Audit. We'll scope your workflows, roles, and integrations, then give you a build plan with honest guidance, before any commitment."
+					description="Discuss what you want to build. We'll look at the workflows, roles, and integrations, then point you toward the right next step: a fresh build, a rebuild, or a deeper Platform Audit."
 				/>
 			</SectionWrapper>
 		</>

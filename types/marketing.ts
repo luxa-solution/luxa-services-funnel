@@ -69,6 +69,7 @@ export type CaseStudy = {
 	slug: string;
 	title: string;
 	href: string;
+	liveUrl?: string;
 	industry: string;
 	projectType: string;
 	summary: string;
@@ -86,6 +87,11 @@ export type CaseStudy = {
 		src: string;
 		alt: string;
 	};
+	snapshots?: {
+		src: string;
+		alt: string;
+		caption: string;
+	}[];
 };
 
 export type PricingRange = {

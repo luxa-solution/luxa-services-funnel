@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { CheckIcon } from 'lucide-react';
+import { CheckIcon, ExternalLinkIcon } from 'lucide-react';
 
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { Container } from '@/components/marketing/container';
 import { Eyebrow } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { caseStudies } from '@/data/case-studies';
 
 type CaseStudyPageProps = {
@@ -82,6 +83,22 @@ export default async function CaseStudyDetailPage({
 					<p className='max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
 						{caseStudy.summary}
 					</p>
+					{caseStudy.liveUrl ? (
+						<Button
+							size='lg'
+							variant='outline'
+							className='h-11 w-fit px-5'
+							render={
+								<a
+									href={caseStudy.liveUrl}
+									target='_blank'
+									rel='noreferrer'
+								/>
+							}>
+							Open live project
+							<ExternalLinkIcon data-icon='inline-end' />
+						</Button>
+					) : null}
 
 					<figure className='surface-glass mt-4 rounded-2xl p-1.5 md:p-2'>
 						<div className='screenshot-veil relative aspect-[16/8] overflow-hidden rounded-xl border border-border/60'>
@@ -141,6 +158,31 @@ export default async function CaseStudyDetailPage({
 					<DetailSection title='What Luxa built'>
 						<p className='leading-7 text-muted-foreground'>{caseStudy.built}</p>
 					</DetailSection>
+
+					{caseStudy.snapshots?.length ? (
+						<DetailSection title='Snapshot evidence'>
+							<div className='grid gap-4 sm:grid-cols-2'>
+								{caseStudy.snapshots.map((snapshot) => (
+									<figure
+										key={snapshot.src}
+										className='surface-elevated overflow-hidden rounded-2xl'>
+										<div className='screenshot-veil relative aspect-[16/9] overflow-hidden border-b border-border/60'>
+											<Image
+												src={snapshot.src}
+												alt={snapshot.alt}
+												fill
+												sizes='(max-width: 768px) 100vw, 50vw'
+												className='object-cover object-top'
+											/>
+										</div>
+										<figcaption className='px-4 py-3 text-sm text-secondary-foreground'>
+											{snapshot.caption}
+										</figcaption>
+									</figure>
+								))}
+							</div>
+						</DetailSection>
+					) : null}
 
 					<DetailSection title='Qualitative outcome'>
 						<ul className='space-y-2.5'>
