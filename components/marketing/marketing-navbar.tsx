@@ -20,11 +20,21 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from '@/components/ui/sheet';
-import { mainNavigation } from '@/data/navigation';
+import { localizedNavigation, localizedSite } from '@/data/localized';
 import { site } from '@/data/site';
+import { useLocale } from '@/lib/locale-context';
+import { ExperienceControls } from './experience-controls';
 
 export function MarketingNavbar() {
 	const [mobileOpen, setMobileOpen] = React.useState(false);
+	const { locale, dir } = useLocale();
+	const mainNavigation = localizedNavigation[locale].main;
+	const cta = localizedSite[locale].primaryCTA;
+	const navLabel = locale === 'ar' ? 'التنقل الرئيسي' : 'Main navigation';
+	const mobileNavLabel = locale === 'ar' ? 'تنقل الجوال' : 'Mobile navigation';
+	const menuLabel =
+		locale === 'ar' ? 'افتح قائمة التنقل' : 'Open navigation menu';
+	const sheetTitle = locale === 'ar' ? 'التنقل' : 'Navigation';
 
 	return (
 		<header className='sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl supports-backdrop-filter:bg-background/60'>
@@ -33,7 +43,7 @@ export function MarketingNavbar() {
 				className='pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-primary/25 to-transparent'
 			/>
 			<nav
-				aria-label='Main navigation'
+				aria-label={navLabel}
 				className='mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-6'>
 				<Link
 					href='/'
@@ -104,10 +114,11 @@ export function MarketingNavbar() {
 				</div>
 
 				<div className='flex items-center gap-2'>
+					<ExperienceControls className='hidden sm:flex' />
 					<Button
 						className='hidden h-9 px-4 text-sm font-semibold shadow-[0_0_20px_-6px_rgba(56,189,248,0.55)] sm:inline-flex'
-						render={<Link href={site.primaryCTA.href} />}>
-						{site.primaryCTA.label}
+						render={<Link href={cta.href} />}>
+						{cta.label}
 					</Button>
 
 					{/* Mobile menu */}
@@ -120,19 +131,19 @@ export function MarketingNavbar() {
 									variant='outline'
 									size='icon-lg'
 									className='md:hidden'
-									aria-label='Open navigation menu'
+									aria-label={menuLabel}
 								/>
 							}>
 							<MenuIcon aria-hidden />
 						</SheetTrigger>
 						<SheetContent
-							side='right'
+							side={dir === 'rtl' ? 'left' : 'right'}
 							className='w-full max-w-sm gap-0'>
 							<SheetHeader className='border-b border-border/70'>
-								<SheetTitle>Navigation</SheetTitle>
+								<SheetTitle>{sheetTitle}</SheetTitle>
 							</SheetHeader>
 							<nav
-								aria-label='Mobile navigation'
+								aria-label={mobileNavLabel}
 								className='flex-1 overflow-y-auto p-4'>
 								<ul className='space-y-6'>
 									{mainNavigation.map((item) => (
@@ -173,15 +184,16 @@ export function MarketingNavbar() {
 									))}
 								</ul>
 							</nav>
-							<div className='border-t border-border/70 p-4'>
+							<div className='space-y-3 border-t border-border/70 p-4'>
+								<ExperienceControls />
 								<SheetClose
 									render={
 										<Link
-											href={site.primaryCTA.href}
+											href={cta.href}
 											className='flex h-11 w-full items-center justify-center rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/80 focus-visible:ring-3 focus-visible:ring-ring/50 outline-none'
 										/>
 									}>
-									{site.primaryCTA.label}
+									{cta.label}
 								</SheetClose>
 							</div>
 						</SheetContent>

@@ -1,7 +1,9 @@
 import { CalendarClockIcon, MailIcon } from 'lucide-react';
 
 import { CTAButtonGroup } from '@/components/marketing/cta-button-group';
+import { localizedSite, marketingCopy } from '@/data/localized';
 import { mailtoHref, site } from '@/data/site';
+import { getServerLocale } from '@/lib/locale-server';
 import { cn } from '@/lib/utils';
 
 type BookingCTAProps = {
@@ -11,12 +13,16 @@ type BookingCTAProps = {
 	className?: string;
 };
 
-export function BookingCTA({
-	title = 'Not sure what your system needs yet?',
-	description = "Tell us what you want to build and we'll help map the right next step: a fresh platform, a rebuild, or a deeper Platform Audit before any code is written.",
+export async function BookingCTA({
+	title,
+	description,
 	showSecondary = true,
 	className,
 }: BookingCTAProps) {
+	const locale = await getServerLocale();
+	const copy = marketingCopy[locale];
+	const cta = localizedSite[locale];
+
 	return (
 		<div
 			className={cn(
@@ -33,14 +39,14 @@ export function BookingCTA({
 			/>
 			<div className='relative flex flex-col items-start gap-6 md:max-w-2xl'>
 				<h2 className='text-2xl font-semibold tracking-tight text-balance md:text-3xl'>
-					{title}
+					{title ?? copy.booking.title}
 				</h2>
 				<p className='text-base leading-7 text-muted-foreground'>
-					{description}
+					{description ?? copy.booking.description}
 				</p>
 				<CTAButtonGroup
-					primaryCTA={site.primaryCTA}
-					secondaryCTA={showSecondary ? site.secondaryCTA : undefined}
+					primaryCTA={cta.primaryCTA}
+					secondaryCTA={showSecondary ? cta.secondaryCTA : undefined}
 				/>
 				<p className='flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground'>
 					<a
@@ -52,7 +58,7 @@ export function BookingCTA({
 							className='size-3.5'
 							aria-hidden
 						/>
-						Schedule a call
+						{copy.labels.scheduleCall}
 					</a>
 					<a
 						href={mailtoHref}

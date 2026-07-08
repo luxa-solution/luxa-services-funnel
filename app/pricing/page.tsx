@@ -13,14 +13,12 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from '@/components/ui/accordion';
-import { faqs } from '@/data/faqs';
+import { localizedSite, pricingPageCopy } from '@/data/localized';
 import {
-	pricingExcluded,
-	pricingFactors,
-	pricingIncluded,
-	pricingRanges,
-} from '@/data/pricing';
-import { site } from '@/data/site';
+	getLocalizedFaqs,
+	getLocalizedPricing,
+} from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
 	title: 'Pricing Guidance',
@@ -28,41 +26,47 @@ export const metadata: Metadata = {
 		'Luxa pricing guidance for platform audits, starter builds, focused platforms, and expanded platform engagements: ranges, not fixed packages.',
 };
 
-export default function PricingPage() {
+export default async function PricingPage() {
+	const locale = await getServerLocale();
+	const copy = pricingPageCopy[locale];
+	const cta = localizedSite[locale];
+	const pricing = getLocalizedPricing(locale);
+	const faqs = getLocalizedFaqs(locale);
+
 	return (
 		<>
 			<PageHeader
-				eyebrow='Pricing guidance'
-				title='Guidance ranges, not fixed packages.'
-				description='Every platform is scoped around workflows, roles, integrations, and launch expectations. These ranges show what engagements typically look like. The Platform Audit confirms the right path before anything is built.'
-				primaryCTA={site.primaryCTA}
+				eyebrow={copy.hero.eyebrow}
+				title={copy.hero.title}
+				description={copy.hero.description}
+				primaryCTA={cta.primaryCTA}
 			/>
 
 			<SectionWrapper>
 				<div className='grid gap-4 md:grid-cols-2'>
-					{pricingRanges.map((pricingRange) => (
+					{pricing.ranges.map((pricingRange) => (
 						<PricingRangeCard
 							key={pricingRange.name}
 							pricingRange={pricingRange}
-							highlighted={pricingRange.name === 'Focused Platform'}
+							highlighted={pricingRange.range === '$15k-$35k'}
+							locale={locale}
 						/>
 					))}
 				</div>
 				<p className='mt-6 text-sm leading-6 text-muted-foreground'>
-					All ranges are guidance, not quotes. Final scope and investment are
-					confirmed after the Platform Audit and System Blueprint.
+					{copy.rangeNote}
 				</p>
 			</SectionWrapper>
 
 			<SectionWrapper variant='tinted'>
 				<SectionHeading
-					eyebrow='What moves the range'
-					title='Factors that shape the investment.'
-					description='Pricing follows scope. These are the variables that matter most when we plan a build.'
+					eyebrow={copy.factors.eyebrow}
+					title={copy.factors.title}
+					description={copy.factors.description}
 				/>
 				<div className='mt-12'>
 					<FeatureGrid
-						features={pricingFactors}
+						features={pricing.factors}
 						columns={3}
 					/>
 				</div>
@@ -72,10 +76,10 @@ export default function PricingPage() {
 				<div className='grid gap-4 md:grid-cols-2'>
 					<div className='surface-elevated rounded-2xl p-6 md:p-8'>
 						<h2 className='text-lg font-semibold tracking-tight'>
-							Included in every engagement
+							{copy.includedTitle}
 						</h2>
 						<ul className='mt-5 space-y-3 text-sm leading-6'>
-							{pricingIncluded.map((item) => (
+							{pricing.included.map((item) => (
 								<li
 									key={item}
 									className='flex items-start gap-3'>
@@ -90,10 +94,10 @@ export default function PricingPage() {
 					</div>
 					<div className='surface-elevated rounded-2xl p-6 md:p-8'>
 						<h2 className='text-lg font-semibold tracking-tight'>
-							Not included by default
+							{copy.excludedTitle}
 						</h2>
 						<ul className='mt-5 space-y-3 text-sm leading-6 text-muted-foreground'>
-							{pricingExcluded.map((item) => (
+							{pricing.excluded.map((item) => (
 								<li
 									key={item}
 									className='flex items-start gap-3'>
@@ -112,9 +116,9 @@ export default function PricingPage() {
 			<SectionWrapper variant='tinted'>
 				<div className='grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'>
 					<SectionHeading
-						eyebrow='Common questions'
-						title='Pricing and process, answered.'
-						description="If your question isn't here, the fastest way to get a real answer is the Platform Audit."
+						eyebrow={copy.faq.eyebrow}
+						title={copy.faq.title}
+						description={copy.faq.description}
 					/>
 					<Accordion className='surface-elevated rounded-2xl px-6'>
 						{faqs.map((faq) => (
@@ -135,8 +139,8 @@ export default function PricingPage() {
 
 			<SectionWrapper spacing='compact'>
 				<BookingCTA
-					title='Want a real number for your project?'
-					description="Discuss what you want to build. We'll look at the workflows, roles, and integrations, then point you toward the right next step: a fresh build, a rebuild, or a deeper Platform Audit."
+					title={copy.booking.title}
+					description={copy.booking.description}
 				/>
 			</SectionWrapper>
 		</>

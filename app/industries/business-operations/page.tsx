@@ -1,11 +1,8 @@
 import type { Metadata } from 'next';
 
 import { IndustryPage } from '@/components/marketing/industry-page';
-import { industries } from '@/data/industries';
-
-const industry = industries.find(
-	(item) => item.slug === 'business-operations',
-)!;
+import { getLocalizedIndustries } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
 	title: 'Luxa for Business Operations',
@@ -13,6 +10,11 @@ export const metadata: Metadata = {
 		'Dashboards and internal systems for operations teams, executive overviews, approval workflows, audit logs, and reporting that replaces spreadsheet coordination.',
 };
 
-export default function BusinessOperationsIndustryPage() {
+export default async function BusinessOperationsIndustryPage() {
+	const locale = await getServerLocale();
+	const industry = getLocalizedIndustries(locale).find(
+		(item) => item.slug === 'business-operations',
+	)!;
+
 	return <IndustryPage industry={industry} />;
 }

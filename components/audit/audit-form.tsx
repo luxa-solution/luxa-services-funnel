@@ -15,65 +15,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
+import { auditFormCopy } from '@/data/localized';
 import { mailtoHref, site } from '@/data/site';
-
-/* -------------------------------------------------------------------------
- * Options
- * ---------------------------------------------------------------------- */
-
-const projectTypes = [
-	'LMS / education platform',
-	'Business dashboard',
-	'Internal operations tool',
-	'SaaS portal',
-	'Rebuild of an existing system',
-	'Not sure yet',
-];
-
-const segments = [
-	'Education',
-	'Healthcare training',
-	'Business operations',
-	'SaaS',
-	'Other',
-];
-
-const systemStatuses = [
-	'Spreadsheets and manual tools',
-	"Off-the-shelf software we've outgrown",
-	'A custom system that needs rework',
-	'Starting from nothing',
-];
-
-const improveFirstOptions = [
-	'Reporting and visibility',
-	'Manual admin work',
-	'Customer or learner experience',
-	'Payments and billing',
-	'All of it: needs mapping',
-];
-
-const budgetRanges = [
-	'Exploring: audit first',
-	'$8k-$15k',
-	'$15k-$35k',
-	'$35k+',
-];
-
-const timelines = [
-	'As soon as possible',
-	'This quarter',
-	'Next quarter',
-	'Researching for later',
-];
-
-const decisionStages = [
-	'I can approve this',
-	"I'm preparing the case for a decision maker",
-	'Still exploring options',
-];
-
-const nextSteps = ['Email me first', 'Schedule a call', 'Send me next steps'];
+import { useLocale } from '@/lib/locale-context';
 
 /* -------------------------------------------------------------------------
  * Form state
@@ -112,14 +56,6 @@ const initialData: FormData = {
 	context: '',
 	nextStep: '',
 };
-
-const steps = [
-	{ label: 'Your business', hint: 'Who we should reply to.' },
-	{ label: 'What you need', hint: 'The kind of system on your mind.' },
-	{ label: "What's broken", hint: 'In your own words, no jargon needed.' },
-	{ label: 'Scope & timing', hint: 'Guidance, not commitment.' },
-	{ label: 'Final context', hint: 'How you want to move next.' },
-] as const;
 
 /** Required fields per step, checked before advancing. */
 const requiredByStep: Array<Array<keyof FormData>> = [
@@ -172,6 +108,9 @@ function RadioCards({
  * ---------------------------------------------------------------------- */
 
 export function AuditForm() {
+	const { locale } = useLocale();
+	const copy = auditFormCopy[locale];
+	const steps = copy.steps;
 	const [step, setStep] = React.useState(0);
 	const [data, setData] = React.useState<FormData>(initialData);
 	const [error, setError] = React.useState<string | null>(null);
@@ -187,13 +126,13 @@ export function AuditForm() {
 		const missing = requiredByStep[index].filter((key) => !data[key].trim());
 		if (missing.length === 0) {
 			if (index === 0 && !/^\S+@\S+\.\S+$/.test(data.email)) {
-				return "That email doesn't look complete. Mind checking it?";
+				return copy.errors.email;
 			}
 			return null;
 		}
 		return index === 2
-			? 'A sentence or two about the problem helps us prepare properly.'
-			: 'A couple of fields still need an answer before we continue.';
+			? copy.errors.problem
+			: copy.errors.required;
 	}
 
 	function goNext() {
@@ -237,15 +176,12 @@ export function AuditForm() {
 					aria-hidden
 				/>
 				<h2 className='mt-4 text-2xl font-semibold tracking-tight'>
-					Your audit request is in.
+					{copy.success.title}
 				</h2>
 				<p className='mt-3 max-w-lg leading-7 text-muted-foreground'>
-					We&apos;ll review your context and reply
-					{data.nextStep === 'Schedule a call'
-						? ' with call times'
-						: ' by email'}{' '}
-					, usually within one working day. If you&apos;d rather not wait, pick
-					a time now.
+					{data.nextStep === copy.nextSteps[1]
+						? copy.success.descriptionCall
+						: copy.success.descriptionEmail}
 				</p>
 				<div className='mt-6 flex flex-wrap gap-3'>
 					<Button
@@ -258,21 +194,24 @@ export function AuditForm() {
 							/>
 						}>
 						<CalendarClockIcon data-icon='inline-start' />
-						Schedule the call
+						{copy.success.schedule}
 					</Button>
 					<Button
 						variant='outline'
 						className='h-10'
 						render={<a href={mailtoHref} />}>
 						<MailIcon data-icon='inline-start' />
-						Email Luxa
+						{copy.success.email}
 					</Button>
 					<Button
 						variant='ghost'
 						className='h-10'
 						render={<Link href='/book-call' />}>
-						What the call covers
-						<ArrowRightIcon data-icon='inline-end' />
+						{copy.success.callCovers}
+						<ArrowRightIcon
+							data-icon='inline-end'
+							className='rtl-flip'
+						/>
 					</Button>
 				</div>
 			</div>
@@ -294,7 +233,7 @@ export function AuditForm() {
 						tabIndex={-1}
 						className='text-sm font-semibold tracking-tight outline-none'>
 						<span className='font-mono text-xs text-primary'>
-							Step {step + 1} of {steps.length}
+							{copy.progress(step + 1, steps.length)}
 						</span>
 						<span className='mx-2 text-border/60'>|</span>
 						{steps[step].label}
@@ -308,7 +247,7 @@ export function AuditForm() {
 					aria-valuemin={1}
 					aria-valuemax={steps.length}
 					aria-valuenow={step + 1}
-					aria-label='Audit form progress'
+					aria-label={copy.progressAria}
 					className='mt-3 h-1 overflow-hidden rounded-full bg-border/60'>
 					<div
 						className='h-full rounded-full bg-linear-to-r from-primary to-accent-violet transition-[width] duration-500 ease-out'
@@ -324,7 +263,7 @@ export function AuditForm() {
 				{step === 0 ? (
 					<div className='grid gap-6 sm:grid-cols-2'>
 						<div className='space-y-2'>
-							<Label htmlFor='audit-name'>Full name</Label>
+							<Label htmlFor='audit-name'>{copy.fields.fullName}</Label>
 							<Input
 								id='audit-name'
 								name='name'
@@ -335,7 +274,7 @@ export function AuditForm() {
 							/>
 						</div>
 						<div className='space-y-2'>
-							<Label htmlFor='audit-email'>Work email</Label>
+							<Label htmlFor='audit-email'>{copy.fields.workEmail}</Label>
 							<Input
 								id='audit-email'
 								name='email'
@@ -347,7 +286,7 @@ export function AuditForm() {
 							/>
 						</div>
 						<div className='space-y-2'>
-							<Label htmlFor='audit-company'>Company</Label>
+							<Label htmlFor='audit-company'>{copy.fields.company}</Label>
 							<Input
 								id='audit-company'
 								name='company'
@@ -359,9 +298,9 @@ export function AuditForm() {
 						</div>
 						<div className='space-y-2'>
 							<Label htmlFor='audit-website'>
-								Website{' '}
+								{copy.fields.website}{' '}
 								<span className='font-normal text-muted-foreground'>
-									(optional)
+									({copy.fields.optional})
 								</span>
 							</Label>
 							<Input
@@ -380,22 +319,22 @@ export function AuditForm() {
 				{step === 1 ? (
 					<>
 						<RadioCards
-							legend='What kind of system do you need?'
+							legend={copy.fields.projectType}
 							value={data.projectType}
 							onChange={(v) => set('projectType', v)}
-							options={projectTypes}
+							options={copy.projectTypes}
 						/>
 						<RadioCards
-							legend='Which world are you operating in?'
+							legend={copy.fields.segment}
 							value={data.segment}
 							onChange={(v) => set('segment', v)}
-							options={segments}
+							options={copy.segments}
 						/>
 						<RadioCards
-							legend='What runs the operation today?'
+							legend={copy.fields.systemStatus}
 							value={data.systemStatus}
 							onChange={(v) => set('systemStatus', v)}
-							options={systemStatuses}
+							options={copy.systemStatuses}
 						/>
 					</>
 				) : null}
@@ -404,26 +343,26 @@ export function AuditForm() {
 					<>
 						<div className='space-y-2'>
 							<Label htmlFor='audit-problems'>
-								What&apos;s breaking down right now?
+								{copy.fields.problems}
 							</Label>
 							<Textarea
 								id='audit-problems'
 								name='problems'
 								rows={5}
-								placeholder="Manual reporting, scattered spreadsheets, a template LMS you've outgrown."
+								placeholder={copy.fields.problemsPlaceholder}
 								value={data.problems}
 								onChange={(e) => set('problems', e.target.value)}
 								required
 							/>
 							<p className='text-xs leading-5 text-muted-foreground'>
-								Plain language is perfect; this is what we read before the call.
+								{copy.fields.problemsHelp}
 							</p>
 						</div>
 						<RadioCards
-							legend='What must improve first?'
+							legend={copy.fields.improveFirst}
 							value={data.improveFirst}
 							onChange={(v) => set('improveFirst', v)}
-							options={improveFirstOptions}
+							options={copy.improveFirstOptions}
 						/>
 					</>
 				) : null}
@@ -431,26 +370,26 @@ export function AuditForm() {
 				{step === 3 ? (
 					<>
 						<RadioCards
-							legend='Budget range'
+							legend={copy.fields.budget}
 							value={data.budget}
 							onChange={(v) => set('budget', v)}
-							options={budgetRanges}
+							options={copy.budgetRanges}
 						/>
 						<RadioCards
-							legend='Timeline'
+							legend={copy.fields.timeline}
 							value={data.timeline}
 							onChange={(v) => set('timeline', v)}
-							options={timelines}
+							options={copy.timelines}
 						/>
 						<RadioCards
-							legend='Where are you in the decision?'
+							legend={copy.fields.decisionStage}
 							value={data.decisionStage}
 							onChange={(v) => set('decisionStage', v)}
-							options={decisionStages}
+							options={copy.decisionStages}
 							columns={1}
 						/>
 						<p className='text-xs leading-5 text-muted-foreground'>
-							Ranges are guidance only. The audit turns them into a real number.
+							{copy.fields.rangeHelp}
 						</p>
 					</>
 				) : null}
@@ -459,25 +398,25 @@ export function AuditForm() {
 					<>
 						<div className='space-y-2'>
 							<Label htmlFor='audit-context'>
-								Anything else we should know?{' '}
+								{copy.fields.context}{' '}
 								<span className='font-normal text-muted-foreground'>
-									(optional)
+									({copy.fields.optional})
 								</span>
 							</Label>
 							<Textarea
 								id='audit-context'
 								name='context'
 								rows={4}
-								placeholder='Existing tools, team size, deadlines, compliance requirements.'
+								placeholder={copy.fields.contextPlaceholder}
 								value={data.context}
 								onChange={(e) => set('context', e.target.value)}
 							/>
 						</div>
 						<RadioCards
-							legend='Preferred next step'
+							legend={copy.fields.nextStep}
 							value={data.nextStep}
 							onChange={(v) => set('nextStep', v)}
-							options={nextSteps}
+							options={copy.nextSteps}
 						/>
 					</>
 				) : null}
@@ -498,28 +437,37 @@ export function AuditForm() {
 						variant='ghost'
 						className='h-10 text-muted-foreground hover:text-foreground'
 						onClick={goBack}>
-						<ArrowLeftIcon data-icon='inline-start' />
-						Back
+						<ArrowLeftIcon
+							data-icon='inline-start'
+							className='rtl-flip'
+						/>
+						{copy.back}
 					</Button>
 				) : (
 					<p className='text-xs leading-5 text-muted-foreground'>
-						No commitment. We reply with honest guidance either way.
+						{copy.noCommitment}
 					</p>
 				)}
 				{isLastStep ? (
 					<Button
 						type='submit'
 						className='h-11 px-8 shadow-[0_0_24px_-8px_var(--color-primary)]'>
-						Request my Platform Audit
-						<ArrowRightIcon data-icon='inline-end' />
+						{copy.submit}
+						<ArrowRightIcon
+							data-icon='inline-end'
+							className='rtl-flip'
+						/>
 					</Button>
 				) : (
 					<Button
 						type='button'
 						className='h-11 px-8'
 						onClick={goNext}>
-						Continue
-						<ArrowRightIcon data-icon='inline-end' />
+						{copy.continue}
+						<ArrowRightIcon
+							data-icon='inline-end'
+							className='rtl-flip'
+						/>
 					</Button>
 				)}
 			</div>

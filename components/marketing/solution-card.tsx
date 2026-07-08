@@ -8,6 +8,7 @@ import {
 	WorkflowIcon,
 } from 'lucide-react';
 
+import type { Locale } from '@/lib/locale';
 import type { Solution } from '@/types/marketing';
 
 const solutionIcons: Record<string, LucideIcon> = {
@@ -19,10 +20,12 @@ const solutionIcons: Record<string, LucideIcon> = {
 
 type SolutionCardProps = {
 	solution: Solution;
+	locale?: Locale;
 };
 
-export function SolutionCard({ solution }: SolutionCardProps) {
+export function SolutionCard({ solution, locale = 'en' }: SolutionCardProps) {
 	const Icon = solutionIcons[solution.slug] ?? PanelsTopLeftIcon;
+	const exploreLabel = locale === 'ar' ? 'استكشف' : 'Explore';
 
 	return (
 		<article className='group surface-elevated card-lift relative flex flex-col rounded-2xl p-6 hover:border-primary/40 md:p-7'>
@@ -53,9 +56,9 @@ export function SolutionCard({ solution }: SolutionCardProps) {
 				))}
 			</ul>
 			<p className='mt-5 flex items-center gap-1.5 border-t border-border/60 pt-4 text-sm font-medium text-primary'>
-				Explore {solution.shortTitle}
+				{exploreLabel} {solution.shortTitle}
 				<ArrowRightIcon
-					className='size-4 transition-transform group-hover:translate-x-0.5'
+					className='rtl-flip size-4 transition-transform group-hover:translate-x-0.5'
 					aria-hidden
 				/>
 			</p>

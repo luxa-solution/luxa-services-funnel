@@ -3,14 +3,23 @@ import Link from 'next/link';
 import { ArrowRightIcon, HomeIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { notFoundPageCopy } from '@/data/localized';
+import { getServerLocale } from '@/lib/locale-server';
 
-export const metadata: Metadata = {
-	title: 'Page Not Found',
-	description:
-		'This page is not available, but the path back to Luxa is simple.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+	const locale = await getServerLocale();
+	const copy = notFoundPageCopy[locale];
 
-export default function NotFound() {
+	return {
+		title: copy.metadataTitle,
+		description: copy.metadataDescription,
+	};
+}
+
+export default async function NotFound() {
+	const locale = await getServerLocale();
+	const copy = notFoundPageCopy[locale];
+
 	return (
 		<section className='relative flex min-h-[70vh] items-center overflow-hidden bg-hero-glow'>
 			<div
@@ -28,15 +37,15 @@ export default function NotFound() {
 
 			<div className='relative mx-auto w-full max-w-2xl px-6 py-24 text-center'>
 				<p className='font-mono text-xs font-semibold tracking-[0.2em] text-primary'>
-					404 : ROUTE NOT FOUND
+					{copy.eyebrow}
 				</p>
 				<h1 className='mt-6 text-4xl font-semibold tracking-tight text-balance md:text-5xl'>
-					Even the best systems need a clear{' '}
-					<em className='serif-accent text-primary'>route</em>.
+					{copy.titleStart}{' '}
+					<em className='serif-accent text-primary'>{copy.titleAccent}</em>
+					{copy.titleEnd}
 				</h1>
 				<p className='mx-auto mt-5 max-w-md text-base leading-7 text-muted-foreground'>
-					This page is not available, but the path back to Luxa is simple.
-					Return home, start the audit, or explore selected work.
+					{copy.description}
 				</p>
 				<div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
 					<Button
@@ -44,25 +53,27 @@ export default function NotFound() {
 						render={<Link href='/' />}>
 						<HomeIcon
 							aria-hidden
-							className='mr-1.5 size-4'
+							data-icon='inline-start'
+							className='size-4'
 						/>
-						Return Home
+						{copy.returnHome}
 					</Button>
 					<Button
 						variant='outline'
 						className='h-11 px-6'
 						render={<Link href='/audit' />}>
-						Start Audit
+						{copy.startAudit}
 						<ArrowRightIcon
 							aria-hidden
-							className='ml-1.5 size-4'
+							data-icon='inline-end'
+							className='size-4 rtl-flip'
 						/>
 					</Button>
 					<Button
 						variant='ghost'
 						className='h-11 px-5 text-muted-foreground hover:text-foreground'
 						render={<Link href='/case-studies' />}>
-						View Selected Work
+						{copy.viewWork}
 					</Button>
 				</div>
 			</div>

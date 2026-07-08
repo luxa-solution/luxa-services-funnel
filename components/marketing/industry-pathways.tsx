@@ -8,6 +8,7 @@ import {
 	type LucideIcon,
 } from 'lucide-react';
 
+import type { Locale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import type { Industry } from '@/types/marketing';
 
@@ -20,9 +21,15 @@ const industryIcons: Record<string, LucideIcon> = {
 
 type IndustryPathwaysProps = {
 	industries: Industry[];
+	locale?: Locale;
 };
 
-export function IndustryPathways({ industries }: IndustryPathwaysProps) {
+export function IndustryPathways({
+	industries,
+	locale = 'en',
+}: IndustryPathwaysProps) {
+	const isAr = locale === 'ar';
+
 	return (
 		<div className='divide-y divide-border/60 border-y border-border/60'>
 			{industries.map((industry, index) => {
@@ -71,10 +78,11 @@ export function IndustryPathways({ industries }: IndustryPathwaysProps) {
 							<span
 								className={cn(
 									'mt-1 inline-flex size-9 items-center justify-center rounded-full border border-border/70 text-primary transition-all duration-200',
-									'group-hover:border-primary/45 group-hover:bg-primary/10 group-hover:translate-x-1',
+									'group-hover:border-primary/45 group-hover:bg-primary/10',
+									isAr ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1',
 								)}
 								aria-hidden>
-								<ArrowRightIcon className='size-4' />
+								<ArrowRightIcon className='size-4 rtl-flip' />
 							</span>
 						</div>
 					</Link>

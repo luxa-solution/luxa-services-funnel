@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 
 import { SolutionPage } from '@/components/marketing/solution-page';
-import { solutions } from '@/data/solutions';
-
-const solution = solutions.find((item) => item.slug === 'business-dashboards')!;
+import { getLocalizedSolutions } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
 	title: 'Business Dashboards',
@@ -11,6 +10,11 @@ export const metadata: Metadata = {
 		'Luxa builds operational dashboards, executive overviews, approval workflows, payments, audit logs, and role-based reporting for teams replacing manual coordination.',
 };
 
-export default function BusinessDashboardsPage() {
+export default async function BusinessDashboardsPage() {
+	const locale = await getServerLocale();
+	const solution = getLocalizedSolutions(locale).find(
+		(item) => item.slug === 'business-dashboards',
+	)!;
+
 	return <SolutionPage solution={solution} />;
 }

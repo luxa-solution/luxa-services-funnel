@@ -5,25 +5,25 @@ import {
 	PlayIcon,
 } from 'lucide-react';
 
+import { mockupCopy } from '@/data/localized';
+import type { Locale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
-
-const modules = [
-	{ name: '1. Program Orientation', done: true },
-	{ name: '2. Core Foundations', done: true },
-	{ name: '3. Applied Practice', done: true },
-	{ name: '4. Assessment Basics', done: false, current: true },
-	{ name: '5. Final Certification', done: false },
-];
 
 type LMSPreviewFrameProps = {
 	className?: string;
+	locale?: Locale;
 };
 
-export function LMSPreviewFrame({ className }: LMSPreviewFrameProps) {
+export function LMSPreviewFrame({
+	className,
+	locale = 'en',
+}: LMSPreviewFrameProps) {
+	const copy = mockupCopy[locale];
+
 	return (
 		<div
 			role='img'
-			aria-label='Illustrative learner portal interface with course modules, video lesson, progress tracking, and certificate status'
+			aria-label={copy.lmsAria}
 			className={cn(
 				'overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_24px_80px_-32px_rgba(2,132,199,0.4),0_12px_48px_-24px_rgba(99,102,241,0.25)] ring-1 ring-white/5 ring-inset',
 				className,
@@ -37,21 +37,21 @@ export function LMSPreviewFrame({ className }: LMSPreviewFrameProps) {
 					<span className='size-2.5 rounded-full bg-border' />
 				</div>
 				<p className='text-xs font-medium text-muted-foreground'>
-					Student Portal
+					{copy.studentPortal}
 				</p>
 				<span
 					className='rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary'
 					aria-hidden>
-					Student
+					{copy.student}
 				</span>
 			</div>
 
 			<div className='grid gap-4 p-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:p-5'>
 				{/* Module list */}
 				<div className='rounded-xl border border-border/70 bg-background/60 p-3'>
-					<p className='text-xs font-semibold'>Course modules</p>
+					<p className='text-xs font-semibold'>{copy.courseModules}</p>
 					<ul className='mt-2 space-y-1.5'>
-						{modules.map((module) => (
+						{copy.modules.map((module) => (
 							<li
 								key={module.name}
 								className={cn(
@@ -89,7 +89,7 @@ export function LMSPreviewFrame({ className }: LMSPreviewFrameProps) {
 					</div>
 					<div className='rounded-xl border border-border/70 bg-background/60 p-3'>
 						<div className='flex items-center justify-between text-[11px]'>
-							<p className='font-medium'>Course progress</p>
+							<p className='font-medium'>{copy.courseProgress}</p>
 							<p className='text-muted-foreground'>62%</p>
 						</div>
 						<div
@@ -104,10 +104,10 @@ export function LMSPreviewFrame({ className }: LMSPreviewFrameProps) {
 								className='size-3.5 text-chart-4'
 								aria-hidden
 							/>
-							Certificate issued on completion
+							{copy.certificateIssued}
 						</div>
 						<span className='text-[10px] font-medium text-muted-foreground'>
-							Quiz 4 pending
+							{copy.quizPending}
 						</span>
 					</div>
 				</div>

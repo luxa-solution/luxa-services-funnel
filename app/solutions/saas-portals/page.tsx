@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 
 import { SolutionPage } from '@/components/marketing/solution-page';
-import { solutions } from '@/data/solutions';
-
-const solution = solutions.find((item) => item.slug === 'saas-portals')!;
+import { getLocalizedSolutions } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
 	title: 'SaaS Portals',
@@ -11,6 +10,11 @@ export const metadata: Metadata = {
 		'Luxa builds SaaS portal platforms for founders, auth, billing, customer dashboards, admin consoles, and API integrations engineered from MVP to scale.',
 };
 
-export default function SaaSPortalsPage() {
+export default async function SaaSPortalsPage() {
+	const locale = await getServerLocale();
+	const solution = getLocalizedSolutions(locale).find(
+		(item) => item.slug === 'saas-portals',
+	)!;
+
 	return <SolutionPage solution={solution} />;
 }

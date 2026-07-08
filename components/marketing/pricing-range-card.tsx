@@ -1,40 +1,56 @@
 import { CheckIcon, SparklesIcon } from 'lucide-react';
 
 import { CountUpNumber } from '@/components/marketing/count-up-number';
+import { pricingCardCopy } from '@/data/localized';
+import type { Locale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import type { PricingRange } from '@/types/marketing';
 
 type PricingRangeCardProps = {
 	pricingRange: PricingRange;
 	highlighted?: boolean;
+	locale?: Locale;
 };
 
 export function PricingRangeCard({
 	pricingRange,
 	highlighted = false,
+	locale = 'en',
 }: PricingRangeCardProps) {
+	const isAr = locale === 'ar';
+	const copy = pricingCardCopy[locale];
 	let figure:
 		| { kind: 'text'; label: string }
 		| { kind: 'money'; value: number; suffix: string };
-	let rangeNote = 'Scope confirmed after audit';
-	let bestFor = pricingRange.bestFor[0] ?? 'Custom platform planning';
+	let rangeNote = copy.defaultNote;
+	let bestFor =
+		pricingRange.bestFor[0] ??
+		copy.defaultBestFor;
 
-	if (pricingRange.name === 'Audit & Scope') {
-		figure = { kind: 'text', label: 'Audit first' };
-		rangeNote = 'Blueprint before build';
-		bestFor = 'For teams that need the right system mapped before spending on build.';
-	} else if (pricingRange.name === 'Starter Build') {
+	if (pricingRange.range === 'Exploratory' || pricingRange.range === 'استكشافي') {
+		figure = { kind: 'text', label: copy.auditFirst };
+		rangeNote = copy.blueprintBeforeBuild;
+		bestFor = isAr
+			? 'للفرق التي تحتاج رسم النظام الصحيح قبل الإنفاق على البناء.'
+			: 'For teams that need the right system mapped before spending on build.';
+	} else if (pricingRange.range === '$8k-$15k') {
 		figure = { kind: 'money', value: 8, suffix: 'k' };
-		rangeNote = 'Typical builds: $8k to $15k';
-		bestFor = 'For teams replacing spreadsheets with one controlled operating view.';
-	} else if (pricingRange.name === 'Focused Platform') {
+		rangeNote = isAr ? 'مشاريع شائعة: $8k إلى $15k' : 'Typical builds: $8k to $15k';
+		bestFor = isAr
+			? 'للفرق التي تستبدل الجداول بعرض تشغيلي مضبوط واحد.'
+			: 'For teams replacing spreadsheets with one controlled operating view.';
+	} else if (pricingRange.range === '$15k-$35k') {
 		figure = { kind: 'money', value: 15, suffix: 'k' };
-		rangeNote = 'Typical builds: $15k to $35k';
-		bestFor = 'For businesses bringing users, workflows, payments, and reporting together.';
-	} else if (pricingRange.name === 'Expanded Platform') {
+		rangeNote = isAr ? 'مشاريع شائعة: $15k إلى $35k' : 'Typical builds: $15k to $35k';
+		bestFor = isAr
+			? 'للأعمال التي تجمع المستخدمين وسير العمل والمدفوعات والتقارير.'
+			: 'For businesses bringing users, workflows, payments, and reporting together.';
+	} else if (pricingRange.range === '$35k+') {
 		figure = { kind: 'money', value: 35, suffix: 'k+' };
-		rangeNote = 'Typical builds: $35k+';
-		bestFor = 'For complex platforms with multiple roles, integrations, or phases.';
+		rangeNote = isAr ? 'مشاريع شائعة: $35k+' : 'Typical builds: $35k+';
+		bestFor = isAr
+			? 'للمنصات المعقدة متعددة الأدوار أو التكاملات أو المراحل.'
+			: 'For complex platforms with multiple roles, integrations, or phases.';
 	} else {
 		figure = { kind: 'text', label: pricingRange.range };
 	}
@@ -63,7 +79,7 @@ export function PricingRangeCard({
 				{highlighted ? (
 					<span className='inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-primary uppercase'>
 						<SparklesIcon className='size-2.5' />
-						Recommended
+						{copy.recommended}
 					</span>
 				) : null}
 			</div>
@@ -73,14 +89,14 @@ export function PricingRangeCard({
 					{figure.kind === 'money' ? (
 						<>
 							<span className='serif-accent text-xl text-muted-foreground md:text-2xl'>
-								from
+								{copy.from}
 							</span>
 							<span className='pricing-figure font-serif text-6xl leading-none font-normal italic tabular-nums text-foreground md:text-7xl'>
 								<CountUpNumber
 									value={figure.value}
 									prefix='$'
 									suffix={figure.suffix}
-									aria-label={`From $${figure.value}${figure.suffix}`}
+									aria-label={`${copy.from} $${figure.value}${figure.suffix}`}
 								/>
 							</span>
 						</>
@@ -97,7 +113,7 @@ export function PricingRangeCard({
 
 			<div className='mt-5 rounded-xl border border-border/60 bg-background/35 p-4'>
 				<p className='text-[10px] font-bold tracking-widest text-muted-foreground uppercase'>
-					Best for
+					{copy.bestFor}
 				</p>
 				<p className='mt-2 text-sm font-medium leading-6 text-secondary-foreground'>
 					{bestFor}
@@ -106,7 +122,7 @@ export function PricingRangeCard({
 
 			<div className='mt-5 flex-1 space-y-3.5'>
 				<p className='text-[10px] font-bold tracking-widest text-muted-foreground uppercase'>
-					Essentials
+					{copy.essentials}
 				</p>
 				<ul className='space-y-2.5 text-sm text-muted-foreground'>
 					{pricingRange.includes.slice(0, 4).map((item) => (
@@ -126,10 +142,9 @@ export function PricingRangeCard({
 			<div className='mt-8 border-t border-border/40 pt-4'>
 				<p className='text-[11px] leading-relaxed text-muted-foreground/80'>
 					<span className='serif-accent text-sm text-secondary-foreground'>
-						Scope follows reality.
+						{copy.scopeFollowsReality}
 					</span>{' '}
-					Investment is confirmed after the workflow, roles, and integration
-					shape are clear.
+					{copy.scopeDescription}
 				</p>
 			</div>
 		</article>
