@@ -7,16 +7,24 @@ import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { SolutionCard } from '@/components/marketing/solution-card';
 import { WorkflowPreview } from '@/components/marketing/workflow-preview';
-import { caseStudies } from '@/data/case-studies';
-import { site } from '@/data/site';
-import { solutions } from '@/data/solutions';
+import { localizedSite, marketingCopy } from '@/data/localized';
+import {
+	getLocalizedCaseStudies,
+	getLocalizedSolutions,
+} from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 import type { Industry } from '@/types/marketing';
 
 type IndustryPageProps = {
 	industry: Industry;
 };
 
-export function IndustryPage({ industry }: IndustryPageProps) {
+export async function IndustryPage({ industry }: IndustryPageProps) {
+	const locale = await getServerLocale();
+	const solutions = getLocalizedSolutions(locale);
+	const caseStudies = getLocalizedCaseStudies(locale);
+	const copy = marketingCopy[locale];
+	const cta = localizedSite[locale];
 	const relatedSolutions = solutions.filter((solution) =>
 		industry.solutionSlugs.includes(solution.slug),
 	);
@@ -32,15 +40,15 @@ export function IndustryPage({ industry }: IndustryPageProps) {
 				eyebrow={industry.hero.eyebrow}
 				title={industry.hero.title}
 				description={industry.hero.description}
-				primaryCTA={site.primaryCTA}
-				secondaryCTA={site.secondaryCTA}
+				primaryCTA={cta.primaryCTA}
+				secondaryCTA={cta.secondaryCTA}
 			/>
 
 			{/* 2. Industry pains */}
 			<SectionWrapper>
 				<SectionHeading
-					eyebrow='The pattern we see'
-					title='Where the workflow breaks down.'
+					eyebrow={copy.industryPage.patternEyebrow}
+					title={copy.industryPage.patternTitle}
 				/>
 				<div className='mt-12'>
 					<FeatureGrid
@@ -53,14 +61,15 @@ export function IndustryPage({ industry }: IndustryPageProps) {
 			{/* 3. Relevant solutions */}
 			<SectionWrapper variant='tinted'>
 				<SectionHeading
-					eyebrow='Relevant Luxa solutions'
-					title='What we typically build here.'
+					eyebrow={copy.industryPage.solutionsEyebrow}
+					title={copy.industryPage.solutionsTitle}
 				/>
 				<div className='mt-12 grid gap-4 md:grid-cols-2'>
 					{relatedSolutions.map((solution) => (
 						<SolutionCard
 							key={solution.slug}
 							solution={solution}
+							locale={locale}
 						/>
 					))}
 				</div>
@@ -69,8 +78,8 @@ export function IndustryPage({ industry }: IndustryPageProps) {
 			{/* 4. Common modules */}
 			<SectionWrapper spacing='compact'>
 				<SectionHeading
-					eyebrow='Common modules'
-					title='Frequently scoped together.'
+					eyebrow={copy.industryPage.modulesEyebrow}
+					title={copy.industryPage.modulesTitle}
 				/>
 				<ul className='mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
 					{industry.modules.map((module) => (
@@ -95,16 +104,19 @@ export function IndustryPage({ industry }: IndustryPageProps) {
 					<div className='grid items-center gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]'>
 						<div className='space-y-5'>
 							<SectionHeading
-								eyebrow='Operating layer'
-								title='What the workflow becomes.'
-								description='A business operations build should make work visible, approvals traceable, and reporting less dependent on manual assembly.'
+								eyebrow={copy.industryPage.operatingEyebrow}
+								title={copy.industryPage.operatingTitle}
+								description={copy.industryPage.operatingDescription}
 							/>
 							<WorkflowPreview
 								title={industry.workflow.title}
 								steps={industry.workflow.steps}
 							/>
 						</div>
-						<DashboardMockupFrame className='mx-auto w-full max-w-xl lg:max-w-none' />
+						<DashboardMockupFrame
+							className='mx-auto w-full max-w-xl lg:max-w-none'
+							locale={locale}
+						/>
 					</div>
 				) : (
 					<WorkflowPreview
@@ -118,11 +130,14 @@ export function IndustryPage({ industry }: IndustryPageProps) {
 			{caseStudy ? (
 				<SectionWrapper>
 					<SectionHeading
-						eyebrow='Related work'
-						title='A comparable engagement.'
+						eyebrow={copy.industryPage.relatedEyebrow}
+						title={copy.industryPage.relatedTitle}
 					/>
 					<div className='mt-10 grid gap-4 md:max-w-xl'>
-						<CaseStudyCard caseStudy={caseStudy} />
+						<CaseStudyCard
+							caseStudy={caseStudy}
+							locale={locale}
+						/>
 					</div>
 				</SectionWrapper>
 			) : null}

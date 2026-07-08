@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 
 import { SolutionPage } from '@/components/marketing/solution-page';
-import { solutions } from '@/data/solutions';
-
-const solution = solutions.find((item) => item.slug === 'internal-tools')!;
+import { getLocalizedSolutions } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
 	title: 'Internal Tools',
@@ -11,6 +10,11 @@ export const metadata: Metadata = {
 		'Luxa builds internal tools that replace spreadsheets and manual coordination, staff workflows, approvals, internal portals, and reporting with role-based permissions.',
 };
 
-export default function InternalToolsPage() {
+export default async function InternalToolsPage() {
+	const locale = await getServerLocale();
+	const solution = getLocalizedSolutions(locale).find(
+		(item) => item.slug === 'internal-tools',
+	)!;
+
 	return <SolutionPage solution={solution} />;
 }

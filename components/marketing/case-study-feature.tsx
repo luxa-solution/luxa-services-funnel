@@ -9,21 +9,29 @@ import {
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { marketingCopy } from '@/data/localized';
+import type { Locale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import type { CaseStudy } from '@/types/marketing';
 
 type CaseStudyFeatureProps = {
 	caseStudy: CaseStudy;
 	index: number;
+	locale?: Locale;
 };
 
 function firstSentence(text: string) {
 	return text.match(/^[^.]+\.?/)?.[0] ?? text;
 }
 
-export function CaseStudyFeature({ caseStudy, index }: CaseStudyFeatureProps) {
+export function CaseStudyFeature({
+	caseStudy,
+	index,
+	locale = 'en',
+}: CaseStudyFeatureProps) {
 	const isReversed = index % 2 === 1;
 	const visibleModules = caseStudy.modules.slice(0, 4);
+	const copy = marketingCopy[locale].labels;
 
 	return (
 		<article className='group border-t border-border/60 py-10 first:border-t-0 first:pt-0 last:pb-0 md:py-14'>
@@ -44,13 +52,13 @@ export function CaseStudyFeature({ caseStudy, index }: CaseStudyFeatureProps) {
 								alt={caseStudy.image.alt}
 								fill
 								sizes='(max-width: 1024px) 100vw, 58vw'
-								className='object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.01]'
+								className='proof-motion-image object-cover object-top'
 							/>
 						</div>
 					</div>
 					<figcaption className='mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground'>
 						<span className='font-medium text-secondary-foreground'>
-							Inspectable snapshot
+							{copy.inspectableSnapshot}
 						</span>
 						<span aria-hidden>/</span>
 						<span>{caseStudy.image.alt}</span>
@@ -82,7 +90,7 @@ export function CaseStudyFeature({ caseStudy, index }: CaseStudyFeatureProps) {
 					<div className='grid gap-5 border-y border-border/60 py-5 sm:grid-cols-2'>
 						<div>
 							<p className='text-[10px] font-bold tracking-widest text-muted-foreground uppercase'>
-								Problem
+								{copy.problem}
 							</p>
 							<p className='mt-2 text-sm leading-6 text-secondary-foreground'>
 								{firstSentence(caseStudy.problem)}
@@ -90,7 +98,7 @@ export function CaseStudyFeature({ caseStudy, index }: CaseStudyFeatureProps) {
 						</div>
 						<div>
 							<p className='text-[10px] font-bold tracking-widest text-muted-foreground uppercase'>
-								Built
+								{copy.built}
 							</p>
 							<p className='mt-2 text-sm leading-6 text-secondary-foreground'>
 								{firstSentence(caseStudy.built)}
@@ -130,8 +138,11 @@ export function CaseStudyFeature({ caseStudy, index }: CaseStudyFeatureProps) {
 						<Button
 							className='h-10 px-5 text-sm font-semibold'
 							render={<Link href={caseStudy.href} />}>
-							View build details
-							<ArrowRightIcon data-icon='inline-end' />
+							{copy.viewBuildDetails}
+							<ArrowRightIcon
+								data-icon='inline-end'
+								className='rtl-flip'
+							/>
 						</Button>
 						{caseStudy.liveUrl ? (
 							<Button
@@ -144,7 +155,7 @@ export function CaseStudyFeature({ caseStudy, index }: CaseStudyFeatureProps) {
 										rel='noreferrer'
 									/>
 								}>
-								Open live project
+								{copy.openLiveProject}
 								<ExternalLinkIcon data-icon='inline-end' />
 							</Button>
 						) : null}

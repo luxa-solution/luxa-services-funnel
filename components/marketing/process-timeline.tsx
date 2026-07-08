@@ -1,10 +1,15 @@
+import { marketingCopy } from '@/data/localized';
+import type { Locale } from '@/lib/locale';
 import type { ProcessStep } from '@/types/marketing';
 
 type ProcessTimelineProps = {
 	steps: ProcessStep[];
+	locale?: Locale;
 };
 
-export function ProcessTimeline({ steps }: ProcessTimelineProps) {
+export function ProcessTimeline({ steps, locale = 'en' }: ProcessTimelineProps) {
+	const copy = marketingCopy[locale].labels;
+
 	return (
 		<ol className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
 			{steps.map((step, index) => (
@@ -26,7 +31,7 @@ export function ProcessTimeline({ steps }: ProcessTimelineProps) {
 					</p>
 					<p className='mt-4 border-t border-border/60 pt-3 text-xs leading-5'>
 						<span className='font-semibold tracking-wide text-accent-teal uppercase'>
-							Deliverable
+							{copy.deliverable}
 						</span>
 						<span className='mt-1 block text-muted-foreground'>
 							{step.deliverable}

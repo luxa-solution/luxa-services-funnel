@@ -13,6 +13,8 @@ import {
 	SectionHeading,
 } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
+import { auditPageCopy } from '@/data/localized';
+import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
 	title: 'Platform Audit',
@@ -20,43 +22,12 @@ export const metadata: Metadata = {
 		'Request a Luxa Platform Audit, a structured review of your workflows, tools, and platform gaps that produces a clear build recommendation before any commitment.',
 };
 
-const afterSubmission = [
-	{
-		title: 'We review your context',
-		description:
-			'Your workflows, current tools, and problem description are reviewed before any call so the conversation starts informed, not from zero.',
-		icon: FileSearchIcon,
-	},
-	{
-		title: 'You book the audit call',
-		description:
-			'A focused working session where we map your operations, roles, and gaps between how work happens and what your tools support.',
-		icon: MessagesSquareIcon,
-	},
-	{
-		title: 'You get a recommendation',
-		description:
-			"A clear read on what to build, what to skip, and what it would take, including honest guidance if a custom platform isn't the right move yet.",
-		icon: CompassIcon,
-	},
-];
+const afterSubmissionIcons = [FileSearchIcon, MessagesSquareIcon, CompassIcon];
 
-const auditLooksFor = [
-	'Where manual coordination is absorbing time your team should spend elsewhere',
-	'Which workflows are held together by spreadsheets, chat threads, and memory',
-	'Where role confusion and missing permissions create risk or rework',
-	"What reporting your leadership needs but can't currently see",
-	'Which system (dashboard, LMS, internal tool, or portal) solves the most first',
-];
+export default async function AuditPage() {
+	const locale = await getServerLocale();
+	const copy = auditPageCopy[locale];
 
-const whoItsFor = [
-	'Education and training businesses outgrowing template LMS tools',
-	'Operations teams coordinating real work through spreadsheets',
-	'Healthcare training providers who need progress visibility and records',
-	'SaaS founders deciding what to build next, or rebuild properly',
-];
-
-export default function AuditPage() {
 	return (
 		<>
 			<header className='relative overflow-hidden border-b border-border/60 bg-hero-glow'>
@@ -69,39 +40,39 @@ export default function AuditPage() {
 					className='pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent'
 				/>
 				<Container className='relative flex flex-col gap-5 py-16 md:py-24'>
-					<Eyebrow>Platform Audit</Eyebrow>
+					<Eyebrow>{copy.hero.eyebrow}</Eyebrow>
 					<h1 className='max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-5xl'>
-						Diagnosis before development.
+						{copy.hero.title}
 					</h1>
 					<p className='max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
-						The Platform Audit is a structured review of how your business
-						actually operates, and where a custom system would change that. It
-						ends with a clear recommendation, not a sales pitch.
+						{copy.hero.description}
 					</p>
 					<p className='text-sm font-medium text-secondary-foreground'>
-						Five short steps: about three minutes.
+						{copy.hero.note}
 					</p>
 				</Container>
 			</header>
 
 			<SectionWrapper className='grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16'>
 				<div>
-					<h2 className='sr-only'>Audit request form</h2>
+					<h2 className='sr-only'>{copy.formTitle}</h2>
 					<AuditForm />
 				</div>
 
 				<aside className='space-y-10 lg:pt-2'>
 					<section className='space-y-5'>
 						<h2 className='text-lg font-semibold tracking-tight'>
-							What happens after you submit
+							{copy.afterTitle}
 						</h2>
 						<ol className='space-y-4'>
-							{afterSubmission.map((step, index) => (
+							{copy.afterSubmission.map((step, index) => {
+								const Icon = afterSubmissionIcons[index] ?? FileSearchIcon;
+								return (
 								<li
 									key={step.title}
 									className='flex gap-4'>
 									<span className='flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-accent/60 text-primary'>
-										<step.icon
+										<Icon
 											className='size-4'
 											aria-hidden
 										/>
@@ -118,7 +89,8 @@ export default function AuditPage() {
 										</p>
 									</div>
 								</li>
-							))}
+								);
+							})}
 						</ol>
 					</section>
 
@@ -128,10 +100,10 @@ export default function AuditPage() {
 								className='size-4 text-primary'
 								aria-hidden
 							/>
-							What the audit looks for
+							{copy.looksForTitle}
 						</h2>
 						<ul className='mt-4 space-y-2.5 text-sm leading-6 text-muted-foreground'>
-							{auditLooksFor.map((item) => (
+							{copy.looksFor.map((item) => (
 								<li
 									key={item}
 									className='flex items-start gap-3'>
@@ -147,10 +119,10 @@ export default function AuditPage() {
 
 					<section className='space-y-3'>
 						<h2 className='text-sm font-semibold tracking-tight'>
-							Who the audit is for
+							{copy.whoTitle}
 						</h2>
 						<ul className='space-y-2.5 text-sm leading-6 text-muted-foreground'>
-							{whoItsFor.map((item) => (
+							{copy.who.map((item) => (
 								<li
 									key={item}
 									className='flex items-start gap-3'>
@@ -170,9 +142,9 @@ export default function AuditPage() {
 				variant='tinted'
 				spacing='compact'>
 				<SectionHeading
-					eyebrow='Why audit first'
-					title='Because building the wrong system costs more than diagnosing the right one.'
-					description='Most failed platform projects fail at scoping, not development. The audit forces clarity on workflows, roles, and priorities before a line of code is written, which is why every Luxa engagement starts here.'
+					eyebrow={copy.why.eyebrow}
+					title={copy.why.title}
+					description={copy.why.description}
 				/>
 			</SectionWrapper>
 		</>

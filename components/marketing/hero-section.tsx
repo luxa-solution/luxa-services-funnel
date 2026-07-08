@@ -17,7 +17,9 @@ import { Eyebrow } from '@/components/marketing/section-heading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { heroFormCopy } from '@/data/localized';
 import { mailtoHref, site } from '@/data/site';
+import { useLocale } from '@/lib/locale-context';
 
 type HeroSectionProps = {
 	eyebrow?: string;
@@ -27,6 +29,8 @@ type HeroSectionProps = {
 };
 
 export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
+	const { locale } = useLocale();
+	const copy = heroFormCopy[locale];
 	const [name, setName] = React.useState('');
 	const [email, setEmail] = React.useState('');
 	const [company, setCompany] = React.useState('');
@@ -37,11 +41,11 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 	function handleHeroSubmit(e: React.FormEvent) {
 		e.preventDefault();
 		if (!name.trim() || !email.trim() || !company.trim() || !need) {
-			setError('Please complete all fields so we know what you want to build.');
+			setError(copy.errorRequired);
 			return;
 		}
 		if (!/^\S+@\S+\.\S+$/.test(email)) {
-			setError('Mind checking your email address? It looks incomplete.');
+			setError(copy.errorEmail);
 			return;
 		}
 		setError('');
@@ -75,11 +79,11 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 					<div className='animate-rise animate-rise-delay-3 flex items-center gap-2 text-xs font-medium tracking-wide text-secondary-foreground/80 uppercase'>
 						<SparklesIcon className='size-3.5 text-primary' />
 						<span>
-							Enterprise class.{' '}
+							{copy.taglinePrefix}{' '}
 							<span className='serif-accent lowercase text-primary text-sm font-semibold'>
-								bespoke
+								{copy.taglineAccent}
 							</span>{' '}
-							systems for serious teams.
+							{copy.taglineSuffix}
 						</span>
 					</div>
 
@@ -100,7 +104,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 								data-icon='inline-start'
 								className='mr-1.5 size-4 text-primary'
 							/>
-							Schedule a Call
+							{copy.scheduleCall}
 						</Button>
 						<a
 							href={mailtoHref}
@@ -109,7 +113,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 								className='size-4 text-primary'
 								aria-hidden
 							/>
-							Email Luxa: {site.contact.email}
+							{copy.emailLuxaWithAddress} {site.contact.email}
 						</a>
 					</div>
 				</div>
@@ -140,13 +144,13 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 									className='space-y-4'>
 									<div className='space-y-1.5'>
 										<p className='serif-accent text-lg text-accent-teal'>
-											private build
+											{copy.privateBuild}
 										</p>
 										<h2 className='text-xl font-semibold tracking-tight text-foreground'>
-											Tell us what you want to build
+											{copy.formTitle}
 										</h2>
 										<p className='text-xs text-muted-foreground'>
-											Four fields. We map fit, scope, and the cleanest next move.
+											{copy.formDescription}
 										</p>
 									</div>
 
@@ -155,11 +159,11 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 											<Label
 												htmlFor='hero-name'
 												className='text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
-												Your name
+												{copy.nameLabel}
 											</Label>
 											<Input
 												id='hero-name'
-												placeholder='Alex Rivera'
+												placeholder={copy.namePlaceholder}
 												value={name}
 												onChange={(e) => {
 													setName(e.target.value);
@@ -174,12 +178,12 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 											<Label
 												htmlFor='hero-email'
 												className='text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
-												Work email
+												{copy.emailLabel}
 											</Label>
 											<Input
 												id='hero-email'
 												type='email'
-												placeholder='alex@company.com'
+												placeholder={copy.emailPlaceholder}
 												value={email}
 												onChange={(e) => {
 													setEmail(e.target.value);
@@ -198,11 +202,11 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 													className='size-3 text-primary'
 													aria-hidden
 												/>
-												Company or project
+												{copy.companyLabel}
 											</Label>
 											<Input
 												id='hero-company'
-												placeholder='Acme Corp'
+												placeholder={copy.companyPlaceholder}
 												value={company}
 												onChange={(e) => {
 													setCompany(e.target.value);
@@ -221,7 +225,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 													className='size-3 text-accent-teal'
 													aria-hidden
 												/>
-												What do you need?
+												{copy.needLabel}
 											</Label>
 											<select
 												id='hero-need'
@@ -235,41 +239,24 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 												<option
 													value=''
 													disabled
-													className='bg-[#0c1220] text-muted-foreground'>
-													Select your system
+													className='bg-popover text-muted-foreground'>
+													{copy.needPlaceholder}
 												</option>
-												<option
-													value='LMS'
-													className='bg-[#0c1220] text-foreground'>
-													Custom LMS / learning platform
-												</option>
-												<option
-													value='Dashboard'
-													className='bg-[#0c1220] text-foreground'>
-													Operations / Business Dashboard
-												</option>
-												<option
-													value='Internal Tool'
-													className='bg-[#0c1220] text-foreground'>
-													Internal Tool / Workflow System
-												</option>
-												<option
-													value='SaaS Portal'
-													className='bg-[#0c1220] text-foreground'>
-													SaaS Portal / web platform
-												</option>
-												<option
-													value='Rebuild'
-													className='bg-[#0c1220] text-foreground'>
-													Rebuilding an existing system
-												</option>
+												{copy.options.map((option) => (
+													<option
+														key={option.value}
+														value={option.value}
+														className='bg-popover text-foreground'>
+														{option.label}
+													</option>
+												))}
 											</select>
 										</div>
 									</div>
 
 									{error ? (
 										<p
-											className='text-xs text-destructive pt-1'
+											className='form-error-reveal text-xs text-destructive pt-1'
 											aria-live='polite'>
 											{error}
 										</p>
@@ -278,10 +265,10 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 									<Button
 										type='submit'
 										className='h-11 w-full text-sm font-semibold shadow-[0_0_24px_-6px_rgba(56,189,248,0.4)] mt-4 bg-primary hover:bg-primary/90 text-primary-foreground'>
-										Discuss My Build
+										{copy.submit}
 										<ArrowRightIcon
 											data-icon='inline-end'
-											className='ml-1 size-4'
+											className='rtl-flip ml-1 size-4'
 										/>
 									</Button>
 									<div className='grid gap-2 pt-1 sm:grid-cols-2'>
@@ -297,7 +284,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 												/>
 											}>
 											<CalendarClockIcon data-icon='inline-start' />
-											Schedule a Call
+											{copy.scheduleCall}
 										</Button>
 										<Button
 											type='button'
@@ -305,22 +292,20 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 											className='h-10 text-xs text-muted-foreground hover:text-foreground'
 											render={<a href={mailtoHref} />}>
 											<MailIcon data-icon='inline-start' />
-											Email Luxa
+											{copy.emailLuxa}
 										</Button>
 									</div>
 								</form>
 							) : (
-								<div className='flex flex-col items-center text-center py-6 px-2 animate-step-in'>
+								<div className='hero-success-reveal flex flex-col items-center text-center py-6 px-2 animate-step-in'>
 									<span className='flex size-14 items-center justify-center rounded-full bg-accent-teal/15 text-accent-teal ring-4 ring-accent-teal/5'>
 										<CheckCircle2Icon className='size-7' />
 									</span>
 									<h3 className='mt-5 text-lg font-semibold tracking-tight text-foreground'>
-										System mapping started
+										{copy.successTitle}
 									</h3>
 									<p className='mt-2.5 text-xs text-balance leading-relaxed text-muted-foreground'>
-										We&apos;ve received your details. You can book a call now,
-										email Luxa directly, or continue into the Platform Audit if
-										you want deeper scoping.
+										{copy.successDescription}
 									</p>
 									<div className='mt-6 flex flex-col gap-2.5 w-full'>
 										<Button
@@ -336,7 +321,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 												data-icon='inline-start'
 												className='mr-1.5 size-4'
 											/>
-											Schedule a Call
+											{copy.scheduleCall}
 										</Button>
 										<Button
 											variant='outline'
@@ -346,21 +331,21 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 												data-icon='inline-start'
 												className='mr-1.5 size-4 text-primary'
 											/>
-											Email Luxa Directly
+											{copy.emailDirectly}
 										</Button>
 										<Button
 											variant='ghost'
 											className='h-11 w-full text-sm font-medium'
 											render={<a href='/audit' />}>
-											Continue to Full Audit
+											{copy.continueAudit}
 											<ArrowRightIcon
 												data-icon='inline-end'
-												className='ml-1 size-4'
+												className='rtl-flip ml-1 size-4'
 											/>
 										</Button>
 									</div>
 									<p className='mt-4 text-[10px] text-muted-foreground tracking-wide uppercase'>
-										Replies within one business day
+										{copy.replyTime}
 									</p>
 								</div>
 							)}

@@ -1,11 +1,8 @@
 import type { Metadata } from 'next';
 
 import { IndustryPage } from '@/components/marketing/industry-page';
-import { industries } from '@/data/industries';
-
-const industry = industries.find(
-	(item) => item.slug === 'healthcare-training',
-)!;
+import { getLocalizedIndustries } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
 	title: 'Luxa for Healthcare Training',
@@ -13,6 +10,11 @@ export const metadata: Metadata = {
 		'Training platforms for healthcare training teams, structured delivery, progress visibility, coordinator dashboards, and audit-ready training records.',
 };
 
-export default function HealthcareTrainingIndustryPage() {
+export default async function HealthcareTrainingIndustryPage() {
+	const locale = await getServerLocale();
+	const industry = getLocalizedIndustries(locale).find(
+		(item) => item.slug === 'healthcare-training',
+	)!;
+
 	return <IndustryPage industry={industry} />;
 }

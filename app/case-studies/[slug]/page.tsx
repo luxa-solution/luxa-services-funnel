@@ -10,6 +10,9 @@ import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { caseStudies } from '@/data/case-studies';
+import { caseStudyDetailCopy } from '@/data/localized';
+import { getLocalizedCaseStudies } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
 type CaseStudyPageProps = {
 	params: Promise<{ slug: string }>;
@@ -23,11 +26,17 @@ export async function generateMetadata({
 	params,
 }: CaseStudyPageProps): Promise<Metadata> {
 	const { slug } = await params;
-	const caseStudy = caseStudies.find((item) => item.slug === slug);
+	const locale = await getServerLocale();
+	const copy = caseStudyDetailCopy[locale];
+	const caseStudy = getLocalizedCaseStudies(locale).find(
+		(item) => item.slug === slug,
+	);
 
 	return {
-		title: caseStudy ? `${caseStudy.title} | Selected Work` : 'Selected Work',
-		description: caseStudy?.summary ?? 'A Luxa platform case study.',
+		title: caseStudy
+			? `${caseStudy.title} | ${copy.metadataTitleSuffix}`
+			: copy.metadataTitleSuffix,
+		description: caseStudy?.summary ?? copy.metadataFallbackDescription,
 	};
 }
 
@@ -52,7 +61,11 @@ export default async function CaseStudyDetailPage({
 	params,
 }: CaseStudyPageProps) {
 	const { slug } = await params;
-	const caseStudy = caseStudies.find((item) => item.slug === slug);
+	const locale = await getServerLocale();
+	const copy = caseStudyDetailCopy[locale];
+	const caseStudy = getLocalizedCaseStudies(locale).find(
+		(item) => item.slug === slug,
+	);
 
 	if (!caseStudy) {
 		notFound();
@@ -70,7 +83,7 @@ export default async function CaseStudyDetailPage({
 					className='pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent'
 				/>
 				<Container className='relative flex flex-col gap-6 py-16 md:py-24'>
-					<Eyebrow>Case study</Eyebrow>
+					<Eyebrow>{copy.eyebrow}</Eyebrow>
 					<div className='flex flex-wrap gap-2'>
 						<Badge className='bg-primary/10 text-primary'>
 							{caseStudy.projectType}
@@ -95,7 +108,7 @@ export default async function CaseStudyDetailPage({
 									rel='noreferrer'
 								/>
 							}>
-							Open live project
+							{copy.openLiveProject}
 							<ExternalLinkIcon data-icon='inline-end' />
 						</Button>
 					) : null}
@@ -121,19 +134,19 @@ export default async function CaseStudyDetailPage({
 			<SectionWrapper className='grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16'>
 				{/* Narrative */}
 				<div className='space-y-12'>
-					<DetailSection title='Context'>
+					<DetailSection title={copy.context}>
 						<p className='leading-7 text-muted-foreground'>
 							{caseStudy.context}
 						</p>
 					</DetailSection>
 
-					<DetailSection title='The problem'>
+					<DetailSection title={copy.problem}>
 						<p className='leading-7 text-muted-foreground'>
 							{caseStudy.problem}
 						</p>
 					</DetailSection>
 
-					<DetailSection title='Constraints'>
+					<DetailSection title={copy.constraints}>
 						<ul className='space-y-2.5'>
 							{caseStudy.constraints.map((constraint) => (
 								<li
@@ -149,18 +162,18 @@ export default async function CaseStudyDetailPage({
 						</ul>
 					</DetailSection>
 
-					<DetailSection title='What Luxa designed'>
+					<DetailSection title={copy.designed}>
 						<p className='leading-7 text-muted-foreground'>
 							{caseStudy.designed}
 						</p>
 					</DetailSection>
 
-					<DetailSection title='What Luxa built'>
+					<DetailSection title={copy.built}>
 						<p className='leading-7 text-muted-foreground'>{caseStudy.built}</p>
 					</DetailSection>
 
 					{caseStudy.snapshots?.length ? (
-						<DetailSection title='Snapshot evidence'>
+						<DetailSection title={copy.snapshotEvidence}>
 							<div className='grid gap-4 sm:grid-cols-2'>
 								{caseStudy.snapshots.map((snapshot) => (
 									<figure
@@ -184,7 +197,7 @@ export default async function CaseStudyDetailPage({
 						</DetailSection>
 					) : null}
 
-					<DetailSection title='Qualitative outcome'>
+					<DetailSection title={copy.qualitativeOutcome}>
 						<ul className='space-y-2.5'>
 							{caseStudy.outcomes.map((outcome) => (
 								<li
@@ -200,7 +213,7 @@ export default async function CaseStudyDetailPage({
 						</ul>
 					</DetailSection>
 
-					<DetailSection title='What this means for similar businesses'>
+					<DetailSection title={copy.meaning}>
 						<p className='leading-7 text-muted-foreground'>
 							{caseStudy.meaning}
 						</p>
@@ -211,7 +224,7 @@ export default async function CaseStudyDetailPage({
 				<aside className='h-fit space-y-6 lg:sticky lg:top-24'>
 					<div className='surface-elevated rounded-2xl p-6'>
 						<h2 className='text-xs font-semibold tracking-[0.14em] text-secondary-foreground uppercase'>
-							Key modules
+							{copy.keyModules}
 						</h2>
 						<ul className='mt-4 space-y-2 text-sm text-muted-foreground'>
 							{caseStudy.modules.map((module) => (
@@ -229,7 +242,7 @@ export default async function CaseStudyDetailPage({
 					</div>
 					<div className='surface-elevated rounded-2xl p-6'>
 						<h2 className='text-xs font-semibold tracking-[0.14em] text-secondary-foreground uppercase'>
-							Stack
+							{copy.stack}
 						</h2>
 						<ul className='mt-4 flex flex-wrap gap-2'>
 							{caseStudy.stack.map((item) => (
@@ -248,8 +261,8 @@ export default async function CaseStudyDetailPage({
 				spacing='compact'
 				className='pt-0'>
 				<BookingCTA
-					title='Working through a similar problem?'
-					description="Book a Platform Audit and we'll map the workflow, the platform gap, and the right build plan for your situation."
+					title={copy.bookingTitle}
+					description={copy.bookingDescription}
 				/>
 			</SectionWrapper>
 		</>

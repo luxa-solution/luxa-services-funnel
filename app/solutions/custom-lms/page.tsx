@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 
 import { SolutionPage } from '@/components/marketing/solution-page';
-import { solutions } from '@/data/solutions';
-
-const solution = solutions.find((item) => item.slug === 'custom-lms')!;
+import { getLocalizedSolutions } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
 	title: 'Custom LMS Platforms',
@@ -11,6 +10,11 @@ export const metadata: Metadata = {
 		'Luxa builds custom LMS platforms for course businesses, academies, and training companies, student portals, paid enrollment, course delivery, and admin operations.',
 };
 
-export default function CustomLMSPage() {
+export default async function CustomLMSPage() {
+	const locale = await getServerLocale();
+	const solution = getLocalizedSolutions(locale).find(
+		(item) => item.slug === 'custom-lms',
+	)!;
+
 	return <SolutionPage solution={solution} />;
 }

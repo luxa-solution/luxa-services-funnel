@@ -30,7 +30,10 @@ export function CTAButtonGroup({
 					className='h-11 px-6 text-sm font-semibold shadow-[0_0_24px_-6px_rgba(56,189,248,0.5)]'
 					render={<Link href={primaryCTA.href} />}>
 					{primaryCTA.label}
-					<ArrowRightIcon data-icon='inline-end' />
+					<ArrowRightIcon
+						data-icon='inline-end'
+						className='rtl-flip'
+					/>
 				</Button>
 			) : null}
 			{secondaryCTA ? (

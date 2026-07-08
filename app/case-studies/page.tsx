@@ -4,8 +4,9 @@ import { BookingCTA } from '@/components/marketing/booking-cta';
 import { CaseStudyFeature } from '@/components/marketing/case-study-feature';
 import { PageHeader } from '@/components/marketing/page-header';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
-import { caseStudies } from '@/data/case-studies';
-import { site } from '@/data/site';
+import { caseStudiesPageCopy, localizedSite } from '@/data/localized';
+import { getLocalizedCaseStudies } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
 	title: 'Selected Work',
@@ -13,14 +14,19 @@ export const metadata: Metadata = {
 		'How teams replaced spreadsheets, template LMS tools, and prototype platforms with custom systems built by Luxa: told through qualitative outcomes.',
 };
 
-export default function CaseStudiesPage() {
+export default async function CaseStudiesPage() {
+	const locale = await getServerLocale();
+	const copy = caseStudiesPageCopy[locale];
+	const cta = localizedSite[locale];
+	const caseStudies = getLocalizedCaseStudies(locale);
+
 	return (
 		<>
 			<PageHeader
-				eyebrow='Selected Work'
-				title='What changed when the system matched the workflow.'
-				description='Real engagement patterns and qualitative outcomes: no invented metrics, no inflated claims. Just what the problem was, what we built, and what it changed.'
-				primaryCTA={site.primaryCTA}
+				eyebrow={copy.hero.eyebrow}
+				title={copy.hero.title}
+				description={copy.hero.description}
+				primaryCTA={cta.primaryCTA}
 			/>
 			<SectionWrapper>
 				<div>
@@ -29,6 +35,7 @@ export default function CaseStudiesPage() {
 							key={caseStudy.slug}
 							caseStudy={caseStudy}
 							index={index}
+							locale={locale}
 						/>
 					))}
 				</div>
@@ -37,8 +44,8 @@ export default function CaseStudiesPage() {
 				spacing='compact'
 				className='pt-0'>
 				<BookingCTA
-					title='Facing a similar problem?'
-					description="Bring the workflow problem or build idea. We'll help you decide whether it needs a new build, a rebuild, or a deeper Platform Audit."
+					title={copy.booking.title}
+					description={copy.booking.description}
 					showSecondary={false}
 				/>
 			</SectionWrapper>

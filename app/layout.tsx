@@ -4,9 +4,14 @@ import {
 	Instrument_Serif,
 	Plus_Jakarta_Sans,
 } from 'next/font/google';
+import { AppProviders } from '@/components/app-providers';
 import { MarketingNavbar } from '@/components/marketing/marketing-navbar';
 import { SiteFooter } from '@/components/marketing/site-footer';
 import { site } from '@/data/site';
+import { getLocaleConfig } from '@/lib/locale';
+import { getServerLocale } from '@/lib/locale-server';
+import { getInitialResolvedTheme } from '@/lib/theme';
+import { getServerTheme } from '@/lib/theme-server';
 import './globals.css';
 
 const jakartaSans = Plus_Jakarta_Sans({
@@ -42,19 +47,31 @@ export const metadata: Metadata = {
 	},
 };
 
-export default function RootLayout({
+export default async function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
+	const locale = await getServerLocale();
+	const theme = await getServerTheme();
+	const localeConfig = getLocaleConfig(locale);
+	const resolvedTheme = getInitialResolvedTheme(theme);
+
 	return (
 		<html
-			lang='en'
-			className={`${jakartaSans.variable} ${geistMono.variable} ${instrumentSerif.variable} dark h-full antialiased`}>
+			lang={localeConfig.lang}
+			dir={localeConfig.dir}
+			suppressHydrationWarning
+			data-theme-mode={theme}
+			className={`${jakartaSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${resolvedTheme === 'dark' ? 'dark' : ''} h-full antialiased`}>
 			<body className='flex min-h-full flex-col'>
-				<MarketingNavbar />
-				<main className='flex-1'>{children}</main>
-				<SiteFooter />
+				<AppProviders
+					initialLocale={locale}
+					initialTheme={theme}>
+					<MarketingNavbar />
+					<main className='flex-1'>{children}</main>
+					<SiteFooter />
+				</AppProviders>
 			</body>
 		</html>
 	);

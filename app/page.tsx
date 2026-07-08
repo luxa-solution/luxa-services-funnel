@@ -12,36 +12,51 @@ import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { SolutionCard } from '@/components/marketing/solution-card';
 import { Button } from '@/components/ui/button';
-import { caseStudies } from '@/data/case-studies';
-import { industries } from '@/data/industries';
-import { processSteps } from '@/data/process';
+import { homeCopy } from '@/data/localized';
+import {
+	getLocalizedCaseStudies,
+	getLocalizedIndustries,
+	getLocalizedProcessSteps,
+	getLocalizedSolutions,
+} from '@/data/localized-marketing';
 import { site } from '@/data/site';
-import { solutions } from '@/data/solutions';
+import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
 	title: 'Luxa | Operate with Clarity. Scale with Control.',
 	description: site.description,
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+	const locale = await getServerLocale();
+	const copy = homeCopy[locale];
+	const caseStudies = getLocalizedCaseStudies(locale);
+	const industries = getLocalizedIndustries(locale);
+	const processSteps = getLocalizedProcessSteps(locale);
+	const solutions = getLocalizedSolutions(locale);
+	const fromLabel = locale === 'ar' ? 'من' : 'From';
+
 	return (
 		<>
 			<HeroSection
-				eyebrow='Custom business systems'
+				eyebrow={copy.hero.eyebrow}
 				title={
 					<>
-						Operate with clarity. Scale with{' '}
-						<em className='serif-accent text-primary'>control</em>.
+						{copy.hero.titleStart}{' '}
+						<em className='serif-accent text-primary'>
+							{copy.hero.titleAccent}
+						</em>
+						{copy.hero.titleEnd}
 					</>
 				}
-				description='Luxa designs dashboards, LMS platforms, and internal systems that bring workflows, reporting, users, and payments into one operating layer.'
+				description={copy.hero.description}
 			/>
 
 			<SectionWrapper variant='glow-violet'>
 				<SectionHeading
-					eyebrow='Selected Work'
-					title='Proof you can inspect.'
-					description='Full product surfaces from real engagements: what the problem was, what Luxa built, and where the work now lives.'
+					eyebrow={copy.selectedWork.eyebrow}
+					title={copy.selectedWork.title}
+					description={copy.selectedWork.description}
 				/>
 				<div className='mt-12'>
 					{caseStudies.map((caseStudy, index) => (
@@ -49,6 +64,7 @@ export default function HomePage() {
 							key={caseStudy.slug}
 							caseStudy={caseStudy}
 							index={index}
+							locale={locale}
 						/>
 					))}
 				</div>
@@ -56,15 +72,16 @@ export default function HomePage() {
 
 			<SectionWrapper variant='tinted'>
 				<SectionHeading
-					eyebrow='What Luxa builds'
-					title='Four platform types. One systems-first approach.'
-					description='Every build starts from your workflow, roles, and data, not from a template.'
+					eyebrow={copy.builds.eyebrow}
+					title={copy.builds.title}
+					description={copy.builds.description}
 				/>
 				<div className='mt-12 grid gap-4 md:grid-cols-2'>
 					{solutions.map((solution) => (
 						<SolutionCard
 							key={solution.slug}
 							solution={solution}
+							locale={locale}
 						/>
 					))}
 				</div>
@@ -72,85 +89,91 @@ export default function HomePage() {
 
 			<SectionWrapper>
 				<SectionHeading
-					eyebrow="Who it's for"
-					title='One Luxa. Built for your vertical.'
-					description='The same disciplined platform approach, applied to the workflows that define your industry.'
+					eyebrow={copy.verticals.eyebrow}
+					title={copy.verticals.title}
+					description={copy.verticals.description}
 				/>
 				<div className='mt-12'>
-					<IndustryPathways industries={industries} />
+					<IndustryPathways
+						industries={industries}
+						locale={locale}
+					/>
 				</div>
 			</SectionWrapper>
 
 			<SectionWrapper variant='glow'>
 				<SectionHeading
-					eyebrow='How we work'
-					title='A controlled process, from audit to launch.'
-					description='Diagnosis before development. Each phase produces a deliverable you can evaluate before the next begins.'
+					eyebrow={copy.process.eyebrow}
+					title={copy.process.title}
+					description={copy.process.description}
 				/>
 				<div className='mt-12'>
-					<ProcessTimeline steps={processSteps} />
+					<ProcessTimeline
+						steps={processSteps}
+						locale={locale}
+					/>
 				</div>
 			</SectionWrapper>
 
 			<SectionWrapper variant='glow-teal'>
 				<div className='grid items-start gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16'>
 					<SectionHeading
-						eyebrow='Investment guidance'
-						title='Ranges, not packages.'
-						description='Custom platforms depend on scope. The Platform Audit turns these ranges into a concrete number for your build.'
+						eyebrow={copy.investment.eyebrow}
+						title={copy.investment.title}
+						description={copy.investment.description}
 					/>
 					<div className='surface-premium rounded-2xl p-6 md:p-7'>
 						<dl className='divide-y divide-border/60'>
 							<div className='flex items-baseline justify-between gap-4 py-3.5 first:pt-0'>
 								<dt className='text-sm font-medium text-secondary-foreground'>
-									Starter Build
+									{copy.investment.starter}
 								</dt>
 								<dd className='flex items-baseline gap-1.5 text-foreground'>
 									<span className='serif-accent text-sm text-muted-foreground'>
-										from
+										{copy.investment.from}
 									</span>
 									<span className='font-serif text-3xl italic tabular-nums text-foreground'>
 										<CountUpNumber
 											value={8}
 											prefix='$'
 											suffix='k'
-											aria-label='From $8k'
+											aria-label={`${fromLabel} $8k`}
 										/>
 									</span>
 								</dd>
 							</div>
 							<div className='flex items-baseline justify-between gap-4 py-3.5'>
 								<dt className='text-sm font-medium text-secondary-foreground'>
-									Focused Platform
+									{copy.investment.focused}
 								</dt>
 								<dd className='flex items-baseline gap-1.5 text-foreground'>
 									<span className='serif-accent text-sm text-muted-foreground'>
-										from
+										{copy.investment.from}
 									</span>
 									<span className='font-serif text-3xl italic tabular-nums text-foreground'>
 										<CountUpNumber
 											value={15}
 											prefix='$'
 											suffix='k'
-											aria-label='From $15k'
+											aria-label={`${fromLabel} $15k`}
 										/>
 									</span>
 								</dd>
 							</div>
 							<div className='flex items-baseline justify-between gap-4 py-3.5 last:pb-0'>
 								<dt className='text-sm font-medium text-secondary-foreground'>
-									Expanded Platform
+									{copy.investment.expanded}
 								</dt>
 								<dd className='flex items-baseline gap-1.5 text-foreground'>
 									<span className='serif-accent text-sm text-muted-foreground'>
-										from
+										{copy.investment.from}
 									</span>
 									<span className='font-serif text-3xl italic tabular-nums text-foreground'>
 										<CountUpNumber
 											value={35}
 											prefix='$'
 											suffix='k'
-											aria-label='From $35k'
+											aria-label={`${fromLabel} $35k`}
 										/>
 									</span>
 								</dd>
@@ -160,8 +183,11 @@ export default function HomePage() {
 							variant='outline'
 							className='mt-6 h-10 w-full sm:w-auto'
 							render={<Link href='/pricing' />}>
-							See what shapes the range
-							<ArrowRightIcon data-icon='inline-end' />
+							{copy.investment.cta}
+							<ArrowRightIcon
+								data-icon='inline-end'
+								className='rtl-flip'
+							/>
 						</Button>
 					</div>
 				</div>

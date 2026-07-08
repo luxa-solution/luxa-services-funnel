@@ -1,11 +1,19 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRightIcon } from 'lucide-react';
 
-import { footerGroups } from '@/data/navigation';
+import { localizedNavigation, localizedSite } from '@/data/localized';
 import { mailtoHref, site } from '@/data/site';
+import { useLocale } from '@/lib/locale-context';
 
 export function SiteFooter() {
+	const { locale } = useLocale();
+	const footerGroups = localizedNavigation[locale].footerGroups;
+	const copy = localizedSite[locale];
+	const footerNavLabel = locale === 'ar' ? 'تنقل التذييل' : 'Footer navigation';
+
 	return (
 		<footer className='relative overflow-hidden border-t border-border/70 bg-card/30'>
 			<div
@@ -37,17 +45,15 @@ export function SiteFooter() {
 							{site.name}
 						</Link>
 						<p className='text-sm leading-6 text-muted-foreground'>
-							Business systems, built for control. Dashboards, LMS platforms,
-							internal tools, and SaaS portals, designed around your workflow,
-							not the other way around.
+							{copy.footerDescription}
 						</p>
 						<div className='space-y-2 text-sm'>
 							<Link
-								href={site.primaryCTA.href}
+								href={copy.primaryCTA.href}
 								className='inline-flex items-center gap-1.5 font-semibold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
-								{site.primaryCTA.label}
+								{copy.primaryCTA.label}
 								<ArrowRightIcon
-									className='size-4'
+									className='rtl-flip size-4'
 									aria-hidden
 								/>
 							</Link>
@@ -64,7 +70,7 @@ export function SiteFooter() {
 									target='_blank'
 									rel='noopener noreferrer'
 									className='text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
-									Schedule a call
+									{copy.scheduleCall}
 								</a>
 							</p>
 						</div>
@@ -72,7 +78,7 @@ export function SiteFooter() {
 
 					{/* Link groups */}
 					<nav
-						aria-label='Footer navigation'
+						aria-label={footerNavLabel}
 						className='grid grid-cols-2 gap-8 sm:grid-cols-3'>
 						{footerGroups.map((group) => (
 							<div key={group.label}>
@@ -97,11 +103,10 @@ export function SiteFooter() {
 
 				<div className='mt-12 flex flex-col gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between'>
 					<p>
-						&copy; {new Date().getFullYear()} {site.name}. All rights reserved.
+						&copy; {new Date().getFullYear()} {site.name}.{' '}
+						{copy.copyrightSuffix}
 					</p>
-					<p>
-						Custom dashboards, LMS platforms, internal tools, and SaaS portals.
-					</p>
+					<p>{copy.footerTagline}</p>
 				</div>
 			</div>
 		</footer>

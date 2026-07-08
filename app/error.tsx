@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { HomeIcon, RotateCcwIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { errorPageCopy } from '@/data/localized';
+import { useLocale } from '@/lib/locale-context';
 
 export default function ErrorPage({
 	error,
@@ -13,6 +15,9 @@ export default function ErrorPage({
 	error: Error & { digest?: string };
 	unstable_retry: () => void;
 }) {
+	const { locale } = useLocale();
+	const copy = errorPageCopy[locale];
+
 	useEffect(() => {
 		// TODO(observability): report to an error-tracking service in the backend phase.
 		console.error(error);
@@ -35,19 +40,19 @@ export default function ErrorPage({
 
 			<div className='relative mx-auto w-full max-w-2xl px-6 py-24 text-center'>
 				<p className='font-mono text-xs font-semibold tracking-[0.2em] text-accent-teal'>
-					UNEXPECTED ERROR
+					{copy.eyebrow}
 				</p>
 				<h1 className='mt-6 text-4xl font-semibold tracking-tight text-balance md:text-5xl'>
-					Something interrupted the{' '}
-					<em className='serif-accent text-primary'>workflow</em>.
+					{copy.titleStart}{' '}
+					<em className='serif-accent text-primary'>{copy.titleAccent}</em>
+					{copy.titleEnd}
 				</h1>
 				<p className='mx-auto mt-5 max-w-md text-base leading-7 text-muted-foreground'>
-					A temporary issue stopped this page from loading. You can retry,
-					return home, or continue to the audit flow.
+					{copy.description}
 				</p>
 				{error.digest ? (
 					<p className='mt-3 font-mono text-xs text-muted-foreground/70'>
-						Reference: {error.digest}
+						{copy.reference}: {error.digest}
 					</p>
 				) : null}
 				<div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
@@ -58,7 +63,7 @@ export default function ErrorPage({
 							aria-hidden
 							className='mr-1.5 size-4'
 						/>
-						Try again
+						{copy.tryAgain}
 					</Button>
 					<Button
 						variant='outline'
@@ -68,13 +73,13 @@ export default function ErrorPage({
 							aria-hidden
 							className='mr-1.5 size-4'
 						/>
-						Return Home
+						{copy.returnHome}
 					</Button>
 					<Button
 						variant='ghost'
 						className='h-11 px-5 text-muted-foreground hover:text-foreground'
 						render={<Link href='/audit' />}>
-						Start Audit
+						{copy.startAudit}
 					</Button>
 				</div>
 			</div>
