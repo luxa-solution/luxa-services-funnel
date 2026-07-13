@@ -61,7 +61,7 @@ export default function ErrorPage({
 						onClick={() => unstable_retry()}>
 						<RotateCcwIcon
 							aria-hidden
-							className='mr-1.5 size-4'
+							className='me-1.5 size-4'
 						/>
 						{copy.tryAgain}
 					</Button>
@@ -71,7 +71,7 @@ export default function ErrorPage({
 						render={<Link href='/' />}>
 						<HomeIcon
 							aria-hidden
-							className='mr-1.5 size-4'
+							className='me-1.5 size-4'
 						/>
 						{copy.returnHome}
 					</Button>

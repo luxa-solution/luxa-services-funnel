@@ -116,6 +116,7 @@ export function AuditForm() {
 	const [error, setError] = React.useState<string | null>(null);
 	const [submitted, setSubmitted] = React.useState(false);
 	const headingRef = React.useRef<HTMLParagraphElement>(null);
+	const formRef = React.useRef<HTMLFormElement>(null);
 
 	const set = <K extends keyof FormData>(key: K, value: FormData[K]) => {
 		setData((prev) => ({ ...prev, [key]: value }));
@@ -139,6 +140,11 @@ export function AuditForm() {
 		const problem = validateStep(step);
 		if (problem) {
 			setError(problem);
+			window.requestAnimationFrame(() => {
+				formRef.current
+					?.querySelector<HTMLElement>(':invalid, [aria-invalid="true"]')
+					?.focus();
+			});
 			return;
 		}
 		setError(null);
@@ -222,9 +228,10 @@ export function AuditForm() {
 
 	return (
 		<form
+			ref={formRef}
 			onSubmit={handleSubmit}
 			noValidate
-			className='surface-premium rounded-2xl p-6 md:p-10'>
+			className='surface-premium rounded-2xl p-4 sm:p-6 md:p-10'>
 			{/* Progress */}
 			<div className='mb-8'>
 				<div className='flex items-baseline justify-between gap-4'>
@@ -426,7 +433,7 @@ export function AuditForm() {
 			<div
 				aria-live='polite'
 				className='min-h-6 pt-4'>
-				{error ? <p className='text-sm text-destructive'>{error}</p> : null}
+				{error ? <p role='alert' className='form-error-reveal text-sm text-destructive'>{error}</p> : null}
 			</div>
 
 			{/* Navigation */}
@@ -435,7 +442,7 @@ export function AuditForm() {
 					<Button
 						type='button'
 						variant='ghost'
-						className='h-10 text-muted-foreground hover:text-foreground'
+						className='min-h-11 text-muted-foreground hover:text-foreground'
 						onClick={goBack}>
 						<ArrowLeftIcon
 							data-icon='inline-start'

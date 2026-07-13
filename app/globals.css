@@ -152,6 +152,8 @@
 	}
 	body {
 		@apply bg-background text-foreground;
+		min-width: 20rem;
+		overflow-x: clip;
 		font-kerning: normal;
 		transition:
 			background-color 180ms ease,
@@ -209,6 +211,19 @@
 	html[lang='ar'] body {
 		font-family:
 			'Segoe UI', Tahoma, Arial, var(--font-jakarta-sans), sans-serif;
+	}
+	:where(input, textarea, select) {
+		text-align: start;
+	}
+	:where(input[type='email'], input[type='url'], input[type='tel']) {
+		direction: ltr;
+		text-align: start;
+	}
+	[dir='rtl'] .rtl-flip {
+		transform: scaleX(-1);
+	}
+	.safe-area-bottom {
+		padding-bottom: max(1rem, env(safe-area-inset-bottom));
 	}
 	::selection {
 		background-color: color-mix(in oklch, var(--primary) 30%, transparent);
