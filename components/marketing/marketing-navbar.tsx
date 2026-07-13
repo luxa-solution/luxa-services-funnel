@@ -184,7 +184,7 @@ export function MarketingNavbar() {
 									))}
 								</ul>
 							</nav>
-							<div className='space-y-3 border-t border-border/70 p-4'>
+							<div className='safe-area-bottom space-y-3 border-t border-border/70 p-4'>
 								<ExperienceControls />
 								<SheetClose
 									render={

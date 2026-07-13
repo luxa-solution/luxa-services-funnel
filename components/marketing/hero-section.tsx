@@ -37,15 +37,18 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 	const [need, setNeed] = React.useState('');
 	const [isSubmitted, setIsSubmitted] = React.useState(false);
 	const [error, setError] = React.useState('');
+	const formRef = React.useRef<HTMLFormElement>(null);
 
 	function handleHeroSubmit(e: React.FormEvent) {
 		e.preventDefault();
 		if (!name.trim() || !email.trim() || !company.trim() || !need) {
 			setError(copy.errorRequired);
+			window.requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>(':invalid')?.focus());
 			return;
 		}
 		if (!/^\S+@\S+\.\S+$/.test(email)) {
 			setError(copy.errorEmail);
+			window.requestAnimationFrame(() => document.getElementById('hero-email')?.focus());
 			return;
 		}
 		setError('');
@@ -102,7 +105,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 							}>
 							<CalendarClockIcon
 								data-icon='inline-start'
-								className='mr-1.5 size-4 text-primary'
+								className='me-1.5 size-4 text-primary'
 							/>
 							{copy.scheduleCall}
 						</Button>
@@ -139,6 +142,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 						<div className='relative surface-liquid-glass rounded-2xl border border-primary/20 p-6 md:p-8'>
 							{!isSubmitted ? (
 								<form
+									ref={formRef}
 									onSubmit={handleHeroSubmit}
 									noValidate
 									className='space-y-4'>
@@ -268,7 +272,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 										{copy.submit}
 										<ArrowRightIcon
 											data-icon='inline-end'
-											className='rtl-flip ml-1 size-4'
+											className='rtl-flip ms-1 size-4'
 										/>
 									</Button>
 									<div className='grid gap-2 pt-1 sm:grid-cols-2'>
@@ -319,7 +323,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 											}>
 											<CalendarClockIcon
 												data-icon='inline-start'
-												className='mr-1.5 size-4'
+												className='me-1.5 size-4'
 											/>
 											{copy.scheduleCall}
 										</Button>
@@ -329,7 +333,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 											render={<a href={mailtoHref} />}>
 											<MailIcon
 												data-icon='inline-start'
-												className='mr-1.5 size-4 text-primary'
+												className='me-1.5 size-4 text-primary'
 											/>
 											{copy.emailDirectly}
 										</Button>
@@ -340,7 +344,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 											{copy.continueAudit}
 											<ArrowRightIcon
 												data-icon='inline-end'
-												className='rtl-flip ml-1 size-4'
+												className='rtl-flip ms-1 size-4'
 											/>
 										</Button>
 									</div>
