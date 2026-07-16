@@ -2,6 +2,76 @@ import type { CaseStudy } from '@/types/marketing';
 
 export const caseStudies: CaseStudy[] = [
 	{
+		slug: 'restock-platform-admin-console',
+		title: 'Restock Platform Admin Console',
+		href: '/case-studies/restock-platform-admin-console',
+		liveUrl: 'https://restock-admin-frontend.vercel.app/login',
+		industry: 'SaaS Founders',
+		projectType: 'Admin Console',
+		summary:
+			'Restock gained an internal command center for supervising users, receipt processing, OCR performance, platform analytics, and live system health from one protected workspace.',
+		outcomes: [
+			'Platform activity and operational exceptions became visible in one admin workspace',
+			'Receipt processing can be reviewed by status, with failed OCR surfaced for follow-up',
+			'User oversight, growth analytics, and infrastructure health now share one navigation model',
+		],
+		context:
+			'Restock turns receipt scans into structured spending records. As the product moved beyond its customer-facing workflow, the team needed an internal surface for understanding adoption, monitoring OCR results, reviewing users, and checking whether the service was healthy.',
+		problem:
+			'Without a dedicated admin console, product and support work would require jumping between raw records, infrastructure tools, and one-off checks. The team needed a legible operating layer around the platform, not another customer dashboard.',
+		constraints: [
+			'The console needed to separate internal administration from the customer product',
+			'Operational status and failed OCR states had to remain easy to distinguish at a glance',
+			'Dense user, receipt, and infrastructure data needed a consistent hierarchy across screens',
+		],
+		designed:
+			'Luxa organized the console around five operator questions: what is happening, who is using the platform, how receipts are processing, which trends matter, and whether the system is healthy. A persistent navigation rail and shared status language keep those views connected.',
+		built:
+			'A protected admin console with a platform overview, searchable user management, receipt and OCR monitoring, usage analytics, spend tracking, and live API, database, memory, and server health views.',
+		modules: [
+			'Platform overview',
+			'User management',
+			'Receipt and OCR operations',
+			'Growth and spend analytics',
+			'System health monitoring',
+			'Protected admin access',
+		],
+		stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+		meaning:
+			'For SaaS products, the internal console is part of the platform foundation. Giving operators a purpose-built view of users, processing exceptions, and service health reduces the need to manage the product through disconnected technical tools.',
+		image: {
+			src: '/images/restock-admin-snapshot1.png',
+			alt: 'Restock admin platform overview with user, receipt, spend, and OCR status panels',
+		},
+		snapshots: [
+			{
+				src: '/images/restock-admin-snapshot1.png',
+				alt: 'Restock admin overview with platform activity and receipt processing summaries',
+				caption: 'Platform overview and operational exceptions',
+			},
+			{
+				src: '/images/restock-admin-snapshot2.png',
+				alt: 'Restock admin user directory with search and account statuses',
+				caption: 'Searchable user oversight and account status',
+			},
+			{
+				src: '/images/restock-admin-snapshot3.png',
+				alt: 'Restock admin receipt operations table with OCR processing filters',
+				caption: 'Receipt review and OCR status monitoring',
+			},
+			{
+				src: '/images/restock-admin-snapshot4.png',
+				alt: 'Restock admin analytics with user, receipt, and spend trends',
+				caption: 'Platform growth, usage, and spend analytics',
+			},
+			{
+				src: '/images/restock-admin-snapshot5.png',
+				alt: 'Restock admin system health view for the API, database, memory, and server',
+				caption: 'Live infrastructure and service health',
+			},
+		],
+	},
+	{
 		slug: 'lynkz-link-analytics-portal',
 		title: 'Lynkz Link Analytics Portal',
 		href: '/case-studies/lynkz-link-analytics-portal',
