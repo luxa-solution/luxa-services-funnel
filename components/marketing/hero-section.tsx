@@ -8,10 +8,12 @@ import {
 	CalendarClockIcon,
 	CheckCircle2Icon,
 	ClipboardCheckIcon,
+	LoaderCircleIcon,
 	MailIcon,
 	SparklesIcon,
 } from 'lucide-react';
 
+import { submitLead } from '@/app/actions/submit-lead';
 import { Container } from '@/components/marketing/container';
 import { Eyebrow } from '@/components/marketing/section-heading';
 import { Button } from '@/components/ui/button';
@@ -23,6 +25,7 @@ import { useLocale } from '@/lib/locale-context';
 import { useTheme } from '@/lib/theme-context';
 import { getAnalyticsContext } from '@/lib/analytics/context';
 import { trackAnalyticsEvent } from '@/lib/analytics/client';
+import { readAttribution } from '@/lib/analytics/attribution';
 
 type HeroSectionProps = {
 	eyebrow?: string;
@@ -40,9 +43,11 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 	const [company, setCompany] = React.useState('');
 	const [need, setNeed] = React.useState('');
 	const [isSubmitted, setIsSubmitted] = React.useState(false);
+	const [isSubmitting, setIsSubmitting] = React.useState(false);
 	const [error, setError] = React.useState('');
 	const formRef = React.useRef<HTMLFormElement>(null);
 	const startedRef = React.useRef(false);
+	const idempotencyKeyRef = React.useRef<string | null>(null);
 	const analytics = () => getAnalyticsContext(locale, resolvedTheme);
 
 	function startForm() {
@@ -55,8 +60,9 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 		);
 	}
 
-	function handleHeroSubmit(e: React.FormEvent) {
+	async function handleHeroSubmit(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
+		if (isSubmitting) return;
 		startForm();
 		if (!name.trim() || !email.trim() || !company.trim() || !need) {
 			trackAnalyticsEvent('lead_form_validation_failed', {
@@ -82,23 +88,59 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 			window.requestAnimationFrame(() => document.getElementById('hero-email')?.focus());
 			return;
 		}
+
+		const formData = new FormData(e.currentTarget);
+		idempotencyKeyRef.current ??= crypto.randomUUID();
 		setError('');
-		trackAnalyticsEvent(
-			'lead_form_step_completed',
-			{
-				...analytics(),
-				form: 'quick_start',
-				step: 1,
-				step_name: 'quick_start',
-			},
-			{ dedupeKey: 'quick_start:1' },
-		);
-		trackAnalyticsEvent(
-			'lead_form_submitted',
-			{ ...analytics(), form: 'quick_start' },
-			{ dedupeKey: 'quick_start' },
-		);
-		setIsSubmitted(true);
+		setIsSubmitting(true);
+		try {
+			const result = await submitLead({
+				idempotencyKey: idempotencyKeyRef.current,
+				formType: 'quick_start',
+				locale,
+				pathname: window.location.pathname,
+				attribution: readAttribution(),
+				honeypot: String(formData.get('fax_number') ?? ''),
+				fullName: name,
+				email,
+				company,
+				projectType: need,
+			});
+
+			if (!result.success) {
+				setError(
+					result.code === 'rate_limited'
+						? copy.errorRateLimited
+						: copy.errorSubmit,
+				);
+				return;
+			}
+
+			trackAnalyticsEvent(
+				'lead_form_step_completed',
+				{
+					...analytics(),
+					form: 'quick_start',
+					step: 1,
+					step_name: 'quick_start',
+				},
+				{ dedupeKey: 'quick_start:1' },
+			);
+			trackAnalyticsEvent(
+				'lead_form_submitted',
+				{
+					...analytics(),
+					form: 'quick_start',
+					submission_id: result.submissionId,
+				},
+				{ dedupeKey: 'quick_start' },
+			);
+			setIsSubmitted(true);
+		} catch {
+			setError(copy.errorSubmit);
+		} finally {
+			setIsSubmitting(false);
+		}
 	}
 
 	return (
@@ -190,9 +232,22 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 								<form
 									ref={formRef}
 									onSubmit={handleHeroSubmit}
-									onChange={startForm}
+									onChange={() => {
+										startForm();
+										setError('');
+									}}
 									noValidate
 									className='space-y-4'>
+									<div className='hidden' aria-hidden>
+										<label htmlFor='hero-fax-number'>Fax number</label>
+										<input
+											id='hero-fax-number'
+											name='fax_number'
+											type='text'
+											tabIndex={-1}
+											autoComplete='off'
+										/>
+									</div>
 									<div className='space-y-1.5'>
 										<p className='serif-accent text-lg text-accent-teal'>
 											{copy.privateBuild}
@@ -216,6 +271,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 												id='hero-name'
 												placeholder={copy.namePlaceholder}
 												value={name}
+												maxLength={120}
 												onChange={(e) => {
 													setName(e.target.value);
 													setError('');
@@ -236,6 +292,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 												type='email'
 												placeholder={copy.emailPlaceholder}
 												value={email}
+												maxLength={254}
 												onChange={(e) => {
 													setEmail(e.target.value);
 													setError('');
@@ -259,6 +316,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 												id='hero-company'
 												placeholder={copy.companyPlaceholder}
 												value={company}
+												maxLength={160}
 												onChange={(e) => {
 													setCompany(e.target.value);
 													setError('');
@@ -315,12 +373,19 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 
 									<Button
 										type='submit'
+										disabled={isSubmitting}
+										aria-busy={isSubmitting}
 										className='h-11 w-full text-sm font-semibold shadow-[0_0_24px_-6px_rgba(56,189,248,0.4)] mt-4 bg-primary hover:bg-primary/90 text-primary-foreground'>
-										{copy.submit}
-										<ArrowRightIcon
-											data-icon='inline-end'
-											className='rtl-flip ms-1 size-4'
-										/>
+										{isSubmitting ? (
+											<LoaderCircleIcon className='animate-spin' aria-hidden />
+										) : null}
+										{isSubmitting ? copy.submitting : copy.submit}
+										{!isSubmitting ? (
+											<ArrowRightIcon
+												data-icon='inline-end'
+												className='rtl-flip ms-1 size-4'
+											/>
+										) : null}
 									</Button>
 									<div className='grid gap-2 pt-1 sm:grid-cols-2'>
 										<Button
