@@ -1,0 +1,81 @@
+export const FUNNEL_VERSION = '2026-07' as const;
+
+export type LeadForm = 'platform_audit' | 'quick_start';
+export type DeviceCategory = 'mobile' | 'tablet' | 'desktop';
+export type Industry =
+	| 'education'
+	| 'healthcare_training'
+	| 'business_operations'
+	| 'saas'
+	| 'other';
+
+type CommonProperties = {
+	funnel_version: typeof FUNNEL_VERSION;
+	pathname: string;
+	locale: 'en' | 'ar';
+	direction: 'ltr' | 'rtl';
+	theme: 'light' | 'dark';
+	device_category: DeviceCategory;
+	landing_page?: string;
+	source?: string;
+	medium?: string;
+	campaign?: string;
+	content?: string;
+	term?: string;
+	referrer?: string;
+};
+
+type FormStepProperties = CommonProperties & {
+	form: LeadForm;
+	step: number;
+	step_name: string;
+	industry?: Industry;
+};
+
+export type AnalyticsEventMap = {
+	page_viewed: CommonProperties;
+	lead_form_started: CommonProperties & { form: LeadForm };
+	lead_form_step_completed: FormStepProperties;
+	lead_form_submitted: CommonProperties & { form: LeadForm; industry?: Industry };
+	book_call_clicked: CommonProperties & {
+		action: 'platform_audit' | 'book_call_page' | 'schedule_call';
+		placement: string;
+	};
+	email_clicked: CommonProperties & { placement: string };
+	pricing_cta_clicked: CommonProperties & {
+		cta: 'platform_audit' | 'schedule_call';
+		placement: string;
+	};
+	case_study_clicked: CommonProperties & { placement: string };
+	lead_form_validation_failed: FormStepProperties & { reason: 'required' | 'email' };
+	lead_form_step_back: FormStepProperties;
+	lead_form_abandoned: FormStepProperties;
+	language_changed: CommonProperties & { from: 'en' | 'ar'; to: 'en' | 'ar' };
+	theme_changed: CommonProperties & {
+		from: 'system' | 'light' | 'dark';
+		to: 'system' | 'light' | 'dark';
+	};
+};
+
+export type AnalyticsEventName = keyof AnalyticsEventMap;
+
+export const analyticsEventNames = [
+	'page_viewed',
+	'lead_form_started',
+	'lead_form_step_completed',
+	'lead_form_submitted',
+	'book_call_clicked',
+	'email_clicked',
+	'pricing_cta_clicked',
+	'case_study_clicked',
+	'lead_form_validation_failed',
+	'lead_form_step_back',
+	'lead_form_abandoned',
+	'language_changed',
+	'theme_changed',
+] as const satisfies readonly AnalyticsEventName[];
+
+// Umami limits event names to 50 characters.
+if (analyticsEventNames.some((event) => event.length > 50)) {
+	throw new Error('An Umami event name exceeds 50 characters.');
+}

@@ -59,6 +59,7 @@ export default async function RootLayout({
 
 	return (
 		<html
+			data-scroll-behavior='smooth'
 			lang={localeConfig.lang}
 			dir={localeConfig.dir}
 			suppressHydrationWarning

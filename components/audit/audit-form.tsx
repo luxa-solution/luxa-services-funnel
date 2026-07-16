@@ -18,6 +18,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { auditFormCopy } from '@/data/localized';
 import { mailtoHref, site } from '@/data/site';
 import { useLocale } from '@/lib/locale-context';
+import { useTheme } from '@/lib/theme-context';
+import { getAnalyticsContext } from '@/lib/analytics/context';
+import { trackAnalyticsEvent } from '@/lib/analytics/client';
+import type { Industry } from '@/lib/analytics/events';
 
 /* -------------------------------------------------------------------------
  * Form state
@@ -66,6 +70,8 @@ const requiredByStep: Array<Array<keyof FormData>> = [
 	['nextStep'],
 ];
 
+const auditStepNames = ['contact', 'platform', 'problems', 'readiness', 'next_step'] as const;
+
 /* -------------------------------------------------------------------------
  * Field building blocks
  * ---------------------------------------------------------------------- */
@@ -109,6 +115,7 @@ function RadioCards({
 
 export function AuditForm() {
 	const { locale } = useLocale();
+	const { resolvedTheme } = useTheme();
 	const copy = auditFormCopy[locale];
 	const steps = copy.steps;
 	const [step, setStep] = React.useState(0);
@@ -117,8 +124,68 @@ export function AuditForm() {
 	const [submitted, setSubmitted] = React.useState(false);
 	const headingRef = React.useRef<HTMLParagraphElement>(null);
 	const formRef = React.useRef<HTMLFormElement>(null);
+	const startedRef = React.useRef(false);
+	const completedRef = React.useRef(false);
+	const currentStepRef = React.useRef(0);
+	const localeRef = React.useRef(locale);
+	const themeRef = React.useRef(resolvedTheme);
+	const industryRef = React.useRef<Industry | undefined>(undefined);
+	const analytics = () => getAnalyticsContext(locale, resolvedTheme);
+	const industry = (): Industry | undefined => {
+		const values: Industry[] = [
+			'education',
+			'healthcare_training',
+			'business_operations',
+			'saas',
+			'other',
+		];
+		return values[copy.segments.indexOf(data.segment)];
+	};
+	const stepProperties = (index: number) => ({
+		...analytics(),
+		form: 'platform_audit' as const,
+		step: index + 1,
+		step_name: auditStepNames[index],
+		industry: industry(),
+	});
+	function startForm() {
+		if (startedRef.current) return;
+		startedRef.current = true;
+		trackAnalyticsEvent(
+			'lead_form_started',
+			{ ...analytics(), form: 'platform_audit' },
+			{ dedupeKey: 'platform_audit' },
+		);
+	}
+
+	React.useEffect(() => () => {
+		if (startedRef.current && !completedRef.current) {
+			const abandonedStep = currentStepRef.current;
+			trackAnalyticsEvent(
+				'lead_form_abandoned',
+				{
+					...getAnalyticsContext(localeRef.current, themeRef.current),
+					form: 'platform_audit',
+					step: abandonedStep + 1,
+					step_name: auditStepNames[abandonedStep],
+					industry: industryRef.current,
+				},
+				{ dedupeKey: 'platform_audit' },
+			);
+		}
+	}, []);
 
 	const set = <K extends keyof FormData>(key: K, value: FormData[K]) => {
+		startForm();
+		if (key === 'segment') {
+			industryRef.current = [
+				'education',
+				'healthcare_training',
+				'business_operations',
+				'saas',
+				'other',
+			][copy.segments.indexOf(String(value))] as Industry | undefined;
+		}
 		setData((prev) => ({ ...prev, [key]: value }));
 		setError(null);
 	};
@@ -137,8 +204,13 @@ export function AuditForm() {
 	}
 
 	function goNext() {
+		startForm();
 		const problem = validateStep(step);
 		if (problem) {
+			trackAnalyticsEvent('lead_form_validation_failed', {
+				...stepProperties(step),
+				reason: step === 0 && data.email.trim() ? 'email' : 'required',
+			});
 			setError(problem);
 			window.requestAnimationFrame(() => {
 				formRef.current
@@ -148,26 +220,50 @@ export function AuditForm() {
 			return;
 		}
 		setError(null);
+		trackAnalyticsEvent(
+			'lead_form_step_completed',
+			stepProperties(step),
+			{ dedupeKey: `platform_audit:${step}` },
+		);
+		currentStepRef.current = Math.min(step + 1, steps.length - 1);
 		setStep((current) => Math.min(current + 1, steps.length - 1));
 		headingRef.current?.focus();
 	}
 
 	function goBack() {
+		trackAnalyticsEvent('lead_form_step_back', stepProperties(step));
 		setError(null);
+		currentStepRef.current = Math.max(step - 1, 0);
 		setStep((current) => Math.max(current - 1, 0));
 		headingRef.current?.focus();
 	}
 
 	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
 		event.preventDefault();
+		startForm();
 		const problem = validateStep(step);
 		if (problem) {
+			trackAnalyticsEvent('lead_form_validation_failed', {
+				...stepProperties(step),
+				reason: 'required',
+			});
 			setError(problem);
 			return;
 		}
 		// TODO(backend): persist the audit submission (Supabase) and send the
 		// confirmation email (Resend) once the backend phase begins. Until then
 		// this is a polished frontend flow only.
+		trackAnalyticsEvent(
+			'lead_form_step_completed',
+			stepProperties(step),
+			{ dedupeKey: `platform_audit:${step}` },
+		);
+		trackAnalyticsEvent(
+			'lead_form_submitted',
+			{ ...analytics(), form: 'platform_audit', industry: industry() },
+			{ dedupeKey: 'platform_audit' },
+		);
+		completedRef.current = true;
 		setSubmitted(true);
 	}
 

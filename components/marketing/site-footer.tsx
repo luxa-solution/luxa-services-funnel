@@ -33,7 +33,7 @@ export function SiteFooter() {
 							className='inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 rounded-md'>
 							<span
 								aria-hidden
-								className='relative inline-flex h-8 w-8 overflow-hidden rounded-lg ring-1 ring-primary/25 ring-inset'>
+								className='bg-black relative inline-flex h-8 w-8 overflow-hidden rounded-lg ring-1 ring-primary/25 ring-inset'>
 								<Image
 									src='/images/luxa-logo.png'
 									alt=''
