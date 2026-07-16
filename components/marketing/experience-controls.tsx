@@ -21,6 +21,8 @@ import { locales, type Locale } from '@/lib/locale';
 import { useLocale } from '@/lib/locale-context';
 import { useTheme } from '@/lib/theme-context';
 import { cn } from '@/lib/utils';
+import { getAnalyticsContext } from '@/lib/analytics/context';
+import { trackAnalyticsEvent } from '@/lib/analytics/client';
 
 const labels = {
 	en: {
@@ -54,6 +56,7 @@ export function ExperienceControls({ className }: { className?: string }) {
 	const activeTheme = theme;
 
 	function handleLocaleChange(nextLocale: Locale) {
+		if (nextLocale !== locale) trackAnalyticsEvent('language_changed', { ...getAnalyticsContext(locale, theme === 'light' ? 'light' : 'dark'), from: locale, to: nextLocale });
 		setLocale(nextLocale);
 		startTransition(() => {
 			router.refresh();
@@ -138,7 +141,10 @@ export function ExperienceControls({ className }: { className?: string }) {
 						return (
 							<DropdownMenuItem
 								key={item.value}
-								onClick={() => setTheme(item.value)}
+								onClick={() => {
+									if (item.value !== theme) trackAnalyticsEvent('theme_changed', { ...getAnalyticsContext(locale, theme === 'light' ? 'light' : 'dark'), from: theme, to: item.value });
+									setTheme(item.value);
+								}}
 								className='motion-menu-item justify-between rounded-md px-2.5 py-2'>
 								<span className='flex items-center gap-2'>
 									<Icon

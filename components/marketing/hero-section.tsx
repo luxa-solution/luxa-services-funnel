@@ -20,6 +20,9 @@ import { Label } from '@/components/ui/label';
 import { heroFormCopy } from '@/data/localized';
 import { mailtoHref, site } from '@/data/site';
 import { useLocale } from '@/lib/locale-context';
+import { useTheme } from '@/lib/theme-context';
+import { getAnalyticsContext } from '@/lib/analytics/context';
+import { trackAnalyticsEvent } from '@/lib/analytics/client';
 
 type HeroSectionProps = {
 	eyebrow?: string;
@@ -30,6 +33,7 @@ type HeroSectionProps = {
 
 export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 	const { locale } = useLocale();
+	const { resolvedTheme } = useTheme();
 	const copy = heroFormCopy[locale];
 	const [name, setName] = React.useState('');
 	const [email, setEmail] = React.useState('');
@@ -38,20 +42,62 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 	const [isSubmitted, setIsSubmitted] = React.useState(false);
 	const [error, setError] = React.useState('');
 	const formRef = React.useRef<HTMLFormElement>(null);
+	const startedRef = React.useRef(false);
+	const analytics = () => getAnalyticsContext(locale, resolvedTheme);
+
+	function startForm() {
+		if (startedRef.current) return;
+		startedRef.current = true;
+		trackAnalyticsEvent(
+			'lead_form_started',
+			{ ...analytics(), form: 'quick_start' },
+			{ dedupeKey: 'quick_start' },
+		);
+	}
 
 	function handleHeroSubmit(e: React.FormEvent) {
 		e.preventDefault();
+		startForm();
 		if (!name.trim() || !email.trim() || !company.trim() || !need) {
+			trackAnalyticsEvent('lead_form_validation_failed', {
+				...analytics(),
+				form: 'quick_start',
+				step: 1,
+				step_name: 'quick_start',
+				reason: 'required',
+			});
 			setError(copy.errorRequired);
 			window.requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>(':invalid')?.focus());
 			return;
 		}
 		if (!/^\S+@\S+\.\S+$/.test(email)) {
+			trackAnalyticsEvent('lead_form_validation_failed', {
+				...analytics(),
+				form: 'quick_start',
+				step: 1,
+				step_name: 'quick_start',
+				reason: 'email',
+			});
 			setError(copy.errorEmail);
 			window.requestAnimationFrame(() => document.getElementById('hero-email')?.focus());
 			return;
 		}
 		setError('');
+		trackAnalyticsEvent(
+			'lead_form_step_completed',
+			{
+				...analytics(),
+				form: 'quick_start',
+				step: 1,
+				step_name: 'quick_start',
+			},
+			{ dedupeKey: 'quick_start:1' },
+		);
+		trackAnalyticsEvent(
+			'lead_form_submitted',
+			{ ...analytics(), form: 'quick_start' },
+			{ dedupeKey: 'quick_start' },
+		);
 		setIsSubmitted(true);
 	}
 
@@ -144,6 +190,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 								<form
 									ref={formRef}
 									onSubmit={handleHeroSubmit}
+									onChange={startForm}
 									noValidate
 									className='space-y-4'>
 									<div className='space-y-1.5'>
