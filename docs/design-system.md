@@ -70,7 +70,7 @@ Motion is professional and restrained:
 
 Count-up rules:
 
-- Use only real or structural numbers: 4 core systems, 5 audit steps, 3 selected builds, pricing ranges.
+- Use only real or structural numbers: 4 core systems, 5 audit steps, 4 selected builds, pricing ranges.
 - Do not animate fake client counts, fake revenue, or fake performance claims.
 - Keep numbers useful, calm, and sparse.
 

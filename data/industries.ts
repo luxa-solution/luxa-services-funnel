@@ -291,7 +291,7 @@ export const industries: Industry[] = [
 				},
 			],
 		},
-		caseStudySlug: 'founder-portal-mvp',
+		caseStudySlug: 'restock-platform-admin-console',
 		auditNote:
 			'Use the Platform Audit to separate what your MVP proved from what your platform now requires.',
 	},
