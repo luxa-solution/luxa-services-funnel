@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { mergeAttribution, parseAttribution } from './attribution';
 import {
+	isAnalyticsEnabled,
 	resetAnalyticsDeduplicationForTests,
 	sanitizeAnalyticsProperties,
 	trackAnalyticsEvent,
@@ -74,6 +75,12 @@ describe('tracking safety', () => {
 				form: 'platform_audit',
 			}),
 		).toBe(false);
+	});
+
+	it('honors the production kill switch', () => {
+		vi.stubEnv('NODE_ENV', 'production');
+		vi.stubEnv('NEXT_PUBLIC_UMAMI_ENABLED', 'false');
+		expect(isAnalyticsEnabled()).toBe(false);
 	});
 
 	it('excludes PII-shaped properties', () => {

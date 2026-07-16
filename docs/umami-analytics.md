@@ -1,6 +1,6 @@
 # Umami analytics
 
-Luxa uses one Umami loader in `components/analytics/umami-analytics.tsx`. It loads after hydration in production when the public host and website ID are configured. Automatic Umami tracking is disabled so App Router page views and conversion events are sent exactly once through the typed client in `lib/analytics/client.ts`.
+Luxa uses one Umami loader in `components/analytics/umami-analytics.tsx`. It loads after hydration in production when the public host and website ID are configured. Umami's native tracker records the initial page view and App Router navigations. Conversion events are sent through the typed client in `lib/analytics/client.ts`.
 
 Development and tests never send analytics. Set `NEXT_PUBLIC_UMAMI_ENABLED=false` to disable a production deployment; the flag is optional and defaults to enabled in production.
 
@@ -8,7 +8,6 @@ Development and tests never send analytics. Set `NEXT_PUBLIC_UMAMI_ENABLED=false
 
 | Event | Trigger | Anonymous event-specific properties |
 |---|---|---|
-| `page_viewed` | Each App Router pathname after the tracker loads | Common context only |
 | `lead_form_started` | First interaction with the audit or quick-start form | `form` |
 | `lead_form_step_completed` | A valid step advances, including the final step | `form`, `step`, `step_name`, optional controlled `industry` |
 | `lead_form_submitted` | Supabase confirms a durable, idempotent lead row | `form`, `submission_id`, optional controlled `industry` |
@@ -63,7 +62,11 @@ NEXT_PUBLIC_UMAMI_WEBSITE_ID=<website UUID>
 NEXT_PUBLIC_UMAMI_ENABLED=true
 ```
 
-The host should not end in `/`; a trailing slash is normalized if present. Do not place Umami admin or database credentials in this app.
+The host should not end in `/`; a trailing slash is normalized if present. Do not place Umami admin or database credentials in this app. `NEXT_PUBLIC_*` variables are embedded into the client bundle during the production build, so changing them on the hosting provider requires a redeploy.
+
+For local production-mode verification, set the same values in `.env.local`, run `npm run build`, then `npm run start`. Analytics intentionally remains disabled under `npm run dev` and tests.
+
+In browser developer tools, the tracker is healthy when `<host>/script.js` returns `200`, `window.umami` is defined, and page loads or navigations send a request to `<host>/api/send`.
 
 ## Backend handoff
 

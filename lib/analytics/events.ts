@@ -33,7 +33,6 @@ type FormStepProperties = CommonProperties & {
 };
 
 export type AnalyticsEventMap = {
-	page_viewed: CommonProperties;
 	lead_form_started: CommonProperties & { form: LeadForm };
 	lead_form_step_completed: FormStepProperties;
 	lead_form_submitted: CommonProperties & {
@@ -64,7 +63,6 @@ export type AnalyticsEventMap = {
 export type AnalyticsEventName = keyof AnalyticsEventMap;
 
 export const analyticsEventNames = [
-	'page_viewed',
 	'lead_form_started',
 	'lead_form_step_completed',
 	'lead_form_submitted',
