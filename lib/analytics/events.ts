@@ -36,7 +36,11 @@ export type AnalyticsEventMap = {
 	page_viewed: CommonProperties;
 	lead_form_started: CommonProperties & { form: LeadForm };
 	lead_form_step_completed: FormStepProperties;
-	lead_form_submitted: CommonProperties & { form: LeadForm; industry?: Industry };
+	lead_form_submitted: CommonProperties & {
+		form: LeadForm;
+		submission_id: string;
+		industry?: Industry;
+	};
 	book_call_clicked: CommonProperties & {
 		action: 'platform_audit' | 'book_call_page' | 'schedule_call';
 		placement: string;

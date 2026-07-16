@@ -7,9 +7,11 @@ import {
 	ArrowRightIcon,
 	CalendarClockIcon,
 	CheckCircle2Icon,
+	LoaderCircleIcon,
 	MailIcon,
 } from 'lucide-react';
 
+import { submitLead } from '@/app/actions/submit-lead';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -21,6 +23,7 @@ import { useLocale } from '@/lib/locale-context';
 import { useTheme } from '@/lib/theme-context';
 import { getAnalyticsContext } from '@/lib/analytics/context';
 import { trackAnalyticsEvent } from '@/lib/analytics/client';
+import { readAttribution } from '@/lib/analytics/attribution';
 import type { Industry } from '@/lib/analytics/events';
 
 /* -------------------------------------------------------------------------
@@ -121,6 +124,8 @@ export function AuditForm() {
 	const [step, setStep] = React.useState(0);
 	const [data, setData] = React.useState<FormData>(initialData);
 	const [error, setError] = React.useState<string | null>(null);
+	const [submitError, setSubmitError] = React.useState<string | null>(null);
+	const [isSubmitting, setIsSubmitting] = React.useState(false);
 	const [submitted, setSubmitted] = React.useState(false);
 	const headingRef = React.useRef<HTMLParagraphElement>(null);
 	const formRef = React.useRef<HTMLFormElement>(null);
@@ -130,6 +135,7 @@ export function AuditForm() {
 	const localeRef = React.useRef(locale);
 	const themeRef = React.useRef(resolvedTheme);
 	const industryRef = React.useRef<Industry | undefined>(undefined);
+	const idempotencyKeyRef = React.useRef<string | null>(null);
 	const analytics = () => getAnalyticsContext(locale, resolvedTheme);
 	const industry = (): Industry | undefined => {
 		const values: Industry[] = [
@@ -188,6 +194,7 @@ export function AuditForm() {
 		}
 		setData((prev) => ({ ...prev, [key]: value }));
 		setError(null);
+		setSubmitError(null);
 	};
 
 	function validateStep(index: number): string | null {
@@ -238,8 +245,9 @@ export function AuditForm() {
 		headingRef.current?.focus();
 	}
 
-	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+	async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
 		event.preventDefault();
+		if (isSubmitting) return;
 		startForm();
 		const problem = validateStep(step);
 		if (problem) {
@@ -250,21 +258,66 @@ export function AuditForm() {
 			setError(problem);
 			return;
 		}
-		// TODO(backend): persist the audit submission (Supabase) and send the
-		// confirmation email (Resend) once the backend phase begins. Until then
-		// this is a polished frontend flow only.
-		trackAnalyticsEvent(
-			'lead_form_step_completed',
-			stepProperties(step),
-			{ dedupeKey: `platform_audit:${step}` },
-		);
-		trackAnalyticsEvent(
-			'lead_form_submitted',
-			{ ...analytics(), form: 'platform_audit', industry: industry() },
-			{ dedupeKey: 'platform_audit' },
-		);
-		completedRef.current = true;
-		setSubmitted(true);
+
+		const formData = new FormData(event.currentTarget);
+		idempotencyKeyRef.current ??= crypto.randomUUID();
+		setSubmitError(null);
+		setIsSubmitting(true);
+		try {
+			const result = await submitLead({
+				idempotencyKey: idempotencyKeyRef.current,
+				formType: 'platform_audit',
+				locale,
+				pathname: window.location.pathname,
+				attribution: readAttribution(),
+				honeypot: String(formData.get('fax_number') ?? ''),
+				fullName: data.name,
+				email: data.email,
+				company: data.company,
+				website: data.website,
+				projectType: data.projectType,
+				segment: data.segment,
+				systemStatus: data.systemStatus,
+				problems: data.problems,
+				improveFirst: data.improveFirst,
+				budget: data.budget,
+				timeline: data.timeline,
+				decisionStage: data.decisionStage,
+				context: data.context,
+				nextStep: data.nextStep,
+			});
+
+			if (!result.success) {
+				setSubmitError(
+					result.code === 'rate_limited'
+						? copy.rateLimitError
+						: copy.submitError,
+				);
+				return;
+			}
+
+			trackAnalyticsEvent(
+				'lead_form_step_completed',
+				stepProperties(step),
+				{ dedupeKey: `platform_audit:${step}` },
+			);
+			trackAnalyticsEvent(
+				'lead_form_submitted',
+				{
+					...analytics(),
+					form: 'platform_audit',
+					submission_id: result.submissionId,
+					industry: industry(),
+				},
+				{ dedupeKey: 'platform_audit' },
+			);
+			completedRef.current = true;
+			setSubmitted(true);
+		} catch {
+			setSubmitError(copy.submitError);
+		} finally {
+			setIsSubmitting(false);
+		}
 	}
 
 	/* ----- Success state ----- */
@@ -328,6 +381,16 @@ export function AuditForm() {
 			onSubmit={handleSubmit}
 			noValidate
 			className='surface-premium rounded-2xl p-4 sm:p-6 md:p-10'>
+			<div className='hidden' aria-hidden>
+				<label htmlFor='audit-fax-number'>Fax number</label>
+				<input
+					id='audit-fax-number'
+					name='fax_number'
+					type='text'
+					tabIndex={-1}
+					autoComplete='off'
+				/>
+			</div>
 			{/* Progress */}
 			<div className='mb-8'>
 				<div className='flex items-baseline justify-between gap-4'>
@@ -373,6 +436,7 @@ export function AuditForm() {
 								autoComplete='name'
 								value={data.name}
 								onChange={(e) => set('name', e.target.value)}
+								maxLength={120}
 								required
 							/>
 						</div>
@@ -385,6 +449,7 @@ export function AuditForm() {
 								autoComplete='email'
 								value={data.email}
 								onChange={(e) => set('email', e.target.value)}
+								maxLength={254}
 								required
 							/>
 						</div>
@@ -396,6 +461,7 @@ export function AuditForm() {
 								autoComplete='organization'
 								value={data.company}
 								onChange={(e) => set('company', e.target.value)}
+								maxLength={160}
 								required
 							/>
 						</div>
@@ -414,6 +480,7 @@ export function AuditForm() {
 								placeholder='https://'
 								value={data.website}
 								onChange={(e) => set('website', e.target.value)}
+								maxLength={500}
 							/>
 						</div>
 					</div>
@@ -455,6 +522,7 @@ export function AuditForm() {
 								placeholder={copy.fields.problemsPlaceholder}
 								value={data.problems}
 								onChange={(e) => set('problems', e.target.value)}
+								maxLength={5000}
 								required
 							/>
 							<p className='text-xs leading-5 text-muted-foreground'>
@@ -513,6 +581,7 @@ export function AuditForm() {
 								placeholder={copy.fields.contextPlaceholder}
 								value={data.context}
 								onChange={(e) => set('context', e.target.value)}
+								maxLength={5000}
 							/>
 						</div>
 						<RadioCards
@@ -529,7 +598,11 @@ export function AuditForm() {
 			<div
 				aria-live='polite'
 				className='min-h-6 pt-4'>
-				{error ? <p role='alert' className='form-error-reveal text-sm text-destructive'>{error}</p> : null}
+				{error || submitError ? (
+					<p role='alert' className='form-error-reveal text-sm text-destructive'>
+						{error ?? submitError}
+					</p>
+				) : null}
 			</div>
 
 			{/* Navigation */}
@@ -538,6 +611,7 @@ export function AuditForm() {
 					<Button
 						type='button'
 						variant='ghost'
+						disabled={isSubmitting}
 						className='min-h-11 text-muted-foreground hover:text-foreground'
 						onClick={goBack}>
 						<ArrowLeftIcon
@@ -554,12 +628,19 @@ export function AuditForm() {
 				{isLastStep ? (
 					<Button
 						type='submit'
+						disabled={isSubmitting}
+						aria-busy={isSubmitting}
 						className='h-11 px-8 shadow-[0_0_24px_-8px_var(--color-primary)]'>
-						{copy.submit}
-						<ArrowRightIcon
-							data-icon='inline-end'
-							className='rtl-flip'
-						/>
+						{isSubmitting ? (
+							<LoaderCircleIcon className='animate-spin' aria-hidden />
+						) : null}
+						{isSubmitting ? copy.submitting : copy.submit}
+						{!isSubmitting ? (
+							<ArrowRightIcon
+								data-icon='inline-end'
+								className='rtl-flip'
+							/>
+						) : null}
 					</Button>
 				) : (
 					<Button

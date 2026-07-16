@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest';
+
+import type { LeadSubmissionInput } from './types';
+import { validateLeadSubmission } from './validation';
+
+const base = {
+	idempotencyKey: '1f41f29d-b04a-4ee6-8bbd-5af56a807f12',
+	locale: 'en' as const,
+	pathname: '/audit',
+	attribution: {
+		landing_page: '/?private=value',
+		source: 'linkedin',
+		campaign: 'launch',
+	},
+	honeypot: '',
+	fullName: 'Alex Rivera',
+	email: 'Alex@Example.com',
+	company: 'Acme',
+};
+
+const audit: LeadSubmissionInput = {
+	...base,
+	formType: 'platform_audit',
+	website: 'https://example.com',
+	projectType: 'LMS / education platform',
+	segment: 'Education',
+	systemStatus: 'Spreadsheets and manual tools',
+	problems: 'Reporting takes too long.',
+	improveFirst: 'Reporting and visibility',
+	budget: '$15k-$35k',
+	timeline: 'This quarter',
+	decisionStage: 'I can approve this',
+	context: '',
+	nextStep: 'Email me first',
+};
+
+describe('lead submission validation', () => {
+	it('normalizes a valid quick-start lead', () => {
+		const result = validateLeadSubmission({
+			...base,
+			formType: 'quick_start',
+			projectType: 'Dashboard',
+		});
+		expect(result.success).toBe(true);
+		if (!result.success) return;
+		expect(result.data).toMatchObject({
+			form_type: 'quick_start',
+			email: 'alex@example.com',
+			project_type: 'Dashboard',
+		});
+	});
+
+	it('accepts the complete audit and normalizes its URL', () => {
+		const result = validateLeadSubmission(audit);
+		expect(result.success).toBe(true);
+		if (!result.success) return;
+		expect(result.data.website).toBe('https://example.com/');
+		expect(result.data.context).toBeNull();
+	});
+
+	it('rejects invalid email and website values', () => {
+		expect(
+			validateLeadSubmission({ ...audit, email: 'not-an-email' }).success,
+		).toBe(false);
+		expect(
+			validateLeadSubmission({ ...audit, website: 'javascript:alert(1)' }).success,
+		).toBe(false);
+	});
+
+	it('rejects overlong free text', () => {
+		expect(
+			validateLeadSubmission({ ...audit, problems: 'x'.repeat(5001) }).success,
+		).toBe(false);
+	});
+
+	it('detects a filled honeypot without rejecting the public response', () => {
+		const result = validateLeadSubmission({ ...audit, honeypot: 'bot value' });
+		expect(result.success).toBe(true);
+		if (result.success) expect(result.honeypot).toBe(true);
+	});
+});

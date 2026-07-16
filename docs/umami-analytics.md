@@ -11,7 +11,7 @@ Development and tests never send analytics. Set `NEXT_PUBLIC_UMAMI_ENABLED=false
 | `page_viewed` | Each App Router pathname after the tracker loads | Common context only |
 | `lead_form_started` | First interaction with the audit or quick-start form | `form` |
 | `lead_form_step_completed` | A valid step advances, including the final step | `form`, `step`, `step_name`, optional controlled `industry` |
-| `lead_form_submitted` | The current frontend flow validates and shows its success state | `form`, optional controlled `industry` |
+| `lead_form_submitted` | Supabase confirms a durable, idempotent lead row | `form`, `submission_id`, optional controlled `industry` |
 | `book_call_clicked` | Platform Audit, book-call page, or calendar CTA | controlled `action`, `placement` |
 | `email_clicked` | Any `mailto:` link | `placement` |
 | `pricing_cta_clicked` | Audit or calendar CTA clicked from `/pricing` | controlled `cta`, `placement` |
@@ -67,4 +67,4 @@ The host should not end in `/`; a trailing slash is normalized if present. Do no
 
 ## Backend handoff
 
-The current forms are frontend-only and show success after client validation. When CRM/database persistence is added, move `lead_form_submitted` so it fires only after the server confirms a durable, idempotent submission. Keep all actual lead fields in that database, not Umami. A verified scheduling webhook can later add a separate `meeting_booked` event; clicking the calendar remains `book_call_clicked`.
+Both lead forms now persist to Supabase before showing success. `lead_form_submitted` fires only after the server confirms a durable, idempotent row and includes that anonymous database UUID. All actual lead fields remain in Supabase, not Umami. A verified scheduling webhook can later add a separate `meeting_booked` event; clicking the calendar remains `book_call_clicked`.

@@ -344,9 +344,14 @@ export const heroFormCopy = {
 		needLabel: 'What do you need?',
 		needPlaceholder: 'Select your system',
 		submit: 'Discuss My Build',
+		submitting: 'Sending securely...',
 		errorRequired:
 			'Please complete all fields so we know what you want to build.',
 		errorEmail: 'Mind checking your email address? It looks incomplete.',
+		errorSubmit:
+			"We couldn't save your request. Your details are still here—please try again.",
+		errorRateLimited:
+			"We've received several requests from this connection. Please wait ten minutes or email Luxa.",
 		successTitle: 'System mapping started',
 		successDescription:
 			"We've received your details. You can book a call now, email Luxa directly, or continue into the Platform Audit if you want deeper scoping.",
@@ -380,8 +385,11 @@ export const heroFormCopy = {
 		needLabel: 'ما الذي تحتاجه؟',
 		needPlaceholder: 'اختر نوع النظام',
 		submit: 'ناقش بنائي',
+		submitting: 'جارٍ الإرسال بأمان...',
 		errorRequired: 'أكمل جميع الحقول حتى نعرف ما الذي تريد بناءه.',
 		errorEmail: 'تحقق من بريدك الإلكتروني. يبدو أنه غير مكتمل.',
+		errorSubmit: 'تعذر حفظ طلبك. ما زالت بياناتك هنا، يرجى المحاولة مرة أخرى.',
+		errorRateLimited: 'وصلتنا عدة طلبات من هذا الاتصال. انتظر عشر دقائق أو راسل Luxa.',
 		successTitle: 'بدأ تخطيط النظام',
 		successDescription:
 			'استلمنا التفاصيل. يمكنك حجز مكالمة الآن، أو مراسلة Luxa مباشرة، أو متابعة تدقيق المنصة إذا أردت تحديد النطاق بعمق أكبر.',
@@ -417,8 +425,11 @@ export const heroFormCopy = {
 		needLabel: string;
 		needPlaceholder: string;
 		submit: string;
+		submitting: string;
 		errorRequired: string;
 		errorEmail: string;
+		errorSubmit: string;
+		errorRateLimited: string;
 		successTitle: string;
 		successDescription: string;
 		emailDirectly: string;
@@ -882,6 +893,11 @@ export const auditFormCopy = {
 		back: 'Back',
 		continue: 'Continue',
 		submit: 'Request my Platform Audit',
+		submitting: 'Sending securely...',
+		submitError:
+			"We couldn't save your audit request. Your answers are still here—please try again.",
+		rateLimitError:
+			"We've received several requests from this connection. Please wait ten minutes or email Luxa.",
 		success: {
 			title: 'Your audit request is in.',
 			descriptionEmail:
@@ -941,6 +957,9 @@ export const auditFormCopy = {
 		back: 'رجوع',
 		continue: 'متابعة',
 		submit: 'اطلب تدقيق المنصة',
+		submitting: 'جارٍ الإرسال بأمان...',
+		submitError: 'تعذر حفظ طلب التدقيق. ما زالت إجاباتك هنا، يرجى المحاولة مرة أخرى.',
+		rateLimitError: 'وصلتنا عدة طلبات من هذا الاتصال. انتظر عشر دقائق أو راسل Luxa.',
 		success: {
 			title: 'وصل طلب التدقيق.',
 			descriptionEmail:
@@ -993,6 +1012,9 @@ export const auditFormCopy = {
 		back: string;
 		continue: string;
 		submit: string;
+		submitting: string;
+		submitError: string;
+		rateLimitError: string;
 		success: {
 			title: string;
 			descriptionEmail: string;

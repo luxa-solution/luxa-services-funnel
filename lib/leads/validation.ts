@@ -1,0 +1,154 @@
+import type {
+	LeadSubmissionInput,
+	ValidatedLeadSubmission,
+} from './types';
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function text(value: unknown, maximum: number) {
+	if (typeof value !== 'string') return null;
+	const normalized = value.replace(/\0/g, '').trim();
+	if (!normalized || normalized.length > maximum) return null;
+	return normalized;
+}
+
+function optionalText(value: unknown, maximum: number) {
+	if (value === '' || value === undefined || value === null) return null;
+	return text(value, maximum);
+}
+
+function website(value: unknown) {
+	const normalized = optionalText(value, 500);
+	if (!normalized) return normalized;
+	try {
+		const url = new URL(normalized);
+		return url.protocol === 'http:' || url.protocol === 'https:' ? url.toString() : undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+function attribution(input: LeadSubmissionInput['attribution']) {
+	if (!input || typeof input !== 'object') return {};
+	const limits = {
+		landing_page: 300,
+		referrer: 300,
+		source: 100,
+		medium: 100,
+		campaign: 160,
+		content: 160,
+		term: 160,
+		first_touch_source: 100,
+		last_touch_source: 100,
+	} as const;
+
+	return Object.fromEntries(
+		Object.entries(limits).flatMap(([key, maximum]) => {
+			const value = optionalText(input[key as keyof typeof limits], maximum);
+			return value ? [[key, value]] : [];
+		}),
+	);
+}
+
+export function validateLeadSubmission(
+	input: LeadSubmissionInput,
+): { success: true; data: ValidatedLeadSubmission; honeypot: boolean } | { success: false } {
+	if (!input || typeof input !== 'object') return { success: false };
+	if (!UUID_PATTERN.test(input.idempotencyKey)) return { success: false };
+	if (input.formType !== 'quick_start' && input.formType !== 'platform_audit') {
+		return { success: false };
+	}
+	if (input.locale !== 'en' && input.locale !== 'ar') return { success: false };
+
+	const fullName = text(input.fullName, 120);
+	const email = text(input.email, 254)?.toLowerCase();
+	const company = text(input.company, 160);
+	const pathname = text(input.pathname, 300);
+	const projectType = text(input.projectType, 160);
+	if (
+		!fullName ||
+		!email ||
+		!EMAIL_PATTERN.test(email) ||
+		!company ||
+		!pathname?.startsWith('/') ||
+		!projectType
+	) {
+		return { success: false };
+	}
+
+	const base = {
+		idempotency_key: input.idempotencyKey,
+		form_type: input.formType,
+		locale: input.locale,
+		pathname,
+		full_name: fullName,
+		email,
+		company,
+		project_type: projectType,
+		attribution: attribution(input.attribution),
+	};
+
+	if (input.formType === 'quick_start') {
+		return {
+			success: true,
+			honeypot: Boolean(input.honeypot?.trim()),
+			data: {
+				...base,
+				website: null,
+				industry: null,
+				system_status: null,
+				problems: null,
+				improve_first: null,
+				budget: null,
+				timeline: null,
+				decision_stage: null,
+				context: null,
+				next_step: null,
+			},
+		};
+	}
+
+	const normalizedWebsite = website(input.website);
+	const industry = text(input.segment, 160);
+	const systemStatus = text(input.systemStatus, 160);
+	const problems = text(input.problems, 5000);
+	const improveFirst = text(input.improveFirst, 160);
+	const budget = text(input.budget, 120);
+	const timeline = text(input.timeline, 120);
+	const decisionStage = text(input.decisionStage, 200);
+	const context = optionalText(input.context, 5000);
+	const nextStep = text(input.nextStep, 160);
+
+	if (
+		normalizedWebsite === undefined ||
+		!industry ||
+		!systemStatus ||
+		!problems ||
+		!improveFirst ||
+		!budget ||
+		!timeline ||
+		!decisionStage ||
+		!nextStep
+	) {
+		return { success: false };
+	}
+
+	return {
+		success: true,
+		honeypot: Boolean(input.honeypot?.trim()),
+		data: {
+			...base,
+			website: normalizedWebsite,
+			industry,
+			system_status: systemStatus,
+			problems,
+			improve_first: improveFirst,
+			budget,
+			timeline,
+			decision_stage: decisionStage,
+			context,
+			next_step: nextStep,
+		},
+	};
+}
