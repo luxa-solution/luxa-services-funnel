@@ -334,7 +334,7 @@ export const heroFormCopy = {
 		privateBuild: 'private build',
 		formTitle: 'Tell us what you want to build',
 		formDescription:
-			'Four fields. We map fit, scope, and the cleanest next move.',
+			'Start with four fields. We carry them into your Platform Audit.',
 		nameLabel: 'Your name',
 		namePlaceholder: 'Alex Rivera',
 		emailLabel: 'Work email',
@@ -343,21 +343,13 @@ export const heroFormCopy = {
 		companyPlaceholder: 'Acme Corp',
 		needLabel: 'What do you need?',
 		needPlaceholder: 'Select your system',
-		submit: 'Discuss My Build',
-		submitting: 'Sending securely...',
+		submit: 'Continue My Platform Audit',
+		submitting: 'Opening your audit...',
 		errorRequired:
 			'Please complete all fields so we know what you want to build.',
 		errorEmail: 'Mind checking your email address? It looks incomplete.',
 		errorSubmit:
-			"We couldn't save your request. Your details are still here—please try again.",
-		errorRateLimited:
-			"We've received several requests from this connection. Please wait ten minutes or email Luxa.",
-		successTitle: 'System mapping started',
-		successDescription:
-			"We've received your details. You can book a call now, email Luxa directly, or continue into the Platform Audit if you want deeper scoping.",
-		emailDirectly: 'Email Luxa Directly',
-		continueAudit: 'Continue to Full Audit',
-		replyTime: 'Replies within one business day',
+			"We couldn't carry your answers into the audit. Your details are still here—please try again.",
 		options: [
 			{ value: 'LMS', label: 'Custom LMS / learning platform' },
 			{ value: 'Dashboard', label: 'Operations / Business Dashboard' },
@@ -375,7 +367,7 @@ export const heroFormCopy = {
 		emailLuxaWithAddress: 'راسل Luxa:',
 		privateBuild: 'بناء خاص',
 		formTitle: 'أخبرنا بما تريد بناءه',
-		formDescription: 'أربعة حقول. نحدد الملاءمة والنطاق والخطوة الأنظف.',
+		formDescription: 'ابدأ بأربعة حقول. سننقلها معك إلى تدقيق المنصة.',
 		nameLabel: 'اسمك',
 		namePlaceholder: 'أحمد منصور',
 		emailLabel: 'بريد العمل',
@@ -384,18 +376,11 @@ export const heroFormCopy = {
 		companyPlaceholder: 'Acme Corp',
 		needLabel: 'ما الذي تحتاجه؟',
 		needPlaceholder: 'اختر نوع النظام',
-		submit: 'ناقش بنائي',
-		submitting: 'جارٍ الإرسال بأمان...',
+		submit: 'تابع تدقيق المنصة',
+		submitting: 'جارٍ فتح التدقيق...',
 		errorRequired: 'أكمل جميع الحقول حتى نعرف ما الذي تريد بناءه.',
 		errorEmail: 'تحقق من بريدك الإلكتروني. يبدو أنه غير مكتمل.',
-		errorSubmit: 'تعذر حفظ طلبك. ما زالت بياناتك هنا، يرجى المحاولة مرة أخرى.',
-		errorRateLimited: 'وصلتنا عدة طلبات من هذا الاتصال. انتظر عشر دقائق أو راسل Luxa.',
-		successTitle: 'بدأ تخطيط النظام',
-		successDescription:
-			'استلمنا التفاصيل. يمكنك حجز مكالمة الآن، أو مراسلة Luxa مباشرة، أو متابعة تدقيق المنصة إذا أردت تحديد النطاق بعمق أكبر.',
-		emailDirectly: 'راسل Luxa مباشرة',
-		continueAudit: 'تابع إلى التدقيق الكامل',
-		replyTime: 'نرد خلال يوم عمل واحد',
+		errorSubmit: 'تعذر نقل إجاباتك إلى التدقيق. ما زالت بياناتك هنا، يرجى المحاولة مرة أخرى.',
 		options: [
 			{ value: 'LMS', label: 'منصة تعلم مخصصة' },
 			{ value: 'Dashboard', label: 'لوحة بيانات تشغيلية / أعمال' },
@@ -429,12 +414,6 @@ export const heroFormCopy = {
 		errorRequired: string;
 		errorEmail: string;
 		errorSubmit: string;
-		errorRateLimited: string;
-		successTitle: string;
-		successDescription: string;
-		emailDirectly: string;
-		continueAudit: string;
-		replyTime: string;
 		options: { value: string; label: string }[];
 	}
 >;
@@ -857,6 +836,7 @@ export const auditFormCopy = {
 			{ label: 'Scope & timing', hint: 'Guidance, not commitment.' },
 			{ label: 'Final context', hint: 'How you want to move next.' },
 		],
+		draftRestored: 'Your homepage answers are already here. Continue with your current setup.',
 		errors: {
 			email: "That email doesn't look complete. Mind checking it?",
 			problem: 'A sentence or two about the problem helps us prepare properly.',
@@ -925,6 +905,7 @@ export const auditFormCopy = {
 			{ label: 'النطاق والتوقيت', hint: 'إرشاد لا التزام.' },
 			{ label: 'السياق النهائي', hint: 'كيف تريد التحرك بعد ذلك.' },
 		],
+		draftRestored: 'إجابات الصفحة الرئيسية موجودة هنا. تابع بتفاصيل نظامك الحالي.',
 		errors: {
 			email: 'هذا البريد لا يبدو مكتملا. هل يمكنك التحقق منه؟',
 			problem: 'جملة أو اثنتان عن المشكلة تساعدنا على التحضير جيدا.',
@@ -983,6 +964,7 @@ export const auditFormCopy = {
 		decisionStages: string[];
 		nextSteps: string[];
 		steps: { label: string; hint: string }[];
+		draftRestored: string;
 		errors: { email: string; problem: string; required: string };
 		fields: Record<
 			| 'fullName'

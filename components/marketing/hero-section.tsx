@@ -2,18 +2,17 @@
 
 import * as React from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import {
 	ArrowRightIcon,
 	Building2Icon,
 	CalendarClockIcon,
-	CheckCircle2Icon,
 	ClipboardCheckIcon,
 	LoaderCircleIcon,
 	MailIcon,
 	SparklesIcon,
 } from 'lucide-react';
 
-import { submitLead } from '@/app/actions/submit-lead';
 import { Container } from '@/components/marketing/container';
 import { Eyebrow } from '@/components/marketing/section-heading';
 import { Button } from '@/components/ui/button';
@@ -25,7 +24,10 @@ import { useLocale } from '@/lib/locale-context';
 import { useTheme } from '@/lib/theme-context';
 import { getAnalyticsContext } from '@/lib/analytics/context';
 import { trackAnalyticsEvent } from '@/lib/analytics/client';
-import { readAttribution } from '@/lib/analytics/attribution';
+import {
+	homepageProjectTypes,
+	saveHomepageAuditDraft,
+} from '@/lib/leads/audit-draft';
 
 type HeroSectionProps = {
 	eyebrow?: string;
@@ -35,6 +37,7 @@ type HeroSectionProps = {
 };
 
 export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
+	const router = useRouter();
 	const { locale } = useLocale();
 	const { resolvedTheme } = useTheme();
 	const copy = heroFormCopy[locale];
@@ -42,12 +45,10 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 	const [email, setEmail] = React.useState('');
 	const [company, setCompany] = React.useState('');
 	const [need, setNeed] = React.useState('');
-	const [isSubmitted, setIsSubmitted] = React.useState(false);
 	const [isSubmitting, setIsSubmitting] = React.useState(false);
 	const [error, setError] = React.useState('');
 	const formRef = React.useRef<HTMLFormElement>(null);
 	const startedRef = React.useRef(false);
-	const idempotencyKeyRef = React.useRef<string | null>(null);
 	const analytics = () => getAnalyticsContext(locale, resolvedTheme);
 
 	function startForm() {
@@ -89,33 +90,22 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 			return;
 		}
 
-		const formData = new FormData(e.currentTarget);
-		idempotencyKeyRef.current ??= crypto.randomUUID();
 		setError('');
 		setIsSubmitting(true);
+		const saved = saveHomepageAuditDraft({
+			locale,
+			name,
+			email,
+			company,
+			projectType: need as (typeof homepageProjectTypes)[number],
+		});
+		if (!saved) {
+			setError(copy.errorSubmit);
+			setIsSubmitting(false);
+			return;
+		}
+
 		try {
-			const result = await submitLead({
-				idempotencyKey: idempotencyKeyRef.current,
-				formType: 'quick_start',
-				locale,
-				pathname: window.location.pathname,
-				attribution: readAttribution(),
-				honeypot: String(formData.get('fax_number') ?? ''),
-				fullName: name,
-				email,
-				company,
-				projectType: need,
-			});
-
-			if (!result.success) {
-				setError(
-					result.code === 'rate_limited'
-						? copy.errorRateLimited
-						: copy.errorSubmit,
-				);
-				return;
-			}
-
 			trackAnalyticsEvent(
 				'lead_form_step_completed',
 				{
@@ -126,19 +116,9 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 				},
 				{ dedupeKey: 'quick_start:1' },
 			);
-			trackAnalyticsEvent(
-				'lead_form_submitted',
-				{
-					...analytics(),
-					form: 'quick_start',
-					submission_id: result.submissionId,
-				},
-				{ dedupeKey: 'quick_start' },
-			);
-			setIsSubmitted(true);
+			router.push('/audit');
 		} catch {
 			setError(copy.errorSubmit);
-		} finally {
 			setIsSubmitting(false);
 		}
 	}
@@ -228,8 +208,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 						<div className='absolute -inset-0.5 rounded-2xl bg-linear-to-r from-primary/30 via-accent-violet/25 to-accent-teal/20 opacity-60 blur-sm' />
 
 						<div className='relative surface-liquid-glass rounded-2xl border border-primary/20 p-6 md:p-8'>
-							{!isSubmitted ? (
-								<form
+							<form
 									ref={formRef}
 									onSubmit={handleHeroSubmit}
 									onChange={() => {
@@ -238,16 +217,6 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 									}}
 									noValidate
 									className='space-y-4'>
-									<div className='hidden' aria-hidden>
-										<label htmlFor='hero-fax-number'>Fax number</label>
-										<input
-											id='hero-fax-number'
-											name='fax_number'
-											type='text'
-											tabIndex={-1}
-											autoComplete='off'
-										/>
-									</div>
 									<div className='space-y-1.5'>
 										<p className='serif-accent text-lg text-accent-teal'>
 											{copy.privateBuild}
@@ -411,60 +380,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 											{copy.emailLuxa}
 										</Button>
 									</div>
-								</form>
-							) : (
-								<div className='hero-success-reveal flex flex-col items-center text-center py-6 px-2 animate-step-in'>
-									<span className='flex size-14 items-center justify-center rounded-full bg-accent-teal/15 text-accent-teal ring-4 ring-accent-teal/5'>
-										<CheckCircle2Icon className='size-7' />
-									</span>
-									<h3 className='mt-5 text-lg font-semibold tracking-tight text-foreground'>
-										{copy.successTitle}
-									</h3>
-									<p className='mt-2.5 text-xs text-balance leading-relaxed text-muted-foreground'>
-										{copy.successDescription}
-									</p>
-									<div className='mt-6 flex flex-col gap-2.5 w-full'>
-										<Button
-											className='h-11 w-full text-sm font-semibold shadow-[0_0_20px_-6px_rgba(56,189,248,0.3)] bg-primary text-primary-foreground hover:bg-primary/90'
-											render={
-												<a
-													href={site.contact.calendlyUrl}
-													target='_blank'
-													rel='noopener noreferrer'
-												/>
-											}>
-											<CalendarClockIcon
-												data-icon='inline-start'
-												className='me-1.5 size-4'
-											/>
-											{copy.scheduleCall}
-										</Button>
-										<Button
-											variant='outline'
-											className='h-11 w-full text-sm font-medium'
-											render={<a href={mailtoHref} />}>
-											<MailIcon
-												data-icon='inline-start'
-												className='me-1.5 size-4 text-primary'
-											/>
-											{copy.emailDirectly}
-										</Button>
-										<Button
-											variant='ghost'
-											className='h-11 w-full text-sm font-medium'
-											render={<a href='/audit' />}>
-											{copy.continueAudit}
-											<ArrowRightIcon
-												data-icon='inline-end'
-												className='rtl-flip ms-1 size-4'
-											/>
-										</Button>
-									</div>
-									<p className='mt-4 text-[10px] text-muted-foreground tracking-wide uppercase'>
-										{copy.replyTime}
-									</p>
-								</div>
-							)}
+							</form>
 						</div>
 
 						{/* <div className='absolute -bottom-5 -left-3 hidden items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3 py-1.5 backdrop-blur-md sm:flex shadow-lg'>

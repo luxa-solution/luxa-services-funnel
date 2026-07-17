@@ -25,6 +25,11 @@ import { getAnalyticsContext } from '@/lib/analytics/context';
 import { trackAnalyticsEvent } from '@/lib/analytics/client';
 import { readAttribution } from '@/lib/analytics/attribution';
 import type { Industry } from '@/lib/analytics/events';
+import {
+	clearHomepageAuditDraft,
+	homepageProjectTypes,
+	readHomepageAuditDraft,
+} from '@/lib/leads/audit-draft';
 
 /* -------------------------------------------------------------------------
  * Form state
@@ -130,6 +135,7 @@ export function AuditForm() {
 	const [submitError, setSubmitError] = React.useState<string | null>(null);
 	const [isSubmitting, setIsSubmitting] = React.useState(false);
 	const [submitted, setSubmitted] = React.useState(false);
+	const [draftRestored, setDraftRestored] = React.useState(false);
 	const headingRef = React.useRef<HTMLParagraphElement>(null);
 	const formRef = React.useRef<HTMLFormElement>(null);
 	const startedRef = React.useRef(false);
@@ -140,6 +146,27 @@ export function AuditForm() {
 	const industryRef = React.useRef<Industry | undefined>(undefined);
 	const idempotencyKeyRef = React.useRef<string | null>(null);
 	const analytics = () => getAnalyticsContext(locale, resolvedTheme);
+
+	React.useEffect(() => {
+		const draft = readHomepageAuditDraft();
+		if (!draft) return;
+		const projectTypeIndex = homepageProjectTypes.indexOf(draft.projectType);
+		if (projectTypeIndex < 0) return;
+
+		const frame = window.requestAnimationFrame(() => {
+			setData((current) => ({
+				...current,
+				name: draft.name,
+				email: draft.email,
+				company: draft.company,
+				projectType: copy.projectTypes[projectTypeIndex] ?? '',
+			}));
+			currentStepRef.current = 1;
+			setStep(1);
+			setDraftRestored(true);
+		});
+		return () => window.cancelAnimationFrame(frame);
+	}, [copy.projectTypes]);
 	const industry = (): Industry | undefined => {
 		const values: Industry[] = [
 			'education',
@@ -315,6 +342,7 @@ export function AuditForm() {
 				{ dedupeKey: 'platform_audit' },
 			);
 			completedRef.current = true;
+			clearHomepageAuditDraft();
 			setSubmitted(true);
 		} catch {
 			setSubmitError(copy.submitError);
@@ -396,6 +424,14 @@ export function AuditForm() {
 			</div>
 			{/* Progress */}
 			<div className='mb-8'>
+				{draftRestored ? (
+					<p
+						role='status'
+						className='mb-4 flex items-center gap-2 text-xs font-medium text-accent-teal'>
+						<CheckCircle2Icon className='size-4' aria-hidden />
+						{copy.draftRestored}
+					</p>
+				) : null}
 				<div className='flex items-baseline justify-between gap-4'>
 					<p
 						ref={headingRef}
