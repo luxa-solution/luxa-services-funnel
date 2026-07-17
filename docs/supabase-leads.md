@@ -12,7 +12,7 @@ This means the funnel submission endpoint and durable persistence layer are comp
 ## Launch setup
 
 1. Open the Supabase project SQL Editor.
-2. Run `supabase/migrations/202607160001_create_lead_submissions.sql` once.
+2. Apply the SQL files in `supabase/migrations` in filename order. The first creates the funnel table; the follow-up adds lead origin, creator, and owner metadata.
 3. Confirm `public.lead_submissions` appears in Table Editor.
 4. Configure these variables in the production deployment:
 
@@ -32,14 +32,15 @@ The anon key is retained for future authenticated/browser Supabase features but 
 
 ## Data model
 
-`lead_submissions` stores contact details, the complete audit answers, form type, locale, controlled attribution, lifecycle status, and internal notes. The primary key returned to the browser is safe to attach to anonymous Umami conversion events.
+`lead_submissions` stores contact details, the complete audit answers, form type, locale, controlled attribution, lifecycle status, internal notes, ingestion origin, creator, and follow-up owner. `origin` records whether a lead entered through the website, manual creation, import, or an integration; campaign and referrer details remain in `attribution`. The primary key returned to the browser is safe to attach to anonymous Umami conversion events.
 
 Row Level Security is enabled, and `anon` and `authenticated` receive no table privileges. Only server-side service-role requests can read or write leads until a separately authenticated dashboard policy is designed.
 
 Useful launch queries:
 
 ```sql
-select id, created_at, form_type, status, full_name, email, company
+select id, created_at, form_type, origin, status, owner_user_id,
+  full_name, email, company
 from public.lead_submissions
 order by created_at desc;
 ```

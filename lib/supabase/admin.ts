@@ -1,6 +1,7 @@
 import 'server-only';
 
 import type { ValidatedLeadSubmission } from '@/lib/leads/types';
+import { recentLeadSubmissionsQuery } from '@/lib/supabase/lead-queries';
 import { supabaseRequestHeaders } from '@/lib/supabase/request-headers';
 
 export class SupabaseConfigurationError extends Error {}
@@ -25,12 +26,7 @@ export function getSupabaseServiceKey() {
 
 export async function countRecentLeadSubmissions(sourceHash: string, since: Date) {
 	const { url, serviceRoleKey } = config();
-	const query = new URLSearchParams({
-		select: 'id',
-		source_hash: `eq.${sourceHash}`,
-		created_at: `gte.${since.toISOString()}`,
-		limit: '5',
-	});
+	const query = recentLeadSubmissionsQuery(sourceHash, since);
 	const response = await fetch(`${url}/rest/v1/lead_submissions?${query}`, {
 		headers: supabaseRequestHeaders(serviceRoleKey),
 		cache: 'no-store',

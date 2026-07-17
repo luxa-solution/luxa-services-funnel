@@ -50,6 +50,7 @@ The dashboard should treat `public.lead_submissions.id` as the immutable source 
 | `created_at` | Lead received time |
 | `status` | `new`, `contacted`, `qualified`, `won`, `lost`, or `spam` |
 | `form_type` | `quick_start` or `platform_audit` |
+| `origin` | Entry channel: `website`, `manual`, `import`, or `integration` |
 | `full_name` | Contact name |
 | `email` | Normalized lowercase email |
 | `company` | Company/project name |
@@ -66,6 +67,13 @@ The dashboard should treat `public.lead_submissions.id` as the immutable source 
 | `next_step` | Preferred follow-up |
 | `attribution` | Sanitized UTM/referrer JSON only |
 | `internal_notes` | Private operational notes |
+| `created_by` | Authenticated creator; null for website/system ingestion |
+| `owner_user_id` | Team member responsible for follow-up; nullable until assigned |
+
+`origin` and `attribution` answer different questions. Use `origin` for the
+operational ingestion channel and retain campaign/referrer details only in
+`attribution`. Do not infer ownership from `created_by`: a creator and the team
+member responsible for follow-up may differ.
 
 Never expose `source_hash`, the Supabase secret, or unrestricted service-role responses to Client Components.
 
@@ -119,6 +127,7 @@ Use these source mappings:
 - created_at -> received/created timestamp
 - status -> CRM lifecycle status
 - form_type -> source form
+- origin -> ingestion channel/source category
 - full_name -> contact name
 - email -> email
 - company -> company
@@ -135,6 +144,8 @@ Use these source mappings:
 - next_step -> preferred next step
 - attribution -> sanitized attribution metadata
 - internal_notes -> private notes, if the CRM uses the same source row
+- created_by -> record creator/audit actor, if exposed in the CRM
+- owner_user_id -> assigned follow-up owner
 
 Security requirements:
 - Keep `SUPABASE_SECRET_KEY` server-only; never prefix it with `NEXT_PUBLIC_`.
