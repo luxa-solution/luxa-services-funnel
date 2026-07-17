@@ -106,7 +106,7 @@ Copy everything inside the following block into the dashboard coding session:
 Implement automatic Luxa funnel lead ingestion in this dashboard.
 
 Known source contract:
-- The separate luxa-funnel app ALREADY persists both `quick_start` and `platform_audit` forms into `public.lead_submissions` in Supabase.
+- The separate luxa-funnel app persists completed `platform_audit` forms into `public.lead_submissions` in Supabase. The homepage is the first audit stage and does not create an incomplete row; historical `quick_start` rows can still exist.
 - Funnel persistence happens in a Next.js Server Action after server validation, honeypot handling, per-IP rate limiting, and idempotent insertion.
 - `public.lead_submissions.id` is the immutable source submission ID.
 - The dashboard must use the SAME Supabase project as the funnel. Do not add a second public browser submission endpoint and do not send PII through analytics.

@@ -4,13 +4,10 @@ export const site = {
 	name: 'Luxa',
 	description:
 		'Luxa designs dashboards, LMS platforms, and internal systems that bring workflows, reporting, users, and payments into one operating layer.',
-	/**
-	 * Contact placeholders, swap these two values when the real inbox and
-	 * scheduling link exist. Everything on the site reads from here.
-	 */
+	/** Central contact details used by every booking and email CTA. */
 	contact: {
 		email: 'hello@luxa.example',
-		calendlyUrl: 'https://calendly.com/luxa/consultation',
+		calendlyUrl: 'https://calendly.com/luxasolution',
 	},
 	primaryCTA: {
 		label: 'Book a Platform Audit',

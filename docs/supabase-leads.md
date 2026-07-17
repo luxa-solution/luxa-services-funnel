@@ -1,9 +1,12 @@
 # Supabase lead persistence
 
-Both Luxa lead forms persist through the server action in `app/actions/submit-lead.ts`:
+Completed Luxa audits persist through the server action in `app/actions/submit-lead.ts`.
+The homepage's four-field entry form is the first stage of that audit: it keeps a
+validated, session-scoped draft in the browser, carries the answers into `/audit`,
+and does not create an incomplete database row.
 
-- Homepage `quick_start`
-- Five-step `platform_audit`
+- Homepage: name, email, company, and project type draft
+- `/audit`: completed `platform_audit` submission
 
 The browser never receives the Supabase service-role key and never writes directly to Supabase. The action validates every field, applies abuse controls, and calls the server-only REST data layer in `lib/supabase/admin.ts`. The forms show success and emit `lead_form_submitted` only after Supabase returns a durable row ID.
 
@@ -25,7 +28,7 @@ SUPABASE_SERVICE_ROLE_KEY=<sb_secret key or legacy service-role JWT>
 Use the project root URL when possible. The server also normalizes a legacy value ending in `/rest/v1/`, but the root form is clearer and works with future Supabase clients.
 
 5. Redeploy after setting or changing environment variables.
-6. Submit one test lead through each form and confirm both rows exist.
+6. Start one test lead on the homepage, finish it in `/audit`, and confirm one complete row exists.
 7. Delete or mark the test rows as `spam` before launch reporting begins.
 
 The anon key is retained for future authenticated/browser Supabase features but is not used for public lead writes. Never prefix the server secret with `NEXT_PUBLIC_`. New opaque `sb_secret_...` keys are sent through the `apikey` header only; legacy JWT service-role keys also receive the bearer authorization header they require.

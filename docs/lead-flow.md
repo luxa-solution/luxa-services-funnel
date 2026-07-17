@@ -3,7 +3,7 @@
 ## Contact Placeholders
 
 - Email: `hello@luxa.example` through `site.contact.email` and `mailtoHref`.
-- Scheduling: `https://calendly.com/luxa/consultation` through `site.contact.calendlyUrl`.
+- Scheduling: `https://calendly.com/luxasolution` through `site.contact.calendlyUrl`.
 - Surfaced in: hero quick-start form, audit success state, booking CTA, book-call page, footer, and direct email actions.
 
 ## Conversion Entry Points
