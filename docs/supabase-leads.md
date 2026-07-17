@@ -7,6 +7,8 @@ Both Luxa lead forms persist through the server action in `app/actions/submit-le
 
 The browser never receives the Supabase service-role key and never writes directly to Supabase. The action validates every field, applies abuse controls, and calls the server-only REST data layer in `lib/supabase/admin.ts`. The forms show success and emit `lead_form_submitted` only after Supabase returns a durable row ID.
 
+This means the funnel submission endpoint and durable persistence layer are complete. Automatic CRM visibility is a dashboard-side concern: the dashboard should use the same Supabase project and read `public.lead_submissions`, or idempotently project each row into its existing CRM model. See `docs/dashboard-crm-ingestion-handoff.md`.
+
 ## Launch setup
 
 1. Open the Supabase project SQL Editor.
@@ -62,6 +64,6 @@ where id = '<lead UUID>';
 
 ## Operational notes
 
-This implementation is lead capture, not a complete CRM UI. Until the protected dashboard is built, review and update leads through Supabase Table Editor. Email notifications and CRM automations remain separate launch tasks; the database remains the source of truth.
+This implementation is lead capture, not a complete CRM UI. Until the protected dashboard consumes `public.lead_submissions`, review and update leads through Supabase Table Editor. Email notifications remain a separate launch task; the database remains the source of truth.
 
 If a form returns the generic retry message at launch, check deployment logs for `[lead:<request-id>]`, confirm the migration ran, verify the server-only key, and ensure the Supabase project is not paused.

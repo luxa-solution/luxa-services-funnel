@@ -1,6 +1,6 @@
 # Backend And Dashboard Plan
 
-This document is the backend brief for turning the Luxa funnel into a Supabase-backed lead system with a private dashboard. It does not add Supabase or analytics yet. It defines what to build the server actions, route handlers, database tables, and dashboard widgets around.
+This document began as the backend brief for turning the Luxa funnel into a Supabase-backed lead system with a private dashboard. Funnel lead persistence and Umami analytics are now implemented. Treat the proposed dashboard schema below as historical planning context and use `docs/dashboard-crm-ingestion-handoff.md` for the current ingestion contract.
 
 ## Recommendation
 

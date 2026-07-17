@@ -84,6 +84,6 @@ Timeline options:
 
 1. Show a confirmation state with clear next actions.
 2. Invite qualified leads to schedule the audit call or email directly.
-3. Send confirmation email in a future email phase.
-4. Store lead details in a future database or CRM phase.
-5. Notify Luxa internally in a future operations phase.
+3. Persist the validated submission to `public.lead_submissions` before showing success.
+4. Surface the source row in the protected dashboard directly or through an idempotent CRM projection.
+5. Send confirmation email and internal notifications in a future operations phase.
