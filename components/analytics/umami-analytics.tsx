@@ -35,14 +35,6 @@ export function UmamiAnalytics() {
 
 	React.useEffect(() => {
 		if (!active) return;
-		trackAnalyticsEvent(
-			'page_viewed',
-			getAnalyticsContext(locale, resolvedTheme),
-		);
-	}, [active, locale, pathname, resolvedTheme]);
-
-	React.useEffect(() => {
-		if (!active) return;
 		const onClick = (event: MouseEvent) => {
 			const anchor = (event.target as Element | null)?.closest('a');
 			if (!anchor) return;
@@ -107,7 +99,6 @@ export function UmamiAnalytics() {
 			id='luxa-umami'
 			src={`${host}/script.js`}
 			data-website-id={websiteId}
-			data-auto-track='false'
 			strategy='afterInteractive'
 			onReady={() => setReady(true)}
 		/>

@@ -13,6 +13,7 @@ import {
 	getSupabaseServiceKey,
 	insertLeadSubmission,
 	SupabaseConfigurationError,
+	SupabaseRequestError,
 } from '@/lib/supabase/admin';
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -61,6 +62,12 @@ export async function submitLead(
 		if (error instanceof SupabaseConfigurationError) {
 			console.error(`[lead:${requestId}] Supabase is not configured.`);
 			return { success: false, code: 'configuration' };
+		}
+		if (error instanceof SupabaseRequestError) {
+			console.error(
+				`[lead:${requestId}] Supabase request failed with status ${error.status}.`,
+			);
+			return { success: false, code: 'unavailable' };
 		}
 		console.error(`[lead:${requestId}] Lead persistence failed.`);
 		return { success: false, code: 'unavailable' };
