@@ -17,7 +17,7 @@ The browser never receives the Supabase service-role key and never writes direct
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
-SUPABASE_SERVICE_ROLE_KEY=<service-role key>
+SUPABASE_SERVICE_ROLE_KEY=<sb_secret key or legacy service-role JWT>
 ```
 
 Use the project root URL when possible. The server also normalizes a legacy value ending in `/rest/v1/`, but the root form is clearer and works with future Supabase clients.
@@ -26,7 +26,7 @@ Use the project root URL when possible. The server also normalizes a legacy valu
 6. Submit one test lead through each form and confirm both rows exist.
 7. Delete or mark the test rows as `spam` before launch reporting begins.
 
-The anon key is retained for future authenticated/browser Supabase features but is not used for public lead writes. Never prefix the service-role key with `NEXT_PUBLIC_`.
+The anon key is retained for future authenticated/browser Supabase features but is not used for public lead writes. Never prefix the server secret with `NEXT_PUBLIC_`. New opaque `sb_secret_...` keys are sent through the `apikey` header only; legacy JWT service-role keys also receive the bearer authorization header they require.
 
 ## Data model
 

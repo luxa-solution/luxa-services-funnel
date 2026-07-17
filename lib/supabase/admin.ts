@@ -1,6 +1,7 @@
 import 'server-only';
 
 import type { ValidatedLeadSubmission } from '@/lib/leads/types';
+import { supabaseRequestHeaders } from '@/lib/supabase/request-headers';
 
 export class SupabaseConfigurationError extends Error {}
 export class SupabaseRequestError extends Error {
@@ -18,15 +19,6 @@ function config() {
 	return { url, serviceRoleKey };
 }
 
-function headers(serviceRoleKey: string, prefer?: string) {
-	return {
-		apikey: serviceRoleKey,
-		Authorization: `Bearer ${serviceRoleKey}`,
-		'Content-Type': 'application/json',
-		...(prefer ? { Prefer: prefer } : {}),
-	};
-}
-
 export function getSupabaseServiceKey() {
 	return config().serviceRoleKey;
 }
@@ -40,7 +32,7 @@ export async function countRecentLeadSubmissions(sourceHash: string, since: Date
 		limit: '5',
 	});
 	const response = await fetch(`${url}/rest/v1/lead_submissions?${query}`, {
-		headers: headers(serviceRoleKey),
+		headers: supabaseRequestHeaders(serviceRoleKey),
 		cache: 'no-store',
 		signal: AbortSignal.timeout(8000),
 	});
@@ -56,7 +48,7 @@ export async function insertLeadSubmission(
 	const query = new URLSearchParams({ on_conflict: 'idempotency_key' });
 	const response = await fetch(`${url}/rest/v1/lead_submissions?${query}`, {
 		method: 'POST',
-		headers: headers(
+		headers: supabaseRequestHeaders(
 			serviceRoleKey,
 			'resolution=ignore-duplicates,return=representation',
 		),
@@ -74,7 +66,7 @@ export async function insertLeadSubmission(
 		limit: '1',
 	});
 	const lookupResponse = await fetch(`${url}/rest/v1/lead_submissions?${lookup}`, {
-		headers: headers(serviceRoleKey),
+		headers: supabaseRequestHeaders(serviceRoleKey),
 		cache: 'no-store',
 		signal: AbortSignal.timeout(8000),
 	});

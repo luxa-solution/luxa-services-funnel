@@ -80,12 +80,14 @@ const auditStepNames = ['contact', 'platform', 'problems', 'readiness', 'next_st
  * ---------------------------------------------------------------------- */
 
 function RadioCards({
+	name,
 	legend,
 	value,
 	onChange,
 	options,
 	columns = 2,
 }: {
+	name: string;
 	legend: string;
 	value: string;
 	onChange: (value: string) => void;
@@ -96,6 +98,7 @@ function RadioCards({
 		<fieldset className='space-y-3'>
 			<legend className='text-sm font-medium'>{legend}</legend>
 			<RadioGroup
+				name={name}
 				value={value}
 				onValueChange={(next) => onChange(String(next))}
 				className={columns === 2 ? 'grid gap-2 sm:grid-cols-2' : 'grid gap-2'}>
@@ -489,18 +492,21 @@ export function AuditForm() {
 				{step === 1 ? (
 					<>
 						<RadioCards
+							name='projectType'
 							legend={copy.fields.projectType}
 							value={data.projectType}
 							onChange={(v) => set('projectType', v)}
 							options={copy.projectTypes}
 						/>
 						<RadioCards
+							name='segment'
 							legend={copy.fields.segment}
 							value={data.segment}
 							onChange={(v) => set('segment', v)}
 							options={copy.segments}
 						/>
 						<RadioCards
+							name='systemStatus'
 							legend={copy.fields.systemStatus}
 							value={data.systemStatus}
 							onChange={(v) => set('systemStatus', v)}
@@ -530,6 +536,7 @@ export function AuditForm() {
 							</p>
 						</div>
 						<RadioCards
+							name='improveFirst'
 							legend={copy.fields.improveFirst}
 							value={data.improveFirst}
 							onChange={(v) => set('improveFirst', v)}
@@ -541,18 +548,21 @@ export function AuditForm() {
 				{step === 3 ? (
 					<>
 						<RadioCards
+							name='budget'
 							legend={copy.fields.budget}
 							value={data.budget}
 							onChange={(v) => set('budget', v)}
 							options={copy.budgetRanges}
 						/>
 						<RadioCards
+							name='timeline'
 							legend={copy.fields.timeline}
 							value={data.timeline}
 							onChange={(v) => set('timeline', v)}
 							options={copy.timelines}
 						/>
 						<RadioCards
+							name='decisionStage'
 							legend={copy.fields.decisionStage}
 							value={data.decisionStage}
 							onChange={(v) => set('decisionStage', v)}
@@ -585,6 +595,7 @@ export function AuditForm() {
 							/>
 						</div>
 						<RadioCards
+							name='nextStep'
 							legend={copy.fields.nextStep}
 							value={data.nextStep}
 							onChange={(v) => set('nextStep', v)}
