@@ -205,7 +205,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 					</div>
 
 					<div className='relative w-full max-w-[26rem] shadow-2xl'>
-						<div className='absolute -inset-0.5 rounded-2xl bg-linear-to-r from-primary/30 via-accent-violet/25 to-accent-teal/20 opacity-60 blur-sm' />
+						<div className='absolute -inset-0.5 rounded-2xl bg-linear-to-r from-primary/30 via-primary/20 to-primary/8 opacity-60 blur-sm' />
 
 						<div className='relative surface-liquid-glass rounded-2xl border border-primary/20 p-6 md:p-8'>
 							<form
@@ -344,7 +344,7 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 										type='submit'
 										disabled={isSubmitting}
 										aria-busy={isSubmitting}
-										className='h-11 w-full text-sm font-semibold shadow-[0_0_24px_-6px_rgba(56,189,248,0.4)] mt-4 bg-primary hover:bg-primary/90 text-primary-foreground'>
+										className='h-11 w-full text-sm font-semibold shadow-[0_0_24px_-6px_color-mix(in_oklch,var(--primary)_40%,transparent)] mt-4 bg-primary hover:bg-primary/90 text-primary-foreground'>
 										{isSubmitting ? (
 											<LoaderCircleIcon className='animate-spin' aria-hidden />
 										) : null}

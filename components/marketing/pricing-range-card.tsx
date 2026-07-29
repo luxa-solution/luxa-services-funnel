@@ -1,6 +1,7 @@
 import { CheckIcon, SparklesIcon } from 'lucide-react';
 
 import { CountUpNumber } from '@/components/marketing/count-up-number';
+import { business } from '@/data/business';
 import { pricingCardCopy } from '@/data/localized';
 import type { Locale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
@@ -27,27 +28,45 @@ export function PricingRangeCard({
 		pricingRange.bestFor[0] ??
 		copy.defaultBestFor;
 
-	if (pricingRange.range === 'Exploratory' || pricingRange.range === 'استكشافي') {
+	if (pricingRange.id === 'audit') {
 		figure = { kind: 'text', label: copy.auditFirst };
 		rangeNote = copy.blueprintBeforeBuild;
 		bestFor = isAr
 			? 'للفرق التي تحتاج رسم النظام الصحيح قبل الإنفاق على البناء.'
 			: 'For teams that need the right system mapped before spending on build.';
-	} else if (pricingRange.range === '$8k-$15k') {
-		figure = { kind: 'money', value: 8, suffix: 'k' };
-		rangeNote = isAr ? 'مشاريع شائعة: $8k إلى $15k' : 'Typical builds: $8k to $15k';
+	} else if (pricingRange.id === 'starter') {
+		figure = {
+			kind: 'money',
+			value: business.investment.tiers.starter.minimumThousands,
+			suffix: business.investment.thousandsSuffix,
+		};
+		rangeNote = isAr
+			? `نطاق شائع: ${pricingRange.range}`
+			: `Typical range: ${pricingRange.range}`;
 		bestFor = isAr
 			? 'للفرق التي تستبدل الجداول بعرض تشغيلي مضبوط واحد.'
 			: 'For teams replacing spreadsheets with one controlled operating view.';
-	} else if (pricingRange.range === '$15k-$35k') {
-		figure = { kind: 'money', value: 15, suffix: 'k' };
-		rangeNote = isAr ? 'مشاريع شائعة: $15k إلى $35k' : 'Typical builds: $15k to $35k';
+	} else if (pricingRange.id === 'focused') {
+		figure = {
+			kind: 'money',
+			value: business.investment.tiers.focused.minimumThousands,
+			suffix: business.investment.thousandsSuffix,
+		};
+		rangeNote = isAr
+			? `نطاق شائع: ${pricingRange.range}`
+			: `Typical range: ${pricingRange.range}`;
 		bestFor = isAr
 			? 'للأعمال التي تجمع المستخدمين وسير العمل والمدفوعات والتقارير.'
 			: 'For businesses bringing users, workflows, payments, and reporting together.';
-	} else if (pricingRange.range === '$35k+') {
-		figure = { kind: 'money', value: 35, suffix: 'k+' };
-		rangeNote = isAr ? 'مشاريع شائعة: $35k+' : 'Typical builds: $35k+';
+	} else if (pricingRange.id === 'expanded') {
+		figure = {
+			kind: 'money',
+			value: business.investment.tiers.expanded.minimumThousands,
+			suffix: `${business.investment.thousandsSuffix}+`,
+		};
+		rangeNote = isAr
+			? `يبدأ عادة من: ${pricingRange.range}`
+			: `Typically starts at: ${pricingRange.range}`;
 		bestFor = isAr
 			? 'للمنصات المعقدة متعددة الأدوار أو التكاملات أو المراحل.'
 			: 'For complex platforms with multiple roles, integrations, or phases.';
@@ -60,16 +79,16 @@ export function PricingRangeCard({
 			className={cn(
 				'card-lift relative flex min-h-full flex-col overflow-hidden rounded-2xl p-6 transition-all md:p-8',
 				highlighted
-					? 'surface-liquid-glass border-primary/45 shadow-[0_0_48px_-16px_rgba(56,189,248,0.35)] hover:border-primary/60'
-					: 'surface-premium border-border/80 hover:border-accent-warm/35',
+					? 'surface-liquid-glass border-primary/45 shadow-[0_0_48px_-16px_color-mix(in_oklch,var(--primary)_35%,transparent)] hover:border-primary/60'
+					: 'surface-premium border-border/80 hover:border-primary/35',
 			)}>
 			<div
 				aria-hidden
 				className={cn(
 					'absolute inset-x-0 top-0 h-1 bg-linear-to-r',
 					highlighted
-						? 'from-primary via-accent-violet to-accent-teal'
-						: 'from-accent-warm/80 via-primary/40 to-transparent',
+						? 'from-primary via-primary/65 to-primary/20'
+						: 'from-primary/70 via-primary/35 to-transparent',
 				)}
 			/>
 			<div className='flex items-center justify-between gap-3'>
@@ -106,7 +125,7 @@ export function PricingRangeCard({
 						</span>
 					)}
 				</span>
-				<span className='text-xs font-semibold tracking-[0.14em] text-accent-warm uppercase'>
+				<span className='text-xs font-semibold tracking-[0.14em] text-primary uppercase'>
 					{rangeNote}
 				</span>
 			</div>
@@ -130,7 +149,7 @@ export function PricingRangeCard({
 							key={item}
 							className='flex items-start gap-2.5'>
 							<CheckIcon
-								className='mt-0.5 size-4 shrink-0 text-accent-teal'
+								className='mt-0.5 size-4 shrink-0 text-primary'
 								aria-hidden
 							/>
 							<span className='text-sm leading-tight font-medium'>{item}</span>

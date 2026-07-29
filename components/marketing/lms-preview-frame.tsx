@@ -25,7 +25,7 @@ export function LMSPreviewFrame({
 			role='img'
 			aria-label={copy.lmsAria}
 			className={cn(
-				'overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_24px_80px_-32px_rgba(2,132,199,0.4),0_12px_48px_-24px_rgba(99,102,241,0.25)] ring-1 ring-white/5 ring-inset',
+				'overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_24px_80px_-32px_color-mix(in_oklch,var(--primary)_40%,transparent)] ring-1 ring-foreground/5 ring-inset',
 				className,
 			)}>
 			<div className='flex items-center justify-between border-b border-border/70 bg-popover/70 px-4 py-2.5'>

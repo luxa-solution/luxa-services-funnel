@@ -1,7 +1,9 @@
 import type { PricingRange } from '@/types/marketing';
+import { investmentRanges } from '@/data/business';
 
 export const pricingRanges: PricingRange[] = [
 	{
+		id: 'audit',
 		name: 'Audit & Scope',
 		range: 'Exploratory',
 		description:
@@ -18,8 +20,9 @@ export const pricingRanges: PricingRange[] = [
 		],
 	},
 	{
+		id: 'starter',
 		name: 'Starter Build',
-		range: '$8k-$15k',
+		range: investmentRanges.starter,
 		description:
 			'A focused platform surface: one core workflow, a tight dashboard, or a small internal tool done properly.',
 		bestFor: ['Single workflow', 'Small portal', 'Focused dashboard'],
@@ -30,8 +33,9 @@ export const pricingRanges: PricingRange[] = [
 		],
 	},
 	{
+		id: 'focused',
 		name: 'Focused Platform',
-		range: '$15k-$35k',
+		range: investmentRanges.focused,
 		description:
 			'A fuller platform with multiple roles, workflows, payments, and a complete user experience.',
 		bestFor: ['Custom LMS', 'Internal operations system', 'SaaS portal MVP'],
@@ -42,8 +46,9 @@ export const pricingRanges: PricingRange[] = [
 		],
 	},
 	{
+		id: 'expanded',
 		name: 'Expanded Platform',
-		range: '$35k+',
+		range: investmentRanges.expanded,
 		description:
 			'A larger platform effort with deeper workflow complexity, integrations, or multi-phase expansion.',
 		bestFor: ['Multi-role systems', 'Integrated workflows', 'Longer roadmap'],

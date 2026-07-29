@@ -55,7 +55,7 @@ export async function ConversionPanel({ className }: ConversionPanelProps) {
 				</div>
 				<div className='flex flex-col gap-3 sm:flex-row sm:items-center'>
 					<Button
-						className='h-10 px-5 text-sm font-semibold shadow-[0_0_20px_-6px_rgba(56,189,248,0.5)]'
+						className='h-10 px-5 text-sm font-semibold shadow-[0_0_20px_-6px_color-mix(in_oklch,var(--primary)_50%,transparent)]'
 						render={<Link href={cta.primaryCTA.href} />}>
 						{cta.primaryCTA.label}
 						<ArrowRightIcon

@@ -12,6 +12,7 @@ import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { SolutionCard } from '@/components/marketing/solution-card';
 import { Button } from '@/components/ui/button';
+import { business, formatInvestmentAmount } from '@/data/business';
 import { homeCopy } from '@/data/localized';
 import {
 	getLocalizedCaseStudies,
@@ -23,7 +24,9 @@ import { site } from '@/data/site';
 import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
-	title: 'Luxa | Operate with Clarity. Scale with Control.',
+	title: {
+		absolute: 'Luxa | Custom Dashboards, LMS & Internal Systems',
+	},
 	description: site.description,
 };
 
@@ -35,6 +38,9 @@ export default async function HomePage() {
 	const processSteps = getLocalizedProcessSteps(locale);
 	const solutions = getLocalizedSolutions(locale);
 	const fromLabel = locale === 'ar' ? 'من' : 'From';
+	const starterMinimum = business.investment.tiers.starter.minimumThousands;
+	const focusedMinimum = business.investment.tiers.focused.minimumThousands;
+	const expandedMinimum = business.investment.tiers.expanded.minimumThousands;
 
 	return (
 		<>
@@ -52,7 +58,7 @@ export default async function HomePage() {
 				description={copy.hero.description}
 			/>
 
-			<SectionWrapper variant='glow-violet'>
+			<SectionWrapper variant='glow-accent'>
 				<SectionHeading
 					eyebrow={copy.selectedWork.eyebrow}
 					title={copy.selectedWork.title}
@@ -134,10 +140,10 @@ export default async function HomePage() {
 									</span>
 									<span className='font-serif text-3xl italic tabular-nums text-foreground'>
 										<CountUpNumber
-											value={8}
-											prefix='$'
-											suffix='k'
-											aria-label={`${fromLabel} $8k`}
+											value={starterMinimum}
+											prefix={business.investment.currencySymbol}
+											suffix={business.investment.thousandsSuffix}
+											aria-label={`${fromLabel} ${formatInvestmentAmount(starterMinimum)}`}
 										/>
 									</span>
 								</dd>
@@ -152,10 +158,10 @@ export default async function HomePage() {
 									</span>
 									<span className='font-serif text-3xl italic tabular-nums text-foreground'>
 										<CountUpNumber
-											value={15}
-											prefix='$'
-											suffix='k'
-											aria-label={`${fromLabel} $15k`}
+											value={focusedMinimum}
+											prefix={business.investment.currencySymbol}
+											suffix={business.investment.thousandsSuffix}
+											aria-label={`${fromLabel} ${formatInvestmentAmount(focusedMinimum)}`}
 										/>
 									</span>
 								</dd>
@@ -170,10 +176,10 @@ export default async function HomePage() {
 									</span>
 									<span className='font-serif text-3xl italic tabular-nums text-foreground'>
 										<CountUpNumber
-											value={35}
-											prefix='$'
-											suffix='k'
-											aria-label={`${fromLabel} $35k`}
+											value={expandedMinimum}
+											prefix={business.investment.currencySymbol}
+											suffix={`${business.investment.thousandsSuffix}+`}
+											aria-label={`${fromLabel} ${formatInvestmentAmount(expandedMinimum)}+`}
 										/>
 									</span>
 								</dd>

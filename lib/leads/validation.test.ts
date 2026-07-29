@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { investmentRanges } from '../../data/business';
 import type { LeadSubmissionInput } from './types';
 import { validateLeadSubmission } from './validation';
 
@@ -27,7 +28,7 @@ const audit: LeadSubmissionInput = {
 	systemStatus: 'Spreadsheets and manual tools',
 	problems: 'Reporting takes too long.',
 	improveFirst: 'Reporting and visibility',
-	budget: '$15k-$35k',
+	budget: investmentRanges.focused,
 	timeline: 'This quarter',
 	decisionStage: 'I can approve this',
 	context: '',

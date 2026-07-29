@@ -17,8 +17,8 @@ const statusStyles: Record<string, string> = {
 	معتمد: 'bg-accent-teal/15 text-accent-teal',
 	Scheduled: 'bg-primary/15 text-primary',
 	مجدول: 'bg-primary/15 text-primary',
-	'In progress': 'bg-accent-violet/15 text-accent-violet',
-	'قيد التنفيذ': 'bg-accent-violet/15 text-accent-violet',
+	'In progress': 'bg-primary/15 text-primary',
+	'قيد التنفيذ': 'bg-primary/15 text-primary',
 };
 
 type DashboardMockupFrameProps = {
@@ -36,13 +36,13 @@ export function DashboardMockupFrame({
 		<div className={cn('relative', className)}>
 			<div
 				aria-hidden
-				className='pointer-events-none absolute -inset-6 rounded-[2rem] bg-[radial-gradient(26rem_16rem_at_50%_18%,color-mix(in_oklch,var(--primary)_14%,transparent),transparent_72%),radial-gradient(20rem_14rem_at_88%_80%,color-mix(in_oklch,var(--accent-violet)_10%,transparent),transparent_70%)]'
+				className='pointer-events-none absolute -inset-6 rounded-[2rem] bg-[radial-gradient(26rem_16rem_at_50%_18%,color-mix(in_oklch,var(--primary)_14%,transparent),transparent_72%),radial-gradient(20rem_14rem_at_88%_80%,color-mix(in_oklch,var(--primary)_8%,transparent),transparent_70%)]'
 			/>
 			<div
 				role='img'
 				aria-label={copy.dashboardAria}
-				className='relative overflow-visible rounded-2xl border border-border/80 bg-card shadow-[0_24px_80px_-32px_rgba(2,132,199,0.4),0_12px_48px_-24px_rgba(99,102,241,0.25)] ring-1 ring-white/5 ring-inset'>
-				<div className='absolute -right-3 -top-5 z-20 hidden items-center gap-3 rounded-2xl border border-primary/20 bg-popover/90 px-4 py-3 shadow-[0_18px_48px_-24px_rgba(56,189,248,0.65)] backdrop-blur-md sm:flex'>
+				className='relative overflow-visible rounded-2xl border border-border/80 bg-card shadow-[0_24px_80px_-32px_color-mix(in_oklch,var(--primary)_40%,transparent)] ring-1 ring-foreground/5 ring-inset'>
+				<div className='absolute -right-3 -top-5 z-20 hidden items-center gap-3 rounded-2xl border border-primary/20 bg-popover/90 px-4 py-3 shadow-[0_18px_48px_-24px_color-mix(in_oklch,var(--primary)_65%,transparent)] backdrop-blur-md sm:flex'>
 					<span className='flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-teal/15 text-accent-teal ring-1 ring-accent-teal/25'>
 						<CheckCircle2Icon
 							className='size-4'
@@ -162,10 +162,10 @@ export function DashboardMockupFrame({
 					</div>
 				</div>
 
-				<div className='absolute -bottom-5 left-6 hidden rounded-full border border-primary/20 bg-popover/90 px-4 py-2 text-xs font-semibold text-secondary-foreground shadow-[0_16px_40px_-24px_rgba(56,189,248,0.75)] backdrop-blur-md sm:block'>
+				<div className='absolute -bottom-5 left-6 hidden rounded-full border border-primary/20 bg-popover/90 px-4 py-2 text-xs font-semibold text-secondary-foreground shadow-[0_16px_40px_-24px_color-mix(in_oklch,var(--primary)_75%,transparent)] backdrop-blur-md sm:block'>
 					<span className='inline-flex items-center gap-2'>
 						<ShieldCheckIcon
-							className='size-3.5 text-accent-violet'
+							className='size-3.5 text-primary'
 							aria-hidden
 						/>
 						{copy.roleBasedAccess}

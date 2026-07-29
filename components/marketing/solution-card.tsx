@@ -32,7 +32,7 @@ export function SolutionCard({ solution, locale = 'en' }: SolutionCardProps) {
 			<div className='flex items-center gap-3'>
 				<span
 					aria-hidden
-					className='flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 to-accent-violet/10 text-primary transition-colors group-hover:border-primary/40'>
+					className='flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 to-primary/5 text-primary transition-colors group-hover:border-primary/40'>
 					<Icon className='size-4.5' />
 				</span>
 				<h3 className='text-lg font-semibold tracking-tight'>

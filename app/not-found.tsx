@@ -49,7 +49,7 @@ export default async function NotFound() {
 				</p>
 				<div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
 					<Button
-						className='h-11 px-6 shadow-[0_0_24px_-8px_rgba(56,189,248,0.4)] bg-primary text-primary-foreground hover:bg-primary/95'
+						className='h-11 px-6 shadow-[0_0_24px_-8px_color-mix(in_oklch,var(--primary)_40%,transparent)] bg-primary text-primary-foreground hover:bg-primary/95'
 						render={<Link href='/' />}>
 						<HomeIcon
 							aria-hidden
