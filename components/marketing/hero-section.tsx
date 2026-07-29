@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
 	ArrowRightIcon,
@@ -74,7 +73,9 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 				reason: 'required',
 			});
 			setError(copy.errorRequired);
-			window.requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>(':invalid')?.focus());
+			window.requestAnimationFrame(() =>
+				formRef.current?.querySelector<HTMLElement>(':invalid')?.focus(),
+			);
 			return;
 		}
 		if (!/^\S+@\S+\.\S+$/.test(email)) {
@@ -86,7 +87,9 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 				reason: 'email',
 			});
 			setError(copy.errorEmail);
-			window.requestAnimationFrame(() => document.getElementById('hero-email')?.focus());
+			window.requestAnimationFrame(() =>
+				document.getElementById('hero-email')?.focus(),
+			);
 			return;
 		}
 
@@ -190,205 +193,187 @@ export function HeroSection({ eyebrow, title, description }: HeroSectionProps) {
 				</div>
 
 				<div className='relative animate-rise animate-rise-delay-2 flex justify-center lg:justify-end'>
-					<div
-						aria-hidden
-						className='pointer-events-none absolute -inset-x-8 -inset-y-6 hidden overflow-hidden rounded-[2rem] opacity-30 blur-md lg:block'>
-						<Image
-							src='/images/luxa-showcase1.png'
-							alt=''
-							fill
-							sizes='48vw'
-							className='scale-105 object-cover object-top saturate-75'
-							priority
-						/>
-						<div className='absolute inset-0 bg-linear-to-br from-background via-background/65 to-background/20' />
-					</div>
-
-					<div className='relative w-full max-w-[26rem] shadow-2xl'>
+					<div className='relative w-full max-w-[26rem] rounded-2xl'>
 						<div className='absolute -inset-0.5 rounded-2xl bg-linear-to-r from-primary/30 via-primary/20 to-primary/8 opacity-60 blur-sm' />
 
 						<div className='relative surface-liquid-glass rounded-2xl border border-primary/20 p-6 md:p-8'>
 							<form
-									ref={formRef}
-									onSubmit={handleHeroSubmit}
-									onChange={() => {
-										startForm();
-										setError('');
-									}}
-									noValidate
-									className='space-y-4'>
-									<div className='space-y-1.5'>
-										<p className='serif-accent text-lg text-accent-teal'>
-											{copy.privateBuild}
-										</p>
-										<h2 className='text-xl font-semibold tracking-tight text-foreground'>
-											{copy.formTitle}
-										</h2>
-										<p className='text-xs text-muted-foreground'>
-											{copy.formDescription}
-										</p>
+								ref={formRef}
+								onSubmit={handleHeroSubmit}
+								onChange={() => {
+									startForm();
+									setError('');
+								}}
+								noValidate
+								className='space-y-4'>
+								<div className='space-y-1.5'>
+									<p className='serif-accent text-lg text-accent-teal'>
+										{copy.privateBuild}
+									</p>
+									<h2 className='text-xl font-semibold tracking-tight text-foreground'>
+										{copy.formTitle}
+									</h2>
+									<p className='text-xs text-muted-foreground'>
+										{copy.formDescription}
+									</p>
+								</div>
+
+								<div className='space-y-3.5 pt-2'>
+									<div className='space-y-1'>
+										<Label
+											htmlFor='hero-name'
+											className='text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
+											{copy.nameLabel}
+										</Label>
+										<Input
+											id='hero-name'
+											placeholder={copy.namePlaceholder}
+											value={name}
+											maxLength={120}
+											onChange={(e) => {
+												setName(e.target.value);
+												setError('');
+											}}
+											required
+											className='h-10 bg-background/50 border-border/80 text-sm focus-visible:border-primary/50'
+										/>
 									</div>
 
-									<div className='space-y-3.5 pt-2'>
-										<div className='space-y-1'>
-											<Label
-												htmlFor='hero-name'
-												className='text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
-												{copy.nameLabel}
-											</Label>
-											<Input
-												id='hero-name'
-												placeholder={copy.namePlaceholder}
-												value={name}
-												maxLength={120}
-												onChange={(e) => {
-													setName(e.target.value);
-													setError('');
-												}}
-												required
-												className='h-10 bg-background/50 border-border/80 text-sm focus-visible:border-primary/50'
-											/>
-										</div>
+									<div className='space-y-1'>
+										<Label
+											htmlFor='hero-email'
+											className='text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
+											{copy.emailLabel}
+										</Label>
+										<Input
+											id='hero-email'
+											type='email'
+											placeholder={copy.emailPlaceholder}
+											value={email}
+											maxLength={254}
+											onChange={(e) => {
+												setEmail(e.target.value);
+												setError('');
+											}}
+											required
+											className='h-10 bg-background/50 border-border/80 text-sm focus-visible:border-primary/50'
+										/>
+									</div>
 
-										<div className='space-y-1'>
-											<Label
-												htmlFor='hero-email'
-												className='text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
-												{copy.emailLabel}
-											</Label>
-											<Input
-												id='hero-email'
-												type='email'
-												placeholder={copy.emailPlaceholder}
-												value={email}
-												maxLength={254}
-												onChange={(e) => {
-													setEmail(e.target.value);
-													setError('');
-												}}
-												required
-												className='h-10 bg-background/50 border-border/80 text-sm focus-visible:border-primary/50'
+									<div className='space-y-1'>
+										<Label
+											htmlFor='hero-company'
+											className='flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
+											<Building2Icon
+												className='size-3 text-primary'
+												aria-hidden
 											/>
-										</div>
+											{copy.companyLabel}
+										</Label>
+										<Input
+											id='hero-company'
+											placeholder={copy.companyPlaceholder}
+											value={company}
+											maxLength={160}
+											onChange={(e) => {
+												setCompany(e.target.value);
+												setError('');
+											}}
+											required
+											className='h-10 bg-background/50 border-border/80 text-sm focus-visible:border-primary/50'
+										/>
+									</div>
 
-										<div className='space-y-1'>
-											<Label
-												htmlFor='hero-company'
-												className='flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
-												<Building2Icon
-													className='size-3 text-primary'
-													aria-hidden
-												/>
-												{copy.companyLabel}
-											</Label>
-											<Input
-												id='hero-company'
-												placeholder={copy.companyPlaceholder}
-												value={company}
-												maxLength={160}
-												onChange={(e) => {
-													setCompany(e.target.value);
-													setError('');
-												}}
-												required
-												className='h-10 bg-background/50 border-border/80 text-sm focus-visible:border-primary/50'
+									<div className='space-y-1'>
+										<Label
+											htmlFor='hero-need'
+											className='flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
+											<ClipboardCheckIcon
+												className='size-3 text-accent-teal'
+												aria-hidden
 											/>
-										</div>
-
-										<div className='space-y-1'>
-											<Label
-												htmlFor='hero-need'
-												className='flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase text-muted-foreground/85'>
-												<ClipboardCheckIcon
-													className='size-3 text-accent-teal'
-													aria-hidden
-												/>
-												{copy.needLabel}
-											</Label>
-											<select
-												id='hero-need'
-												value={need}
-												onChange={(e) => {
-													setNeed(e.target.value);
-													setError('');
-												}}
-												className='flex h-10 w-full rounded-lg border border-input bg-background/50 px-3 text-sm text-foreground transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 outline-none'
-												required>
+											{copy.needLabel}
+										</Label>
+										<select
+											id='hero-need'
+											value={need}
+											onChange={(e) => {
+												setNeed(e.target.value);
+												setError('');
+											}}
+											className='flex h-10 w-full rounded-lg border border-input bg-background/50 px-3 text-sm text-foreground transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 outline-none'
+											required>
+											<option
+												value=''
+												disabled
+												className='bg-popover text-muted-foreground'>
+												{copy.needPlaceholder}
+											</option>
+											{copy.options.map((option) => (
 												<option
-													value=''
-													disabled
-													className='bg-popover text-muted-foreground'>
-													{copy.needPlaceholder}
+													key={option.value}
+													value={option.value}
+													className='bg-popover text-foreground'>
+													{option.label}
 												</option>
-												{copy.options.map((option) => (
-													<option
-														key={option.value}
-														value={option.value}
-														className='bg-popover text-foreground'>
-														{option.label}
-													</option>
-												))}
-											</select>
-										</div>
+											))}
+										</select>
 									</div>
+								</div>
 
-									{error ? (
-										<p
-											className='form-error-reveal text-xs text-destructive pt-1'
-											aria-live='polite'>
-											{error}
-										</p>
+								{error ? (
+									<p
+										className='form-error-reveal text-xs text-destructive pt-1'
+										aria-live='polite'>
+										{error}
+									</p>
+								) : null}
+
+								<Button
+									type='submit'
+									disabled={isSubmitting}
+									aria-busy={isSubmitting}
+									className='h-11 w-full text-sm font-semibold shadow-[0_0_24px_-6px_color-mix(in_oklch,var(--primary)_40%,transparent)] mt-4 bg-primary hover:bg-primary/90 text-primary-foreground'>
+									{isSubmitting ? (
+										<LoaderCircleIcon
+											className='animate-spin'
+											aria-hidden
+										/>
 									) : null}
-
+									{isSubmitting ? copy.submitting : copy.submit}
+									{!isSubmitting ? (
+										<ArrowRightIcon
+											data-icon='inline-end'
+											className='rtl-flip ms-1 size-4'
+										/>
+									) : null}
+								</Button>
+								<div className='grid gap-2 pt-1 sm:grid-cols-2'>
 									<Button
-										type='submit'
-										disabled={isSubmitting}
-										aria-busy={isSubmitting}
-										className='h-11 w-full text-sm font-semibold shadow-[0_0_24px_-6px_color-mix(in_oklch,var(--primary)_40%,transparent)] mt-4 bg-primary hover:bg-primary/90 text-primary-foreground'>
-										{isSubmitting ? (
-											<LoaderCircleIcon className='animate-spin' aria-hidden />
-										) : null}
-										{isSubmitting ? copy.submitting : copy.submit}
-										{!isSubmitting ? (
-											<ArrowRightIcon
-												data-icon='inline-end'
-												className='rtl-flip ms-1 size-4'
+										type='button'
+										variant='outline'
+										className='h-10 text-xs'
+										render={
+											<a
+												href={site.contact.calendlyUrl}
+												target='_blank'
+												rel='noopener noreferrer'
 											/>
-										) : null}
+										}>
+										<CalendarClockIcon data-icon='inline-start' />
+										{copy.scheduleCall}
 									</Button>
-									<div className='grid gap-2 pt-1 sm:grid-cols-2'>
-										<Button
-											type='button'
-											variant='outline'
-											className='h-10 text-xs'
-											render={
-												<a
-													href={site.contact.calendlyUrl}
-													target='_blank'
-													rel='noopener noreferrer'
-												/>
-											}>
-											<CalendarClockIcon data-icon='inline-start' />
-											{copy.scheduleCall}
-										</Button>
-										<Button
-											type='button'
-											variant='ghost'
-											className='h-10 text-xs text-muted-foreground hover:text-foreground'
-											render={<a href={mailtoHref} />}>
-											<MailIcon data-icon='inline-start' />
-											{copy.emailLuxa}
-										</Button>
-									</div>
+									<Button
+										type='button'
+										variant='ghost'
+										className='h-10 text-xs text-muted-foreground hover:text-foreground'
+										render={<a href={mailtoHref} />}>
+										<MailIcon data-icon='inline-start' />
+										{copy.emailLuxa}
+									</Button>
+								</div>
 							</form>
 						</div>
-
-						{/* <div className='absolute -bottom-5 -left-3 hidden items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3 py-1.5 backdrop-blur-md sm:flex shadow-lg'>
-							<ShieldCheckIcon className='size-3.5 text-accent-teal' />
-							<span className='text-[10px] font-semibold tracking-wide text-secondary-foreground'>
-								Role-based admin access
-							</span>
-						</div> */}
 					</div>
 				</div>
 			</Container>
