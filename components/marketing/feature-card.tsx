@@ -22,7 +22,7 @@ export function FeatureCard({
 				className,
 			)}>
 			{Icon ? (
-				<div className='mb-4 inline-flex size-10 items-center justify-center rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 to-accent-violet/10 text-primary transition-colors group-hover:border-primary/35'>
+				<div className='mb-4 inline-flex size-10 items-center justify-center rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 to-primary/5 text-primary transition-colors group-hover:border-primary/35'>
 					<Icon
 						className='size-5'
 						aria-hidden

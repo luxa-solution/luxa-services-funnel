@@ -12,8 +12,8 @@ const industryAccents: Record<string, { hairline: string; dot: string }> = {
 		dot: 'bg-accent-teal/70',
 	},
 	'business-operations': {
-		hairline: 'via-accent-violet/50',
-		dot: 'bg-accent-violet/70',
+		hairline: 'via-primary/50',
+		dot: 'bg-primary/70',
 	},
 	'saas-founders': { hairline: 'via-primary/50', dot: 'bg-primary/70' },
 };

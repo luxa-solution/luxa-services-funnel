@@ -19,7 +19,7 @@ export function ProcessTimeline({ steps, locale = 'en' }: ProcessTimelineProps) 
 					<div className='flex items-center gap-3'>
 						<span
 							aria-hidden
-							className='inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-linear-to-br from-primary/15 to-accent-violet/10 font-mono text-sm font-semibold text-primary'>
+							className='inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-linear-to-br from-primary/15 to-primary/5 font-mono text-sm font-semibold text-primary'>
 							{String(index + 1).padStart(2, '0')}
 						</span>
 						<h3 className='text-base font-semibold tracking-tight'>

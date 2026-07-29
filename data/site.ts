@@ -1,13 +1,14 @@
 import type { CTA } from '@/types/marketing';
+import { business } from '@/data/business';
 
 export const site = {
-	name: 'Luxa',
+	name: business.brandName,
 	description:
-		'Luxa designs dashboards, LMS platforms, and internal systems that bring workflows, reporting, users, and payments into one operating layer.',
+		'Luxa designs and builds custom dashboards, LMS platforms, portals, and internal systems around the way each business actually works.',
 	/** Central contact details used by every booking and email CTA. */
 	contact: {
-		email: 'hello@luxa.example',
-		calendlyUrl: 'https://calendly.com/luxasolution',
+		email: business.contact.email,
+		calendlyUrl: business.contact.bookingUrl,
 	},
 	primaryCTA: {
 		label: 'Book a Platform Audit',

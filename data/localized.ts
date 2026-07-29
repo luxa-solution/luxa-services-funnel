@@ -1,5 +1,6 @@
 import type { Locale } from '@/lib/locale';
 import type { FooterGroup, NavItem } from '@/types/marketing';
+import { investmentRanges } from '@/data/business';
 
 export const localizedSite = {
 	en: {
@@ -124,7 +125,7 @@ export const localizedNavigation = {
 				label: 'Company',
 				items: [
 					{ label: 'About', href: '/about' },
-					{ label: 'Selected Work', href: '/case-studies' },
+					{ label: 'Case Studies', href: '/case-studies' },
 					{ label: 'Pricing', href: '/pricing' },
 					{ label: 'Book a Call', href: '/book-call' },
 				],
@@ -233,15 +234,15 @@ export const localizedNavigation = {
 export const homeCopy = {
 	en: {
 		hero: {
-			eyebrow: 'Custom business systems',
-			titleStart: 'Operate with clarity. Scale with',
-			titleAccent: 'control',
-			titleEnd: '.',
+			eyebrow: 'Custom dashboards, LMS platforms, and internal systems',
+			titleStart: 'Replace scattered tools with',
+			titleAccent: 'one system',
+			titleEnd: ' built around your workflow.',
 			description:
-				'Luxa designs dashboards, LMS platforms, and internal systems that bring workflows, reporting, users, and payments into one operating layer.',
+				'Luxa designs and builds the platform your operation actually needs, bringing workflows, reporting, users, and payments into one clear operating layer.',
 		},
 		selectedWork: {
-			eyebrow: 'Selected Work',
+			eyebrow: 'Case studies',
 			title: 'Proof you can inspect.',
 			description:
 				'Full product surfaces from real engagements: what the problem was, what Luxa built, and where the work now lives.',
@@ -278,12 +279,12 @@ export const homeCopy = {
 	},
 	ar: {
 		hero: {
-			eyebrow: 'أنظمة أعمال مخصصة',
-			titleStart: 'شغّل أعمالك بوضوح. وتوسّع',
-			titleAccent: 'بتحكّم',
-			titleEnd: '.',
+			eyebrow: 'لوحات بيانات ومنصات تعلم وأنظمة داخلية مخصصة',
+			titleStart: 'استبدل الأدوات المتفرقة',
+			titleAccent: 'بنظام واحد',
+			titleEnd: ' مبني حول سير عملك.',
 			description:
-				'تصمم Luxa لوحات بيانات ومنصات تعلم وأنظمة داخلية تجمع سير العمل والتقارير والمستخدمين والمدفوعات في طبقة تشغيل واحدة.',
+				'تصمم Luxa وتبني المنصة التي تحتاجها عملياتك فعلا، فتجمع سير العمل والتقارير والمستخدمين والمدفوعات في طبقة تشغيل واضحة.',
 		},
 		selectedWork: {
 			eyebrow: 'أعمال مختارة',
@@ -325,9 +326,9 @@ export const homeCopy = {
 
 export const heroFormCopy = {
 	en: {
-		taglinePrefix: 'Enterprise class.',
-		taglineAccent: 'bespoke',
-		taglineSuffix: 'systems for serious teams.',
+		taglinePrefix: 'Diagnose first.',
+		taglineAccent: 'Build the right system',
+		taglineSuffix: 'second.',
 		scheduleCall: 'Schedule a Call',
 		emailLuxa: 'Email Luxa',
 		emailLuxaWithAddress: 'Email Luxa:',
@@ -347,7 +348,7 @@ export const heroFormCopy = {
 		submitting: 'Opening your audit...',
 		errorRequired:
 			'Please complete all fields so we know what you want to build.',
-		errorEmail: 'Mind checking your email address? It looks incomplete.',
+		errorEmail: 'Enter a complete email address, including @ and a domain.',
 		errorSubmit:
 			"We couldn't carry your answers into the audit. Your details are still here—please try again.",
 		options: [
@@ -359,9 +360,9 @@ export const heroFormCopy = {
 		],
 	},
 	ar: {
-		taglinePrefix: 'بمستوى مؤسسي.',
-		taglineAccent: 'مخصص',
-		taglineSuffix: 'للفرق الجادة.',
+		taglinePrefix: 'شخّص أولا.',
+		taglineAccent: 'ابن النظام الصحيح',
+		taglineSuffix: 'بعد ذلك.',
 		scheduleCall: 'حدّد موعد مكالمة',
 		emailLuxa: 'راسل Luxa',
 		emailLuxaWithAddress: 'راسل Luxa:',
@@ -582,7 +583,7 @@ export const pricingPageCopy = {
 		booking: {
 			title: 'Want a real number for your project?',
 			description:
-				"Discuss what you want to build. We'll look at the workflows, roles, and integrations, then point you toward the right next step: a fresh build, a rebuild, or a deeper Platform Audit.",
+				"Book a Platform Audit. We'll review the workflows, roles, and integrations, then map the right build path and a realistic investment range.",
 		},
 	},
 	ar: {
@@ -765,7 +766,7 @@ export const aboutPageCopy = {
 export const caseStudiesPageCopy = {
 	en: {
 		hero: {
-			eyebrow: 'Selected Work',
+			eyebrow: 'Case Studies',
 			title: 'What changed when the system matched the workflow.',
 			description:
 				'Real engagement patterns and qualitative outcomes: no invented metrics, no inflated claims. Just what the problem was, what we built, and what it changed.',
@@ -773,7 +774,7 @@ export const caseStudiesPageCopy = {
 		booking: {
 			title: 'Facing a similar problem?',
 			description:
-				"Bring the workflow problem or build idea. We'll help you decide whether it needs a new build, a rebuild, or a deeper Platform Audit.",
+				"Book a Platform Audit. We'll map the workflow problem and recommend whether to build, rebuild, or improve the tools you already have.",
 		},
 	},
 	ar: {
@@ -821,7 +822,12 @@ export const auditFormCopy = {
 			'Payments and billing',
 			'All of it: needs mapping',
 		],
-		budgetRanges: ['Exploring: audit first', '$8k-$15k', '$15k-$35k', '$35k+'],
+		budgetRanges: [
+			'Exploring: audit first',
+			investmentRanges.starter,
+			investmentRanges.focused,
+			investmentRanges.expanded,
+		],
 		timelines: ['As soon as possible', 'This quarter', 'Next quarter', 'Researching for later'],
 		decisionStages: [
 			'I can approve this',
@@ -838,7 +844,7 @@ export const auditFormCopy = {
 		],
 		draftRestored: 'Your homepage answers are already here. Continue with your current setup.',
 		errors: {
-			email: "That email doesn't look complete. Mind checking it?",
+			email: 'Enter a complete email address, including @ and a domain.',
 			problem: 'A sentence or two about the problem helps us prepare properly.',
 			required: 'A couple of fields still need an answer before we continue.',
 		},
@@ -894,7 +900,12 @@ export const auditFormCopy = {
 		segments: ['التعليم', 'تدريب الرعاية الصحية', 'عمليات الأعمال', 'SaaS', 'آخر'],
 		systemStatuses: ['جداول وأدوات يدوية', 'برنامج جاهز تجاوزناه', 'نظام مخصص يحتاج إعادة عمل', 'نبدأ من الصفر'],
 		improveFirstOptions: ['التقارير والرؤية', 'العمل الإداري اليدوي', 'تجربة العميل أو المتعلم', 'المدفوعات والفوترة', 'كل ذلك يحتاج تخطيطا'],
-		budgetRanges: ['استكشاف: التدقيق أولا', '$8k-$15k', '$15k-$35k', '$35k+'],
+		budgetRanges: [
+			'استكشاف: التدقيق أولا',
+			investmentRanges.starter,
+			investmentRanges.focused,
+			investmentRanges.expanded,
+		],
 		timelines: ['في أقرب وقت', 'هذا الربع', 'الربع القادم', 'بحث لوقت لاحق'],
 		decisionStages: ['يمكنني الموافقة', 'أجهز الحالة لصاحب قرار', 'ما زلت أستكشف الخيارات'],
 		nextSteps: ['راسلني أولا', 'حدد مكالمة', 'أرسل الخطوات التالية'],
@@ -1056,7 +1067,7 @@ export const auditPageCopy = {
 			title:
 				'Because building the wrong system costs more than diagnosing the right one.',
 			description:
-				'Most failed platform projects fail at scoping, not development. The audit forces clarity on workflows, roles, and priorities before a line of code is written, which is why every Luxa engagement starts here.',
+				'Platform projects often go wrong at scoping, not development. The audit creates clarity around workflows, roles, and priorities before a line of code is written, which is why every Luxa engagement starts here.',
 		},
 	},
 	ar: {
@@ -1232,7 +1243,7 @@ export const pricingCardCopy = {
 
 export const caseStudyDetailCopy = {
 	en: {
-		metadataTitleSuffix: 'Selected Work',
+		metadataTitleSuffix: 'Case Studies',
 		metadataFallbackDescription: 'A Luxa platform case study.',
 		eyebrow: 'Case study',
 		openLiveProject: 'Open live project',
@@ -1281,10 +1292,10 @@ export const notFoundPageCopy = {
 		titleAccent: 'route',
 		titleEnd: '.',
 		description:
-			'This page is not available, but the path back to Luxa is simple. Return home, start the audit, or explore selected work.',
+			'This page is not available. Return home, book a Platform Audit, or view Luxa case studies.',
 		returnHome: 'Return Home',
-		startAudit: 'Start Audit',
-		viewWork: 'View Selected Work',
+		startAudit: 'Book a Platform Audit',
+		viewWork: 'View Case Studies',
 	},
 	ar: {
 		metadataTitle: 'الصفحة غير موجودة',
@@ -1313,7 +1324,7 @@ export const errorPageCopy = {
 		reference: 'Reference',
 		tryAgain: 'Try again',
 		returnHome: 'Return Home',
-		startAudit: 'Start Audit',
+		startAudit: 'Book a Platform Audit',
 	},
 	ar: {
 		eyebrow: 'خطأ غير متوقع',
@@ -1333,8 +1344,8 @@ export const conversionPanelCopy = {
 	en: {
 		title: 'Ready to map the system?',
 		description:
-			'Send the first details, schedule a call, or ask about a build.',
-		scheduleCall: 'Schedule a call',
+			'Start with a Platform Audit, or email Luxa with the workflow problem.',
+		scheduleCall: 'Book the audit call',
 		emailLuxa: 'Email Luxa',
 	},
 	ar: {

@@ -95,6 +95,7 @@ export type CaseStudy = {
 };
 
 export type PricingRange = {
+	id: 'audit' | 'starter' | 'focused' | 'expanded';
 	name: string;
 	range: string;
 	description: string;

@@ -31,7 +31,7 @@ export async function BookingCTA({
 			)}>
 			<div
 				aria-hidden
-				className='pointer-events-none absolute inset-0 bg-[radial-gradient(36rem_18rem_at_50%_-20%,rgba(56,189,248,0.16),transparent_65%),radial-gradient(28rem_14rem_at_85%_110%,rgba(99,102,241,0.1),transparent_70%)]'
+				className='pointer-events-none absolute inset-0 bg-[radial-gradient(36rem_18rem_at_50%_-20%,color-mix(in_oklch,var(--primary)_16%,transparent),transparent_65%),radial-gradient(28rem_14rem_at_85%_110%,color-mix(in_oklch,var(--primary)_8%,transparent),transparent_70%)]'
 			/>
 			<div
 				aria-hidden

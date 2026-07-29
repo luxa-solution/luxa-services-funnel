@@ -57,7 +57,7 @@ export default function ErrorPage({
 				) : null}
 				<div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
 					<Button
-						className='h-11 px-6 shadow-[0_0_24px_-8px_rgba(56,189,248,0.4)]'
+						className='h-11 px-6 shadow-[0_0_24px_-8px_color-mix(in_oklch,var(--primary)_40%,transparent)]'
 						onClick={() => unstable_retry()}>
 						<RotateCcwIcon
 							aria-hidden

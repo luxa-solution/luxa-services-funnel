@@ -27,7 +27,7 @@ export function CTAButtonGroup({
 			{primaryCTA ? (
 				<Button
 					size='lg'
-					className='h-11 px-6 text-sm font-semibold shadow-[0_0_24px_-6px_rgba(56,189,248,0.5)]'
+					className='h-11 px-6 text-sm font-semibold shadow-[0_0_24px_-6px_color-mix(in_oklch,var(--primary)_50%,transparent)]'
 					render={<Link href={primaryCTA.href} />}>
 					{primaryCTA.label}
 					<ArrowRightIcon

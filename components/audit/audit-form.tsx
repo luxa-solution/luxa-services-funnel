@@ -455,7 +455,7 @@ export function AuditForm() {
 					aria-label={copy.progressAria}
 					className='mt-3 h-1 overflow-hidden rounded-full bg-border/60'>
 					<div
-						className='h-full rounded-full bg-linear-to-r from-primary to-accent-violet transition-[width] duration-500 ease-out'
+						className='h-full rounded-full bg-linear-to-r from-primary to-primary/55 transition-[width] duration-500 ease-out'
 						style={{ width: `${((step + 1) / steps.length) * 100}%` }}
 					/>
 				</div>

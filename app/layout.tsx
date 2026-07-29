@@ -38,7 +38,7 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
 	title: {
-		default: 'Luxa | Operate with Clarity. Scale with Control.',
+		default: 'Luxa | Custom Dashboards, LMS & Internal Systems',
 		template: '%s | Luxa',
 	},
 	description: site.description,

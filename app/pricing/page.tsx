@@ -48,7 +48,7 @@ export default async function PricingPage() {
 						<PricingRangeCard
 							key={pricingRange.name}
 							pricingRange={pricingRange}
-							highlighted={pricingRange.range === '$15k-$35k'}
+							highlighted={pricingRange.id === 'focused'}
 							locale={locale}
 						/>
 					))}

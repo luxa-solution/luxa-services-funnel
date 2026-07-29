@@ -43,7 +43,7 @@ export function CaseStudyFeature({
 					)}>
 					<div
 						aria-hidden
-						className='absolute -inset-3 rounded-3xl bg-linear-to-br from-primary/12 via-accent-violet/8 to-accent-teal/10 blur-xl'
+						className='absolute -inset-3 rounded-3xl bg-linear-to-br from-primary/12 via-primary/8 to-primary/4 blur-xl'
 					/>
 					<div className='proof-media-frame relative overflow-hidden rounded-2xl p-1.5'>
 						<div className='relative aspect-[16/10] overflow-hidden rounded-xl border border-border/60 bg-background'>

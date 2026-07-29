@@ -1,4 +1,5 @@
 import type { Solution } from '@/types/marketing';
+import { investmentRanges } from '@/data/business';
 
 export const solutions: Solution[] = [
 	{
@@ -101,7 +102,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			'Most custom LMS builds land in the Focused Platform range ($15k-$35k), depending on roles, payment model, and assessment complexity. A tightly scoped learner portal can start in the Starter Build range.',
+			`Most custom LMS builds land in the Focused Platform range (${investmentRanges.focused}), depending on roles, payment model, and assessment complexity. A tightly scoped learner portal can start in the Starter Build range.`,
 		auditNote:
 			'Use the Platform Audit to map learner, instructor, and admin workflows before choosing what to build first.',
 	},
@@ -208,7 +209,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			'A focused dashboard for one team typically starts in the Starter Build range ($8k-$15k). Multi-role systems with approvals, payments, and reporting usually land in the Focused Platform range.',
+			`A focused dashboard for one team typically starts in the Starter Build range (${investmentRanges.starter}). Multi-role systems with approvals, payments, and reporting usually land in the Focused Platform range.`,
 		auditNote:
 			'Use the Platform Audit to identify the decisions, sources, and workflows your dashboard should support first.',
 	},
@@ -311,7 +312,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			'A single-workflow internal tool typically starts in the Starter Build range ($8k-$15k). Tools spanning multiple roles and processes usually land in the Focused Platform range.',
+			`A single-workflow internal tool typically starts in the Starter Build range (${investmentRanges.starter}). Tools spanning multiple roles and processes usually land in the Focused Platform range.`,
 		auditNote:
 			'Use the Platform Audit to decide which manual process deserves a custom internal tool first.',
 	},
@@ -415,7 +416,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			'A focused portal MVP typically lands in the Focused Platform range ($15k-$35k). Larger multi-role platforms with integrations move into the Expanded Platform range.',
+			`A focused portal MVP typically lands in the Focused Platform range (${investmentRanges.focused}). Larger multi-role platforms with integrations move into the Expanded Platform range.`,
 		auditNote:
 			'Use the Platform Audit to shape the customer, partner, or admin portal that supports your next SaaS milestone.',
 	},
