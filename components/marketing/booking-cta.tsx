@@ -1,8 +1,15 @@
-import { CalendarClockIcon, MailIcon } from 'lucide-react';
+import Link from 'next/link';
+import {
+	ArrowRightIcon,
+	CalendarClockIcon,
+	CheckIcon,
+} from 'lucide-react';
 
-import { CTAButtonGroup } from '@/components/marketing/cta-button-group';
-import { localizedSite, marketingCopy } from '@/data/localized';
-import { mailtoHref, site } from '@/data/site';
+import { PointerField } from '@/components/marketing/pointer-field';
+import { Button } from '@/components/ui/button';
+import { funnelCopy } from '@/data/funnel';
+import { localizedSite } from '@/data/localized';
+import { site } from '@/data/site';
 import { getServerLocale } from '@/lib/locale-server';
 import { cn } from '@/lib/utils';
 
@@ -20,56 +27,100 @@ export async function BookingCTA({
 	className,
 }: BookingCTAProps) {
 	const locale = await getServerLocale();
-	const copy = marketingCopy[locale];
-	const cta = localizedSite[locale];
+	const copy = funnelCopy[locale].booking;
+	const cta = localizedSite[locale].primaryCTA;
 
 	return (
 		<div
 			className={cn(
-				'gradient-border-panel surface-liquid-glass relative overflow-hidden rounded-3xl p-8 md:p-12',
+				'relative isolate overflow-hidden border border-border bg-card px-6 py-7 shadow-[0_36px_120px_-72px_color-mix(in_oklch,var(--foreground)_65%,transparent)] md:px-10 md:py-10 lg:px-12 lg:py-12',
 				className,
 			)}>
 			<div
 				aria-hidden
-				className='pointer-events-none absolute inset-0 bg-[radial-gradient(36rem_18rem_at_50%_-20%,color-mix(in_oklch,var(--primary)_16%,transparent),transparent_65%),radial-gradient(28rem_14rem_at_85%_110%,color-mix(in_oklch,var(--primary)_8%,transparent),transparent_70%)]'
+				className='pointer-events-none absolute inset-0 bg-grid-lines opacity-25'
 			/>
 			<div
 				aria-hidden
-				className='pointer-events-none absolute inset-0 bg-dot-matrix mask-fade-b opacity-40'
+				className='pointer-events-none absolute -end-20 -top-20 size-56 rotate-45 border border-primary/15'
 			/>
-			<div className='relative flex flex-col items-start gap-6 md:max-w-2xl'>
-				<h2 className='text-2xl font-semibold tracking-tight text-balance md:text-3xl'>
-					{title ?? copy.booking.title}
-				</h2>
-				<p className='text-base leading-7 text-muted-foreground'>
-					{description ?? copy.booking.description}
-				</p>
-				<CTAButtonGroup
-					primaryCTA={cta.primaryCTA}
-					secondaryCTA={showSecondary ? cta.secondaryCTA : undefined}
-				/>
-				<p className='flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground'>
-					<a
-						href={site.contact.calendlyUrl}
-						target='_blank'
-						rel='noopener noreferrer'
-						className='inline-flex items-center gap-1.5 font-medium text-secondary-foreground underline-offset-4 transition-colors hover:text-primary hover:underline'>
-						<CalendarClockIcon
-							className='size-3.5'
-							aria-hidden
-						/>
-						{copy.labels.scheduleCall}
-					</a>
-					<a
-						href={mailtoHref}
-						className='inline-flex items-center gap-1.5 font-medium text-secondary-foreground underline-offset-4 transition-colors hover:text-primary hover:underline'>
-						<MailIcon
-							className='size-3.5'
-							aria-hidden
-						/>
-						{site.contact.email}
-					</a>
-				</p>
+			<div
+				aria-hidden
+				className='pointer-events-none absolute -end-8 -top-8 size-32 rotate-45 border border-primary/20'
+			/>
+			<div
+				aria-hidden
+				className='absolute end-0 top-0 size-8 border-b border-s border-border bg-background'
+			/>
+			<PointerField className='opacity-75' />
+
+			<div className='relative'>
+				<div className='flex items-center justify-between gap-4 border-b border-border/70 pb-4'>
+					<p className='text-xs font-semibold tracking-[0.15em] text-primary uppercase'>
+						{copy.eyebrow}
+					</p>
+					<p className='font-mono text-[10px] tracking-[0.12em] text-muted-foreground'>
+						LUXA / AUDIT 01
+					</p>
+				</div>
+
+				<div className='grid gap-10 pt-8 lg:grid-cols-[minmax(0,7fr)_minmax(20rem,4fr)] lg:items-end lg:gap-20'>
+					<div>
+						<h2 className='max-w-4xl text-[clamp(2.2rem,4.3vw,4.6rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance'>
+							{title ?? copy.title}
+						</h2>
+						<p className='mt-5 max-w-2xl text-sm leading-6 text-muted-foreground md:text-base md:leading-7'>
+							{description ?? copy.description}
+						</p>
+					</div>
+
+					<div className='relative'>
+						<ul className='divide-y divide-border/70 border-y border-border/70'>
+							{copy.points.map((point, index) => (
+								<li
+									key={point}
+									className='flex items-center gap-3 py-3 text-sm font-medium text-secondary-foreground'>
+									<span className='font-mono text-[10px] text-primary'>
+										0{index + 1}
+									</span>
+									{point}
+									<CheckIcon
+										className='ms-auto size-4 text-accent-teal'
+										aria-hidden
+									/>
+								</li>
+							))}
+						</ul>
+
+						<Button
+							size='lg'
+							className='group mt-5 h-13 w-full rounded-none px-6 text-sm font-semibold'
+							render={<Link href={cta.href} />}>
+							{copy.primary}
+							<ArrowRightIcon
+								data-icon='inline-end'
+								className='rtl-flip ms-auto transition-transform group-hover:translate-x-1'
+							/>
+						</Button>
+
+						{showSecondary ? (
+							<p className='mt-4 text-xs text-muted-foreground'>
+								{copy.schedulePrefix}{' '}
+								<a
+									href={site.contact.calendlyUrl}
+									target='_blank'
+									rel='noopener noreferrer'
+									className='inline-flex items-center gap-1.5 rounded-sm font-semibold text-secondary-foreground underline decoration-border underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50'>
+									<CalendarClockIcon
+										className='size-3.5'
+										aria-hidden
+									/>
+									{copy.schedule}
+								</a>
+							</p>
+						) : null}
+					</div>
+				</div>
 			</div>
 		</div>
 	);

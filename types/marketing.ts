@@ -82,6 +82,7 @@ export type CaseStudy = {
 	modules: string[];
 	stack: string[];
 	meaning: string;
+	/** Adapts the shared screenshot treatment for naturally dark product UIs. */
 	/** Product screenshot used as visual proof (cards + detail page). */
 	image: {
 		src: string;

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { HomeIcon, RotateCcwIcon } from 'lucide-react';
 
+import { EditorialBackdrop } from '@/components/marketing/editorial-backdrop';
 import { Button } from '@/components/ui/button';
 import { errorPageCopy } from '@/data/localized';
 import { useLocale } from '@/lib/locale-context';
@@ -25,10 +26,7 @@ export default function ErrorPage({
 
 	return (
 		<section className='relative flex min-h-[70vh] items-center overflow-hidden bg-hero-glow'>
-			<div
-				aria-hidden
-				className='pointer-events-none absolute inset-0 bg-grid-lines mask-fade-radial'
-			/>
+			<EditorialBackdrop />
 			<div
 				aria-hidden
 				className='pointer-events-none absolute left-0 top-20 h-px w-full bg-linear-to-r from-transparent via-accent-teal/35 to-transparent'

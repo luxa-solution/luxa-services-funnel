@@ -112,9 +112,9 @@ export const solutions: Solution[] = [
 		shortTitle: 'Dashboards',
 		href: '/solutions/business-dashboards',
 		summary:
-			'Decision surfaces that turn scattered operational data into a clear view of work, risk, and progress.',
+			'Decision surfaces that connect live data, team ownership, and next actions in one operating view.',
 		idealFor: [
-			'Operations teams',
+			'Growth and sales teams',
 			'Leadership reporting',
 			'Workflow visibility',
 		],
@@ -122,7 +122,7 @@ export const solutions: Solution[] = [
 			eyebrow: 'Business Dashboards',
 			title: 'One live view of your operation, instead of asking around.',
 			description:
-				'Operations teams use Luxa dashboards to replace status meetings, spreadsheet reports, and chat-thread approvals with a system that shows work, risk, and progress in real time.',
+				'Luxa dashboards connect live data to the people and actions behind it, replacing status meetings, spreadsheet reports, and disconnected CRM views with one operating system.',
 		},
 		audience: [
 			'Operations leads coordinating work across spreadsheets and chat',

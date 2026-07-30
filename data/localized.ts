@@ -234,18 +234,18 @@ export const localizedNavigation = {
 export const homeCopy = {
 	en: {
 		hero: {
-			eyebrow: 'Custom dashboards, LMS platforms, and internal systems',
-			titleStart: 'Replace scattered tools with',
-			titleAccent: 'one system',
-			titleEnd: ' built around your workflow.',
+			eyebrow: 'Dashboards, school systems, internal tools, and SaaS portals',
+			titleStart: 'Custom software for',
+			titleAccent: 'the way',
+			titleEnd: ' your business works.',
 			description:
-				'Luxa designs and builds the platform your operation actually needs, bringing workflows, reporting, users, and payments into one clear operating layer.',
+				'Luxa designs and builds dashboards, school and learning systems, internal tools, and SaaS portals, from first interface to production-ready platform.',
 		},
 		selectedWork: {
 			eyebrow: 'Case studies',
 			title: 'Proof you can inspect.',
 			description:
-				'Full product surfaces from real engagements: what the problem was, what Luxa built, and where the work now lives.',
+				'Real, inspectable systems: the operating problem, what Luxa built, and how the work now runs.',
 		},
 		builds: {
 			eyebrow: 'What Luxa builds',
@@ -279,18 +279,18 @@ export const homeCopy = {
 	},
 	ar: {
 		hero: {
-			eyebrow: 'لوحات بيانات ومنصات تعلم وأنظمة داخلية مخصصة',
-			titleStart: 'استبدل الأدوات المتفرقة',
-			titleAccent: 'بنظام واحد',
-			titleEnd: ' مبني حول سير عملك.',
+			eyebrow: 'لوحات بيانات وأنظمة مدرسية وأدوات داخلية وبوابات SaaS',
+			titleStart: 'برمجيات مخصصة',
+			titleAccent: 'لطريقة',
+			titleEnd: ' عمل شركتك.',
 			description:
-				'تصمم Luxa وتبني المنصة التي تحتاجها عملياتك فعلا، فتجمع سير العمل والتقارير والمستخدمين والمدفوعات في طبقة تشغيل واضحة.',
+				'تصمم Luxa وتبني لوحات البيانات والأنظمة المدرسية ومنصات التعلم والأدوات الداخلية وبوابات SaaS، من الواجهة الأولى إلى منصة جاهزة للعمل.',
 		},
 		selectedWork: {
 			eyebrow: 'أعمال مختارة',
 			title: 'دليل يمكنك فحصه.',
 			description:
-				'واجهات ومنتجات من مشاريع حقيقية: ما كانت المشكلة، ماذا بنت Luxa، وأين يعمل الحل الآن.',
+				'أنظمة حقيقية قابلة للفحص: المشكلة التشغيلية وما بنته Luxa وكيف يعمل النظام الآن.',
 		},
 		builds: {
 			eyebrow: 'ما الذي تبنيه Luxa',
@@ -684,7 +684,7 @@ export const aboutPageCopy = {
 			{
 				title: 'Business dashboards',
 				description:
-					'Executive overviews, approval workflows, and reporting that replace spreadsheet coordination with operational visibility.',
+					'Executive overviews, live analytics, CRM workflows, and reporting that turn visibility into accountable action.',
 			},
 			{
 				title: 'Custom LMS platforms',
@@ -741,7 +741,7 @@ export const aboutPageCopy = {
 			{ title: 'البرمجيات التشغيلية عمل جاد', description: 'الصلاحيات وسجلات التدقيق والتقارير الموثوقة ليست إضافات. إنها الأساس للأنظمة التي تعتمد عليها الأعمال.' },
 		],
 		whatWeBuild: [
-			{ title: 'لوحات بيانات الأعمال', description: 'نظرات تنفيذية وموافقات وتقارير تستبدل تنسيق الجداول برؤية تشغيلية.' },
+			{ title: 'لوحات بيانات الأعمال', description: 'نظرات تنفيذية وتحليلات حية وسير CRM وتقارير تحول الرؤية إلى إجراء واضح المسؤولية.' },
 			{ title: 'منصات LMS مخصصة', description: 'بوابات طلاب وتسجيل مدفوع وتقديم دورات وتشغيل إدارة للتعليم والتدريب.' },
 			{ title: 'أدوات داخلية', description: 'سير عمل وموافقات وبوابات داخلية تزيل الخطوات اليدوية التي تمسك العمليات.' },
 			{ title: 'بوابات SaaS', description: 'مصادقة وفوترة ولوحات عملاء وإدارة، من MVP مثبت إلى منصة قابلة للتوسع.' },

@@ -25,7 +25,7 @@ export function CaseStudyCard({ caseStudy, locale = 'en' }: CaseStudyCardProps) 
 
 	return (
 		<article className='group surface-elevated card-lift relative flex flex-col overflow-hidden rounded-2xl hover:border-primary/40'>
-			<div className='screenshot-veil relative aspect-[16/9] overflow-hidden border-b border-border/60'>
+			<div className='relative aspect-[16/9] overflow-hidden border-b border-border/60 bg-background'>
 				<Image
 					src={caseStudy.image.src}
 					alt={caseStudy.image.alt}

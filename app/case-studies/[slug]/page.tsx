@@ -5,6 +5,7 @@ import { CheckIcon, ExternalLinkIcon } from 'lucide-react';
 
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { Container } from '@/components/marketing/container';
+import { EditorialBackdrop } from '@/components/marketing/editorial-backdrop';
 import { Eyebrow } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { Badge } from '@/components/ui/badge';
@@ -13,6 +14,7 @@ import { caseStudies } from '@/data/case-studies';
 import { caseStudyDetailCopy } from '@/data/localized';
 import { getLocalizedCaseStudies } from '@/data/localized-marketing';
 import { getServerLocale } from '@/lib/locale-server';
+import { cn } from '@/lib/utils';
 
 type CaseStudyPageProps = {
 	params: Promise<{ slug: string }>;
@@ -73,48 +75,47 @@ export default async function CaseStudyDetailPage({
 
 	return (
 		<>
-			<header className='relative overflow-hidden border-b border-border/60 bg-hero-glow'>
-				<div
-					aria-hidden
-					className='pointer-events-none absolute inset-0 bg-grid-lines mask-fade-radial'
-				/>
-				<div
-					aria-hidden
-					className='pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent'
-				/>
-				<Container className='relative flex flex-col gap-6 py-16 md:py-24'>
-					<Eyebrow>{copy.eyebrow}</Eyebrow>
-					<div className='flex flex-wrap gap-2'>
-						<Badge className='bg-primary/10 text-primary'>
-							{caseStudy.projectType}
-						</Badge>
-						<Badge variant='outline'>{caseStudy.industry}</Badge>
+			<header className='relative isolate overflow-hidden border-b border-border/70 bg-hero-glow'>
+				<EditorialBackdrop />
+				<Container className='relative py-18 md:py-24 lg:max-w-7xl lg:py-28'>
+					<div className='grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(20rem,4fr)] lg:items-end lg:gap-24'>
+						<div className='animate-rise max-w-4xl'>
+							<Eyebrow>{copy.eyebrow}</Eyebrow>
+							<div className='mt-6 flex flex-wrap gap-2'>
+								<Badge className='bg-primary/10 text-primary'>
+									{caseStudy.projectType}
+								</Badge>
+								<Badge variant='outline'>{caseStudy.industry}</Badge>
+							</div>
+							<h1 className='mt-6 text-[clamp(2.65rem,5vw,5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance'>
+								{caseStudy.title}
+							</h1>
+						</div>
+						<div className='animate-rise animate-rise-delay-2 border-s border-primary/35 ps-6 md:ps-8'>
+							<p className='text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
+								{caseStudy.summary}
+							</p>
+							{caseStudy.liveUrl ? (
+								<Button
+									size='lg'
+									variant='outline'
+									className='mt-7 h-11 w-fit px-5'
+									render={
+										<a
+											href={caseStudy.liveUrl}
+											target='_blank'
+											rel='noreferrer'
+										/>
+									}>
+									{copy.openLiveProject}
+									<ExternalLinkIcon data-icon='inline-end' />
+								</Button>
+							) : null}
+						</div>
 					</div>
-					<h1 className='max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-5xl'>
-						{caseStudy.title}
-					</h1>
-					<p className='max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
-						{caseStudy.summary}
-					</p>
-					{caseStudy.liveUrl ? (
-						<Button
-							size='lg'
-							variant='outline'
-							className='h-11 w-fit px-5'
-							render={
-								<a
-									href={caseStudy.liveUrl}
-									target='_blank'
-									rel='noreferrer'
-								/>
-							}>
-							{copy.openLiveProject}
-							<ExternalLinkIcon data-icon='inline-end' />
-						</Button>
-					) : null}
 
-					<figure className='surface-glass mt-4 rounded-2xl p-1.5 md:p-2'>
-						<div className='screenshot-veil relative aspect-[16/8] overflow-hidden rounded-xl border border-border/60'>
+					<figure className='surface-glass animate-rise animate-rise-delay-3 mt-14 rounded-2xl p-1.5 md:mt-18 md:p-2'>
+						<div className='relative aspect-[16/8] overflow-hidden rounded-xl border border-border/60 bg-background'>
 							<Image
 								src={caseStudy.image.src}
 								alt={caseStudy.image.alt}
@@ -175,17 +176,24 @@ export default async function CaseStudyDetailPage({
 					{caseStudy.snapshots?.length ? (
 						<DetailSection title={copy.snapshotEvidence}>
 							<div className='grid gap-4 sm:grid-cols-2'>
-								{caseStudy.snapshots.map((snapshot) => (
+								{caseStudy.snapshots.map((snapshot, index) => (
 									<figure
 										key={snapshot.src}
-										className='surface-elevated overflow-hidden rounded-2xl'>
-										<div className='screenshot-veil relative aspect-[16/9] overflow-hidden border-b border-border/60'>
+										className={cn(
+											'surface-elevated overflow-hidden rounded-2xl',
+											index === 0 && 'sm:col-span-2',
+										)}>
+										<div
+											className={cn(
+												'relative overflow-hidden border-b border-border/60 bg-background',
+												index === 0 ? 'aspect-[16/8]' : 'aspect-[16/9]',
+											)}>
 											<Image
 												src={snapshot.src}
 												alt={snapshot.alt}
 												fill
 												sizes='(max-width: 768px) 100vw, 50vw'
-												className='object-cover object-top'
+												className='object-contain object-top'
 											/>
 										</div>
 										<figcaption className='px-4 py-3 text-sm text-secondary-foreground'>
@@ -248,7 +256,7 @@ export default async function CaseStudyDetailPage({
 							{caseStudy.stack.map((item) => (
 								<li
 									key={item}
-									className='rounded-full border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground'>
+									className='rounded-md border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground'>
 									{item}
 								</li>
 							))}

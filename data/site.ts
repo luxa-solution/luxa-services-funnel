@@ -3,6 +3,7 @@ import { business } from '@/data/business';
 
 export const site = {
 	name: business.brandName,
+	url: business.websiteUrl,
 	description:
 		'Luxa designs and builds custom dashboards, LMS platforms, portals, and internal systems around the way each business actually works.',
 	/** Central contact details used by every booking and email CTA. */
