@@ -7,8 +7,7 @@ import {
 	MailIcon,
 } from 'lucide-react';
 
-import { Container } from '@/components/marketing/container';
-import { Eyebrow } from '@/components/marketing/section-heading';
+import { PageHeader } from '@/components/marketing/page-header';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { Button } from '@/components/ui/button';
 import { bookCallPageCopy } from '@/data/localized';
@@ -27,25 +26,11 @@ export default async function BookCallPage() {
 
 	return (
 		<>
-			<header className='relative overflow-hidden border-b border-border/60 bg-hero-glow'>
-				<div
-					aria-hidden
-					className='pointer-events-none absolute inset-0 bg-grid-lines mask-fade-radial'
-				/>
-				<div
-					aria-hidden
-					className='pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent'
-				/>
-				<Container className='relative flex flex-col gap-5 py-16 md:py-24'>
-					<Eyebrow>{copy.hero.eyebrow}</Eyebrow>
-					<h1 className='max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-5xl'>
-						{copy.hero.title}
-					</h1>
-					<p className='max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
-						{copy.hero.description}
-					</p>
-				</Container>
-			</header>
+			<PageHeader
+				eyebrow={copy.hero.eyebrow}
+				title={copy.hero.title}
+				description={copy.hero.description}
+			/>
 
 			<SectionWrapper className='grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16'>
 				<div className='space-y-10'>

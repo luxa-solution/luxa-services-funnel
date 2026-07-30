@@ -58,7 +58,7 @@ export default async function SolutionsPage() {
 										{solution.idealFor.map((item) => (
 											<li
 												key={item}
-												className='rounded-full border border-border/80 px-2.5 py-1 text-xs text-muted-foreground'>
+												className='rounded-md border border-border/80 px-2.5 py-1 text-xs text-muted-foreground'>
 												{item}
 											</li>
 										))}

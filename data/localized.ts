@@ -234,12 +234,12 @@ export const localizedNavigation = {
 export const homeCopy = {
 	en: {
 		hero: {
-			eyebrow: 'Custom dashboards, LMS platforms, and internal systems',
-			titleStart: 'Replace scattered tools with',
-			titleAccent: 'one system',
-			titleEnd: ' built around your workflow.',
+			eyebrow: 'Dashboards, school systems, internal tools, and SaaS portals',
+			titleStart: 'Custom software for',
+			titleAccent: 'the way',
+			titleEnd: ' your business works.',
 			description:
-				'Luxa designs and builds the platform your operation actually needs, bringing workflows, reporting, users, and payments into one clear operating layer.',
+				'Luxa designs and builds dashboards, school and learning systems, internal tools, and SaaS portals, from first interface to production-ready platform.',
 		},
 		selectedWork: {
 			eyebrow: 'Case studies',
@@ -279,12 +279,12 @@ export const homeCopy = {
 	},
 	ar: {
 		hero: {
-			eyebrow: 'لوحات بيانات ومنصات تعلم وأنظمة داخلية مخصصة',
-			titleStart: 'استبدل الأدوات المتفرقة',
-			titleAccent: 'بنظام واحد',
-			titleEnd: ' مبني حول سير عملك.',
+			eyebrow: 'لوحات بيانات وأنظمة مدرسية وأدوات داخلية وبوابات SaaS',
+			titleStart: 'برمجيات مخصصة',
+			titleAccent: 'لطريقة',
+			titleEnd: ' عمل شركتك.',
 			description:
-				'تصمم Luxa وتبني المنصة التي تحتاجها عملياتك فعلا، فتجمع سير العمل والتقارير والمستخدمين والمدفوعات في طبقة تشغيل واضحة.',
+				'تصمم Luxa وتبني لوحات البيانات والأنظمة المدرسية ومنصات التعلم والأدوات الداخلية وبوابات SaaS، من الواجهة الأولى إلى منصة جاهزة للعمل.',
 		},
 		selectedWork: {
 			eyebrow: 'أعمال مختارة',

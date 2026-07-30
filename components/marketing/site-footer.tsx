@@ -16,7 +16,7 @@ export function SiteFooter() {
 
 	return (
 		<footer className='border-t border-border/70'>
-			<div className='mx-auto w-full max-w-6xl px-6 py-10 md:py-12'>
+			<div className='mx-auto w-full max-w-7xl px-6 py-10 md:py-12'>
 				<div className='flex flex-col gap-8 md:flex-row md:items-start md:justify-between'>
 					<div className='max-w-sm'>
 						<Link

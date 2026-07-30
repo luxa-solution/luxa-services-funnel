@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRightIcon, HomeIcon } from 'lucide-react';
 
+import { EditorialBackdrop } from '@/components/marketing/editorial-backdrop';
 import { Button } from '@/components/ui/button';
 import { notFoundPageCopy } from '@/data/localized';
 import { getServerLocale } from '@/lib/locale-server';
@@ -22,10 +23,7 @@ export default async function NotFound() {
 
 	return (
 		<section className='relative flex min-h-[70vh] items-center overflow-hidden bg-hero-glow'>
-			<div
-				aria-hidden
-				className='pointer-events-none absolute inset-0 bg-grid-lines mask-fade-radial'
-			/>
+			<EditorialBackdrop />
 			<div
 				aria-hidden
 				className='pointer-events-none absolute left-0 top-20 h-px w-full bg-linear-to-r from-transparent via-primary/35 to-transparent'

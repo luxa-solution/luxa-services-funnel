@@ -64,9 +64,9 @@ export const funnelCopy = {
 		},
 		solutions: {
 			eyebrow: 'Solutions',
-			title: 'One page. Four ways the system can take shape.',
+			title: 'Systems shaped around the work.',
 			description:
-				'The label matters less than the workflow. Luxa scopes the operating layer your team, customers, or learners actually need.',
+				'Luxa designs the operating layer your team, customers, or learners actually need. Start with the workflow; choose the right system after.',
 			idealFor: 'Common fit',
 		},
 		booking: {
@@ -114,9 +114,9 @@ export const funnelCopy = {
 		},
 		solutions: {
 			eyebrow: 'الحلول',
-			title: 'صفحة واحدة. أربع صور يمكن أن يتخذها النظام.',
+			title: 'أنظمة تتشكل حول العمل.',
 			description:
-				'المسمى أقل أهمية من سير العمل. تحدد Luxa طبقة التشغيل التي يحتاجها فريقك أو عملاؤك أو المتعلمون فعلا.',
+				'تصمم Luxa طبقة التشغيل التي يحتاجها فريقك أو عملاؤك أو المتعلمون فعلا. نبدأ من سير العمل ثم نختار النظام المناسب.',
 			idealFor: 'ملاءمة شائعة',
 		},
 		booking: {

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 
 import { Container } from '@/components/marketing/container';
+import { EditorialBackdrop } from '@/components/marketing/editorial-backdrop';
 import { Eyebrow } from '@/components/marketing/section-heading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -136,30 +137,23 @@ export function HeroSection({
 
 	return (
 		<header className='relative isolate overflow-hidden border-b border-border/60 bg-hero-glow'>
+			<EditorialBackdrop />
 			<div
 				aria-hidden
-				className='pointer-events-none absolute inset-0 bg-grid-lines mask-fade-radial opacity-80'
-			/>
-			<div
-				aria-hidden
-				className='pointer-events-none absolute inset-y-0 end-0 hidden w-[42%] border-s border-border/50 bg-card/25 lg:block'
-			/>
-			<div
-				aria-hidden
-				className='pointer-events-none absolute end-[38%] top-24 hidden size-20 rotate-45 border border-primary/20 lg:block'
+				className='pointer-events-none absolute inset-y-0 end-0 hidden w-[41%] border-s border-border/50 bg-card/25 lg:block'
 			/>
 
-			<Container className='relative grid items-center gap-14 py-14 md:py-20 lg:grid-cols-[minmax(0,6fr)_minmax(25rem,5fr)] lg:gap-20 lg:py-24'>
+			<Container className='relative grid items-center gap-16 py-18 md:py-24 lg:min-h-[calc(100svh-4rem)] lg:max-w-7xl lg:grid-cols-[minmax(0,6fr)_minmax(25rem,5fr)] lg:gap-24 lg:py-20 xl:gap-28'>
 				<div className='relative z-10 max-w-3xl'>
 					{eyebrow ? (
 						<div className='animate-rise'>
 							<Eyebrow>{eyebrow}</Eyebrow>
 						</div>
 					) : null}
-					<h1 className='animate-rise animate-rise-delay-1 mt-6 text-[clamp(2.8rem,5.4vw,5.4rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance'>
+					<h1 className='animate-rise animate-rise-delay-1 mt-7 text-[clamp(3rem,5.5vw,5.65rem)] leading-[0.96] font-semibold tracking-[-0.05em] text-balance'>
 						{title}
 					</h1>
-					<p className='animate-rise animate-rise-delay-2 mt-7 max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
+					<p className='animate-rise animate-rise-delay-2 mt-8 max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
 						{description}
 					</p>
 

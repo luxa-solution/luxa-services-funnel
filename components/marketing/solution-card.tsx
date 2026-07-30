@@ -50,7 +50,7 @@ export function SolutionCard({ solution, locale = 'en' }: SolutionCardProps) {
 				{solution.idealFor.map((item) => (
 					<li
 						key={item}
-						className='rounded-full border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground'>
+						className='rounded-md border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground'>
 						{item}
 					</li>
 				))}

@@ -5,6 +5,7 @@ import {
 	CheckIcon,
 } from 'lucide-react';
 
+import { PointerField } from '@/components/marketing/pointer-field';
 import { Button } from '@/components/ui/button';
 import { funnelCopy } from '@/data/funnel';
 import { localizedSite } from '@/data/localized';
@@ -41,16 +42,17 @@ export async function BookingCTA({
 			/>
 			<div
 				aria-hidden
-				className='pointer-events-none absolute -end-24 -top-24 size-72 rounded-full border border-primary/15'
+				className='pointer-events-none absolute -end-20 -top-20 size-56 rotate-45 border border-primary/15'
 			/>
 			<div
 				aria-hidden
-				className='pointer-events-none absolute -end-12 -top-12 size-48 rounded-full border border-primary/20'
+				className='pointer-events-none absolute -end-8 -top-8 size-32 rotate-45 border border-primary/20'
 			/>
 			<div
 				aria-hidden
 				className='absolute end-0 top-0 size-8 border-b border-s border-border bg-background'
 			/>
+			<PointerField className='opacity-75' />
 
 			<div className='relative'>
 				<div className='flex items-center justify-between gap-4 border-b border-border/70 pb-4'>

@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ArrowRightIcon, MenuIcon } from 'lucide-react';
 
 import { ExperienceControls } from '@/components/marketing/experience-controls';
@@ -21,23 +22,27 @@ import { useLocale } from '@/lib/locale-context';
 
 export function MarketingNavbar() {
 	const [mobileOpen, setMobileOpen] = React.useState(false);
+	const pathname = usePathname();
 	const { locale, dir } = useLocale();
 	const navigation = funnelNavigation[locale].main;
 	const cta = localizedSite[locale].primaryCTA;
 	const shortCta = funnelCopy[locale].booking.shortPrimary;
 	const isArabic = locale === 'ar';
+	const isActive = (href: string) =>
+		pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
 
 	return (
-		<header className='sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl supports-backdrop-filter:bg-background/70'>
+		<header className='sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-xl supports-backdrop-filter:bg-background/76'>
 			<nav
 				aria-label={isArabic ? 'التنقل الرئيسي' : 'Main navigation'}
-				className='mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6'>
+				className='mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6'>
 				<Link
 					href='/'
-					className='flex min-w-0 items-center gap-2.5 rounded-md text-base font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-lg'>
+					aria-current={pathname === '/' ? 'page' : undefined}
+					className='group flex min-w-0 items-center gap-2.5 rounded-md text-base font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-lg'>
 					<span
 						aria-hidden
-						className='relative inline-flex size-8 shrink-0 overflow-hidden rounded-lg bg-black ring-1 ring-primary/25 ring-inset'>
+						className='relative inline-flex size-8 shrink-0 overflow-hidden rounded-lg bg-black ring-1 ring-primary/25 ring-inset transition-transform duration-300 ease-out group-hover:rotate-3'>
 						<Image
 							src='/images/luxa-logo.png'
 							alt=''
@@ -50,15 +55,15 @@ export function MarketingNavbar() {
 					<span className='truncate'>{site.name}</span>
 				</Link>
 
-				<div className='hidden items-center gap-1 md:flex'>
+				<div className='hidden h-full items-center gap-1 md:flex'>
 					{navigation.map((item) => (
-						<Button
+						<Link
 							key={item.href}
-							variant='ghost'
-							className='text-sm text-muted-foreground hover:text-foreground'
-							render={<Link href={item.href} />}>
+							href={item.href}
+							aria-current={isActive(item.href) ? 'page' : undefined}
+							className='nav-editorial-link focus-visible:ring-3 focus-visible:ring-ring/50'>
 							{item.label}
-						</Button>
+						</Link>
 					))}
 				</div>
 
@@ -101,8 +106,11 @@ export function MarketingNavbar() {
 										<li key={item.href}>
 											<Link
 												href={item.href}
+												aria-current={
+													isActive(item.href) ? 'page' : undefined
+												}
 												onClick={() => setMobileOpen(false)}
-												className='group flex min-h-12 items-center justify-between rounded-xl px-3 text-base font-semibold outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50'>
+												className='group flex min-h-12 items-center justify-between border-s border-transparent px-3 text-base font-semibold outline-none transition-[background-color,border-color,color] hover:border-primary/60 hover:bg-muted aria-[current=page]:border-primary aria-[current=page]:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50'>
 												{item.label}
 												<ArrowRightIcon
 													className='rtl-flip size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5'
@@ -123,10 +131,10 @@ export function MarketingNavbar() {
 								<Link
 									href={cta.href}
 									onClick={() => setMobileOpen(false)}
-									className='flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground outline-none transition-colors hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50'>
+									className='group flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50'>
 									{cta.label}
 									<ArrowRightIcon
-										className='rtl-flip size-4'
+										className='rtl-flip size-4 transition-transform group-hover:translate-x-0.5'
 										aria-hidden
 									/>
 								</Link>

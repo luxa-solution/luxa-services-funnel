@@ -33,7 +33,7 @@ export function SectionWrapper({
 			)}>
 			<div
 				className={cn(
-					'section-reveal mx-auto w-full max-w-6xl px-6',
+					'section-reveal mx-auto w-full max-w-7xl px-6',
 					spacing === 'default' ? 'py-16 md:py-24' : 'py-12 md:py-16',
 					className,
 				)}>

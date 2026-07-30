@@ -128,7 +128,7 @@ export function CaseStudyFeature({
 						{visibleModules.map((module) => (
 							<span
 								key={module}
-								className='rounded-full border border-border/70 bg-background/45 px-2.5 py-1 text-xs text-secondary-foreground'>
+								className='rounded-md border border-border/70 bg-background/45 px-2.5 py-1 text-xs text-secondary-foreground'>
 								{module}
 							</span>
 						))}
