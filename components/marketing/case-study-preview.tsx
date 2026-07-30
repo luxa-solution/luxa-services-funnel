@@ -36,9 +36,7 @@ export function CaseStudyPreview({
 					</figcaption>
 					<div
 						className={cn(
-							'screenshot-veil relative overflow-hidden bg-background',
-							caseStudy.imageTreatment === 'dark-ui' &&
-								'screenshot-veil-dark',
+							'relative overflow-hidden bg-background',
 							index === 0 ? 'aspect-[2/1]' : 'aspect-[4/3]',
 						)}>
 						<Image

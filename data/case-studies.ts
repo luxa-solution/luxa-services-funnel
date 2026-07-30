@@ -46,7 +46,6 @@ export const caseStudies: CaseStudy[] = [
 		],
 		meaning:
 			'When acquisition and sales live in separate tools, leaders can see activity without being able to manage conversion. A shared operating layer turns demand data into assigned work, consistent follow-up, and accountable decisions without forcing the sales team to work inside analytics software.',
-		imageTreatment: 'dark-ui',
 		image: {
 			src: '/images/luxa-dashboard (10).png',
 			alt: 'Luxa growth operations cockpit connecting live website demand with conversion and lead activity',

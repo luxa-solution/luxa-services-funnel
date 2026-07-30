@@ -5,7 +5,6 @@ import { ArrowRightIcon, CheckIcon, ExternalLinkIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { marketingCopy } from '@/data/localized';
 import type { Locale } from '@/lib/locale';
-import { cn } from '@/lib/utils';
 import type { CaseStudy } from '@/types/marketing';
 
 type CaseStudyCardProps = {
@@ -26,11 +25,7 @@ export function CaseStudyCard({ caseStudy, locale = 'en' }: CaseStudyCardProps) 
 
 	return (
 		<article className='group surface-elevated card-lift relative flex flex-col overflow-hidden rounded-2xl hover:border-primary/40'>
-			<div
-				className={cn(
-					'screenshot-veil relative aspect-[16/9] overflow-hidden border-b border-border/60',
-					caseStudy.imageTreatment === 'dark-ui' && 'screenshot-veil-dark',
-				)}>
+			<div className='relative aspect-[16/9] overflow-hidden border-b border-border/60 bg-background'>
 				<Image
 					src={caseStudy.image.src}
 					alt={caseStudy.image.alt}

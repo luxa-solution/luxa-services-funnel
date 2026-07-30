@@ -70,7 +70,7 @@ export function MarketingNavbar() {
 				<div className='flex items-center gap-1.5 sm:gap-2'>
 					<ExperienceControls className='hidden sm:flex' />
 					<Button
-						className='hidden h-10 px-3 text-xs font-semibold min-[390px]:inline-flex sm:h-9 sm:px-4 sm:text-sm'
+						className='hidden h-11 px-4 text-sm font-semibold min-[390px]:inline-flex'
 						render={<Link href={cta.href} />}>
 						<span className='sm:hidden'>{shortCta}</span>
 						<span className='hidden sm:inline'>{cta.label}</span>
@@ -84,7 +84,7 @@ export function MarketingNavbar() {
 								<Button
 									variant='outline'
 									size='icon-lg'
-									className='md:hidden'
+									className='size-11 md:hidden'
 									aria-label={isArabic ? 'افتح قائمة التنقل' : 'Open navigation menu'}
 								/>
 							}>

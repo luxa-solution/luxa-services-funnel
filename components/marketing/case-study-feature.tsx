@@ -47,11 +47,7 @@ export function CaseStudyFeature({
 					/>
 					<div className='proof-media-frame relative overflow-hidden rounded-2xl p-1.5'>
 						<div
-							className={cn(
-								'screenshot-veil relative aspect-[2/1] overflow-hidden rounded-xl border border-border/60 bg-background',
-								caseStudy.imageTreatment === 'dark-ui' &&
-									'screenshot-veil-dark',
-							)}>
+							className='relative aspect-[2/1] overflow-hidden rounded-xl border border-border/60 bg-background'>
 							<Image
 								src={caseStudy.image.src}
 								alt={caseStudy.image.alt}

@@ -115,12 +115,7 @@ export default async function CaseStudyDetailPage({
 					</div>
 
 					<figure className='surface-glass animate-rise animate-rise-delay-3 mt-14 rounded-2xl p-1.5 md:mt-18 md:p-2'>
-						<div
-							className={cn(
-								'screenshot-veil relative aspect-[16/8] overflow-hidden rounded-xl border border-border/60',
-								caseStudy.imageTreatment === 'dark-ui' &&
-									'screenshot-veil-dark',
-							)}>
+						<div className='relative aspect-[16/8] overflow-hidden rounded-xl border border-border/60 bg-background'>
 							<Image
 								src={caseStudy.image.src}
 								alt={caseStudy.image.alt}
@@ -190,9 +185,7 @@ export default async function CaseStudyDetailPage({
 										)}>
 										<div
 											className={cn(
-												'screenshot-veil relative overflow-hidden border-b border-border/60',
-												caseStudy.imageTreatment === 'dark-ui' &&
-													'screenshot-veil-dark',
+												'relative overflow-hidden border-b border-border/60 bg-background',
 												index === 0 ? 'aspect-[16/8]' : 'aspect-[16/9]',
 											)}>
 											<Image
