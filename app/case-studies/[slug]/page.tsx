@@ -14,6 +14,7 @@ import { caseStudies } from '@/data/case-studies';
 import { caseStudyDetailCopy } from '@/data/localized';
 import { getLocalizedCaseStudies } from '@/data/localized-marketing';
 import { getServerLocale } from '@/lib/locale-server';
+import { cn } from '@/lib/utils';
 
 type CaseStudyPageProps = {
 	params: Promise<{ slug: string }>;
@@ -114,7 +115,12 @@ export default async function CaseStudyDetailPage({
 					</div>
 
 					<figure className='surface-glass animate-rise animate-rise-delay-3 mt-14 rounded-2xl p-1.5 md:mt-18 md:p-2'>
-						<div className='screenshot-veil relative aspect-[16/8] overflow-hidden rounded-xl border border-border/60'>
+						<div
+							className={cn(
+								'screenshot-veil relative aspect-[16/8] overflow-hidden rounded-xl border border-border/60',
+								caseStudy.imageTreatment === 'dark-ui' &&
+									'screenshot-veil-dark',
+							)}>
 							<Image
 								src={caseStudy.image.src}
 								alt={caseStudy.image.alt}
@@ -175,17 +181,26 @@ export default async function CaseStudyDetailPage({
 					{caseStudy.snapshots?.length ? (
 						<DetailSection title={copy.snapshotEvidence}>
 							<div className='grid gap-4 sm:grid-cols-2'>
-								{caseStudy.snapshots.map((snapshot) => (
+								{caseStudy.snapshots.map((snapshot, index) => (
 									<figure
 										key={snapshot.src}
-										className='surface-elevated overflow-hidden rounded-2xl'>
-										<div className='screenshot-veil relative aspect-[16/9] overflow-hidden border-b border-border/60'>
+										className={cn(
+											'surface-elevated overflow-hidden rounded-2xl',
+											index === 0 && 'sm:col-span-2',
+										)}>
+										<div
+											className={cn(
+												'screenshot-veil relative overflow-hidden border-b border-border/60',
+												caseStudy.imageTreatment === 'dark-ui' &&
+													'screenshot-veil-dark',
+												index === 0 ? 'aspect-[16/8]' : 'aspect-[16/9]',
+											)}>
 											<Image
 												src={snapshot.src}
 												alt={snapshot.alt}
 												fill
 												sizes='(max-width: 768px) 100vw, 50vw'
-												className='object-cover object-top'
+												className='object-contain object-top'
 											/>
 										</div>
 										<figcaption className='px-4 py-3 text-sm text-secondary-foreground'>

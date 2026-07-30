@@ -2,6 +2,94 @@ import type { CaseStudy } from '@/types/marketing';
 
 export const caseStudies: CaseStudy[] = [
 	{
+		slug: 'luxa-growth-sales-workspace',
+		title: 'Luxa Growth & Sales Workspace',
+		href: '/case-studies/luxa-growth-sales-workspace',
+		industry: 'Business Operations',
+		projectType: 'Growth Operations CRM',
+		summary:
+			'Luxa gained a private growth and sales workspace connecting website demand, lead ownership, follow-up, team access, and product feedback in one operating view.',
+		outcomes: [
+			'Website attention can be traced into qualified demand and concrete sales action',
+			'Every opportunity has a visible owner, buying context, history, and next step',
+			'Administrators gain operational oversight while sales executives keep a focused private queue',
+		],
+		context:
+			'Luxa needed a practical bridge between its public funnel and the daily work required after a lead arrives. Website analytics, incoming enquiries, sales follow-up, team access, and product feedback all needed to support the same commercial process.',
+		problem:
+			'Marketing insight and sales execution often live in separate tools. Activity ends as isolated charts, leads become scattered records, and ownership or next actions are difficult to verify. The team needed one reliable operating picture from audience interest to sales action.',
+		constraints: [
+			'Administrators and sales executives needed distinct role-based views and data boundaries',
+			'Analytics had to remain privacy-safe and separate from personally identifiable lead data',
+			'The workspace needed to stay useful when one external signal source was temporarily unavailable',
+			'Non-technical sales users needed clear guidance without leaving the lead workflow',
+		],
+		designed:
+			'Luxa organized the workspace around seven connected operating areas: overview, leads, sales guidance, feedback, analytics, team access, and system readiness. Administrators see the whole demand and sales picture, while sales executives see only the opportunities and follow-up risks assigned to them.',
+		built:
+			'A role-based growth operations CRM connecting live website intelligence to the daily sales pipeline. It includes ordered conversion views, a searchable lead command center, assignment and follow-up workflows, detailed opportunity timelines, secure team invitations, session controls, protected export, an embedded sales guide, and a visible product feedback loop.',
+		modules: [
+			'Growth operations overview',
+			'Demand signal room',
+			'Lead command center',
+			'Sales executive workspace',
+			'Team access and security',
+			'Embedded sales guide',
+			'Product feedback queue',
+		],
+		stack: [
+			'Next.js',
+			'TypeScript',
+			'Tailwind CSS',
+			'Supabase',
+			'Umami Analytics',
+		],
+		meaning:
+			'When acquisition and sales live in separate tools, leaders can see activity without being able to manage conversion. A shared operating layer turns demand data into assigned work, consistent follow-up, and accountable decisions without forcing the sales team to work inside analytics software.',
+		imageTreatment: 'dark-ui',
+		image: {
+			src: '/images/luxa-dashboard (10).png',
+			alt: 'Luxa growth operations cockpit connecting live website demand with conversion and lead activity',
+		},
+		snapshots: [
+			{
+				src: '/images/luxa-dashboard (6).png',
+				alt: 'Luxa demand signal room with live activity, conversion, acquisition, and page-quality metrics',
+				caption: 'Live demand, acquisition quality, and conversion intelligence',
+			},
+			{
+				src: '/images/luxa-dashboard (5).png',
+				alt: 'Luxa analytics view with an ordered intent funnel and session timing matrix',
+				caption: 'Ordered conversion and attention timing',
+			},
+			{
+				src: '/images/luxa-dashboard (9).png',
+				alt: 'Luxa lead command center with pipeline statuses, search, filtering, and lead actions',
+				caption: 'Lead ownership, qualification, and next-action control',
+			},
+			{
+				src: '/images/luxa-dashboard (3).png',
+				alt: 'Luxa team access administration with secure sales executive invitation controls',
+				caption: 'Controlled team onboarding and access visibility',
+			},
+			{
+				src: '/images/luxa-dashboard (8).png',
+				alt: 'Luxa sales guide showing the daily operating rhythm for lead follow-up',
+				caption: 'Sales standards embedded in the daily workspace',
+			},
+			{
+				src: '/images/luxa-dashboard (7).png',
+				alt: 'Luxa product feedback queue for feature requests and bug reports from the sales team',
+				caption: 'A visible feedback loop from front-line work to product improvement',
+			},
+			{
+				src: '/images/luxa-dashboard (1).png',
+				alt: 'Luxa production readiness view for workspace access, CRM, analytics, and protected export',
+				caption: 'Production controls and integration readiness',
+			},
+		],
+	},
+	{
 		slug: 'restock-platform-admin-console',
 		title: 'Restock Platform Admin Console',
 		href: '/case-studies/restock-platform-admin-console',

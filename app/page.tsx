@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const featuredCaseStudySlugs = [
-	'restock-platform-admin-console',
+	'luxa-growth-sales-workspace',
 	'rawdah-school-management-system',
 ];
 

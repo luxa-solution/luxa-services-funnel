@@ -11,7 +11,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'Case Studies',
 	description:
-		'How teams replaced spreadsheets, template LMS tools, and prototype platforms with custom systems built by Luxa: told through qualitative outcomes.',
+		'How Luxa turns fragmented growth, sales, school, and product operations into custom systems teams can run with confidence.',
 };
 
 export default async function CaseStudiesPage() {

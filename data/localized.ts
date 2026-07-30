@@ -245,7 +245,7 @@ export const homeCopy = {
 			eyebrow: 'Case studies',
 			title: 'Proof you can inspect.',
 			description:
-				'Full product surfaces from real engagements: what the problem was, what Luxa built, and where the work now lives.',
+				'Real, inspectable systems: the operating problem, what Luxa built, and how the work now runs.',
 		},
 		builds: {
 			eyebrow: 'What Luxa builds',
@@ -290,7 +290,7 @@ export const homeCopy = {
 			eyebrow: 'أعمال مختارة',
 			title: 'دليل يمكنك فحصه.',
 			description:
-				'واجهات ومنتجات من مشاريع حقيقية: ما كانت المشكلة، ماذا بنت Luxa، وأين يعمل الحل الآن.',
+				'أنظمة حقيقية قابلة للفحص: المشكلة التشغيلية وما بنته Luxa وكيف يعمل النظام الآن.',
 		},
 		builds: {
 			eyebrow: 'ما الذي تبنيه Luxa',
@@ -684,7 +684,7 @@ export const aboutPageCopy = {
 			{
 				title: 'Business dashboards',
 				description:
-					'Executive overviews, approval workflows, and reporting that replace spreadsheet coordination with operational visibility.',
+					'Executive overviews, live analytics, CRM workflows, and reporting that turn visibility into accountable action.',
 			},
 			{
 				title: 'Custom LMS platforms',
@@ -741,7 +741,7 @@ export const aboutPageCopy = {
 			{ title: 'البرمجيات التشغيلية عمل جاد', description: 'الصلاحيات وسجلات التدقيق والتقارير الموثوقة ليست إضافات. إنها الأساس للأنظمة التي تعتمد عليها الأعمال.' },
 		],
 		whatWeBuild: [
-			{ title: 'لوحات بيانات الأعمال', description: 'نظرات تنفيذية وموافقات وتقارير تستبدل تنسيق الجداول برؤية تشغيلية.' },
+			{ title: 'لوحات بيانات الأعمال', description: 'نظرات تنفيذية وتحليلات حية وسير CRM وتقارير تحول الرؤية إلى إجراء واضح المسؤولية.' },
 			{ title: 'منصات LMS مخصصة', description: 'بوابات طلاب وتسجيل مدفوع وتقديم دورات وتشغيل إدارة للتعليم والتدريب.' },
 			{ title: 'أدوات داخلية', description: 'سير عمل وموافقات وبوابات داخلية تزيل الخطوات اليدوية التي تمسك العمليات.' },
 			{ title: 'بوابات SaaS', description: 'مصادقة وفوترة ولوحات عملاء وإدارة، من MVP مثبت إلى منصة قابلة للتوسع.' },
