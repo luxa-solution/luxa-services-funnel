@@ -76,6 +76,7 @@ export const funnelCopy = {
 				'We will review what is breaking, what the system needs to control, and whether the right move is to build, rebuild, or improve what you already have.',
 			points: ['Workflow diagnosis', 'Recommended scope', 'Investment direction'],
 			primary: 'Book a Platform Audit',
+			shortPrimary: 'Start Audit',
 			schedulePrefix: 'Prefer a conversation first?',
 			schedule: 'Schedule a call',
 		},
@@ -125,6 +126,7 @@ export const funnelCopy = {
 				'سنراجع ما يتعطل، وما الذي يجب أن يتحكم فيه النظام، وهل الخطوة الصحيحة هي البناء أو إعادة البناء أو تحسين ما لديك.',
 			points: ['تشخيص سير العمل', 'نطاق موصى به', 'اتجاه الاستثمار'],
 			primary: 'احجز تدقيق المنصة',
+			shortPrimary: 'ابدأ التدقيق',
 			schedulePrefix: 'تفضل محادثة أولا؟',
 			schedule: 'حدّد موعد مكالمة',
 		},
@@ -159,6 +161,7 @@ export const funnelCopy = {
 			description: string;
 			points: string[];
 			primary: string;
+			shortPrimary: string;
 			schedulePrefix: string;
 			schedule: string;
 		};

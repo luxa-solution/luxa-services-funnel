@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRightIcon, CheckIcon } from 'lucide-react';
+import { ArrowRightIcon } from 'lucide-react';
 
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { CaseStudyPreview } from '@/components/marketing/case-study-preview';
@@ -74,13 +74,17 @@ export default async function HomePage() {
 						/>
 					</Link>
 				</div>
-				<div className='mt-10 grid gap-8 md:grid-cols-2 md:gap-6'>
-					{caseStudies.map((caseStudy) => (
-						<CaseStudyPreview
+				<div className='mt-12 grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12'>
+					{caseStudies.map((caseStudy, index) => (
+						<div
 							key={caseStudy.slug}
-							caseStudy={caseStudy}
-							locale={locale}
-						/>
+							className={index === 1 ? 'lg:mt-24' : undefined}>
+							<CaseStudyPreview
+								caseStudy={caseStudy}
+								locale={locale}
+								index={index}
+							/>
+						</div>
 					))}
 				</div>
 			</SectionWrapper>
@@ -88,7 +92,7 @@ export default async function HomePage() {
 			<SectionWrapper
 				variant='tinted'
 				spacing='compact'>
-				<div className='grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(18rem,4fr)] lg:gap-20'>
+				<div className='grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(20rem,6fr)] lg:gap-20'>
 					<div>
 						<p className='text-xs font-semibold tracking-[0.14em] text-primary uppercase'>
 							{funnel.home.fitEyebrow}
@@ -99,43 +103,46 @@ export default async function HomePage() {
 						<p className='mt-4 max-w-2xl text-base leading-7 text-muted-foreground'>
 							{funnel.home.fitDescription}
 						</p>
-						<ul className='mt-6 grid gap-3 sm:grid-cols-3'>
-							{funnel.home.fitPoints.map((point) => (
-								<li
-									key={point}
-									className='flex items-start gap-2.5 text-sm leading-6 text-secondary-foreground'>
-									<CheckIcon
-										className='mt-1 size-4 shrink-0 text-accent-teal'
-										aria-hidden
-									/>
-									{point}
-								</li>
-							))}
-						</ul>
+						<div className='mt-8 border-t border-border/70 pt-5'>
+							<p className='text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase'>
+								{funnel.home.investmentLabel}
+							</p>
+							<p className='mt-2 max-w-lg text-sm leading-6 text-secondary-foreground'>
+								{investmentDescription}
+							</p>
+							<Button
+								variant='ghost'
+								className='mt-3 h-10 px-0 text-primary hover:bg-transparent hover:text-primary/80'
+								render={<Link href='/pricing' />}>
+								{funnel.home.investmentCta}
+								<ArrowRightIcon
+									data-icon='inline-end'
+									className='rtl-flip'
+								/>
+							</Button>
+						</div>
 					</div>
 
-					<aside className='border-s border-border/70 ps-6 md:ps-8'>
-						<p className='text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase'>
-							{funnel.home.investmentLabel}
-						</p>
-						<p className='mt-3 text-sm leading-6 text-secondary-foreground'>
-							{investmentDescription}
-						</p>
-						<Button
-							variant='ghost'
-							className='mt-4 h-10 px-0 text-primary hover:bg-transparent hover:text-primary/80'
-							render={<Link href='/pricing' />}>
-							{funnel.home.investmentCta}
-							<ArrowRightIcon
-								data-icon='inline-end'
-								className='rtl-flip'
-							/>
-						</Button>
-					</aside>
+					<ol className='divide-y divide-border/70 border-y border-border/70'>
+						{funnel.home.fitPoints.map((point, index) => (
+							<li
+								key={point}
+								className='grid grid-cols-[3rem_1fr] items-center gap-4 py-6 md:grid-cols-[4rem_1fr] md:py-8'>
+								<span className='font-mono text-xs text-primary'>
+									0{index + 1}
+								</span>
+								<span className='text-base leading-7 font-medium text-secondary-foreground md:text-lg'>
+									{point}
+								</span>
+							</li>
+						))}
+					</ol>
 				</div>
 			</SectionWrapper>
 
-			<SectionWrapper spacing='compact'>
+			<SectionWrapper
+				id='audit-cta'
+				spacing='compact'>
 				<BookingCTA />
 			</SectionWrapper>
 		</>

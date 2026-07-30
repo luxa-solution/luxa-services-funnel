@@ -16,8 +16,8 @@ that decision; they are not separate conversion goals.
 ## What changed
 
 - Reduced the homepage from seven content sections to four focused blocks.
-- Removed the duplicate quick-start form and repeated email/Calendly actions
-  from the hero.
+- Kept the quick-start audit form as the hero's primary conversion surface and
+  removed the repeated email/Calendly actions around it.
 - Reduced the top navigation to Solutions, Work, Pricing, and the audit CTA.
 - Consolidated four solution routes into `/solutions`, with each solution
   summarized on one page.

@@ -1,5 +1,9 @@
 import Link from 'next/link';
-import { ArrowRightIcon, CalendarClockIcon, CheckIcon } from 'lucide-react';
+import {
+	ArrowRightIcon,
+	CalendarClockIcon,
+	CheckIcon,
+} from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { funnelCopy } from '@/data/funnel';
@@ -28,66 +32,92 @@ export async function BookingCTA({
 	return (
 		<div
 			className={cn(
-				'relative overflow-hidden rounded-3xl bg-foreground px-7 py-9 text-background md:px-10 md:py-12',
+				'relative isolate overflow-hidden border border-border bg-card px-6 py-7 shadow-[0_36px_120px_-72px_color-mix(in_oklch,var(--foreground)_65%,transparent)] md:px-10 md:py-10 lg:px-12 lg:py-12',
 				className,
 			)}>
 			<div
 				aria-hidden
-				className='absolute inset-y-0 start-0 w-1 bg-primary'
+				className='pointer-events-none absolute inset-0 bg-grid-lines opacity-25'
 			/>
-			<div className='relative grid gap-9 lg:grid-cols-[minmax(0,7fr)_minmax(17rem,4fr)] lg:items-end lg:gap-16'>
-				<div>
-					<p className='text-xs font-semibold tracking-[0.14em] text-background/60 uppercase'>
+			<div
+				aria-hidden
+				className='pointer-events-none absolute -end-24 -top-24 size-72 rounded-full border border-primary/15'
+			/>
+			<div
+				aria-hidden
+				className='pointer-events-none absolute -end-12 -top-12 size-48 rounded-full border border-primary/20'
+			/>
+			<div
+				aria-hidden
+				className='absolute end-0 top-0 size-8 border-b border-s border-border bg-background'
+			/>
+
+			<div className='relative'>
+				<div className='flex items-center justify-between gap-4 border-b border-border/70 pb-4'>
+					<p className='text-xs font-semibold tracking-[0.15em] text-primary uppercase'>
 						{copy.eyebrow}
 					</p>
-					<h2 className='mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-balance md:text-4xl'>
-						{title ?? copy.title}
-					</h2>
-					<p className='mt-4 max-w-2xl text-sm leading-6 text-background/70 md:text-base md:leading-7'>
-						{description ?? copy.description}
+					<p className='font-mono text-[10px] tracking-[0.12em] text-muted-foreground'>
+						LUXA / AUDIT 01
 					</p>
-					<ul className='mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6'>
-						{copy.points.map((point) => (
-							<li
-								key={point}
-								className='flex items-center gap-2 text-sm font-medium'>
-								<CheckIcon
-									className='size-4 text-primary'
-									aria-hidden
-								/>
-								{point}
-							</li>
-						))}
-					</ul>
 				</div>
 
-				<div className='flex flex-col items-start gap-4 lg:items-stretch'>
-					<Button
-						size='lg'
-						className='h-12 w-full bg-background px-6 text-sm font-semibold text-foreground hover:bg-background/90'
-						render={<Link href={cta.href} />}>
-						{copy.primary}
-						<ArrowRightIcon
-							data-icon='inline-end'
-							className='rtl-flip'
-						/>
-					</Button>
-					{showSecondary ? (
-						<p className='text-sm text-background/65'>
-							{copy.schedulePrefix}{' '}
-							<a
-								href={site.contact.calendlyUrl}
-								target='_blank'
-								rel='noopener noreferrer'
-								className='inline-flex items-center gap-1.5 rounded-sm font-semibold text-background underline decoration-background/30 underline-offset-4 outline-none hover:decoration-background focus-visible:ring-3 focus-visible:ring-background/40'>
-								<CalendarClockIcon
-									className='size-4'
-									aria-hidden
-								/>
-								{copy.schedule}
-							</a>
+				<div className='grid gap-10 pt-8 lg:grid-cols-[minmax(0,7fr)_minmax(20rem,4fr)] lg:items-end lg:gap-20'>
+					<div>
+						<h2 className='max-w-4xl text-[clamp(2.2rem,4.3vw,4.6rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance'>
+							{title ?? copy.title}
+						</h2>
+						<p className='mt-5 max-w-2xl text-sm leading-6 text-muted-foreground md:text-base md:leading-7'>
+							{description ?? copy.description}
 						</p>
-					) : null}
+					</div>
+
+					<div className='relative'>
+						<ul className='divide-y divide-border/70 border-y border-border/70'>
+							{copy.points.map((point, index) => (
+								<li
+									key={point}
+									className='flex items-center gap-3 py-3 text-sm font-medium text-secondary-foreground'>
+									<span className='font-mono text-[10px] text-primary'>
+										0{index + 1}
+									</span>
+									{point}
+									<CheckIcon
+										className='ms-auto size-4 text-accent-teal'
+										aria-hidden
+									/>
+								</li>
+							))}
+						</ul>
+
+						<Button
+							size='lg'
+							className='group mt-5 h-13 w-full rounded-none px-6 text-sm font-semibold'
+							render={<Link href={cta.href} />}>
+							{copy.primary}
+							<ArrowRightIcon
+								data-icon='inline-end'
+								className='rtl-flip ms-auto transition-transform group-hover:translate-x-1'
+							/>
+						</Button>
+
+						{showSecondary ? (
+							<p className='mt-4 text-xs text-muted-foreground'>
+								{copy.schedulePrefix}{' '}
+								<a
+									href={site.contact.calendlyUrl}
+									target='_blank'
+									rel='noopener noreferrer'
+									className='inline-flex items-center gap-1.5 rounded-sm font-semibold text-secondary-foreground underline decoration-border underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50'>
+									<CalendarClockIcon
+										className='size-3.5'
+										aria-hidden
+									/>
+									{copy.schedule}
+								</a>
+							</p>
+						) : null}
+					</div>
 				</div>
 			</div>
 		</div>

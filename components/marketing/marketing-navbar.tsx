@@ -14,7 +14,7 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from '@/components/ui/sheet';
-import { funnelNavigation } from '@/data/funnel';
+import { funnelCopy, funnelNavigation } from '@/data/funnel';
 import { localizedSite } from '@/data/localized';
 import { site } from '@/data/site';
 import { useLocale } from '@/lib/locale-context';
@@ -24,6 +24,7 @@ export function MarketingNavbar() {
 	const { locale, dir } = useLocale();
 	const navigation = funnelNavigation[locale].main;
 	const cta = localizedSite[locale].primaryCTA;
+	const shortCta = funnelCopy[locale].booking.shortPrimary;
 	const isArabic = locale === 'ar';
 
 	return (
@@ -66,7 +67,8 @@ export function MarketingNavbar() {
 					<Button
 						className='hidden h-10 px-3 text-xs font-semibold min-[390px]:inline-flex sm:h-9 sm:px-4 sm:text-sm'
 						render={<Link href={cta.href} />}>
-						<span className='max-w-28 truncate sm:max-w-none'>{cta.label}</span>
+						<span className='sm:hidden'>{shortCta}</span>
+						<span className='hidden sm:inline'>{cta.label}</span>
 					</Button>
 
 					<Sheet
