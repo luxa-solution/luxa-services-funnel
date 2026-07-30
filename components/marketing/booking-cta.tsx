@@ -1,8 +1,10 @@
-import { CalendarClockIcon, MailIcon } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRightIcon, CalendarClockIcon, CheckIcon } from 'lucide-react';
 
-import { CTAButtonGroup } from '@/components/marketing/cta-button-group';
-import { localizedSite, marketingCopy } from '@/data/localized';
-import { mailtoHref, site } from '@/data/site';
+import { Button } from '@/components/ui/button';
+import { funnelCopy } from '@/data/funnel';
+import { localizedSite } from '@/data/localized';
+import { site } from '@/data/site';
 import { getServerLocale } from '@/lib/locale-server';
 import { cn } from '@/lib/utils';
 
@@ -20,56 +22,73 @@ export async function BookingCTA({
 	className,
 }: BookingCTAProps) {
 	const locale = await getServerLocale();
-	const copy = marketingCopy[locale];
-	const cta = localizedSite[locale];
+	const copy = funnelCopy[locale].booking;
+	const cta = localizedSite[locale].primaryCTA;
 
 	return (
 		<div
 			className={cn(
-				'gradient-border-panel surface-liquid-glass relative overflow-hidden rounded-3xl p-8 md:p-12',
+				'relative overflow-hidden rounded-3xl bg-foreground px-7 py-9 text-background md:px-10 md:py-12',
 				className,
 			)}>
 			<div
 				aria-hidden
-				className='pointer-events-none absolute inset-0 bg-[radial-gradient(36rem_18rem_at_50%_-20%,color-mix(in_oklch,var(--primary)_16%,transparent),transparent_65%),radial-gradient(28rem_14rem_at_85%_110%,color-mix(in_oklch,var(--primary)_8%,transparent),transparent_70%)]'
+				className='absolute inset-y-0 start-0 w-1 bg-primary'
 			/>
-			<div
-				aria-hidden
-				className='pointer-events-none absolute inset-0 bg-dot-matrix mask-fade-b opacity-40'
-			/>
-			<div className='relative flex flex-col items-start gap-6 md:max-w-2xl'>
-				<h2 className='text-2xl font-semibold tracking-tight text-balance md:text-3xl'>
-					{title ?? copy.booking.title}
-				</h2>
-				<p className='text-base leading-7 text-muted-foreground'>
-					{description ?? copy.booking.description}
-				</p>
-				<CTAButtonGroup
-					primaryCTA={cta.primaryCTA}
-					secondaryCTA={showSecondary ? cta.secondaryCTA : undefined}
-				/>
-				<p className='flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground'>
-					<a
-						href={site.contact.calendlyUrl}
-						target='_blank'
-						rel='noopener noreferrer'
-						className='inline-flex items-center gap-1.5 font-medium text-secondary-foreground underline-offset-4 transition-colors hover:text-primary hover:underline'>
-						<CalendarClockIcon
-							className='size-3.5'
-							aria-hidden
+			<div className='relative grid gap-9 lg:grid-cols-[minmax(0,7fr)_minmax(17rem,4fr)] lg:items-end lg:gap-16'>
+				<div>
+					<p className='text-xs font-semibold tracking-[0.14em] text-background/60 uppercase'>
+						{copy.eyebrow}
+					</p>
+					<h2 className='mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-balance md:text-4xl'>
+						{title ?? copy.title}
+					</h2>
+					<p className='mt-4 max-w-2xl text-sm leading-6 text-background/70 md:text-base md:leading-7'>
+						{description ?? copy.description}
+					</p>
+					<ul className='mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6'>
+						{copy.points.map((point) => (
+							<li
+								key={point}
+								className='flex items-center gap-2 text-sm font-medium'>
+								<CheckIcon
+									className='size-4 text-primary'
+									aria-hidden
+								/>
+								{point}
+							</li>
+						))}
+					</ul>
+				</div>
+
+				<div className='flex flex-col items-start gap-4 lg:items-stretch'>
+					<Button
+						size='lg'
+						className='h-12 w-full bg-background px-6 text-sm font-semibold text-foreground hover:bg-background/90'
+						render={<Link href={cta.href} />}>
+						{copy.primary}
+						<ArrowRightIcon
+							data-icon='inline-end'
+							className='rtl-flip'
 						/>
-						{copy.labels.scheduleCall}
-					</a>
-					<a
-						href={mailtoHref}
-						className='inline-flex items-center gap-1.5 font-medium text-secondary-foreground underline-offset-4 transition-colors hover:text-primary hover:underline'>
-						<MailIcon
-							className='size-3.5'
-							aria-hidden
-						/>
-						{site.contact.email}
-					</a>
-				</p>
+					</Button>
+					{showSecondary ? (
+						<p className='text-sm text-background/65'>
+							{copy.schedulePrefix}{' '}
+							<a
+								href={site.contact.calendlyUrl}
+								target='_blank'
+								rel='noopener noreferrer'
+								className='inline-flex items-center gap-1.5 rounded-sm font-semibold text-background underline decoration-background/30 underline-offset-4 outline-none hover:decoration-background focus-visible:ring-3 focus-visible:ring-background/40'>
+								<CalendarClockIcon
+									className='size-4'
+									aria-hidden
+								/>
+								{copy.schedule}
+							</a>
+						</p>
+					) : null}
+				</div>
 			</div>
 		</div>
 	);

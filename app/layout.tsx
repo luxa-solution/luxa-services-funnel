@@ -39,7 +39,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
 	metadataBase: new URL(site.url),
 	title: {
-		default: 'Luxa | Custom Dashboards, LMS & Internal Systems',
+		default: 'Luxa | Custom Business Systems',
 		template: '%s | Luxa',
 	},
 	description: site.description,
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 		type: 'website',
 		url: '/',
 		siteName: site.name,
-		title: 'Luxa | Custom Dashboards, LMS & Internal Systems',
+		title: 'Luxa | Custom Business Systems',
 		description: site.description,
 	},
 	icons: {

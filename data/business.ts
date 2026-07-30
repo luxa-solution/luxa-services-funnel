@@ -6,7 +6,7 @@ export const business = {
 	brandName: 'Luxa',
 	websiteUrl: 'https://www.luxasolution.com',
 	contact: {
-		email: 'hello@luxasolutuon.com',
+		email: 'hello@luxasolution.com',
 		bookingUrl: 'https://calendly.com/hello-luxasolution',
 	},
 	investment: {
