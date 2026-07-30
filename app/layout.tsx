@@ -37,11 +37,22 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+	metadataBase: new URL(site.url),
 	title: {
 		default: 'Luxa | Custom Dashboards, LMS & Internal Systems',
 		template: '%s | Luxa',
 	},
 	description: site.description,
+	alternates: {
+		canonical: '/',
+	},
+	openGraph: {
+		type: 'website',
+		url: '/',
+		siteName: site.name,
+		title: 'Luxa | Custom Dashboards, LMS & Internal Systems',
+		description: site.description,
+	},
 	icons: {
 		icon: '/icon.svg',
 	},

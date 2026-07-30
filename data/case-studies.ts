@@ -127,12 +127,12 @@ export const caseStudies: CaseStudy[] = [
 		],
 	},
 	{
-		slug: 'rawdah-lms-operations-dashboard',
-		title: 'Rawdah LMS Operations Dashboard',
-		href: '/case-studies/rawdah-lms-operations-dashboard',
+		slug: 'rawdah-school-management-system',
+		title: 'Rawdah School Management System (SMS)',
+		href: '/case-studies/rawdah-school-management-system',
 		liveUrl: 'https://rawdahdash.vercel.app/teachers',
 		industry: 'Education',
-		projectType: 'Custom LMS',
+		projectType: 'School Management System (SMS)',
 		summary:
 			'Rawdah gained an institute operations dashboard for faculty, students, attendance, payroll, curriculum, and AI-assisted administrative insight.',
 		outcomes: [
@@ -141,7 +141,7 @@ export const caseStudies: CaseStudy[] = [
 			'The AI copilot concept turns operational records into review-ready prompts and recommendations',
 		],
 		context:
-			'Rawdatul Atfaal needed more than a public website. The school required an internal LMS-style operating layer that could represent academic, staff, parent, payroll, curriculum, and intelligence workflows.',
+			'Rawdatul Atfaal needed more than a public website. The school required an internal school management system that could represent academic, staff, parent, payroll, curriculum, and intelligence workflows.',
 		problem:
 			'School operations tend to scatter across registers, messaging, spreadsheets, and separate finance records. That makes it hard for leadership to understand patterns quickly or act with context.',
 		constraints: [
@@ -152,7 +152,7 @@ export const caseStudies: CaseStudy[] = [
 		designed:
 			'Luxa organized the system around an institutional command center: a persistent navigation rail, clear academic and operations groupings, faculty tables, summary cards, and intelligence prompts tied to real administrative questions.',
 		built:
-			'A custom LMS dashboard with institutional overview, teacher management, staff and student navigation, attendance and payroll surfaces, curriculum access, notifications, and an AI copilot interface.',
+			'A custom school management system with an institutional overview, teacher management, staff and student navigation, attendance and payroll surfaces, curriculum access, notifications, and an AI copilot interface.',
 		modules: [
 			'Institutional dashboard',
 			'Teacher roster',
@@ -166,22 +166,22 @@ export const caseStudies: CaseStudy[] = [
 			'Education platforms work best when they are shaped around the institution, not just courses. The dashboard makes school operations legible before deeper automation is added.',
 		image: {
 			src: '/images/rawdah-snapshot2.png',
-			alt: 'Rawdah LMS teacher dashboard with faculty roster and operational metrics',
+			alt: 'Rawdah school management system teacher dashboard with faculty roster and operational metrics',
 		},
 		snapshots: [
 			{
 				src: '/images/rawdah-snapshot.png',
-				alt: 'Rawdah LMS institutional overview dashboard',
+				alt: 'Rawdah school management system institutional overview dashboard',
 				caption: 'Institutional overview and intelligence center',
 			},
 			{
 				src: '/images/rawdah-snapshot2.png',
-				alt: 'Rawdah LMS teaching faculty dashboard',
+				alt: 'Rawdah school management system teaching faculty dashboard',
 				caption: 'Teacher roster, workload, and payroll context',
 			},
 			{
 				src: '/images/rawdah-snapshot3.png',
-				alt: 'Rawdah LMS AI copilot overlay for administrative insights',
+				alt: 'Rawdah school management system AI copilot overlay for administrative insights',
 				caption: 'AI copilot for payroll, curriculum, and student questions',
 			},
 		],

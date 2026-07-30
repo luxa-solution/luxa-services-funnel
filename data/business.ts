@@ -4,9 +4,10 @@
  */
 export const business = {
 	brandName: 'Luxa',
+	websiteUrl: 'https://www.luxasolution.com',
 	contact: {
 		email: 'hello@luxasolutuon.com',
-		bookingUrl: 'https://calendly.com/luxasolution',
+		bookingUrl: 'https://calendly.com/hello-luxasolution',
 	},
 	investment: {
 		currencySymbol: '$',
