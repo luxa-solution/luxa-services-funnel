@@ -68,6 +68,14 @@ Never expose the Supabase service-role key with a `NEXT_PUBLIC_` prefix. Analyti
 - `lib/`: locale, theme, validation, analytics, and Supabase access.
 - `supabase/migrations`: lead-capture database migrations.
 
+Campaign links are managed by the private Luxa dashboard and resolved here through
+`/go/[code]`. See `docs/campaign-link-contract.md` for the shared schema and privacy
+boundary. Apply the dashboard-owned campaign migration before publishing short links.
+
+The Platform Audit uses the dashboard-aligned ICP taxonomy documented in
+`docs/icp-category-contract.md`. It submits stable values as `icp_category`; internal
+disqualification values are not exposed publicly.
+
 ## Launch
 
 1. Apply `supabase/migrations` in filename order.

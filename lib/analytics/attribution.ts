@@ -6,8 +6,22 @@ export type Attribution = {
 	campaign?: string;
 	content?: string;
 	term?: string;
+	campaign_id?: string;
+	link_id?: string;
 	first_touch_source?: string;
+	first_touch_medium?: string;
+	first_touch_campaign?: string;
+	first_touch_content?: string;
+	first_touch_term?: string;
+	first_touch_campaign_id?: string;
+	first_touch_link_id?: string;
 	last_touch_source?: string;
+	last_touch_medium?: string;
+	last_touch_campaign?: string;
+	last_touch_content?: string;
+	last_touch_term?: string;
+	last_touch_campaign_id?: string;
+	last_touch_link_id?: string;
 };
 
 export const ATTRIBUTION_KEY = 'luxa_attribution_v1';
@@ -22,30 +36,71 @@ function safeReferrer(value: string, currentHost: string) {
 	}
 }
 
+function trackingValue(value: string | null, pattern: RegExp) {
+	const normalized = value?.trim();
+	return normalized && pattern.test(normalized) ? normalized : undefined;
+}
+
 export function parseAttribution(url: URL, referrer = ''): Attribution {
 	const params = url.searchParams;
-	const source = params.get('utm_source')?.trim() || undefined;
 	const externalReferrer = safeReferrer(referrer, url.host);
+	const source = params.get('utm_source')?.trim() || undefined;
+	const medium = params.get('utm_medium')?.trim() || (externalReferrer ? 'referral' : undefined);
+	const campaign = params.get('utm_campaign')?.trim() || undefined;
+	const content = params.get('utm_content')?.trim() || undefined;
+	const term = params.get('utm_term')?.trim() || undefined;
+	const campaignId = trackingValue(params.get('utm_id'), /^cmp_[a-f0-9]{12}$/);
+	const linkId = trackingValue(params.get('luxa_link'), /^[a-f0-9]{12}$/);
 	const inferredSource = source || (externalReferrer ? new URL(externalReferrer).host : undefined);
 	return {
 		// Never persist arbitrary query parameters: they can contain PII.
 		landing_page: url.pathname,
 		referrer: externalReferrer,
 		source: inferredSource,
-		medium: params.get('utm_medium')?.trim() || (externalReferrer ? 'referral' : undefined),
-		campaign: params.get('utm_campaign')?.trim() || undefined,
-		content: params.get('utm_content')?.trim() || undefined,
-		term: params.get('utm_term')?.trim() || undefined,
+		medium,
+		campaign,
+		content,
+		term,
+		campaign_id: campaignId,
+		link_id: linkId,
 		first_touch_source: inferredSource,
+		first_touch_medium: medium,
+		first_touch_campaign: campaign,
+		first_touch_content: content,
+		first_touch_term: term,
+		first_touch_campaign_id: campaignId,
+		first_touch_link_id: linkId,
 		last_touch_source: inferredSource,
+		last_touch_medium: medium,
+		last_touch_campaign: campaign,
+		last_touch_content: content,
+		last_touch_term: term,
+		last_touch_campaign_id: campaignId,
+		last_touch_link_id: linkId,
 	};
 }
 
 export function mergeAttribution(previous: Attribution | null, incoming: Attribution): Attribution {
 	if (!previous) return incoming;
-	const meaningful = Boolean(incoming.source);
+	const meaningful = Boolean(incoming.source || incoming.campaign_id || incoming.link_id);
+	const hasFirstTouch = Boolean(
+		previous.first_touch_source || previous.first_touch_campaign_id || previous.first_touch_link_id,
+	);
+	const firstTouch =
+		meaningful && !hasFirstTouch
+			? {
+					first_touch_source: incoming.source,
+					first_touch_medium: incoming.medium,
+					first_touch_campaign: incoming.campaign,
+					first_touch_content: incoming.content,
+					first_touch_term: incoming.term,
+					first_touch_campaign_id: incoming.campaign_id,
+					first_touch_link_id: incoming.link_id,
+				}
+			: {};
 	return {
 		...previous,
+		...firstTouch,
 		...(meaningful
 			? {
 					referrer: incoming.referrer,
@@ -54,11 +109,20 @@ export function mergeAttribution(previous: Attribution | null, incoming: Attribu
 					campaign: incoming.campaign,
 					content: incoming.content,
 					term: incoming.term,
+					campaign_id: incoming.campaign_id,
+					link_id: incoming.link_id,
 					last_touch_source: incoming.source,
+					last_touch_medium: incoming.medium,
+					last_touch_campaign: incoming.campaign,
+					last_touch_content: incoming.content,
+					last_touch_term: incoming.term,
+					last_touch_campaign_id: incoming.campaign_id,
+					last_touch_link_id: incoming.link_id,
 				}
 			: {}),
 		landing_page: previous.landing_page,
-		first_touch_source: previous.first_touch_source,
+		first_touch_source:
+			previous.first_touch_source ?? (hasFirstTouch ? previous.source : incoming.first_touch_source),
 	};
 }
 

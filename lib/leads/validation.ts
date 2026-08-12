@@ -2,6 +2,7 @@ import type {
 	LeadSubmissionInput,
 	ValidatedLeadSubmission,
 } from './types';
+import { isPublicIcpCategory } from './icp-categories';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -39,8 +40,22 @@ function attribution(input: LeadSubmissionInput['attribution']) {
 		campaign: 160,
 		content: 160,
 		term: 160,
+		campaign_id: 100,
+		link_id: 100,
 		first_touch_source: 100,
+		first_touch_medium: 100,
+		first_touch_campaign: 160,
+		first_touch_content: 160,
+		first_touch_term: 160,
+		first_touch_campaign_id: 100,
+		first_touch_link_id: 100,
 		last_touch_source: 100,
+		last_touch_medium: 100,
+		last_touch_campaign: 160,
+		last_touch_content: 160,
+		last_touch_term: 160,
+		last_touch_campaign_id: 100,
+		last_touch_link_id: 100,
 	} as const;
 
 	return Object.fromEntries(
@@ -97,6 +112,7 @@ export function validateLeadSubmission(
 				...base,
 				website: null,
 				industry: null,
+				icp_category: null,
 				system_status: null,
 				problems: null,
 				improve_first: null,
@@ -110,7 +126,7 @@ export function validateLeadSubmission(
 	}
 
 	const normalizedWebsite = website(input.website);
-	const industry = text(input.segment, 160);
+	const icpCategory = input.icp_category;
 	const systemStatus = text(input.systemStatus, 160);
 	const problems = text(input.problems, 5000);
 	const improveFirst = text(input.improveFirst, 160);
@@ -122,7 +138,7 @@ export function validateLeadSubmission(
 
 	if (
 		normalizedWebsite === undefined ||
-		!industry ||
+		!isPublicIcpCategory(icpCategory) ||
 		!systemStatus ||
 		!problems ||
 		!improveFirst ||
@@ -140,7 +156,8 @@ export function validateLeadSubmission(
 		data: {
 			...base,
 			website: normalizedWebsite,
-			industry,
+			industry: icpCategory,
+			icp_category: icpCategory,
 			system_status: systemStatus,
 			problems,
 			improve_first: improveFirst,

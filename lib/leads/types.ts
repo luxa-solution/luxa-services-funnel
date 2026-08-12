@@ -1,4 +1,5 @@
 import type { Attribution } from '@/lib/analytics/attribution';
+import type { PublicIcpCategory } from '@/lib/leads/icp-categories';
 
 export type LeadFormType = 'quick_start' | 'platform_audit';
 
@@ -23,7 +24,7 @@ export type PlatformAuditSubmission = BaseLeadSubmission & {
 	formType: 'platform_audit';
 	website: string;
 	projectType: string;
-	segment: string;
+	icp_category: PublicIcpCategory;
 	systemStatus: string;
 	problems: string;
 	improveFirst: string;
@@ -54,6 +55,7 @@ export type ValidatedLeadSubmission = {
 	website: string | null;
 	project_type: string;
 	industry: string | null;
+	icp_category: PublicIcpCategory | null;
 	system_status: string | null;
 	problems: string | null;
 	improve_first: string | null;
