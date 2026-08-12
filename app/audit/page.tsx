@@ -11,6 +11,7 @@ import { PageHeader } from '@/components/marketing/page-header';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { auditPageCopy } from '@/data/localized';
+import { getIcpCategoryLabel, targetIcpCategories } from '@/data/icp-categories';
 import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
@@ -102,16 +103,16 @@ export default async function AuditPage() {
 						<h2 className='text-sm font-semibold tracking-tight'>
 							{copy.whoTitle}
 						</h2>
-						<ul className='space-y-2.5 text-sm leading-6 text-muted-foreground'>
-							{copy.who.map((item) => (
+						<ul className='grid gap-x-5 gap-y-2.5 text-sm leading-6 text-muted-foreground sm:grid-cols-2 lg:grid-cols-1'>
+							{targetIcpCategories.map((category) => (
 								<li
-									key={item}
+									key={category.value}
 									className='flex items-start gap-3'>
 									<span
 										aria-hidden
 										className='mt-2.5 size-1 shrink-0 rounded-full bg-primary/70'
 									/>
-									{item}
+									{getIcpCategoryLabel(category.value, locale)}
 								</li>
 							))}
 						</ul>

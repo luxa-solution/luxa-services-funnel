@@ -1,13 +1,10 @@
-export const FUNNEL_VERSION = '2026-07' as const;
+import type { PublicIcpCategory } from '@/data/icp-categories';
+
+export const FUNNEL_VERSION = '2026-08' as const;
 
 export type LeadForm = 'platform_audit' | 'quick_start';
 export type DeviceCategory = 'mobile' | 'tablet' | 'desktop';
-export type Industry =
-	| 'education'
-	| 'healthcare_training'
-	| 'business_operations'
-	| 'saas'
-	| 'other';
+export type Industry = PublicIcpCategory;
 
 type CommonProperties = {
 	funnel_version: typeof FUNNEL_VERSION;
@@ -36,6 +33,7 @@ type FormStepProperties = CommonProperties & {
 	step: number;
 	step_name: string;
 	industry?: Industry;
+	icp_category?: PublicIcpCategory;
 };
 
 export type AnalyticsEventMap = {
@@ -49,6 +47,7 @@ export type AnalyticsEventMap = {
 		form: LeadForm;
 		submission_id: string;
 		industry?: Industry;
+		icp_category?: PublicIcpCategory;
 	};
 	book_call_clicked: CommonProperties & {
 		action: 'platform_audit' | 'book_call_page' | 'schedule_call';

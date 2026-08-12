@@ -18,19 +18,17 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
 import { auditFormCopy } from '@/data/localized';
+import {
+	getPublicIcpCategoryLabel,
+	publicIcpCategories,
+	type PublicIcpCategory,
+} from '@/data/icp-categories';
 import { mailtoHref, site } from '@/data/site';
 import { useLocale } from '@/lib/locale-context';
 import { useTheme } from '@/lib/theme-context';
 import { getAnalyticsContext } from '@/lib/analytics/context';
 import { trackAnalyticsEvent } from '@/lib/analytics/client';
 import { readAttribution } from '@/lib/analytics/attribution';
-import type { Industry } from '@/lib/analytics/events';
-import {
-	getAnalyticsIndustry,
-	getPublicIcpCategoryLabel,
-	publicIcpCategories,
-	type PublicIcpCategory,
-} from '@/lib/leads/icp-categories';
 import {
 	clearHomepageAuditDraft,
 	homepageProjectTypes,
@@ -149,7 +147,7 @@ export function AuditForm() {
 	const currentStepRef = React.useRef(0);
 	const localeRef = React.useRef(locale);
 	const themeRef = React.useRef(resolvedTheme);
-	const industryRef = React.useRef<Industry | undefined>(undefined);
+	const icpCategoryRef = React.useRef<PublicIcpCategory | undefined>(undefined);
 	const idempotencyKeyRef = React.useRef<string | null>(null);
 	const analytics = () => getAnalyticsContext(locale, resolvedTheme);
 
@@ -166,21 +164,24 @@ export function AuditForm() {
 				email: draft.email,
 				company: draft.company,
 				projectType: copy.projectTypes[projectTypeIndex] ?? '',
+				icpCategory: draft.icp_category ?? '',
 			}));
+			icpCategoryRef.current = draft.icp_category ?? undefined;
 			currentStepRef.current = 1;
 			setStep(1);
 			setDraftRestored(true);
 		});
 		return () => window.cancelAnimationFrame(frame);
 	}, [copy.projectTypes]);
-	const industry = (): Industry | undefined =>
-		data.icpCategory ? getAnalyticsIndustry(data.icpCategory) : undefined;
+	const icpCategory = (): PublicIcpCategory | undefined =>
+		data.icpCategory || undefined;
 	const stepProperties = (index: number) => ({
 		...analytics(),
 		form: 'platform_audit' as const,
 		step: index + 1,
 		step_name: auditStepNames[index],
-		industry: industry(),
+		industry: icpCategory(),
+		icp_category: icpCategory(),
 	});
 	function startForm() {
 		if (startedRef.current) return;
@@ -202,7 +203,8 @@ export function AuditForm() {
 					form: 'platform_audit',
 					step: abandonedStep + 1,
 					step_name: auditStepNames[abandonedStep],
-					industry: industryRef.current,
+					industry: icpCategoryRef.current,
+					icp_category: icpCategoryRef.current,
 				},
 				{ dedupeKey: 'platform_audit' },
 			);
@@ -213,7 +215,7 @@ export function AuditForm() {
 		startForm();
 		if (key === 'icpCategory') {
 			const category = value as FormData['icpCategory'];
-			industryRef.current = category ? getAnalyticsIndustry(category) : undefined;
+			icpCategoryRef.current = category || undefined;
 		}
 		setData((prev) => ({ ...prev, [key]: value }));
 		setError(null);
@@ -330,7 +332,8 @@ export function AuditForm() {
 					...analytics(),
 					form: 'platform_audit',
 					submission_id: result.submissionId,
-					industry: industry(),
+					industry: icpCategory(),
+					icp_category: icpCategory(),
 				},
 				{ dedupeKey: 'platform_audit' },
 			);
@@ -529,9 +532,7 @@ export function AuditForm() {
 						/>
 						<div className='space-y-3'>
 							<Label htmlFor='audit-icp-category'>
-								{locale === 'ar'
-									? 'ما القطاع الذي يصف مؤسستك بشكل أفضل؟'
-									: 'Which industry best describes your organization?'}
+								{copy.fields.icpCategory}
 							</Label>
 							<select
 								id='audit-icp-category'

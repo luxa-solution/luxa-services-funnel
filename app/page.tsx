@@ -10,6 +10,7 @@ import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { Button } from '@/components/ui/button';
 import { business, formatInvestmentAmount } from '@/data/business';
 import { funnelCopy } from '@/data/funnel';
+import { getIcpCategoryLabel, targetIcpCategories } from '@/data/icp-categories';
 import { homeCopy } from '@/data/localized';
 import { getLocalizedCaseStudies } from '@/data/localized-marketing';
 import { site } from '@/data/site';
@@ -133,6 +134,30 @@ export default async function HomePage() {
 								</span>
 								<span className='text-base leading-7 font-medium text-secondary-foreground md:text-lg'>
 									{point}
+								</span>
+							</li>
+						))}
+					</ol>
+				</div>
+			</SectionWrapper>
+
+			<SectionWrapper spacing='compact'>
+				<div className='grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20'>
+					<SectionHeading
+						eyebrow={funnel.home.icpEyebrow}
+						title={funnel.home.icpTitle}
+						description={funnel.home.icpDescription}
+					/>
+					<ol className='grid border-t border-border/70 sm:grid-cols-2'>
+						{targetIcpCategories.map((category, index) => (
+							<li
+								key={category.value}
+								className='grid min-h-16 grid-cols-[2.5rem_1fr] items-center border-b border-border/70 py-3 sm:odd:border-e sm:odd:pe-5 sm:even:ps-5'>
+								<span className='font-mono text-[10px] text-primary'>
+									{String(index + 1).padStart(2, '0')}
+								</span>
+								<span className='text-sm font-medium text-secondary-foreground'>
+									{getIcpCategoryLabel(category.value, locale)}
 								</span>
 							</li>
 						))}
