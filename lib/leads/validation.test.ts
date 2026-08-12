@@ -24,7 +24,7 @@ const audit: LeadSubmissionInput = {
 	formType: 'platform_audit',
 	website: 'https://example.com',
 	projectType: 'LMS / education platform',
-	segment: 'Education',
+	icp_category: 'school',
 	systemStatus: 'Spreadsheets and manual tools',
 	problems: 'Reporting takes too long.',
 	improveFirst: 'Reporting and visibility',
@@ -56,7 +56,20 @@ describe('lead submission validation', () => {
 		expect(result.success).toBe(true);
 		if (!result.success) return;
 		expect(result.data.website).toBe('https://example.com/');
+		expect(result.data.icp_category).toBe('school');
+		expect(result.data.industry).toBe('school');
 		expect(result.data.context).toBeNull();
+	});
+
+	it('rejects internal and unknown ICP classifications from the public form', () => {
+		expect(
+			validateLeadSubmission({ ...audit, icp_category: 'not_icp' } as unknown as LeadSubmissionInput)
+				.success,
+		).toBe(false);
+		expect(
+			validateLeadSubmission({ ...audit, icp_category: 'unknown' } as unknown as LeadSubmissionInput)
+				.success,
+		).toBe(false);
 	});
 
 	it('rejects invalid email and website values', () => {

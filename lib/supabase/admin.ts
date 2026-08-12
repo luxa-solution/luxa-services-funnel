@@ -2,6 +2,7 @@ import 'server-only';
 
 import type { ValidatedLeadSubmission } from '@/lib/leads/types';
 import { recentLeadSubmissionsQuery } from '@/lib/supabase/lead-queries';
+import type { ResolvedCampaignLink } from '@/lib/marketing/campaign-links';
 import { supabaseRequestHeaders } from '@/lib/supabase/request-headers';
 
 export class SupabaseConfigurationError extends Error {}
@@ -70,4 +71,18 @@ export async function insertLeadSubmission(
 	const existing = (await lookupResponse.json()) as Array<{ id: string }>;
 	if (!existing[0]?.id) throw new SupabaseRequestError(500);
 	return existing[0].id;
+}
+
+export async function resolveMarketingLink(code: string) {
+	const { url, serviceRoleKey } = config();
+	const response = await fetch(`${url}/rest/v1/rpc/resolve_marketing_link_and_increment`, {
+		method: 'POST',
+		headers: supabaseRequestHeaders(serviceRoleKey),
+		body: JSON.stringify({ code }),
+		cache: 'no-store',
+		signal: AbortSignal.timeout(5000),
+	});
+	if (!response.ok) throw new SupabaseRequestError(response.status);
+	const rows = (await response.json()) as ResolvedCampaignLink[];
+	return rows[0] ?? null;
 }

@@ -19,6 +19,12 @@ export function getAnalyticsContext(locale: 'en' | 'ar', theme: 'light' | 'dark'
 		campaign: attribution?.campaign,
 		content: attribution?.content,
 		term: attribution?.term,
+		campaign_id: attribution?.campaign_id,
+		link_id: attribution?.link_id,
+		first_touch_campaign_id: attribution?.first_touch_campaign_id,
+		first_touch_link_id: attribution?.first_touch_link_id,
+		last_touch_campaign_id: attribution?.last_touch_campaign_id,
+		last_touch_link_id: attribution?.last_touch_link_id,
 		referrer: attribution?.referrer,
 	};
 }

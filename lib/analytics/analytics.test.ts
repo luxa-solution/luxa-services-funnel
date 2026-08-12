@@ -48,6 +48,35 @@ describe('attribution', () => {
 		});
 	});
 
+	it('preserves complete first and last campaign-link touches', () => {
+		const first = parseAttribution(
+			new URL(
+				'https://luxa.test/audit?utm_source=linkedin&utm_medium=organic_social&utm_campaign=launch&utm_id=cmp_abcdef123456&luxa_link=123456abcdef',
+			),
+		);
+		const last = parseAttribution(
+			new URL(
+				'https://luxa.test/audit?utm_source=newsletter&utm_medium=email&utm_campaign=follow-up&utm_id=cmp_abcdef123456&luxa_link=abcdef123456',
+			),
+		);
+		expect(mergeAttribution(first, last)).toMatchObject({
+			first_touch_source: 'linkedin',
+			first_touch_link_id: '123456abcdef',
+			last_touch_source: 'newsletter',
+			last_touch_link_id: 'abcdef123456',
+			link_id: 'abcdef123456',
+		});
+	});
+
+	it('ignores malformed tracking identifiers and arbitrary query values', () => {
+		const parsed = parseAttribution(
+			new URL('https://luxa.test/audit?utm_id=not-valid&luxa_link=<script>&email=private@example.com'),
+		);
+		expect(parsed.campaign_id).toBeUndefined();
+		expect(parsed.link_id).toBeUndefined();
+		expect(parsed).not.toHaveProperty('email');
+	});
+
 	it('does not let direct traffic erase campaign attribution', () => {
 		const first = parseAttribution(new URL('https://luxa.test/?utm_source=google'));
 		expect(

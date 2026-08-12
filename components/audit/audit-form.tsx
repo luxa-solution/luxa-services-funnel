@@ -26,6 +26,12 @@ import { trackAnalyticsEvent } from '@/lib/analytics/client';
 import { readAttribution } from '@/lib/analytics/attribution';
 import type { Industry } from '@/lib/analytics/events';
 import {
+	getAnalyticsIndustry,
+	getPublicIcpCategoryLabel,
+	publicIcpCategories,
+	type PublicIcpCategory,
+} from '@/lib/leads/icp-categories';
+import {
 	clearHomepageAuditDraft,
 	homepageProjectTypes,
 	readHomepageAuditDraft,
@@ -41,7 +47,7 @@ type FormData = {
 	company: string;
 	website: string;
 	projectType: string;
-	segment: string;
+	icpCategory: PublicIcpCategory | '';
 	systemStatus: string;
 	problems: string;
 	improveFirst: string;
@@ -58,7 +64,7 @@ const initialData: FormData = {
 	company: '',
 	website: '',
 	projectType: '',
-	segment: '',
+	icpCategory: '',
 	systemStatus: '',
 	problems: '',
 	improveFirst: '',
@@ -72,7 +78,7 @@ const initialData: FormData = {
 /** Required fields per step, checked before advancing. */
 const requiredByStep: Array<Array<keyof FormData>> = [
 	['name', 'email', 'company'],
-	['projectType', 'segment', 'systemStatus'],
+	['projectType', 'icpCategory', 'systemStatus'],
 	['problems', 'improveFirst'],
 	['budget', 'timeline', 'decisionStage'],
 	['nextStep'],
@@ -167,16 +173,8 @@ export function AuditForm() {
 		});
 		return () => window.cancelAnimationFrame(frame);
 	}, [copy.projectTypes]);
-	const industry = (): Industry | undefined => {
-		const values: Industry[] = [
-			'education',
-			'healthcare_training',
-			'business_operations',
-			'saas',
-			'other',
-		];
-		return values[copy.segments.indexOf(data.segment)];
-	};
+	const industry = (): Industry | undefined =>
+		data.icpCategory ? getAnalyticsIndustry(data.icpCategory) : undefined;
 	const stepProperties = (index: number) => ({
 		...analytics(),
 		form: 'platform_audit' as const,
@@ -213,14 +211,9 @@ export function AuditForm() {
 
 	const set = <K extends keyof FormData>(key: K, value: FormData[K]) => {
 		startForm();
-		if (key === 'segment') {
-			industryRef.current = [
-				'education',
-				'healthcare_training',
-				'business_operations',
-				'saas',
-				'other',
-			][copy.segments.indexOf(String(value))] as Industry | undefined;
+		if (key === 'icpCategory') {
+			const category = value as FormData['icpCategory'];
+			industryRef.current = category ? getAnalyticsIndustry(category) : undefined;
 		}
 		setData((prev) => ({ ...prev, [key]: value }));
 		setError(null);
@@ -306,7 +299,7 @@ export function AuditForm() {
 				company: data.company,
 				website: data.website,
 				projectType: data.projectType,
-				segment: data.segment,
+				icp_category: data.icpCategory as PublicIcpCategory,
 				systemStatus: data.systemStatus,
 				problems: data.problems,
 				improveFirst: data.improveFirst,
@@ -534,13 +527,36 @@ export function AuditForm() {
 							onChange={(v) => set('projectType', v)}
 							options={copy.projectTypes}
 						/>
-						<RadioCards
-							name='segment'
-							legend={copy.fields.segment}
-							value={data.segment}
-							onChange={(v) => set('segment', v)}
-							options={copy.segments}
-						/>
+						<div className='space-y-3'>
+							<Label htmlFor='audit-icp-category'>
+								{locale === 'ar'
+									? 'ما القطاع الذي يصف مؤسستك بشكل أفضل؟'
+									: 'Which industry best describes your organization?'}
+							</Label>
+							<select
+								id='audit-icp-category'
+								name='icp_category'
+								value={data.icpCategory}
+								onChange={(event) =>
+									set('icpCategory', event.target.value as PublicIcpCategory | '')
+								}
+								required
+								className='min-h-11 w-full rounded-xl border border-border/80 bg-background/60 px-4 py-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'>
+								<option value='' disabled>
+									{locale === 'ar' ? 'اختر قطاعا' : 'Select an industry'}
+								</option>
+								{publicIcpCategories.map((option) => (
+									<option key={option.value} value={option.value}>
+										{getPublicIcpCategoryLabel(option.value, locale)}
+									</option>
+								))}
+							</select>
+							<p className='text-xs leading-5 text-muted-foreground'>
+								{locale === 'ar'
+									? 'يساعدنا هذا في توجيه تدقيق المنصة إلى سياقك التشغيلي.'
+									: 'This helps us tailor the Platform Audit to your operating context.'}
+							</p>
+						</div>
 						<RadioCards
 							name='systemStatus'
 							legend={copy.fields.systemStatus}
