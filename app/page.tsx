@@ -58,7 +58,7 @@ export default async function HomePage() {
 				description={copy.hero.description}
 			/>
 
-			<SectionWrapper>
+			<SectionWrapper analyticsSection='selected_work'>
 				<div className='flex flex-col gap-6 md:flex-row md:items-end md:justify-between'>
 					<SectionHeading
 						eyebrow={copy.selectedWork.eyebrow}
@@ -91,6 +91,7 @@ export default async function HomePage() {
 			</SectionWrapper>
 
 			<SectionWrapper
+				analyticsSection='investment'
 				variant='tinted'
 				spacing='compact'>
 				<div className='grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(20rem,6fr)] lg:gap-20'>
@@ -141,7 +142,7 @@ export default async function HomePage() {
 				</div>
 			</SectionWrapper>
 
-			<SectionWrapper spacing='compact'>
+			<SectionWrapper analyticsSection='ideal_fit' spacing='compact'>
 				<div className='grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20'>
 					<SectionHeading
 						eyebrow={funnel.home.icpEyebrow}
@@ -167,6 +168,7 @@ export default async function HomePage() {
 
 			<SectionWrapper
 				id='audit-cta'
+				analyticsSection='platform_audit'
 				spacing='compact'>
 				<BookingCTA />
 			</SectionWrapper>

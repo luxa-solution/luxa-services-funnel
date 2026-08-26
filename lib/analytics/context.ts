@@ -1,14 +1,31 @@
 'use client';
 
-import { FUNNEL_VERSION } from './events';
+import { FUNNEL_VERSION, type RouteName } from './events';
 import { readAttribution } from './attribution';
+
+export function getRouteName(path: string): RouteName {
+	if (path === '/') return 'home';
+	if (path === '/solutions') return 'solutions';
+	if (path.startsWith('/solutions/')) return 'solution_detail';
+	if (path === '/industries') return 'industries';
+	if (path.startsWith('/industries/')) return 'industry_detail';
+	if (path === '/case-studies') return 'case_studies';
+	if (path.startsWith('/case-studies/')) return 'case_study_detail';
+	if (path === '/pricing') return 'pricing';
+	if (path === '/audit') return 'audit';
+	if (path === '/book-call') return 'book_call';
+	if (path === '/about') return 'about';
+	return 'other';
+}
 
 export function getAnalyticsContext(locale: 'en' | 'ar', theme: 'light' | 'dark') {
 	const attribution = readAttribution();
 	const width = window.innerWidth;
+	const path = window.location.pathname;
 	return {
 		funnel_version: FUNNEL_VERSION,
-		pathname: window.location.pathname,
+		path,
+		route: getRouteName(path),
 		locale,
 		direction: locale === 'ar' ? 'rtl' as const : 'ltr' as const,
 		theme,

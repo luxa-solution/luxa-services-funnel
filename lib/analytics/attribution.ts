@@ -41,17 +41,25 @@ function trackingValue(value: string | null, pattern: RegExp) {
 	return normalized && pattern.test(normalized) ? normalized : undefined;
 }
 
+function campaignValue(value: string | null) {
+	const normalized = value?.trim().toLowerCase();
+	// UTM labels are controlled campaign identifiers, not a place for free text.
+	return normalized && /^[a-z0-9][a-z0-9_-]{0,79}$/.test(normalized)
+		? normalized
+		: undefined;
+}
+
 export function parseAttribution(url: URL, referrer = ''): Attribution {
 	const params = url.searchParams;
 	const externalReferrer = safeReferrer(referrer, url.host);
-	const source = params.get('utm_source')?.trim() || undefined;
-	const medium = params.get('utm_medium')?.trim() || (externalReferrer ? 'referral' : undefined);
-	const campaign = params.get('utm_campaign')?.trim() || undefined;
-	const content = params.get('utm_content')?.trim() || undefined;
-	const term = params.get('utm_term')?.trim() || undefined;
+	const source = campaignValue(params.get('utm_source'));
+	const medium = campaignValue(params.get('utm_medium')) || (externalReferrer ? 'referral' : undefined);
+	const campaign = campaignValue(params.get('utm_campaign'));
+	const content = campaignValue(params.get('utm_content'));
+	const term = campaignValue(params.get('utm_term'));
 	const campaignId = trackingValue(params.get('utm_id'), /^cmp_[a-f0-9]{12}$/);
 	const linkId = trackingValue(params.get('luxa_link'), /^[a-f0-9]{12}$/);
-	const inferredSource = source || (externalReferrer ? new URL(externalReferrer).host : undefined);
+	const inferredSource = source || (externalReferrer ? new URL(externalReferrer).host.replaceAll('.', '_') : undefined);
 	return {
 		// Never persist arbitrary query parameters: they can contain PII.
 		landing_page: url.pathname,

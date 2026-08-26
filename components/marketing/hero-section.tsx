@@ -145,7 +145,9 @@ export function HeroSection({
 	}
 
 	return (
-		<header className='relative isolate overflow-hidden border-b border-border/60 bg-hero-glow'>
+		<header
+			data-analytics-section='hero'
+			className='relative isolate overflow-hidden border-b border-border/60 bg-hero-glow'>
 			<EditorialBackdrop />
 			<div
 				aria-hidden

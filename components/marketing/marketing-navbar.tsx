@@ -85,6 +85,7 @@ export function MarketingNavbar() {
 									variant='outline'
 									size='icon-lg'
 									className='size-11 md:hidden'
+									data-analytics-navigation-trigger
 									aria-label={isArabic ? 'افتح قائمة التنقل' : 'Open navigation menu'}
 								/>
 							}>
