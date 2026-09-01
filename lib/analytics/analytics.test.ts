@@ -4,14 +4,33 @@ import { mergeAttribution, parseAttribution } from './attribution';
 import {
 	isAnalyticsEnabled,
 	resetAnalyticsDeduplicationForTests,
+	sanitizeAnalyticsPath,
 	sanitizeAnalyticsProperties,
 	trackAnalyticsEvent,
+	trackAnalyticsPageView,
 } from './client';
-import { analyticsEventNames, FUNNEL_VERSION } from './events';
+import {
+	getCtaLabel,
+	getOutboundLinkType,
+	getUnreachedScrollMilestones,
+} from './engagement';
+import {
+	budgetRangeValues,
+	getStableOptionValue,
+	getValidationFieldCategory,
+	projectTypeValues,
+	timelineValues,
+} from './form-properties';
+import {
+	analyticsEventNames,
+	analyticsPropertyAllowlist,
+	FUNNEL_VERSION,
+} from './events';
 
 const context = {
 	funnel_version: FUNNEL_VERSION,
-	pathname: '/audit',
+	path: '/audit',
+	route: 'audit' as const,
 	locale: 'en' as const,
 	direction: 'ltr' as const,
 	theme: 'dark' as const,
@@ -77,6 +96,15 @@ describe('attribution', () => {
 		expect(parsed).not.toHaveProperty('email');
 	});
 
+	it('does not retain IP-shaped attribution values', () => {
+		const parsed = parseAttribution(
+			new URL('https://luxa.test/audit?utm_source=203_0_113_7'),
+			'https://203.0.113.7/private',
+		);
+		expect(parsed.source).toBeUndefined();
+		expect(parsed.referrer).toBeUndefined();
+	});
+
 	it('does not let direct traffic erase campaign attribution', () => {
 		const first = parseAttribution(new URL('https://luxa.test/?utm_source=google'));
 		expect(
@@ -90,10 +118,26 @@ describe('tracking safety', () => {
 	beforeEach(() => {
 		resetAnalyticsDeduplicationForTests();
 		vi.unstubAllEnvs();
+		Reflect.deleteProperty(globalThis, 'window');
 	});
 
 	it('keeps every event name within the Umami limit', () => {
 		expect(analyticsEventNames.every((event) => event.length <= 50)).toBe(true);
+	});
+
+	it('registers every event with an explicit property allowlist', () => {
+		expect(Object.keys(analyticsPropertyAllowlist).sort()).toEqual(
+			[...analyticsEventNames].sort(),
+		);
+		expect(analyticsPropertyAllowlist.lead_form_submitted).toEqual(
+			expect.arrayContaining([
+				'form',
+				'industry_segment',
+				'project_type',
+				'budget_range',
+				'timeline',
+			]),
+		);
 	});
 
 	it('is disabled outside production', () => {
@@ -112,18 +156,50 @@ describe('tracking safety', () => {
 		expect(isAnalyticsEnabled()).toBe(false);
 	});
 
-	it('excludes PII-shaped properties', () => {
+	it('excludes PII-shaped, unallowlisted, and invalid categorical properties', () => {
 		expect(
-			sanitizeAnalyticsProperties({
+			sanitizeAnalyticsProperties('lead_form_validation_failed', {
 				email: 'private@example.com',
 				phone_number: '555-0100',
+				ip_address: '203.0.113.7',
+				full_name: 'Private Person',
 				medical_information: 'private',
 				payment_details: 'private',
 				locale: 'en',
 				step: 1,
 				step_name: 'platform',
+				field_category: 'email',
+				industry_segment: 'hospital',
+				project_type: 'someone_name',
 			}),
-		).toEqual({ locale: 'en', step: 1, step_name: 'platform' });
+		).toEqual({
+			locale: 'en',
+			step: 1,
+			step_name: 'platform',
+			industry_segment: 'hospital',
+		});
+	});
+
+	it('rejects unsafe campaign values and canonicalizes unsafe paths', () => {
+		expect(
+			sanitizeAnalyticsProperties('page_view', {
+				source: 'private@example.com',
+				medium: '08012345678',
+				campaign: 'launch_2026',
+				path: '/audit?email=private@example.com',
+			}),
+		).toEqual({ campaign: 'launch_2026' });
+		expect(sanitizeAnalyticsPath('/case-studies/luxa-growth-sales-workspace')).toBe(
+			'/case-studies/luxa-growth-sales-workspace',
+		);
+		expect(sanitizeAnalyticsPath('/audit?email=private@example.com')).toBe('/other');
+		expect(sanitizeAnalyticsPath('/case-studies/08012345678')).toBe('/other');
+		expect(
+			sanitizeAnalyticsProperties('page_view', {
+				source: '203_0_113_7',
+				referrer: 'https://203.0.113.7',
+			}),
+		).toEqual({});
 	});
 
 	it('deduplicates events with the same explicit key', () => {
@@ -138,6 +214,74 @@ describe('tracking safety', () => {
 			trackAnalyticsEvent('lead_form_started', props, { dedupeKey: 'audit' }),
 		).toBe(false);
 		expect(track).toHaveBeenCalledTimes(1);
+	});
+
+	it('sends a native pageview once with only safe default fields', () => {
+		vi.stubEnv('NODE_ENV', 'production');
+		let pageViewCallback:
+			| ((properties: Record<string, unknown>) => Record<string, unknown>)
+			| undefined;
+		const track = vi.fn((callback: typeof pageViewCallback) => {
+			pageViewCallback = callback;
+		});
+		Object.assign(globalThis, { window: { umami: { track } } });
+
+		expect(trackAnalyticsPageView('/audit', { dedupeKey: 'visit-1' })).toBe(true);
+		expect(trackAnalyticsPageView('/audit', { dedupeKey: 'visit-1' })).toBe(false);
+		expect(track).toHaveBeenCalledTimes(1);
+		expect(
+			pageViewCallback?.({
+				website: 'site-id',
+				hostname: 'luxa.test',
+				language: 'en-US',
+				screen: '1440x900',
+				title: 'Luxa',
+				url: '/audit?email=private@example.com',
+				referrer: 'https://search.test/?q=private',
+			}),
+		).toEqual({
+			website: 'site-id',
+			hostname: 'luxa.test',
+			language: 'en-US',
+			screen: '1440x900',
+			title: 'Luxa',
+			url: '/audit',
+		});
+	});
+});
+
+describe('engagement helpers', () => {
+	it('returns only newly reached scroll milestones', () => {
+		expect(getUnreachedScrollMilestones(750, 2000, 1000, new Set([25]))).toEqual([50, 75]);
+		expect(getUnreachedScrollMilestones(0, 800, 800, new Set())).toEqual([]);
+	});
+
+	it('classifies stable CTA and outbound-link categories', () => {
+		expect(getCtaLabel(new URL('https://luxa.test/solutions/custom-lms'))).toBe('solution');
+		expect(getCtaLabel(new URL('https://calendly.com/luxa/audit'))).toBe('schedule_call');
+		expect(getOutboundLinkType(new URL('https://linkedin.com/company/luxa'), 'https://luxa.test')).toBe('social');
+		expect(getOutboundLinkType(new URL('https://partner.test/work'), 'https://luxa.test')).toBe('partner');
+		expect(getOutboundLinkType(new URL('https://luxa.test/about'), 'https://luxa.test')).toBeNull();
+	});
+});
+
+describe('form analytics helpers', () => {
+	it('maps localized option positions to stable categorical values', () => {
+		const localized = ['one', 'two', 'three', 'four', 'five', 'six'];
+		expect(getStableOptionValue('two', localized, projectTypeValues)).toBe('dashboard');
+		expect(getStableOptionValue('missing', localized, projectTypeValues)).toBeUndefined();
+		expect(getStableOptionValue('three', localized, budgetRangeValues)).toBe('focused');
+		expect(getStableOptionValue('four', localized, timelineValues)).toBe('researching');
+	});
+
+	it('maps form steps to field categories without exposing field names', () => {
+		expect([0, 1, 2, 3, 4].map(getValidationFieldCategory)).toEqual([
+			'contact',
+			'platform',
+			'free_text',
+			'readiness',
+			'next_step',
+		]);
 	});
 });
 

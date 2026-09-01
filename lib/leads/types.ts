@@ -1,5 +1,5 @@
 import type { Attribution } from '@/lib/analytics/attribution';
-import type { PublicIcpCategory } from '@/lib/leads/icp-categories';
+import type { PublicIcpCategory } from '@/data/icp-categories';
 
 export type LeadFormType = 'quick_start' | 'platform_audit';
 

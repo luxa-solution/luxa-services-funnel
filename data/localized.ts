@@ -335,13 +335,15 @@ export const heroFormCopy = {
 		privateBuild: 'private build',
 		formTitle: 'Tell us what you want to build',
 		formDescription:
-			'Start with four fields. We carry them into your Platform Audit.',
+			'Start with five fields. We carry them into your Platform Audit.',
 		nameLabel: 'Your name',
 		namePlaceholder: 'Alex Rivera',
 		emailLabel: 'Work email',
 		emailPlaceholder: 'alex@company.com',
 		companyLabel: 'Company or project',
 		companyPlaceholder: 'Acme Corp',
+		industryLabel: 'Which industry best describes your organization?',
+		industryPlaceholder: 'Select your industry',
 		needLabel: 'What do you need?',
 		needPlaceholder: 'Select your system',
 		submit: 'Continue My Platform Audit',
@@ -368,13 +370,15 @@ export const heroFormCopy = {
 		emailLuxaWithAddress: 'راسل Luxa:',
 		privateBuild: 'بناء خاص',
 		formTitle: 'أخبرنا بما تريد بناءه',
-		formDescription: 'ابدأ بأربعة حقول. سننقلها معك إلى تدقيق المنصة.',
+		formDescription: 'ابدأ بخمسة حقول. سننقلها معك إلى تدقيق المنصة.',
 		nameLabel: 'اسمك',
 		namePlaceholder: 'أحمد منصور',
 		emailLabel: 'بريد العمل',
 		emailPlaceholder: 'ahmed@company.com',
 		companyLabel: 'الشركة أو المشروع',
 		companyPlaceholder: 'Acme Corp',
+		industryLabel: 'ما القطاع الذي يصف مؤسستك بشكل أفضل؟',
+		industryPlaceholder: 'اختر قطاعك',
 		needLabel: 'ما الذي تحتاجه؟',
 		needPlaceholder: 'اختر نوع النظام',
 		submit: 'تابع تدقيق المنصة',
@@ -408,6 +412,8 @@ export const heroFormCopy = {
 		emailPlaceholder: string;
 		companyLabel: string;
 		companyPlaceholder: string;
+		industryLabel: string;
+		industryPlaceholder: string;
 		needLabel: string;
 		needPlaceholder: string;
 		submit: string;
@@ -808,7 +814,6 @@ export const auditFormCopy = {
 			'Rebuild of an existing system',
 			'Not sure yet',
 		],
-		segments: ['Education', 'Healthcare training', 'Business operations', 'SaaS', 'Other'],
 		systemStatuses: [
 			'Spreadsheets and manual tools',
 			"Off-the-shelf software we've outgrown",
@@ -855,7 +860,7 @@ export const auditFormCopy = {
 			website: 'Website',
 			optional: 'optional',
 			projectType: 'What kind of system do you need?',
-			segment: 'Which world are you operating in?',
+			icpCategory: 'Which industry best describes your organization?',
 			systemStatus: 'What runs the operation today?',
 			problems: "What's breaking down right now?",
 			problemsPlaceholder:
@@ -897,7 +902,6 @@ export const auditFormCopy = {
 	},
 	ar: {
 		projectTypes: ['منصة LMS / تعليم', 'لوحة أعمال', 'أداة عمليات داخلية', 'بوابة SaaS', 'إعادة بناء نظام قائم', 'لست متأكدا بعد'],
-		segments: ['التعليم', 'تدريب الرعاية الصحية', 'عمليات الأعمال', 'SaaS', 'آخر'],
 		systemStatuses: ['جداول وأدوات يدوية', 'برنامج جاهز تجاوزناه', 'نظام مخصص يحتاج إعادة عمل', 'نبدأ من الصفر'],
 		improveFirstOptions: ['التقارير والرؤية', 'العمل الإداري اليدوي', 'تجربة العميل أو المتعلم', 'المدفوعات والفوترة', 'كل ذلك يحتاج تخطيطا'],
 		budgetRanges: [
@@ -929,7 +933,7 @@ export const auditFormCopy = {
 			website: 'الموقع',
 			optional: 'اختياري',
 			projectType: 'ما نوع النظام الذي تحتاجه؟',
-			segment: 'في أي قطاع تعمل؟',
+			icpCategory: 'ما القطاع الذي يصف مؤسستك بشكل أفضل؟',
 			systemStatus: 'ما الذي يشغل العملية اليوم؟',
 			problems: 'ما الذي يتعطل الآن؟',
 			problemsPlaceholder: 'تقارير يدوية، جداول متناثرة، أو LMS جاهز تجاوزته.',
@@ -967,7 +971,6 @@ export const auditFormCopy = {
 	Locale,
 	{
 		projectTypes: string[];
-		segments: string[];
 		systemStatuses: string[];
 		improveFirstOptions: string[];
 		budgetRanges: string[];
@@ -984,7 +987,7 @@ export const auditFormCopy = {
 			| 'website'
 			| 'optional'
 			| 'projectType'
-			| 'segment'
+			| 'icpCategory'
 			| 'systemStatus'
 			| 'problems'
 			| 'problemsPlaceholder'
@@ -1056,12 +1059,6 @@ export const auditPageCopy = {
 			'Which system solves the most first',
 		],
 		whoTitle: 'Who the audit is for',
-		who: [
-			'Education and training businesses outgrowing template LMS tools',
-			'Operations teams coordinating real work through spreadsheets',
-			'Healthcare training providers who need progress visibility and records',
-			'SaaS founders deciding what to build next, or rebuild properly',
-		],
 		why: {
 			eyebrow: 'Why audit first',
 			title:
@@ -1094,12 +1091,6 @@ export const auditPageCopy = {
 			'أي نظام يحل أكبر قدر أولا',
 		],
 		whoTitle: 'لمن يناسب التدقيق',
-		who: [
-			'أعمال التعليم والتدريب التي تجاوزت أدوات LMS القالبية',
-			'فرق عمليات تنسق عملا حقيقيا عبر الجداول',
-			'مزودو تدريب صحي يحتاجون رؤية تقدم وسجلات',
-			'مؤسسو SaaS يقررون ما يجب بناؤه أو إعادة بنائه',
-		],
 		why: {
 			eyebrow: 'لماذا التدقيق أولا',
 			title: 'لأن بناء النظام الخطأ أغلى من تشخيص النظام الصحيح.',
@@ -1117,7 +1108,6 @@ export const auditPageCopy = {
 		looksForTitle: string;
 		looksFor: string[];
 		whoTitle: string;
-		who: string[];
 		why: { eyebrow: string; title: string; description: string };
 	}
 >;

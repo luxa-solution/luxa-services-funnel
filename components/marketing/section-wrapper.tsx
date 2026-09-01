@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import type { LandingSection } from '@/lib/analytics/events';
 import { cn } from '@/lib/utils';
 
 type SectionWrapperProps = {
@@ -10,6 +11,7 @@ type SectionWrapperProps = {
 	/** Vertical spacing scale */
 	spacing?: 'default' | 'compact';
 	id?: string;
+	analyticsSection?: LandingSection;
 	'aria-labelledby'?: string;
 };
 
@@ -19,11 +21,13 @@ export function SectionWrapper({
 	variant = 'default',
 	spacing = 'default',
 	id,
+	analyticsSection,
 	'aria-labelledby': ariaLabelledby,
 }: SectionWrapperProps) {
 	return (
 		<section
 			id={id}
+			data-analytics-section={analyticsSection}
 			aria-labelledby={ariaLabelledby}
 			className={cn(
 				variant === 'tinted' && 'border-y border-border/60 bg-card/40',

@@ -46,8 +46,12 @@ export const funnelCopy = {
 				'A realistic build and investment path',
 			],
 		},
-		home: {
+			home: {
 			viewAllWork: 'View all case studies',
+			icpEyebrow: 'Industries we serve',
+			icpTitle: 'Built for operations where visibility and control matter.',
+			icpDescription:
+				'Luxa focuses on ten operating environments where fragmented tools, reporting gaps, and manual coordination create expensive friction.',
 			fitEyebrow: 'A practical fit',
 			fitTitle: 'For operations that have outgrown the tools holding them together.',
 			fitDescription:
@@ -98,6 +102,10 @@ export const funnelCopy = {
 		},
 		home: {
 			viewAllWork: 'عرض كل دراسات الحالة',
+			icpEyebrow: 'القطاعات التي نخدمها',
+			icpTitle: 'مصمم لعمليات تكون فيها الرؤية والتحكم أمرين أساسيين.',
+			icpDescription:
+				'تركز Luxa على عشر بيئات تشغيلية تسبب فيها الأدوات المتفرقة وفجوات التقارير والتنسيق اليدوي احتكاكا مكلفا.',
 			fitEyebrow: 'ملاءمة عملية',
 			fitTitle: 'للعمليات التي تجاوزت الأدوات التي تجمعها.',
 			fitDescription:
@@ -141,6 +149,9 @@ export const funnelCopy = {
 		heroAudit: { eyebrow: string; title: string; points: string[] };
 		home: {
 			viewAllWork: string;
+			icpEyebrow: string;
+			icpTitle: string;
+			icpDescription: string;
 			fitEyebrow: string;
 			fitTitle: string;
 			fitDescription: string;
