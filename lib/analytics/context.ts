@@ -2,6 +2,7 @@
 
 import { FUNNEL_VERSION, type RouteName } from './events';
 import { readAttribution } from './attribution';
+import { sanitizeAnalyticsPath } from './client';
 
 export function getRouteName(path: string): RouteName {
 	if (path === '/') return 'home';
@@ -21,7 +22,7 @@ export function getRouteName(path: string): RouteName {
 export function getAnalyticsContext(locale: 'en' | 'ar', theme: 'light' | 'dark') {
 	const attribution = readAttribution();
 	const width = window.innerWidth;
-	const path = window.location.pathname;
+	const path = sanitizeAnalyticsPath(window.location.pathname);
 	return {
 		funnel_version: FUNNEL_VERSION,
 		path,

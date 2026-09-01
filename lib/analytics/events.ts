@@ -26,6 +26,7 @@ export type LandingSection =
 	| 'platform_audit';
 export type CtaLabel =
 	| 'platform_audit'
+	| 'quick_start'
 	| 'schedule_call'
 	| 'book_call'
 	| 'case_studies'
@@ -42,6 +43,12 @@ export type ProjectType =
 	| 'not_sure';
 export type BudgetRange = 'audit_first' | 'starter' | 'focused' | 'expanded';
 export type Timeline = 'immediate' | 'this_quarter' | 'next_quarter' | 'researching';
+export type FormFieldCategory =
+	| 'contact'
+	| 'platform'
+	| 'free_text'
+	| 'readiness'
+	| 'next_step';
 
 type CommonProperties = {
 	funnel_version: typeof FUNNEL_VERSION;
@@ -85,7 +92,7 @@ export type AnalyticsEventMap = {
 	hero_cta_clicked: CommonProperties & { cta_label: CtaLabel };
 	solution_cta_clicked: CommonProperties & { cta_label: 'solution' };
 	pricing_cta_clicked: CommonProperties & {
-		cta_label: 'platform_audit' | 'schedule_call';
+		cta_label: 'pricing_guidance' | 'platform_audit' | 'schedule_call';
 	};
 	case_study_clicked: CommonProperties & { cta_label: 'case_study' | 'case_studies' };
 	book_call_clicked: CommonProperties & {
@@ -107,7 +114,7 @@ export type AnalyticsEventMap = {
 		timeline?: Timeline;
 	};
 	lead_form_validation_failed: FormStepProperties & {
-		field_category: 'contact' | 'platform' | 'free_text' | 'readiness' | 'next_step';
+		field_category: FormFieldCategory;
 		reason: 'required' | 'email';
 	};
 	lead_form_step_back: FormStepProperties;

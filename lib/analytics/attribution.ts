@@ -30,7 +30,8 @@ function safeReferrer(value: string, currentHost: string) {
 	if (!value) return undefined;
 	try {
 		const url = new URL(value);
-		return url.host === currentHost ? undefined : url.origin;
+		const isIpAddress = /^(?:\d{1,3}\.){3}\d{1,3}$/.test(url.hostname) || url.hostname.includes(':');
+		return url.host === currentHost || isIpAddress ? undefined : url.origin;
 	} catch {
 		return undefined;
 	}
@@ -44,7 +45,10 @@ function trackingValue(value: string | null, pattern: RegExp) {
 function campaignValue(value: string | null) {
 	const normalized = value?.trim().toLowerCase();
 	// UTM labels are controlled campaign identifiers, not a place for free text.
-	return normalized && /^[a-z0-9][a-z0-9_-]{0,79}$/.test(normalized)
+	return normalized &&
+		/^[a-z0-9][a-z0-9_-]{0,79}$/.test(normalized) &&
+		!/(?:\+?\d[\s().-]*){7,}/.test(normalized) &&
+		!/^(?:\d{1,3}[._-]){3}\d{1,3}$/.test(normalized)
 		? normalized
 		: undefined;
 }

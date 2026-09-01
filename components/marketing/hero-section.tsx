@@ -25,6 +25,10 @@ import {
 import { heroFormCopy, localizedSite } from '@/data/localized';
 import { getAnalyticsContext } from '@/lib/analytics/context';
 import { trackAnalyticsEvent } from '@/lib/analytics/client';
+import {
+	getStableOptionValue,
+	projectTypeValues,
+} from '@/lib/analytics/form-properties';
 import type { Locale } from '@/lib/locale';
 import { useTheme } from '@/lib/theme-context';
 import {
@@ -59,7 +63,29 @@ export function HeroSection({
 	const [error, setError] = React.useState('');
 	const formRef = React.useRef<HTMLFormElement>(null);
 	const startedRef = React.useRef(false);
+	const completedRef = React.useRef(false);
+	const heroCtaTrackedRef = React.useRef(false);
+	const localeRef = React.useRef(locale);
+	const themeRef = React.useRef(resolvedTheme);
+	const selectionRef = React.useRef<{
+		industry_segment?: PublicIcpCategory;
+		project_type?: (typeof projectTypeValues)[number];
+	}>({});
+	const formAttemptKey = React.useId();
 	const analytics = () => getAnalyticsContext(locale, resolvedTheme);
+
+	React.useEffect(() => {
+		localeRef.current = locale;
+		themeRef.current = resolvedTheme;
+		selectionRef.current = {
+			industry_segment: icpCategory || undefined,
+			project_type: getStableOptionValue(
+				need,
+				homepageProjectTypes,
+				projectTypeValues.slice(0, homepageProjectTypes.length),
+			),
+		};
+	}, [icpCategory, locale, need, resolvedTheme]);
 
 	function startForm() {
 		if (startedRef.current) return;
@@ -67,9 +93,32 @@ export function HeroSection({
 		trackAnalyticsEvent(
 			'lead_form_started',
 			{ ...analytics(), form: 'quick_start' },
-			{ dedupeKey: 'quick_start' },
+			{ dedupeKey: formAttemptKey },
 		);
 	}
+
+	const trackAbandonment = React.useCallback(() => {
+		if (!startedRef.current || completedRef.current) return;
+		trackAnalyticsEvent(
+			'lead_form_abandoned',
+			{
+				...getAnalyticsContext(localeRef.current, themeRef.current),
+				form: 'quick_start',
+				step: 1,
+				step_name: 'quick_start',
+				...selectionRef.current,
+			},
+			{ dedupeKey: formAttemptKey },
+		);
+	}, [formAttemptKey]);
+
+	React.useEffect(() => {
+		window.addEventListener('pagehide', trackAbandonment);
+		return () => {
+			window.removeEventListener('pagehide', trackAbandonment);
+			trackAbandonment();
+		};
+	}, [trackAbandonment]);
 
 	function updateField(update: () => void) {
 		update();
@@ -81,6 +130,13 @@ export function HeroSection({
 		event.preventDefault();
 		if (isSubmitting) return;
 		startForm();
+		if (!heroCtaTrackedRef.current) {
+			heroCtaTrackedRef.current = true;
+			trackAnalyticsEvent('hero_cta_clicked', {
+				...analytics(),
+				cta_label: 'quick_start',
+			});
+		}
 
 		if (!name.trim() || !email.trim() || !company.trim() || !icpCategory || !need) {
 			trackAnalyticsEvent('lead_form_validation_failed', {
@@ -88,6 +144,9 @@ export function HeroSection({
 				form: 'quick_start',
 				step: 1,
 				step_name: 'quick_start',
+				field_category: !name.trim() || !email.trim() || !company.trim()
+					? 'contact'
+					: 'platform',
 				reason: 'required',
 			});
 			setError(formCopy.errorRequired);
@@ -103,6 +162,7 @@ export function HeroSection({
 				form: 'quick_start',
 				step: 1,
 				step_name: 'quick_start',
+				field_category: 'contact',
 				reason: 'email',
 			});
 			setError(formCopy.errorEmail);
@@ -136,11 +196,20 @@ export function HeroSection({
 				form: 'quick_start',
 				step: 1,
 				step_name: 'quick_start',
-				industry: icpCategory,
-				icp_category: icpCategory,
+				...selectionRef.current,
 			},
-			{ dedupeKey: 'quick_start:1' },
+			{ dedupeKey: `${formAttemptKey}:1` },
 		);
+		trackAnalyticsEvent(
+			'lead_form_submitted',
+			{
+				...analytics(),
+				form: 'quick_start',
+				...selectionRef.current,
+			},
+			{ dedupeKey: formAttemptKey },
+		);
+		completedRef.current = true;
 		router.push('/audit');
 	}
 

@@ -30,6 +30,13 @@ import { getAnalyticsContext } from '@/lib/analytics/context';
 import { trackAnalyticsEvent } from '@/lib/analytics/client';
 import { readAttribution } from '@/lib/analytics/attribution';
 import {
+	budgetRangeValues,
+	getStableOptionValue,
+	getValidationFieldCategory,
+	projectTypeValues,
+	timelineValues,
+} from '@/lib/analytics/form-properties';
+import {
 	clearHomepageAuditDraft,
 	homepageProjectTypes,
 	readHomepageAuditDraft,
@@ -147,9 +154,26 @@ export function AuditForm() {
 	const currentStepRef = React.useRef(0);
 	const localeRef = React.useRef(locale);
 	const themeRef = React.useRef(resolvedTheme);
-	const icpCategoryRef = React.useRef<PublicIcpCategory | undefined>(undefined);
+	const selectionRef = React.useRef<{
+		industry_segment?: PublicIcpCategory;
+		project_type?: (typeof projectTypeValues)[number];
+		budget_range?: (typeof budgetRangeValues)[number];
+		timeline?: (typeof timelineValues)[number];
+	}>({});
 	const idempotencyKeyRef = React.useRef<string | null>(null);
+	const formAttemptKey = React.useId();
 	const analytics = () => getAnalyticsContext(locale, resolvedTheme);
+
+	React.useEffect(() => {
+		localeRef.current = locale;
+		themeRef.current = resolvedTheme;
+		selectionRef.current = {
+			industry_segment: data.icpCategory || undefined,
+			project_type: getStableOptionValue(data.projectType, copy.projectTypes, projectTypeValues),
+			budget_range: getStableOptionValue(data.budget, copy.budgetRanges, budgetRangeValues),
+			timeline: getStableOptionValue(data.timeline, copy.timelines, timelineValues),
+		};
+	}, [copy, data, locale, resolvedTheme]);
 
 	React.useEffect(() => {
 		const draft = readHomepageAuditDraft();
@@ -166,22 +190,18 @@ export function AuditForm() {
 				projectType: copy.projectTypes[projectTypeIndex] ?? '',
 				icpCategory: draft.icp_category ?? '',
 			}));
-			icpCategoryRef.current = draft.icp_category ?? undefined;
 			currentStepRef.current = 1;
 			setStep(1);
 			setDraftRestored(true);
 		});
 		return () => window.cancelAnimationFrame(frame);
 	}, [copy.projectTypes]);
-	const icpCategory = (): PublicIcpCategory | undefined =>
-		data.icpCategory || undefined;
 	const stepProperties = (index: number) => ({
 		...analytics(),
 		form: 'platform_audit' as const,
 		step: index + 1,
 		step_name: auditStepNames[index],
-		industry: icpCategory(),
-		icp_category: icpCategory(),
+		...selectionRef.current,
 	});
 	function startForm() {
 		if (startedRef.current) return;
@@ -189,11 +209,11 @@ export function AuditForm() {
 		trackAnalyticsEvent(
 			'lead_form_started',
 			{ ...analytics(), form: 'platform_audit' },
-			{ dedupeKey: 'platform_audit' },
+			{ dedupeKey: formAttemptKey },
 		);
 	}
 
-	React.useEffect(() => () => {
+	const trackAbandonment = React.useCallback(() => {
 		if (startedRef.current && !completedRef.current) {
 			const abandonedStep = currentStepRef.current;
 			trackAnalyticsEvent(
@@ -203,36 +223,40 @@ export function AuditForm() {
 					form: 'platform_audit',
 					step: abandonedStep + 1,
 					step_name: auditStepNames[abandonedStep],
-					industry: icpCategoryRef.current,
-					icp_category: icpCategoryRef.current,
+					...selectionRef.current,
 				},
-				{ dedupeKey: 'platform_audit' },
+				{ dedupeKey: formAttemptKey },
 			);
 		}
-	}, []);
+	}, [formAttemptKey]);
+
+	React.useEffect(() => {
+		window.addEventListener('pagehide', trackAbandonment);
+		return () => {
+			window.removeEventListener('pagehide', trackAbandonment);
+			trackAbandonment();
+		};
+	}, [trackAbandonment]);
 
 	const set = <K extends keyof FormData>(key: K, value: FormData[K]) => {
 		startForm();
-		if (key === 'icpCategory') {
-			const category = value as FormData['icpCategory'];
-			icpCategoryRef.current = category || undefined;
-		}
 		setData((prev) => ({ ...prev, [key]: value }));
 		setError(null);
 		setSubmitError(null);
 	};
 
-	function validateStep(index: number): string | null {
+	function validateStep(index: number) {
 		const missing = requiredByStep[index].filter((key) => !data[key].trim());
 		if (missing.length === 0) {
 			if (index === 0 && !/^\S+@\S+\.\S+$/.test(data.email)) {
-				return copy.errors.email;
+				return { message: copy.errors.email, reason: 'email' as const };
 			}
 			return null;
 		}
-		return index === 2
-			? copy.errors.problem
-			: copy.errors.required;
+		return {
+			message: index === 2 ? copy.errors.problem : copy.errors.required,
+			reason: 'required' as const,
+		};
 	}
 
 	function goNext() {
@@ -241,9 +265,10 @@ export function AuditForm() {
 		if (problem) {
 			trackAnalyticsEvent('lead_form_validation_failed', {
 				...stepProperties(step),
-				reason: step === 0 && data.email.trim() ? 'email' : 'required',
+				field_category: getValidationFieldCategory(step),
+				reason: problem.reason,
 			});
-			setError(problem);
+			setError(problem.message);
 			window.requestAnimationFrame(() => {
 				formRef.current
 					?.querySelector<HTMLElement>(':invalid, [aria-invalid="true"]')
@@ -255,7 +280,7 @@ export function AuditForm() {
 		trackAnalyticsEvent(
 			'lead_form_step_completed',
 			stepProperties(step),
-			{ dedupeKey: `platform_audit:${step}` },
+			{ dedupeKey: `${formAttemptKey}:${step}` },
 		);
 		currentStepRef.current = Math.min(step + 1, steps.length - 1);
 		setStep((current) => Math.min(current + 1, steps.length - 1));
@@ -278,9 +303,10 @@ export function AuditForm() {
 		if (problem) {
 			trackAnalyticsEvent('lead_form_validation_failed', {
 				...stepProperties(step),
-				reason: 'required',
+				field_category: getValidationFieldCategory(step),
+				reason: problem.reason,
 			});
-			setError(problem);
+			setError(problem.message);
 			return;
 		}
 
@@ -324,18 +350,16 @@ export function AuditForm() {
 			trackAnalyticsEvent(
 				'lead_form_step_completed',
 				stepProperties(step),
-				{ dedupeKey: `platform_audit:${step}` },
+				{ dedupeKey: `${formAttemptKey}:${step}` },
 			);
 			trackAnalyticsEvent(
 				'lead_form_submitted',
 				{
 					...analytics(),
 					form: 'platform_audit',
-					submission_id: result.submissionId,
-					industry: icpCategory(),
-					icp_category: icpCategory(),
+					...selectionRef.current,
 				},
-				{ dedupeKey: 'platform_audit' },
+				{ dedupeKey: formAttemptKey },
 			);
 			completedRef.current = true;
 			clearHomepageAuditDraft();
