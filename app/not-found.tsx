@@ -59,7 +59,7 @@ export default async function NotFound() {
 					<Button
 						variant='outline'
 						className='h-11 px-6'
-						render={<Link href='/audit' />}>
+						render={<Link href='/book-call' />}>
 						{copy.startAudit}
 						<ArrowRightIcon
 							aria-hidden

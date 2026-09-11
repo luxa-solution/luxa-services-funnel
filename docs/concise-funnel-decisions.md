@@ -1,3 +1,5 @@
+> The hero quick-start decision below is superseded by the September 2026 short audit funnel in README.md: direct hero booking, an inline homepage enquiry, and a two-step dedicated audit.
+
 # Concise funnel decisions
 
 ## Conversion goal

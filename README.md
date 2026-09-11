@@ -86,3 +86,13 @@ disqualification values are not exposed publicly.
 6. Remove or mark the test lead as spam.
 
 If lead submission fails, verify the migration, deployment logs, Supabase URL, and server-only key.
+
+## Short audit funnel (September 2026)
+
+- Hero: one button opens the on-demand Calendly dialog. `/book-call` embeds the same scheduler directly.
+- Homepage: need, name, and email submit an enquiry in place; successful persistence offers optional booking with contact details prefilled.
+- `/audit`: two steps collect need/industry and name/email. Challenge and company/website are optional. Qualification can happen during the call.
+- Apply `202609110001_allow_minimal_enquiries.sql` before deploying: the existing `company` column must accept NULL. The private dashboard should display absent qualification as unknown, not disqualified; validate its handling of nullable company values before release.
+- `data/business.ts` owns the Calendly URL. It currently points at the account landing page. Replace it with the actual Platform Audit event URL to remove event selection; configure that event to require only name/email beyond the chosen time. No event URL or duration is invented by the app.
+- Analytics version `2026-09` separates `booking_opened`, `booking_completed`, and persisted `lead_form_submitted`. Booking completion comes from a Calendly message whose origin and iframe source are checked. No invitee payload is sent to analytics. Browser completion events do not measure attendance; reconcile attended/qualified calls in the existing sales workflow.
+- Test enquiry success against a staging database with the migration applied. Retry and calendar failure paths preserve the page; a direct Calendly link remains available. The app does not create an email-delivery integration or promise a response deadline.

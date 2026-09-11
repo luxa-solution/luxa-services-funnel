@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRightIcon } from 'lucide-react';
 
-import { BookingCTA } from '@/components/marketing/booking-cta';
+import { AuditForm } from '@/components/audit/audit-form';
+import { enquiryCopy } from '@/data/audit';
 import { CaseStudyPreview } from '@/components/marketing/case-study-preview';
 import { HeroSection } from '@/components/marketing/hero-section';
 import { SectionHeading } from '@/components/marketing/section-heading';
@@ -10,7 +11,10 @@ import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { Button } from '@/components/ui/button';
 import { business, formatInvestmentAmount } from '@/data/business';
 import { funnelCopy } from '@/data/funnel';
-import { getIcpCategoryLabel, targetIcpCategories } from '@/data/icp-categories';
+import {
+	getIcpCategoryLabel,
+	targetIcpCategories,
+} from '@/data/icp-categories';
 import { homeCopy } from '@/data/localized';
 import { getLocalizedCaseStudies } from '@/data/localized-marketing';
 import { site } from '@/data/site';
@@ -38,8 +42,10 @@ export default async function HomePage() {
 	const minimumInvestment = formatInvestmentAmount(
 		business.investment.tiers.starter.minimumThousands,
 	);
-	const investmentDescription =
-		funnel.home.investmentDescription.replace('{amount}', minimumInvestment);
+	const investmentDescription = funnel.home.investmentDescription.replace(
+		'{amount}',
+		minimumInvestment,
+	);
 
 	return (
 		<>
@@ -67,19 +73,18 @@ export default async function HomePage() {
 					/>
 					<Link
 						href='/case-studies'
-						className='inline-flex w-fit shrink-0 items-center gap-1.5 rounded-md text-sm font-semibold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50'>
+						className='inline-flex w-fit shrink-0 items-center gap-1.5 rounded-md text-sm font-semibold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50'
+					>
 						{funnel.home.viewAllWork}
-						<ArrowRightIcon
-							className='rtl-flip size-4'
-							aria-hidden
-						/>
+						<ArrowRightIcon className='rtl-flip size-4' aria-hidden />
 					</Link>
 				</div>
 				<div className='mt-12 grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12'>
 					{caseStudies.map((caseStudy, index) => (
 						<div
 							key={caseStudy.slug}
-							className={index === 1 ? 'lg:mt-24' : undefined}>
+							className={index === 1 ? 'lg:mt-24' : undefined}
+						>
 							<CaseStudyPreview
 								caseStudy={caseStudy}
 								locale={locale}
@@ -93,7 +98,8 @@ export default async function HomePage() {
 			<SectionWrapper
 				analyticsSection='investment'
 				variant='tinted'
-				spacing='compact'>
+				spacing='compact'
+			>
 				<div className='grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(20rem,6fr)] lg:gap-20'>
 					<div>
 						<p className='text-xs font-semibold tracking-[0.14em] text-primary uppercase'>
@@ -115,12 +121,10 @@ export default async function HomePage() {
 							<Button
 								variant='ghost'
 								className='mt-3 h-10 px-0 text-primary hover:bg-transparent hover:text-primary/80'
-								render={<Link href='/pricing' />}>
+								render={<Link href='/pricing' />}
+							>
 								{funnel.home.investmentCta}
-								<ArrowRightIcon
-									data-icon='inline-end'
-									className='rtl-flip'
-								/>
+								<ArrowRightIcon data-icon='inline-end' className='rtl-flip' />
 							</Button>
 						</div>
 					</div>
@@ -129,7 +133,8 @@ export default async function HomePage() {
 						{funnel.home.fitPoints.map((point, index) => (
 							<li
 								key={point}
-								className='grid grid-cols-[3rem_1fr] items-center gap-4 py-6 md:grid-cols-[4rem_1fr] md:py-8'>
+								className='grid grid-cols-[3rem_1fr] items-center gap-4 py-6 md:grid-cols-[4rem_1fr] md:py-8'
+							>
 								<span className='font-mono text-xs text-primary'>
 									0{index + 1}
 								</span>
@@ -153,7 +158,8 @@ export default async function HomePage() {
 						{targetIcpCategories.map((category, index) => (
 							<li
 								key={category.value}
-								className='grid min-h-16 grid-cols-[2.5rem_1fr] items-center border-b border-border/70 py-3 sm:odd:border-e sm:odd:pe-5 sm:even:ps-5'>
+								className='grid min-h-16 grid-cols-[2.5rem_1fr] items-center border-b border-border/70 py-3 sm:odd:border-e sm:odd:pe-5 sm:even:ps-5'
+							>
 								<span className='font-mono text-[10px] text-primary'>
 									{String(index + 1).padStart(2, '0')}
 								</span>
@@ -169,8 +175,16 @@ export default async function HomePage() {
 			<SectionWrapper
 				id='audit-cta'
 				analyticsSection='platform_audit'
-				spacing='compact'>
-				<BookingCTA />
+				spacing='compact'
+			>
+				<div className='grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20'>
+					<SectionHeading
+						eyebrow={enquiryCopy[locale].eyebrow}
+						title={enquiryCopy[locale].title}
+						description={enquiryCopy[locale].description}
+					/>
+					<AuditForm compact />
+				</div>
 			</SectionWrapper>
 		</>
 	);

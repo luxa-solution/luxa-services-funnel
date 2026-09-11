@@ -1,6 +1,6 @@
 # ICP category contract
 
-The homepage quick-start and public Platform Audit submit `icp_category` as a stable machine value. All canonical definitions live in `data/icp-categories.ts` and match the dashboard CRM taxonomy exactly.
+The dedicated public Platform Audit submits `icp_category` as a stable machine value. All canonical definitions live in `data/icp-categories.ts` and match the dashboard CRM taxonomy exactly.
 
 - The homepage, audit form, and audit audience summary use the same typed definitions.
 - Public selectors show the ten target industries and `other` as “Other industry.”
@@ -26,3 +26,5 @@ Server-side validation rejects unknown or internal-only values before any Supaba
 | `oil_gas` | Oil & gas firms | Yes |
 | `other` | Other industry | Yes, manual review |
 | `not_icp` | Not ICP / disqualified | No, CRM only |
+
+The September 2026 homepage enquiry collects only need, name, and email. Its `icp_category` is NULL until qualification; do not treat that absence as disqualification.

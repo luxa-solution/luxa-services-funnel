@@ -1,6 +1,6 @@
 import type { PublicIcpCategory } from '@/data/icp-categories';
 
-export const FUNNEL_VERSION = '2026-08' as const;
+export const FUNNEL_VERSION = '2026-09' as const;
 
 export type LeadForm = 'platform_audit' | 'quick_start';
 export type DeviceCategory = 'mobile' | 'tablet' | 'desktop';
@@ -42,7 +42,11 @@ export type ProjectType =
 	| 'rebuild'
 	| 'not_sure';
 export type BudgetRange = 'audit_first' | 'starter' | 'focused' | 'expanded';
-export type Timeline = 'immediate' | 'this_quarter' | 'next_quarter' | 'researching';
+export type Timeline =
+	| 'immediate'
+	| 'this_quarter'
+	| 'next_quarter'
+	| 'researching';
 export type FormFieldCategory =
 	| 'contact'
 	| 'platform'
@@ -76,7 +80,13 @@ type CommonProperties = {
 type FormStepProperties = CommonProperties & {
 	form: LeadForm;
 	step: number;
-	step_name: 'quick_start' | 'contact' | 'platform' | 'problems' | 'readiness' | 'next_step';
+	step_name:
+		| 'quick_start'
+		| 'contact'
+		| 'platform'
+		| 'problems'
+		| 'readiness'
+		| 'next_step';
 	industry_segment?: Industry;
 	project_type?: ProjectType;
 	budget_range?: BudgetRange;
@@ -84,6 +94,8 @@ type FormStepProperties = CommonProperties & {
 };
 
 export type AnalyticsEventMap = {
+	booking_opened: CommonProperties;
+	booking_completed: CommonProperties;
 	page_view: CommonProperties;
 	landing_section_viewed: CommonProperties & { section: LandingSection };
 	scroll_depth_reached: CommonProperties & { scroll_depth: 25 | 50 | 75 | 100 };
@@ -94,7 +106,9 @@ export type AnalyticsEventMap = {
 	pricing_cta_clicked: CommonProperties & {
 		cta_label: 'pricing_guidance' | 'platform_audit' | 'schedule_call';
 	};
-	case_study_clicked: CommonProperties & { cta_label: 'case_study' | 'case_studies' };
+	case_study_clicked: CommonProperties & {
+		cta_label: 'case_study' | 'case_studies';
+	};
 	book_call_clicked: CommonProperties & {
 		cta_label: 'platform_audit' | 'book_call' | 'schedule_call';
 	};
@@ -129,17 +143,38 @@ export type AnalyticsEventMap = {
 export type AnalyticsEventName = keyof AnalyticsEventMap;
 
 const commonPropertyNames = [
-	'funnel_version', 'path', 'route', 'locale', 'direction', 'theme',
-	'device_category', 'landing_page', 'source', 'medium', 'campaign', 'content',
-	'term', 'campaign_id', 'link_id', 'first_touch_campaign_id',
-	'first_touch_link_id', 'last_touch_campaign_id', 'last_touch_link_id', 'referrer',
+	'funnel_version',
+	'path',
+	'route',
+	'locale',
+	'direction',
+	'theme',
+	'device_category',
+	'landing_page',
+	'source',
+	'medium',
+	'campaign',
+	'content',
+	'term',
+	'campaign_id',
+	'link_id',
+	'first_touch_campaign_id',
+	'first_touch_link_id',
+	'last_touch_campaign_id',
+	'last_touch_link_id',
+	'referrer',
 ] as const;
 
 function properties(...specific: string[]) {
 	return [...commonPropertyNames, ...specific] as readonly string[];
 }
 
-export const analyticsPropertyAllowlist: Record<AnalyticsEventName, readonly string[]> = {
+export const analyticsPropertyAllowlist: Record<
+	AnalyticsEventName,
+	readonly string[]
+> = {
+	booking_opened: properties(),
+	booking_completed: properties(),
 	page_view: properties(),
 	landing_section_viewed: properties('section'),
 	scroll_depth_reached: properties('scroll_depth'),
@@ -155,25 +190,57 @@ export const analyticsPropertyAllowlist: Record<AnalyticsEventName, readonly str
 	campaign_link_arrived: properties(),
 	lead_form_started: properties('form'),
 	lead_form_step_completed: properties(
-		'form', 'step', 'step_name', 'industry_segment', 'project_type', 'budget_range', 'timeline',
+		'form',
+		'step',
+		'step_name',
+		'industry_segment',
+		'project_type',
+		'budget_range',
+		'timeline',
 	),
 	lead_form_submitted: properties(
-		'form', 'industry_segment', 'project_type', 'budget_range', 'timeline',
+		'form',
+		'industry_segment',
+		'project_type',
+		'budget_range',
+		'timeline',
 	),
 	lead_form_validation_failed: properties(
-		'form', 'step', 'step_name', 'industry_segment', 'project_type', 'budget_range', 'timeline', 'field_category', 'reason',
+		'form',
+		'step',
+		'step_name',
+		'industry_segment',
+		'project_type',
+		'budget_range',
+		'timeline',
+		'field_category',
+		'reason',
 	),
 	lead_form_step_back: properties(
-		'form', 'step', 'step_name', 'industry_segment', 'project_type', 'budget_range', 'timeline',
+		'form',
+		'step',
+		'step_name',
+		'industry_segment',
+		'project_type',
+		'budget_range',
+		'timeline',
 	),
 	lead_form_abandoned: properties(
-		'form', 'step', 'step_name', 'industry_segment', 'project_type', 'budget_range', 'timeline',
+		'form',
+		'step',
+		'step_name',
+		'industry_segment',
+		'project_type',
+		'budget_range',
+		'timeline',
 	),
 	language_changed: properties('from', 'to'),
 	theme_changed: properties('from', 'to'),
 };
 
-export const analyticsEventNames = Object.keys(analyticsPropertyAllowlist) as AnalyticsEventName[];
+export const analyticsEventNames = Object.keys(
+	analyticsPropertyAllowlist,
+) as AnalyticsEventName[];
 
 // Umami limits event names to 50 characters.
 if (analyticsEventNames.some((event) => event.length > 50)) {

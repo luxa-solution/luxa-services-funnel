@@ -1,10 +1,8 @@
-import type {
-	LeadSubmissionInput,
-	ValidatedLeadSubmission,
-} from './types';
+import type { LeadSubmissionInput, ValidatedLeadSubmission } from './types';
 import { isPublicIcpCategory } from '../../data/icp-categories';
 
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const UUID_PATTERN =
+	/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function text(value: unknown, maximum: number) {
@@ -15,8 +13,13 @@ function text(value: unknown, maximum: number) {
 }
 
 function optionalText(value: unknown, maximum: number) {
-	if (value === '' || value === undefined || value === null) return null;
-	return text(value, maximum);
+	if (
+		value === undefined ||
+		value === null ||
+		(typeof value === 'string' && !value.trim())
+	)
+		return null;
+	return text(value, maximum) ?? undefined;
 }
 
 function website(value: unknown) {
@@ -24,7 +27,9 @@ function website(value: unknown) {
 	if (!normalized) return normalized;
 	try {
 		const url = new URL(normalized);
-		return url.protocol === 'http:' || url.protocol === 'https:' ? url.toString() : undefined;
+		return url.protocol === 'http:' || url.protocol === 'https:'
+			? url.toString()
+			: undefined;
 	} catch {
 		return undefined;
 	}
@@ -68,7 +73,9 @@ function attribution(input: LeadSubmissionInput['attribution']) {
 
 export function validateLeadSubmission(
 	input: LeadSubmissionInput,
-): { success: true; data: ValidatedLeadSubmission; honeypot: boolean } | { success: false } {
+):
+	| { success: true; data: ValidatedLeadSubmission; honeypot: boolean }
+	| { success: false } {
 	if (!input || typeof input !== 'object') return { success: false };
 	if (!UUID_PATTERN.test(input.idempotencyKey)) return { success: false };
 	if (input.formType !== 'quick_start' && input.formType !== 'platform_audit') {
@@ -78,14 +85,14 @@ export function validateLeadSubmission(
 
 	const fullName = text(input.fullName, 120);
 	const email = text(input.email, 254)?.toLowerCase();
-	const company = text(input.company, 160);
+	const company = optionalText(input.company, 160);
 	const pathname = text(input.pathname, 300);
 	const projectType = text(input.projectType, 160);
 	if (
+		company === undefined ||
 		!fullName ||
 		!email ||
 		!EMAIL_PATTERN.test(email) ||
-		!company ||
 		!pathname?.startsWith('/') ||
 		!projectType
 	) {
@@ -127,25 +134,26 @@ export function validateLeadSubmission(
 
 	const normalizedWebsite = website(input.website);
 	const icpCategory = input.icp_category;
-	const systemStatus = text(input.systemStatus, 160);
-	const problems = text(input.problems, 5000);
-	const improveFirst = text(input.improveFirst, 160);
-	const budget = text(input.budget, 120);
-	const timeline = text(input.timeline, 120);
-	const decisionStage = text(input.decisionStage, 200);
+	const systemStatus = optionalText(input.systemStatus, 160);
+	const problems = optionalText(input.problems, 5000);
+	const improveFirst = optionalText(input.improveFirst, 160);
+	const budget = optionalText(input.budget, 120);
+	const timeline = optionalText(input.timeline, 120);
+	const decisionStage = optionalText(input.decisionStage, 200);
 	const context = optionalText(input.context, 5000);
-	const nextStep = text(input.nextStep, 160);
+	const nextStep = optionalText(input.nextStep, 160);
 
 	if (
 		normalizedWebsite === undefined ||
+		context === undefined ||
 		!isPublicIcpCategory(icpCategory) ||
-		!systemStatus ||
-		!problems ||
-		!improveFirst ||
-		!budget ||
-		!timeline ||
-		!decisionStage ||
-		!nextStep
+		systemStatus === undefined ||
+		problems === undefined ||
+		improveFirst === undefined ||
+		budget === undefined ||
+		timeline === undefined ||
+		decisionStage === undefined ||
+		nextStep === undefined
 	) {
 		return { success: false };
 	}

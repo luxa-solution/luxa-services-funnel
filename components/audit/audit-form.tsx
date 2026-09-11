@@ -1,748 +1,447 @@
-'use client';
+﻿'use client';
 
-import * as React from 'react';
-import Link from 'next/link';
-import {
-	ArrowLeftIcon,
-	ArrowRightIcon,
-	CalendarClockIcon,
-	CheckCircle2Icon,
-	LoaderCircleIcon,
-	MailIcon,
-} from 'lucide-react';
-
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { submitLead } from '@/app/actions/submit-lead';
+import { BookingButton } from '@/components/audit/booking';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
-import { auditFormCopy } from '@/data/localized';
+import { enquiryCopy, enquiryProjectTypes } from '@/data/audit';
 import {
-	getPublicIcpCategoryLabel,
 	publicIcpCategories,
+	getPublicIcpCategoryLabel,
 	type PublicIcpCategory,
 } from '@/data/icp-categories';
-import { mailtoHref, site } from '@/data/site';
 import { useLocale } from '@/lib/locale-context';
 import { useTheme } from '@/lib/theme-context';
 import { getAnalyticsContext } from '@/lib/analytics/context';
 import { trackAnalyticsEvent } from '@/lib/analytics/client';
 import { readAttribution } from '@/lib/analytics/attribution';
-import {
-	budgetRangeValues,
-	getStableOptionValue,
-	getValidationFieldCategory,
-	projectTypeValues,
-	timelineValues,
-} from '@/lib/analytics/form-properties';
-import {
-	clearHomepageAuditDraft,
-	homepageProjectTypes,
-	readHomepageAuditDraft,
-} from '@/lib/leads/audit-draft';
 
-/* -------------------------------------------------------------------------
- * Form state
- * ---------------------------------------------------------------------- */
-
-type FormData = {
-	name: string;
-	email: string;
-	company: string;
-	website: string;
-	projectType: string;
-	icpCategory: PublicIcpCategory | '';
-	systemStatus: string;
-	problems: string;
-	improveFirst: string;
-	budget: string;
-	timeline: string;
-	decisionStage: string;
-	context: string;
-	nextStep: string;
-};
-
-const initialData: FormData = {
-	name: '',
-	email: '',
-	company: '',
-	website: '',
-	projectType: '',
-	icpCategory: '',
-	systemStatus: '',
-	problems: '',
-	improveFirst: '',
-	budget: '',
-	timeline: '',
-	decisionStage: '',
-	context: '',
-	nextStep: '',
-};
-
-/** Required fields per step, checked before advancing. */
-const requiredByStep: Array<Array<keyof FormData>> = [
-	['name', 'email', 'company'],
-	['projectType', 'icpCategory', 'systemStatus'],
-	['problems', 'improveFirst'],
-	['budget', 'timeline', 'decisionStage'],
-	['nextStep'],
-];
-
-const auditStepNames = ['contact', 'platform', 'problems', 'readiness', 'next_step'] as const;
-
-/* -------------------------------------------------------------------------
- * Field building blocks
- * ---------------------------------------------------------------------- */
-
-function RadioCards({
-	name,
-	legend,
-	value,
-	onChange,
-	options,
-	columns = 2,
-}: {
-	name: string;
-	legend: string;
-	value: string;
-	onChange: (value: string) => void;
-	options: string[];
-	columns?: 1 | 2;
-}) {
-	return (
-		<fieldset className='space-y-3'>
-			<legend className='text-sm font-medium'>{legend}</legend>
-			<RadioGroup
-				name={name}
-				value={value}
-				onValueChange={(next) => onChange(String(next))}
-				className={columns === 2 ? 'grid gap-2 sm:grid-cols-2' : 'grid gap-2'}>
-				{options.map((option) => (
-					<Label
-						key={option}
-						className='flex cursor-pointer items-center gap-3 rounded-xl border border-border/80 bg-background/60 px-4 py-3 text-sm font-normal transition-colors has-data-checked:border-primary/60 has-data-checked:bg-accent/60 hover:border-border'>
-						<RadioGroupItem value={option} />
-						{option}
-					</Label>
-				))}
-			</RadioGroup>
-		</fieldset>
-	);
-}
-
-/* -------------------------------------------------------------------------
- * Multi-step audit form
- * ---------------------------------------------------------------------- */
-
-export function AuditForm() {
+export function AuditForm({ compact = false }: { compact?: boolean }) {
 	const { locale } = useLocale();
 	const { resolvedTheme } = useTheme();
-	const copy = auditFormCopy[locale];
-	const steps = copy.steps;
-	const [step, setStep] = React.useState(0);
-	const [data, setData] = React.useState<FormData>(initialData);
-	const [error, setError] = React.useState<string | null>(null);
-	const [submitError, setSubmitError] = React.useState<string | null>(null);
-	const [isSubmitting, setIsSubmitting] = React.useState(false);
-	const [submitted, setSubmitted] = React.useState(false);
-	const [draftRestored, setDraftRestored] = React.useState(false);
-	const headingRef = React.useRef<HTMLParagraphElement>(null);
-	const formRef = React.useRef<HTMLFormElement>(null);
-	const startedRef = React.useRef(false);
-	const completedRef = React.useRef(false);
-	const currentStepRef = React.useRef(0);
-	const localeRef = React.useRef(locale);
-	const themeRef = React.useRef(resolvedTheme);
-	const selectionRef = React.useRef<{
-		industry_segment?: PublicIcpCategory;
-		project_type?: (typeof projectTypeValues)[number];
-		budget_range?: (typeof budgetRangeValues)[number];
-		timeline?: (typeof timelineValues)[number];
-	}>({});
-	const idempotencyKeyRef = React.useRef<string | null>(null);
-	const formAttemptKey = React.useId();
-	const analytics = () => getAnalyticsContext(locale, resolvedTheme);
-
-	React.useEffect(() => {
-		localeRef.current = locale;
-		themeRef.current = resolvedTheme;
-		selectionRef.current = {
-			industry_segment: data.icpCategory || undefined,
-			project_type: getStableOptionValue(data.projectType, copy.projectTypes, projectTypeValues),
-			budget_range: getStableOptionValue(data.budget, copy.budgetRanges, budgetRangeValues),
-			timeline: getStableOptionValue(data.timeline, copy.timelines, timelineValues),
-		};
-	}, [copy, data, locale, resolvedTheme]);
-
-	React.useEffect(() => {
-		const draft = readHomepageAuditDraft();
-		if (!draft) return;
-		const projectTypeIndex = homepageProjectTypes.indexOf(draft.projectType);
-		if (projectTypeIndex < 0) return;
-
-		const frame = window.requestAnimationFrame(() => {
-			setData((current) => ({
-				...current,
-				name: draft.name,
-				email: draft.email,
-				company: draft.company,
-				projectType: copy.projectTypes[projectTypeIndex] ?? '',
-				icpCategory: draft.icp_category ?? '',
-			}));
-			currentStepRef.current = 1;
-			setStep(1);
-			setDraftRestored(true);
-		});
-		return () => window.cancelAnimationFrame(frame);
-	}, [copy.projectTypes]);
-	const stepProperties = (index: number) => ({
-		...analytics(),
-		form: 'platform_audit' as const,
-		step: index + 1,
-		step_name: auditStepNames[index],
-		...selectionRef.current,
+	const copy = enquiryCopy[locale];
+	const id = useId();
+	const formType: 'quick_start' | 'platform_audit' = compact
+		? 'quick_start'
+		: 'platform_audit';
+	const [step, setStep] = useState(1);
+	const [values, setValues] = useState({
+		name: '',
+		email: '',
+		need: '',
+		industry: '',
+		note: '',
+		company: '',
 	});
-	function startForm() {
-		if (startedRef.current) return;
-		startedRef.current = true;
-		trackAnalyticsEvent(
-			'lead_form_started',
-			{ ...analytics(), form: 'platform_audit' },
-			{ dedupeKey: formAttemptKey },
-		);
-	}
-
-	const trackAbandonment = React.useCallback(() => {
-		if (startedRef.current && !completedRef.current) {
-			const abandonedStep = currentStepRef.current;
-			trackAnalyticsEvent(
-				'lead_form_abandoned',
-				{
-					...getAnalyticsContext(localeRef.current, themeRef.current),
-					form: 'platform_audit',
-					step: abandonedStep + 1,
-					step_name: auditStepNames[abandonedStep],
-					...selectionRef.current,
-				},
-				{ dedupeKey: formAttemptKey },
-			);
-		}
-	}, [formAttemptKey]);
-
-	React.useEffect(() => {
-		window.addEventListener('pagehide', trackAbandonment);
-		return () => {
-			window.removeEventListener('pagehide', trackAbandonment);
-			trackAbandonment();
-		};
-	}, [trackAbandonment]);
-
-	const set = <K extends keyof FormData>(key: K, value: FormData[K]) => {
-		startForm();
-		setData((prev) => ({ ...prev, [key]: value }));
-		setError(null);
-		setSubmitError(null);
-	};
-
-	function validateStep(index: number) {
-		const missing = requiredByStep[index].filter((key) => !data[key].trim());
-		if (missing.length === 0) {
-			if (index === 0 && !/^\S+@\S+\.\S+$/.test(data.email)) {
-				return { message: copy.errors.email, reason: 'email' as const };
-			}
-			return null;
-		}
-		return {
-			message: index === 2 ? copy.errors.problem : copy.errors.required,
-			reason: 'required' as const,
-		};
-	}
-
-	function goNext() {
-		startForm();
-		const problem = validateStep(step);
-		if (problem) {
-			trackAnalyticsEvent('lead_form_validation_failed', {
-				...stepProperties(step),
-				field_category: getValidationFieldCategory(step),
-				reason: problem.reason,
-			});
-			setError(problem.message);
-			window.requestAnimationFrame(() => {
-				formRef.current
-					?.querySelector<HTMLElement>(':invalid, [aria-invalid="true"]')
-					?.focus();
-			});
-			return;
-		}
-		setError(null);
-		trackAnalyticsEvent(
-			'lead_form_step_completed',
-			stepProperties(step),
-			{ dedupeKey: `${formAttemptKey}:${step}` },
-		);
-		currentStepRef.current = Math.min(step + 1, steps.length - 1);
-		setStep((current) => Math.min(current + 1, steps.length - 1));
-		headingRef.current?.focus();
-	}
-
-	function goBack() {
-		trackAnalyticsEvent('lead_form_step_back', stepProperties(step));
-		setError(null);
-		currentStepRef.current = Math.max(step - 1, 0);
-		setStep((current) => Math.max(current - 1, 0));
-		headingRef.current?.focus();
-	}
-
-	async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-		event.preventDefault();
-		if (isSubmitting) return;
-		startForm();
-		const problem = validateStep(step);
-		if (problem) {
-			trackAnalyticsEvent('lead_form_validation_failed', {
-				...stepProperties(step),
-				field_category: getValidationFieldCategory(step),
-				reason: problem.reason,
-			});
-			setError(problem.message);
-			return;
-		}
-
-		const formData = new FormData(event.currentTarget);
-		idempotencyKeyRef.current ??= crypto.randomUUID();
-		setSubmitError(null);
-		setIsSubmitting(true);
-		try {
-			const result = await submitLead({
-				idempotencyKey: idempotencyKeyRef.current,
-				formType: 'platform_audit',
-				locale,
-				pathname: window.location.pathname,
-				attribution: readAttribution(),
-				honeypot: String(formData.get('fax_number') ?? ''),
-				fullName: data.name,
-				email: data.email,
-				company: data.company,
-				website: data.website,
-				projectType: data.projectType,
-				icp_category: data.icpCategory as PublicIcpCategory,
-				systemStatus: data.systemStatus,
-				problems: data.problems,
-				improveFirst: data.improveFirst,
-				budget: data.budget,
-				timeline: data.timeline,
-				decisionStage: data.decisionStage,
-				context: data.context,
-				nextStep: data.nextStep,
-			});
-
-			if (!result.success) {
-				setSubmitError(
-					result.code === 'rate_limited'
-						? copy.rateLimitError
-						: copy.submitError,
+	const [pending, setPending] = useState(false);
+	const [error, setError] = useState('');
+	const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+	const [submitted, setSubmitted] = useState(false);
+	const form = useRef<HTMLFormElement>(null);
+	const heading = useRef<HTMLHeadingElement>(null);
+	const started = useRef(false);
+	const completed = useRef(false);
+	const busy = useRef(false);
+	const key = useRef<string | null>(null);
+	const context = useRef<ReturnType<typeof getAnalyticsContext>>(null!);
+	const currentStep = useRef(step);
+	const previousStep = useRef(step);
+	useEffect(() => {
+		context.current = getAnalyticsContext(locale, resolvedTheme);
+		currentStep.current = step;
+	}, [locale, resolvedTheme, step]);
+	useEffect(() => {
+		if (previousStep.current !== step) heading.current?.focus();
+		previousStep.current = step;
+	}, [step]);
+	useEffect(() => {
+		function abandon() {
+			if (started.current && !completed.current)
+				trackAnalyticsEvent(
+					'lead_form_abandoned',
+					{
+						...context.current,
+						form: formType,
+						step: currentStep.current,
+						step_name: compact
+							? 'quick_start'
+							: currentStep.current === 1
+								? 'platform'
+								: 'contact',
+					},
+					{ dedupeKey: id },
 				);
+		}
+		window.addEventListener('pagehide', abandon);
+		return () => {
+			window.removeEventListener('pagehide', abandon);
+			abandon();
+		};
+	}, [compact, formType, id]);
+	function update(field: keyof typeof values, value: string) {
+		if (!started.current) {
+			started.current = true;
+			trackAnalyticsEvent('lead_form_started', {
+				...context.current,
+				form: formType,
+			});
+		}
+		setValues((current) => ({ ...current, [field]: value }));
+		setFieldErrors((current) => ({ ...current, [`${id}-${field}`]: '' }));
+		setError('');
+	}
+	async function send(event: FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+		if (busy.current) return;
+		if (!form.current?.reportValidity()) return;
+		const properties = {
+			...context.current,
+			form: formType,
+			step,
+			step_name: compact
+				? ('quick_start' as const)
+				: step === 1
+					? ('platform' as const)
+					: ('contact' as const),
+		};
+		if (!compact && step === 1) {
+			trackAnalyticsEvent('lead_form_step_completed', properties, {
+				dedupeKey: `${id}:1`,
+			});
+			setStep(2);
+			return;
+		}
+		busy.current = true;
+		setPending(true);
+		setError('');
+		key.current ??= crypto.randomUUID();
+		const base = {
+			idempotencyKey: key.current,
+			locale,
+			pathname: window.location.pathname,
+			attribution: readAttribution(),
+			honeypot: String(
+				new FormData(event.currentTarget).get('fax_number') ?? '',
+			),
+			fullName: values.name,
+			email: values.email,
+			projectType: values.need,
+		};
+		try {
+			const result = await submitLead(
+				compact
+					? { ...base, formType: 'quick_start' }
+					: {
+							...base,
+							formType: 'platform_audit',
+							icp_category: values.industry as PublicIcpCategory,
+							company: values.company,
+							problems: values.note,
+						},
+			);
+			if (!result.success) {
+				setError(result.code === 'rate_limited' ? copy.rateError : copy.error);
 				return;
 			}
-
-			trackAnalyticsEvent(
-				'lead_form_step_completed',
-				stepProperties(step),
-				{ dedupeKey: `${formAttemptKey}:${step}` },
-			);
+			completed.current = true;
+			trackAnalyticsEvent('lead_form_step_completed', properties, {
+				dedupeKey: `${id}:${step}`,
+			});
 			trackAnalyticsEvent(
 				'lead_form_submitted',
-				{
-					...analytics(),
-					form: 'platform_audit',
-					...selectionRef.current,
-				},
-				{ dedupeKey: formAttemptKey },
+				{ ...context.current, form: formType },
+				{ dedupeKey: id },
 			);
-			completedRef.current = true;
-			clearHomepageAuditDraft();
 			setSubmitted(true);
 		} catch {
-			setSubmitError(copy.submitError);
+			setError(copy.error);
 		} finally {
-			setIsSubmitting(false);
+			busy.current = false;
+			setPending(false);
 		}
 	}
-
-	/* ----- Success state ----- */
-	if (submitted) {
+	const selectClass =
+		'min-h-12 w-full border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50';
+	const label = (text: string, optional = false) => (
+		<>
+			{text}{' '}
+			<span className='font-normal text-muted-foreground'>
+				({optional ? copy.optional : copy.required})
+			</span>
+		</>
+	);
+	if (submitted)
 		return (
-			<div
-				role='status'
-				className='surface-liquid-glass rounded-2xl border-primary/25 p-8 md:p-10'>
-				<CheckCircle2Icon
-					className='size-8 text-accent-teal'
-					aria-hidden
-				/>
-				<h2 className='mt-4 text-2xl font-semibold tracking-tight'>
-					{copy.success.title}
-				</h2>
-				<p className='mt-3 max-w-lg leading-7 text-muted-foreground'>
-					{data.nextStep === copy.nextSteps[1]
-						? copy.success.descriptionCall
-						: copy.success.descriptionEmail}
-				</p>
-				<div className='mt-6 flex flex-wrap gap-3'>
-					<Button
-						className='h-10'
-						render={
-							<a
-								href={site.contact.calendlyUrl}
-								target='_blank'
-								rel='noopener noreferrer'
-							/>
-						}>
-						<CalendarClockIcon data-icon='inline-start' />
-						{copy.success.schedule}
-					</Button>
-					<Button
-						variant='outline'
-						className='h-10'
-						render={<a href={mailtoHref} />}>
-						<MailIcon data-icon='inline-start' />
-						{copy.success.email}
-					</Button>
-					<Button
-						variant='ghost'
-						className='h-10'
-						render={<Link href='/book-call' />}>
-						{copy.success.callCovers}
-						<ArrowRightIcon
-							data-icon='inline-end'
-							className='rtl-flip'
-						/>
-					</Button>
+			<div className='border border-border bg-card p-6 md:p-8'>
+				<div role='status'>
+					<h2 className='text-2xl font-semibold'>{copy.success}</h2>
+					<p className='mt-3 leading-7 text-muted-foreground'>
+						{copy.successDescription}
+					</p>
 				</div>
+				<BookingButton
+					name={values.name}
+					email={values.email}
+					className='mt-6 h-12 w-full sm:w-auto'
+				/>
 			</div>
 		);
-	}
-
-	const isLastStep = step === steps.length - 1;
-
 	return (
 		<form
-			ref={formRef}
-			onSubmit={handleSubmit}
-			noValidate
-			className='surface-premium rounded-2xl p-4 sm:p-6 md:p-10'>
-			<div className='hidden' aria-hidden>
-				<label htmlFor='audit-fax-number'>Fax number</label>
-				<input
-					id='audit-fax-number'
-					name='fax_number'
-					type='text'
-					tabIndex={-1}
-					autoComplete='off'
-				/>
-			</div>
-			{/* Progress */}
-			<div className='mb-8'>
-				{draftRestored ? (
-					<p
-						role='status'
-						className='mb-4 flex items-center gap-2 text-xs font-medium text-accent-teal'>
-						<CheckCircle2Icon className='size-4' aria-hidden />
-						{copy.draftRestored}
+			ref={form}
+			onSubmit={send}
+			className='border border-border bg-card p-5 sm:p-8'
+			onInvalidCapture={(event) => {
+				const target = event.target as HTMLInputElement;
+				setFieldErrors((current) => ({
+					...current,
+					[target.id]: target.validationMessage,
+				}));
+				trackAnalyticsEvent('lead_form_validation_failed', {
+					...context.current,
+					form: formType,
+					step,
+					step_name: compact
+						? 'quick_start'
+						: step === 1
+							? 'platform'
+							: 'contact',
+					field_category:
+						target.type === 'email' || target.autocomplete === 'name'
+							? 'contact'
+							: 'platform',
+					reason: target.validity.typeMismatch ? 'email' : 'required',
+				});
+			}}
+		>
+			{!compact && (
+				<div className='mb-7 border-b border-border pb-5'>
+					<p className='font-mono text-xs text-primary'>
+						{locale === 'ar' ? `الخطوة ${step} من 2` : `Step ${step} of 2`}
 					</p>
-				) : null}
-				<div className='flex items-baseline justify-between gap-4'>
-					<p
-						ref={headingRef}
+					<h2
+						ref={heading}
 						tabIndex={-1}
-						className='text-sm font-semibold tracking-tight outline-none'>
-						<span className='font-mono text-xs text-primary'>
-							{copy.progress(step + 1, steps.length)}
-						</span>
-						<span className='mx-2 text-border/60'>|</span>
-						{steps[step].label}
-					</p>
-					<p className='hidden text-xs text-muted-foreground sm:block'>
-						{steps[step].hint}
-					</p>
+						className='mt-2 text-2xl font-semibold outline-none'
+					>
+						{step === 1 ? copy.needs : copy.details}
+					</h2>
 				</div>
-				<div
-					role='progressbar'
-					aria-valuemin={1}
-					aria-valuemax={steps.length}
-					aria-valuenow={step + 1}
-					aria-label={copy.progressAria}
-					className='mt-3 h-1 overflow-hidden rounded-full bg-border/60'>
-					<div
-						className='h-full rounded-full bg-linear-to-r from-primary to-primary/55 transition-[width] duration-500 ease-out'
-						style={{ width: `${((step + 1) / steps.length) * 100}%` }}
+			)}
+			<fieldset disabled={pending} className='space-y-5'>
+				<div className='hidden' aria-hidden='true'>
+					<label htmlFor={`${id}-fax`}>Fax</label>
+					<input
+						id={`${id}-fax`}
+						name='fax_number'
+						tabIndex={-1}
+						autoComplete='off'
 					/>
 				</div>
-			</div>
-
-			{/* Steps */}
-			<div
-				key={step}
-				className='animate-step-in space-y-7'>
-				{step === 0 ? (
-					<div className='grid gap-6 sm:grid-cols-2'>
-						<div className='space-y-2'>
-							<Label htmlFor='audit-name'>{copy.fields.fullName}</Label>
-							<Input
-								id='audit-name'
-								name='name'
-								autoComplete='name'
-								value={data.name}
-								onChange={(e) => set('name', e.target.value)}
-								maxLength={120}
-								required
-							/>
-						</div>
-						<div className='space-y-2'>
-							<Label htmlFor='audit-email'>{copy.fields.workEmail}</Label>
-							<Input
-								id='audit-email'
-								name='email'
-								type='email'
-								autoComplete='email'
-								value={data.email}
-								onChange={(e) => set('email', e.target.value)}
-								maxLength={254}
-								required
-							/>
-						</div>
-						<div className='space-y-2'>
-							<Label htmlFor='audit-company'>{copy.fields.company}</Label>
-							<Input
-								id='audit-company'
-								name='company'
-								autoComplete='organization'
-								value={data.company}
-								onChange={(e) => set('company', e.target.value)}
-								maxLength={160}
-								required
-							/>
-						</div>
-						<div className='space-y-2'>
-							<Label htmlFor='audit-website'>
-								{copy.fields.website}{' '}
-								<span className='font-normal text-muted-foreground'>
-									({copy.fields.optional})
-								</span>
-							</Label>
-							<Input
-								id='audit-website'
-								name='website'
-								type='url'
-								inputMode='url'
-								placeholder='https://'
-								value={data.website}
-								onChange={(e) => set('website', e.target.value)}
-								maxLength={500}
-							/>
-						</div>
-					</div>
-				) : null}
-
-				{step === 1 ? (
+				{(compact || step === 1) && (
 					<>
-						<RadioCards
-							name='projectType'
-							legend={copy.fields.projectType}
-							value={data.projectType}
-							onChange={(v) => set('projectType', v)}
-							options={copy.projectTypes}
-						/>
-						<div className='space-y-3'>
-							<Label htmlFor='audit-icp-category'>
-								{copy.fields.icpCategory}
-							</Label>
+						<div className='space-y-2'>
+							<Label htmlFor={`${id}-need`}>{label(copy.need)}</Label>
 							<select
-								id='audit-icp-category'
-								name='icp_category'
-								value={data.icpCategory}
-								onChange={(event) =>
-									set('icpCategory', event.target.value as PublicIcpCategory | '')
-								}
+								id={`${id}-need`}
+								aria-invalid={Boolean(fieldErrors[`${id}-need`])}
+								aria-describedby={`${id}-need-error`}
+								value={values.need}
+								onChange={(event) => update('need', event.target.value)}
 								required
-								className='min-h-11 w-full rounded-xl border border-border/80 bg-background/60 px-4 py-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'>
+								className={selectClass}
+							>
 								<option value='' disabled>
-									{locale === 'ar' ? 'اختر قطاعا' : 'Select an industry'}
+									{copy.choose}
 								</option>
-								{publicIcpCategories.map((option) => (
-									<option key={option.value} value={option.value}>
-										{getPublicIcpCategoryLabel(option.value, locale)}
+								{enquiryProjectTypes.map((value, index) => (
+									<option key={value} value={value}>
+										{copy.options[index]}
 									</option>
 								))}
 							</select>
-							<p className='text-xs leading-5 text-muted-foreground'>
-								{locale === 'ar'
-									? 'يساعدنا هذا في توجيه تدقيق المنصة إلى سياقك التشغيلي.'
-									: 'This helps us tailor the Platform Audit to your operating context.'}
+							<p
+								id={`${id}-need-error`}
+								className='text-sm text-destructive'
+								aria-live='polite'
+							>
+								{fieldErrors[`${id}-need`]}
 							</p>
 						</div>
-						<RadioCards
-							name='systemStatus'
-							legend={copy.fields.systemStatus}
-							value={data.systemStatus}
-							onChange={(v) => set('systemStatus', v)}
-							options={copy.systemStatuses}
-						/>
+						{!compact && (
+							<>
+								<div className='space-y-2'>
+									<Label htmlFor={`${id}-industry`}>
+										{label(copy.industry)}
+									</Label>
+									<select
+										id={`${id}-industry`}
+										aria-invalid={Boolean(fieldErrors[`${id}-industry`])}
+										aria-describedby={`${id}-industry-error`}
+										required
+										value={values.industry}
+										onChange={(event) => update('industry', event.target.value)}
+										className={selectClass}
+									>
+										<option value='' disabled>
+											{copy.choose}
+										</option>
+										{publicIcpCategories.map((category) => (
+											<option key={category.value} value={category.value}>
+												{getPublicIcpCategoryLabel(category.value, locale)}
+											</option>
+										))}
+									</select>
+									<p
+										id={`${id}-industry-error`}
+										className='text-sm text-destructive'
+										aria-live='polite'
+									>
+										{fieldErrors[`${id}-industry`]}
+									</p>
+								</div>
+								<div className='space-y-2'>
+									<Label htmlFor={`${id}-note`}>{label(copy.note, true)}</Label>
+									<Textarea
+										id={`${id}-note`}
+										aria-invalid={Boolean(fieldErrors[`${id}-note`])}
+										aria-describedby={`${id}-hint ${id}-note-error`}
+										value={values.note}
+										onChange={(event) => update('note', event.target.value)}
+										rows={3}
+										maxLength={1000}
+									/>
+									<p
+										id={`${id}-note-error`}
+										className='text-sm text-destructive'
+										aria-live='polite'
+									>
+										{fieldErrors[`${id}-note`]}
+									</p>
+									<p
+										id={`${id}-hint`}
+										className='text-xs leading-5 text-muted-foreground'
+									>
+										{copy.noteHint}
+									</p>
+								</div>
+							</>
+						)}
 					</>
-				) : null}
-
-				{step === 2 ? (
+				)}
+				{(compact || step === 2) && (
 					<>
 						<div className='space-y-2'>
-							<Label htmlFor='audit-problems'>
-								{copy.fields.problems}
-							</Label>
-							<Textarea
-								id='audit-problems'
-								name='problems'
-								rows={5}
-								placeholder={copy.fields.problemsPlaceholder}
-								value={data.problems}
-								onChange={(e) => set('problems', e.target.value)}
-								maxLength={5000}
+							<Label htmlFor={`${id}-name`}>{label(copy.name)}</Label>
+							<Input
+								id={`${id}-name`}
+								aria-invalid={Boolean(fieldErrors[`${id}-name`])}
+								aria-describedby={`${id}-name-error`}
+								autoComplete='name'
 								required
+								pattern={'.*\\S.*'}
+								maxLength={120}
+								value={values.name}
+								onChange={(event) => update('name', event.target.value)}
+								className='h-12'
 							/>
-							<p className='text-xs leading-5 text-muted-foreground'>
-								{copy.fields.problemsHelp}
+							<p
+								id={`${id}-name-error`}
+								className='text-sm text-destructive'
+								aria-live='polite'
+							>
+								{fieldErrors[`${id}-name`]}
 							</p>
 						</div>
-						<RadioCards
-							name='improveFirst'
-							legend={copy.fields.improveFirst}
-							value={data.improveFirst}
-							onChange={(v) => set('improveFirst', v)}
-							options={copy.improveFirstOptions}
-						/>
-					</>
-				) : null}
-
-				{step === 3 ? (
-					<>
-						<RadioCards
-							name='budget'
-							legend={copy.fields.budget}
-							value={data.budget}
-							onChange={(v) => set('budget', v)}
-							options={copy.budgetRanges}
-						/>
-						<RadioCards
-							name='timeline'
-							legend={copy.fields.timeline}
-							value={data.timeline}
-							onChange={(v) => set('timeline', v)}
-							options={copy.timelines}
-						/>
-						<RadioCards
-							name='decisionStage'
-							legend={copy.fields.decisionStage}
-							value={data.decisionStage}
-							onChange={(v) => set('decisionStage', v)}
-							options={copy.decisionStages}
-							columns={1}
-						/>
-						<p className='text-xs leading-5 text-muted-foreground'>
-							{copy.fields.rangeHelp}
-						</p>
-					</>
-				) : null}
-
-				{step === 4 ? (
-					<>
 						<div className='space-y-2'>
-							<Label htmlFor='audit-context'>
-								{copy.fields.context}{' '}
-								<span className='font-normal text-muted-foreground'>
-									({copy.fields.optional})
-								</span>
-							</Label>
-							<Textarea
-								id='audit-context'
-								name='context'
-								rows={4}
-								placeholder={copy.fields.contextPlaceholder}
-								value={data.context}
-								onChange={(e) => set('context', e.target.value)}
-								maxLength={5000}
+							<Label htmlFor={`${id}-email`}>{label(copy.email)}</Label>
+							<Input
+								id={`${id}-email`}
+								aria-invalid={Boolean(fieldErrors[`${id}-email`])}
+								aria-describedby={`${id}-email-error`}
+								type='email'
+								autoComplete='email'
+								required
+								maxLength={254}
+								value={values.email}
+								onChange={(event) => update('email', event.target.value)}
+								className='h-12'
 							/>
+							<p
+								id={`${id}-email-error`}
+								className='text-sm text-destructive'
+								aria-live='polite'
+							>
+								{fieldErrors[`${id}-email`]}
+							</p>
 						</div>
-						<RadioCards
-							name='nextStep'
-							legend={copy.fields.nextStep}
-							value={data.nextStep}
-							onChange={(v) => set('nextStep', v)}
-							options={copy.nextSteps}
-						/>
+						{!compact && (
+							<div className='space-y-2'>
+								<Label htmlFor={`${id}-company`}>
+									{label(copy.company, true)}
+								</Label>
+								<Input
+									id={`${id}-company`}
+									aria-invalid={Boolean(fieldErrors[`${id}-company`])}
+									aria-describedby={`${id}-company-error`}
+									autoComplete='organization'
+									maxLength={160}
+									value={values.company}
+									onChange={(event) => update('company', event.target.value)}
+									className='h-12'
+								/>
+								<p
+									id={`${id}-company-error`}
+									className='text-sm text-destructive'
+									aria-live='polite'
+								>
+									{fieldErrors[`${id}-company`]}
+								</p>
+							</div>
+						)}
 					</>
-				) : null}
-			</div>
-
-			{/* Error */}
-			<div
-				aria-live='polite'
-				className='min-h-6 pt-4'>
-				{error || submitError ? (
-					<p role='alert' className='form-error-reveal text-sm text-destructive'>
-						{error ?? submitError}
-					</p>
-				) : null}
-			</div>
-
-			{/* Navigation */}
-			<div className='mt-2 flex flex-col-reverse gap-3 border-t border-border/60 pt-6 sm:flex-row sm:items-center sm:justify-between'>
-				{step > 0 ? (
-					<Button
-						type='button'
-						variant='ghost'
-						disabled={isSubmitting}
-						className='min-h-11 text-muted-foreground hover:text-foreground'
-						onClick={goBack}>
-						<ArrowLeftIcon
-							data-icon='inline-start'
-							className='rtl-flip'
-						/>
-						{copy.back}
-					</Button>
-				) : (
-					<p className='text-xs leading-5 text-muted-foreground'>
-						{copy.noCommitment}
+				)}
+				{error && (
+					<p role='alert' className='text-sm leading-6 text-destructive'>
+						{error}
 					</p>
 				)}
-				{isLastStep ? (
-					<Button
-						type='submit'
-						disabled={isSubmitting}
-						aria-busy={isSubmitting}
-						className='h-11 px-8 shadow-[0_0_24px_-8px_var(--color-primary)]'>
-						{isSubmitting ? (
-							<LoaderCircleIcon className='animate-spin' aria-hidden />
-						) : null}
-						{isSubmitting ? copy.submitting : copy.submit}
-						{!isSubmitting ? (
-							<ArrowRightIcon
-								data-icon='inline-end'
-								className='rtl-flip'
-							/>
-						) : null}
+				<div className='flex flex-wrap gap-3 border-t border-border pt-5'>
+					{!compact && step === 2 && (
+						<Button
+							type='button'
+							variant='outline'
+							className='h-12'
+							onClick={() => {
+								trackAnalyticsEvent('lead_form_step_back', {
+									...context.current,
+									form: formType,
+									step,
+									step_name: 'contact',
+								});
+								setError('');
+								setStep(1);
+							}}
+						>
+							{copy.back}
+						</Button>
+					)}
+					<Button type='submit' className='h-12 flex-1' aria-busy={pending}>
+						{pending
+							? copy.submitting
+							: !compact && step === 1
+								? copy.next
+								: copy.submit}
 					</Button>
-				) : (
-					<Button
-						type='button'
-						className='h-11 px-8'
-						onClick={goNext}>
-						{copy.continue}
-						<ArrowRightIcon
-							data-icon='inline-end'
-							className='rtl-flip'
-						/>
-					</Button>
-				)}
-			</div>
+				</div>
+			</fieldset>
+			<p className='mt-4 text-xs leading-5 text-muted-foreground'>
+				{copy.privacy}
+			</p>
+			{error && <BookingButton className='mt-4' />}
 		</form>
 	);
 }
