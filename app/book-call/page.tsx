@@ -14,7 +14,7 @@ export default async function BookCallPage() {
 	const locale = await getServerLocale();
 	const copy = enquiryCopy[locale];
 	return (
-		<SectionWrapper spacing='compact'>
+		<SectionWrapper spacing='compact' reveal={false}>
 			<div className='mx-auto max-w-5xl'>
 				<h1 className='text-3xl font-semibold tracking-tight md:text-5xl'>
 					{copy.book}
@@ -22,7 +22,7 @@ export default async function BookCallPage() {
 				<p className='mt-4 max-w-2xl leading-7 text-muted-foreground'>
 					{copy.bookingDescription}
 				</p>
-				<div className='mt-8 border border-border bg-card pt-4'>
+				<div className='mt-8 overflow-hidden rounded-xl border border-border bg-card shadow-sm'>
 					<BookingCalendar />
 				</div>
 				<Link

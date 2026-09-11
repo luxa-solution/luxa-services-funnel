@@ -12,7 +12,7 @@ export const enquiryCopy = {
 		heroTitle: 'Start with a clearer plan.',
 		heroDescription:
 			'Tell us a little about your organisation and what you need. We will take it from there.',
-		heroEyebrow: 'YOUR PLATFORM AUDIT',
+		heroEyebrow: 'LET’S TALK ABOUT YOUR PLATFORM',
 		fieldsHint: 'Four details. No lengthy brief.',
 		nextHint: 'Send your enquiry, then choose a call time if you are ready.',
 		namePlaceholder: 'Your full name',
@@ -58,7 +58,10 @@ export const enquiryCopy = {
 		optional: 'optional',
 		next: 'Continue to your details',
 		back: 'Back',
-		submit: 'Send audit enquiry',
+		submit: 'Start a conversation',
+		calendarTitle: 'Find a time that works for you',
+		calendarHint: 'Available dates and times will appear here.',
+		calendarUnavailable: 'Let’s get you connected',
 		submitting: 'Sending…',
 		privacy: 'We will use these details to respond to your enquiry.',
 		error:
@@ -86,7 +89,7 @@ export const enquiryCopy = {
 		heroTitle: 'ابدأ بخطة أكثر وضوحاً.',
 		heroDescription:
 			'أخبرنا قليلاً عن مؤسستك وما تحتاجه لنحدد الخطوة التالية معاً.',
-		heroEyebrow: 'تدقيق منصتك',
+		heroEyebrow: 'لنتحدث عن منصتك',
 		fieldsHint: 'أربع معلومات. دون شرح مطول.',
 		nextHint: 'أرسل استفسارك، ثم اختر موعداً للمكالمة عندما تكون مستعداً.',
 		namePlaceholder: 'اسمك الكامل',
@@ -132,7 +135,10 @@ export const enquiryCopy = {
 		optional: 'اختياري',
 		next: 'المتابعة إلى بياناتك',
 		back: 'رجوع',
-		submit: 'إرسال استفسار التدقيق',
+		submit: 'لنبدأ الحديث',
+		calendarTitle: 'اختر الوقت المناسب لك',
+		calendarHint: 'ستظهر التواريخ والأوقات المتاحة هنا.',
+		calendarUnavailable: 'لنساعدك على التواصل',
 		submitting: 'جارٍ الإرسال…',
 		privacy: 'سنستخدم هذه البيانات للرد على استفسارك.',
 		error:

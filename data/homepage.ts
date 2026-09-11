@@ -1,5 +1,25 @@
 export const homepageCopy = {
 	en: {
+		heroOutcomes: [
+			{
+				label: 'Your context',
+				title: 'Start with the real problem',
+				description:
+					'A new idea, disconnected tools, or a system you have outgrown.',
+			},
+			{
+				label: 'Your options',
+				title: 'Find the right approach',
+				description:
+					'Explore a custom build, a better workflow, or an existing platform.',
+			},
+			{
+				label: 'Your next step',
+				title: 'Move forward with clarity',
+				description:
+					'Understand what to explore next before committing to a build.',
+			},
+		],
 		eyebrow: 'Custom business software',
 		title: 'Custom software.',
 		accent: 'Built around your workflow.',
@@ -74,6 +94,24 @@ export const homepageCopy = {
 		backToForm: 'Send an enquiry',
 	},
 	ar: {
+		heroOutcomes: [
+			{
+				label: 'سياق عملك',
+				title: 'ابدأ بالمشكلة الفعلية',
+				description:
+					'فكرة جديدة أو أدوات منفصلة أو نظام لم يعد يلبي احتياجاتك.',
+			},
+			{
+				label: 'خياراتك',
+				title: 'حدد النهج المناسب',
+				description: 'استكشف بناءً مخصصاً أو تحسين سير العمل أو منصة قائمة.',
+			},
+			{
+				label: 'خطوتك التالية',
+				title: 'تقدم بوضوح',
+				description: 'حدد ما يستحق الاستكشاف قبل الالتزام ببناء المنصة.',
+			},
+		],
 		eyebrow: 'برمجيات أعمال مخصصة',
 		title: 'برمجيات مخصصة.',
 		accent: 'مصممة حول سير عملك.',
