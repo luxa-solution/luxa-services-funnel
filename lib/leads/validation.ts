@@ -112,14 +112,21 @@ export function validateLeadSubmission(
 	};
 
 	if (input.formType === 'quick_start') {
+		// Accept older enquiries without a segment, but never accept internal CRM values.
+		if (
+			input.icp_category !== undefined &&
+			!isPublicIcpCategory(input.icp_category)
+		) {
+			return { success: false };
+		}
 		return {
 			success: true,
 			honeypot: Boolean(input.honeypot?.trim()),
 			data: {
 				...base,
 				website: null,
-				industry: null,
-				icp_category: null,
+				industry: input.icp_category ?? null,
+				icp_category: input.icp_category ?? null,
 				system_status: null,
 				problems: null,
 				improve_first: null,

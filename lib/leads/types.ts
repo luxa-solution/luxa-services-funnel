@@ -18,6 +18,7 @@ type BaseLeadSubmission = {
 export type QuickStartSubmission = BaseLeadSubmission & {
 	formType: 'quick_start';
 	projectType: string;
+	icp_category?: PublicIcpCategory;
 };
 
 export type PlatformAuditSubmission = BaseLeadSubmission & {

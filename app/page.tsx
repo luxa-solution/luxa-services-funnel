@@ -1,189 +1,260 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRightIcon } from 'lucide-react';
-
-import { AuditForm } from '@/components/audit/audit-form';
-import { enquiryCopy } from '@/data/audit';
-import { CaseStudyPreview } from '@/components/marketing/case-study-preview';
+import {
+	ArrowRightIcon,
+	GraduationCapIcon,
+	ChartNoAxesCombinedIcon,
+	WorkflowIcon,
+	PanelsTopLeftIcon,
+} from 'lucide-react';
 import { HeroSection } from '@/components/marketing/hero-section';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { Button } from '@/components/ui/button';
+import {
+	Accordion,
+	AccordionItem,
+	AccordionTrigger,
+	AccordionContent,
+} from '@/components/ui/accordion';
+import { Card } from '@/components/ui/card';
+import { homepageCopy } from '@/data/homepage';
 import { business, formatInvestmentAmount } from '@/data/business';
-import { funnelCopy } from '@/data/funnel';
 import {
 	getIcpCategoryLabel,
 	targetIcpCategories,
 } from '@/data/icp-categories';
-import { homeCopy } from '@/data/localized';
-import { getLocalizedCaseStudies } from '@/data/localized-marketing';
+import { localizedSite } from '@/data/localized';
+import {
+	getLocalizedCaseStudies,
+	getLocalizedSolutions,
+} from '@/data/localized-marketing';
 import { site } from '@/data/site';
 import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
-	title: {
-		absolute: 'Luxa | Custom Business Systems Built Around Your Workflow',
-	},
+	title: { absolute: 'Luxa | Custom Software Built Around Your Workflow' },
 	description: site.description,
 };
-
-const featuredCaseStudySlugs = [
-	'luxa-growth-sales-workspace',
-	'rawdah-school-management-system',
+const solutionIcons = [
+	GraduationCapIcon,
+	ChartNoAxesCombinedIcon,
+	WorkflowIcon,
+	PanelsTopLeftIcon,
 ];
 
 export default async function HomePage() {
 	const locale = await getServerLocale();
-	const copy = homeCopy[locale];
-	const funnel = funnelCopy[locale];
-	const caseStudies = getLocalizedCaseStudies(locale).filter((caseStudy) =>
-		featuredCaseStudySlugs.includes(caseStudy.slug),
+	const copy = homepageCopy[locale];
+	const labels = localizedSite[locale];
+	const cases = getLocalizedCaseStudies(locale).filter((study) =>
+		['luxa-growth-sales-workspace', 'rawdah-school-management-system'].includes(
+			study.slug,
+		),
 	);
+	const solutions = getLocalizedSolutions(locale);
 	const minimumInvestment = formatInvestmentAmount(
 		business.investment.tiers.starter.minimumThousands,
 	);
-	const investmentDescription = funnel.home.investmentDescription.replace(
-		'{amount}',
-		minimumInvestment,
-	);
-
 	return (
 		<>
-			<HeroSection
-				locale={locale}
-				eyebrow={copy.hero.eyebrow}
-				title={
-					<>
-						{copy.hero.titleStart}{' '}
-						<em className='serif-accent text-primary'>
-							{copy.hero.titleAccent}
-						</em>
-						{copy.hero.titleEnd}
-					</>
-				}
-				description={copy.hero.description}
-			/>
-
-			<SectionWrapper analyticsSection='selected_work'>
-				<div className='flex flex-col gap-6 md:flex-row md:items-end md:justify-between'>
+			<HeroSection locale={locale} />
+			<SectionWrapper reveal={false} analyticsSection='selected_work'>
+				<div className='flex flex-wrap items-end justify-between gap-6'>
 					<SectionHeading
-						eyebrow={copy.selectedWork.eyebrow}
-						title={copy.selectedWork.title}
-						description={copy.selectedWork.description}
+						eyebrow={copy.proofEyebrow}
+						title={copy.proofTitle}
+						description={copy.proofDescription}
 					/>
 					<Link
 						href='/case-studies'
-						className='inline-flex w-fit shrink-0 items-center gap-1.5 rounded-md text-sm font-semibold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50'
+						className='inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
 					>
-						{funnel.home.viewAllWork}
-						<ArrowRightIcon className='rtl-flip size-4' aria-hidden />
+						{labels.secondaryCTA.label}
+						<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
 					</Link>
 				</div>
-				<div className='mt-12 grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12'>
-					{caseStudies.map((caseStudy, index) => (
-						<div
-							key={caseStudy.slug}
-							className={index === 1 ? 'lg:mt-24' : undefined}
-						>
-							<CaseStudyPreview
-								caseStudy={caseStudy}
-								locale={locale}
-								index={index}
-							/>
-						</div>
+				<div className='mt-10 grid gap-7 md:grid-cols-2'>
+					{cases.map((study) => (
+						<article key={study.slug} className='group min-w-0'>
+							<Link
+								href={study.href}
+								className='block rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
+							>
+								<div className='relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-7'>
+									<Image
+										src={study.image.src}
+										alt={study.image.alt}
+										fill
+										sizes='(max-width: 768px) 100vw, 50vw'
+										className='object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.025]'
+									/>
+								</div>
+								<div className='px-1 pt-5'>
+									<p className='text-[11px] font-semibold tracking-[0.12em] text-brand-readable uppercase'>
+										{study.projectType}
+									</p>
+									<h3 className='mt-2 text-xl font-semibold tracking-tight sm:text-2xl'>
+										{study.title}
+									</h3>
+									<p className='mt-3 max-w-xl text-sm leading-6 text-muted-foreground'>
+										{study.summary}
+									</p>
+									<span className='mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold'>
+										{labels.secondaryCTA.label}
+										<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
+									</span>
+								</div>
+							</Link>
+						</article>
 					))}
 				</div>
 			</SectionWrapper>
-
+			<SectionWrapper reveal={false} variant='tinted'>
+				<SectionHeading
+					eyebrow={copy.solutionsEyebrow}
+					title={copy.solutionsTitle}
+					description={copy.solutionsDescription}
+				/>
+				<div className='mt-10 grid gap-4 sm:grid-cols-2'>
+					{solutions.map((solution, index) => {
+						const Icon = solutionIcons[index] ?? WorkflowIcon;
+						return (
+							<Card
+								key={solution.slug}
+								className='group min-w-0 rounded-2xl border border-border bg-background p-6 shadow-none ring-0 sm:p-8'
+							>
+								<div className='mb-4 flex items-center justify-between'>
+									<span className='flex size-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-brand-readable'>
+										<Icon className='size-5' aria-hidden />
+									</span>
+									<span className='text-xs font-medium text-muted-foreground'>
+										{solution.shortTitle}
+									</span>
+								</div>
+								<h3 className='text-xl leading-snug font-semibold tracking-tight sm:text-2xl'>
+									{copy.outcomes[index]}
+								</h3>
+								<p className='mt-1 text-sm leading-7 text-muted-foreground'>
+									{solution.summary}
+								</p>
+								<Link
+									href={`/solutions#${solution.slug}`}
+									className='mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-md text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
+								>
+									{copy.explore}
+									<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
+								</Link>
+							</Card>
+						);
+					})}
+				</div>
+			</SectionWrapper>
+			<SectionWrapper reveal={false}>
+				<SectionHeading
+					eyebrow={copy.processEyebrow}
+					title={copy.processTitle}
+					description={copy.processDescription}
+				/>
+				<ol className='mt-10 grid gap-8 md:grid-cols-3'>
+					{copy.process.map((step, index) => (
+						<li key={step.title} className='border-t border-border pt-6'>
+							<span className='font-mono text-sm text-brand-readable'>
+								0{index + 1}
+							</span>
+							<h3 className='mt-4 text-lg font-semibold'>{step.title}</h3>
+							<p className='mt-3 text-sm leading-7 text-muted-foreground'>
+								{step.description}
+							</p>
+						</li>
+					))}
+				</ol>
+			</SectionWrapper>
 			<SectionWrapper
-				analyticsSection='investment'
+				reveal={false}
+				analyticsSection='ideal_fit'
 				variant='tinted'
 				spacing='compact'
 			>
-				<div className='grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(20rem,6fr)] lg:gap-20'>
-					<div>
-						<p className='text-xs font-semibold tracking-[0.14em] text-primary uppercase'>
-							{funnel.home.fitEyebrow}
-						</p>
-						<h2 className='mt-3 max-w-2xl text-2xl font-semibold tracking-tight text-balance md:text-3xl'>
-							{funnel.home.fitTitle}
-						</h2>
-						<p className='mt-4 max-w-2xl text-base leading-7 text-muted-foreground'>
-							{funnel.home.fitDescription}
-						</p>
-						<div className='mt-8 border-t border-border/70 pt-5'>
-							<p className='text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase'>
-								{funnel.home.investmentLabel}
-							</p>
-							<p className='mt-2 max-w-lg text-sm leading-6 text-secondary-foreground'>
-								{investmentDescription}
-							</p>
-							<Button
-								variant='ghost'
-								className='mt-3 h-10 px-0 text-primary hover:bg-transparent hover:text-primary/80'
-								render={<Link href='/pricing' />}
-							>
-								{funnel.home.investmentCta}
-								<ArrowRightIcon data-icon='inline-end' className='rtl-flip' />
-							</Button>
-						</div>
-					</div>
-
-					<ol className='divide-y divide-border/70 border-y border-border/70'>
-						{funnel.home.fitPoints.map((point, index) => (
-							<li
-								key={point}
-								className='grid grid-cols-[3rem_1fr] items-center gap-4 py-6 md:grid-cols-[4rem_1fr] md:py-8'
-							>
-								<span className='font-mono text-xs text-primary'>
-									0{index + 1}
-								</span>
-								<span className='text-base leading-7 font-medium text-secondary-foreground md:text-lg'>
-									{point}
-								</span>
-							</li>
-						))}
-					</ol>
-				</div>
-			</SectionWrapper>
-
-			<SectionWrapper analyticsSection='ideal_fit' spacing='compact'>
-				<div className='grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20'>
+				<div className='grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-16'>
 					<SectionHeading
-						eyebrow={funnel.home.icpEyebrow}
-						title={funnel.home.icpTitle}
-						description={funnel.home.icpDescription}
+						eyebrow={copy.fitEyebrow}
+						title={copy.fitTitle}
+						description={copy.fitDescription}
 					/>
-					<ol className='grid border-t border-border/70 sm:grid-cols-2'>
-						{targetIcpCategories.map((category, index) => (
+					<ul className='flex flex-wrap content-start gap-2.5'>
+						{targetIcpCategories.map((category) => (
 							<li
 								key={category.value}
-								className='grid min-h-16 grid-cols-[2.5rem_1fr] items-center border-b border-border/70 py-3 sm:odd:border-e sm:odd:pe-5 sm:even:ps-5'
+								className='max-w-full rounded-full border border-border bg-background px-4 py-2.5 text-sm leading-6 text-secondary-foreground'
 							>
-								<span className='font-mono text-[10px] text-primary'>
-									{String(index + 1).padStart(2, '0')}
-								</span>
-								<span className='text-sm font-medium text-secondary-foreground'>
-									{getIcpCategoryLabel(category.value, locale)}
-								</span>
+								{getIcpCategoryLabel(category.value, locale)}
 							</li>
 						))}
-					</ol>
+					</ul>
 				</div>
 			</SectionWrapper>
-
-			<SectionWrapper
-				id='audit-cta'
-				analyticsSection='platform_audit'
-				spacing='compact'
-			>
-				<div className='grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20'>
-					<SectionHeading
-						eyebrow={enquiryCopy[locale].eyebrow}
-						title={enquiryCopy[locale].title}
-						description={enquiryCopy[locale].description}
-					/>
-					<AuditForm compact />
+			<SectionWrapper reveal={false} analyticsSection='investment'>
+				<div className='grid gap-12 lg:grid-cols-2 lg:gap-20'>
+					<div>
+						<SectionHeading
+							eyebrow={copy.investmentEyebrow}
+							title={copy.investmentTitle}
+							description={copy.investmentDescription.replace(
+								'{amount}',
+								minimumInvestment,
+							)}
+						/>
+						<Link
+							href='/pricing'
+							className='mt-6 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
+						>
+							{copy.pricingLink}
+							<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
+						</Link>
+					</div>
+					<div>
+						<h2 className='mb-3 text-lg font-semibold'>{copy.faqTitle}</h2>
+						<Accordion>
+							{copy.faqs.map((faq, index) => (
+								<AccordionItem key={faq.question} value={index}>
+									<AccordionTrigger className='min-h-16 gap-4 py-5 text-base'>
+										{faq.question}
+									</AccordionTrigger>
+									<AccordionContent className='pb-5 text-sm leading-7 text-muted-foreground'>
+										{faq.answer}
+									</AccordionContent>
+								</AccordionItem>
+							))}
+						</Accordion>
+					</div>
+				</div>
+			</SectionWrapper>
+			<SectionWrapper reveal={false} id='audit-cta' spacing='compact'>
+				<div className='rounded-3xl border border-primary/20 bg-primary/10 px-6 py-10 text-center sm:px-12 sm:py-14'>
+					<h2 className='mx-auto max-w-3xl text-3xl leading-tight font-semibold tracking-tight text-balance md:text-5xl'>
+						{copy.closingTitle}
+					</h2>
+					<p className='mx-auto mt-5 max-w-xl text-base leading-7 text-muted-foreground'>
+						{copy.closingDescription}
+					</p>
+					<div className='mt-7 flex flex-col justify-center gap-3 sm:flex-row'>
+						<Button
+							className='min-h-12 rounded-lg px-6'
+							render={<Link href='#hero-audit' />}
+						>
+							{copy.backToForm}
+							<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
+						</Button>
+						<Button
+							variant='outline'
+							className='min-h-12 rounded-lg bg-background px-6'
+							render={<Link href='/book-call' />}
+						>
+							{labels.primaryCTA.label}
+						</Button>
+					</div>
 				</div>
 			</SectionWrapper>
 		</>

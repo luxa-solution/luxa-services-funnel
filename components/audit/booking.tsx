@@ -1,9 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Dialog } from '@base-ui/react/dialog';
-import { ArrowRightIcon, XIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import {
+	readBookingPrefill,
+	saveBookingPrefill,
+} from '@/lib/leads/booking-prefill';
+import { ArrowRightIcon } from 'lucide-react';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { enquiryCopy } from '@/data/audit';
 import { site } from '@/data/site';
 import { useLocale } from '@/lib/locale-context';
@@ -87,6 +92,7 @@ export function BookingCalendar({ name, email }: Prefill) {
 				return;
 			const eventName = event.data?.event;
 			if (eventName === 'calendly.event_scheduled') {
+				saveBookingPrefill({});
 				setStatus('booked');
 				if (!completed.current) {
 					completed.current = true;
@@ -114,7 +120,7 @@ export function BookingCalendar({ name, email }: Prefill) {
 				window.Calendly.initInlineWidget({
 					url: site.contact.calendlyUrl,
 					parentElement: element,
-					prefill: { name, email },
+					prefill: name || email ? { name, email } : readBookingPrefill(),
 				});
 				const frame = element.querySelector('iframe');
 				if (frame) frame.title = copy.book;
@@ -181,50 +187,22 @@ export function BookingButton({
 }: Prefill & { className?: string }) {
 	const { locale } = useLocale();
 	const { resolvedTheme } = useTheme();
-	const copy = enquiryCopy[locale];
-	const [open, setOpen] = useState(false);
 	return (
-		<Dialog.Root open={open} onOpenChange={setOpen}>
-			<Dialog.Trigger
-				render={<Button className={className} />}
-				onClick={(event) => {
-					if (event.currentTarget.closest('[data-analytics-section="hero"]')) {
-						trackAnalyticsEvent('hero_cta_clicked', {
-							...getAnalyticsContext(locale, resolvedTheme),
-							cta_label: 'schedule_call',
-						});
-					}
-				}}
-			>
-				{copy.book}
-				<ArrowRightIcon className='rtl-flip' aria-hidden />
-			</Dialog.Trigger>
-			<Dialog.Portal>
-				<Dialog.Backdrop className='fixed inset-0 z-50 bg-black/65 backdrop-blur-sm' />
-				<Dialog.Popup className='fixed inset-0 z-50 overflow-y-auto bg-background text-foreground sm:inset-auto sm:top-1/2 sm:left-1/2 sm:max-h-[92svh] sm:w-[min(960px,94vw)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:border sm:border-border'>
-					<div className='sticky top-0 z-10 border-b border-border bg-background p-5 pe-16'>
-						<Dialog.Title className='text-xl font-semibold'>
-							{copy.book}
-						</Dialog.Title>
-						<Dialog.Description className='mt-2 text-sm text-muted-foreground'>
-							{copy.bookingDescription}
-						</Dialog.Description>
-						<Dialog.Close
-							render={
-								<Button
-									variant='ghost'
-									size='icon'
-									className='absolute top-4 end-4'
-								/>
-							}
-							aria-label={copy.close}
-						>
-							<XIcon aria-hidden />
-						</Dialog.Close>
-					</div>
-					{open && <BookingCalendar name={name} email={email} />}
-				</Dialog.Popup>
-			</Dialog.Portal>
-		</Dialog.Root>
+		<Link
+			className={cn(buttonVariants(), className)}
+			href='/book-call'
+			onClick={(event) => {
+				saveBookingPrefill({ name, email });
+				if (event.currentTarget.closest('[data-analytics-section="hero"]')) {
+					trackAnalyticsEvent('hero_cta_clicked', {
+						...getAnalyticsContext(locale, resolvedTheme),
+						cta_label: 'book_call',
+					});
+				}
+			}}
+		>
+			{enquiryCopy[locale].book}
+			<ArrowRightIcon className='rtl-flip' aria-hidden />
+		</Link>
 	);
 }

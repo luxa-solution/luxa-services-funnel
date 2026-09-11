@@ -1,66 +1,61 @@
-import type { ReactNode } from 'react';
+import Link from 'next/link';
+import { ArrowRightIcon, CheckIcon } from 'lucide-react';
 import { Container } from '@/components/marketing/container';
-import { EditorialBackdrop } from '@/components/marketing/editorial-backdrop';
-import { Eyebrow } from '@/components/marketing/section-heading';
-import { BookingButton } from '@/components/audit/booking';
-import { funnelCopy } from '@/data/funnel';
+import { AuditForm } from '@/components/audit/audit-form';
+import { enquiryCopy } from '@/data/audit';
+import { homepageCopy } from '@/data/homepage';
 import type { Locale } from '@/lib/locale';
 
-type HeroSectionProps = {
-	eyebrow?: string;
-	title: ReactNode;
-	description: string;
-	locale: Locale;
-};
-export function HeroSection({
-	eyebrow,
-	title,
-	description,
-	locale,
-}: HeroSectionProps) {
-	const auditCopy = funnelCopy[locale].heroAudit;
+export function HeroSection({ locale }: { locale: Locale }) {
+	const copy = homepageCopy[locale];
+	const audit = enquiryCopy[locale];
 	return (
 		<header
 			data-analytics-section='hero'
-			className='relative isolate overflow-hidden border-b border-border/60 bg-hero-glow'
+			className='relative isolate border-b border-border/60 bg-background'
 		>
-			<EditorialBackdrop />
 			<div
 				aria-hidden
-				className='pointer-events-none absolute inset-y-0 end-0 hidden w-[20%] border-s border-border/50 bg-card/25 lg:block'
+				className='pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_15%,color-mix(in_oklch,var(--primary)_9%,transparent),transparent_60%)]'
 			/>
-
-			<Container className='relative grid items-center gap-16 py-18 md:py-24 lg:min-h-[calc(100svh-4rem)] lg:max-w-7xl lg:grid-cols-1 lg:gap-24 lg:py-20 xl:gap-28'>
-				<div className='relative z-10 max-w-3xl'>
-					{eyebrow ? (
-						<div className='animate-rise'>
-							<Eyebrow>{eyebrow}</Eyebrow>
-						</div>
-					) : null}
-					<h1 className='animate-rise animate-rise-delay-1 mt-7 text-[clamp(3rem,5.5vw,5.65rem)] leading-[0.96] font-semibold tracking-[-0.05em] text-balance'>
-						{title}
-					</h1>
-					<p className='animate-rise animate-rise-delay-2 mt-8 max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
-						{description}
+			<Container className='grid gap-9 py-9 sm:gap-12 sm:py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-20 xl:gap-24'>
+				<div className='min-w-0'>
+					<p className='text-[11px] font-semibold tracking-[0.16em] text-brand-readable uppercase'>
+						{copy.eyebrow}
 					</p>
-
-					<BookingButton className='mt-8 h-13 px-7' />
-
-					<div className='animate-rise animate-rise-delay-3 mt-9 grid max-w-xl gap-px border-y border-border/70 bg-border/70 sm:grid-cols-3'>
-						{auditCopy.points.map((point, index) => (
-							<div
-								key={point}
-								className='bg-background/85 px-4 py-4 backdrop-blur-sm'
-							>
-								<p className='font-mono text-[10px] text-primary'>
-									0{index + 1}
-								</p>
-								<p className='mt-2 text-xs leading-5 text-secondary-foreground'>
-									{point}
-								</p>
-							</div>
+					<h1 className='mt-5 max-w-2xl text-[clamp(2.4rem,4.7vw,4.5rem)] leading-[1.04] font-semibold tracking-[-0.055em] text-balance'>
+						{copy.title}
+						<br />
+						<span className='text-brand-readable'>{copy.accent}</span>
+					</h1>
+					<p className='mt-6 max-w-lg text-base leading-7 text-muted-foreground lg:text-lg lg:leading-8'>
+						{copy.description}
+					</p>
+					<Link
+						href='/case-studies'
+						className='mt-6 inline-flex min-h-11 items-center gap-3 rounded-md text-sm font-semibold underline decoration-border underline-offset-8 outline-none transition-colors hover:text-brand-readable focus-visible:ring-3 focus-visible:ring-ring/50'
+					>
+						{audit.proofLink}
+						<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
+					</Link>
+					<ul className='mt-9 hidden max-w-lg gap-3 border-t border-border/70 pt-6 text-sm leading-6 text-secondary-foreground lg:grid'>
+						{audit.benefits.map((benefit) => (
+							<li key={benefit} className='flex gap-3'>
+								<CheckIcon
+									className='mt-1 size-4 shrink-0 text-brand-readable'
+									aria-hidden
+								/>
+								{benefit}
+							</li>
 						))}
-					</div>
+					</ul>
+				</div>
+				<div
+					id='hero-audit'
+					className='min-w-0 scroll-mt-24'
+					data-analytics-section='platform_audit'
+				>
+					<AuditForm compact />
 				</div>
 			</Container>
 		</header>

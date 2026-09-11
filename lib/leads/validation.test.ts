@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { investmentRanges } from '../../data/business';
+import { publicIcpCategories } from '../../data/icp-categories';
 import type { LeadSubmissionInput } from './types';
 import { validateLeadSubmission } from './validation';
 
@@ -36,6 +37,30 @@ const audit: LeadSubmissionInput = {
 };
 
 describe('lead submission validation', () => {
+	it('persists every public hero segment and rejects internal qualification', () => {
+		for (const category of publicIcpCategories) {
+			const result = validateLeadSubmission({
+				...base,
+				formType: 'quick_start',
+				projectType: 'Not sure',
+				icp_category: category.value,
+			});
+			expect(result.success).toBe(true);
+			if (result.success)
+				expect(result.data).toMatchObject({
+					industry: category.value,
+					icp_category: category.value,
+				});
+		}
+		expect(
+			validateLeadSubmission({
+				...base,
+				formType: 'quick_start',
+				projectType: 'Not sure',
+				icp_category: 'not_icp',
+			} as unknown as LeadSubmissionInput).success,
+		).toBe(false);
+	});
 	it('accepts a three-field enquiry without inventing company information', () => {
 		const result = validateLeadSubmission({
 			...base,

@@ -1,6 +1,6 @@
 import type { PublicIcpCategory } from '@/data/icp-categories';
 
-export const FUNNEL_VERSION = '2026-09' as const;
+export const FUNNEL_VERSION = '2026-09-hero' as const;
 
 export type LeadForm = 'platform_audit' | 'quick_start';
 export type DeviceCategory = 'mobile' | 'tablet' | 'desktop';

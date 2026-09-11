@@ -2,6 +2,7 @@
 
 import {
 	analyticsPropertyAllowlist,
+	FUNNEL_VERSION,
 	type BudgetRange,
 	type CtaLabel,
 	type AnalyticsEventMap,
@@ -20,14 +21,19 @@ declare global {
 			track: {
 				(): void;
 				(event: string, data?: Record<string, string | number | boolean>): void;
-				(callback: (properties: Record<string, unknown>) => Record<string, unknown>): void;
+				(
+					callback: (
+						properties: Record<string, unknown>,
+					) => Record<string, unknown>,
+				): void;
 			};
 		};
 	}
 }
 
 const sent = new Set<string>();
-const forbiddenKey = /(^|_)(name|email|phone|address|company|website|message|medical|payment|answer|token|session|cookie|problem|context|ip|user_agent)(_|$)/i;
+const forbiddenKey =
+	/(^|_)(name|email|phone|address|company|website|message|medical|payment|answer|token|session|cookie|problem|context|ip|user_agent)(_|$)/i;
 const safeIdentifier = /^[a-z0-9][a-z0-9_-]{0,79}$/;
 const safePath = /^\/(?:[a-z0-9-]+\/){0,4}[a-z0-9-]*$/;
 const safeReferrer = /^https?:\/\/[a-z0-9.-]+(?::\d{1,5})?$/;
@@ -42,26 +48,79 @@ function valueSet<T extends string>(values: readonly T[]) {
 
 const categoricalValues: Record<string, ReadonlySet<string>> = {
 	route: valueSet<RouteName>([
-		'home', 'solutions', 'solution_detail', 'industries', 'industry_detail',
-		'case_studies', 'case_study_detail', 'pricing', 'audit', 'book_call', 'about', 'other',
+		'home',
+		'solutions',
+		'solution_detail',
+		'industries',
+		'industry_detail',
+		'case_studies',
+		'case_study_detail',
+		'pricing',
+		'audit',
+		'book_call',
+		'about',
+		'other',
 	]),
 	locale: valueSet(['en', 'ar']),
 	direction: valueSet(['ltr', 'rtl']),
 	theme: valueSet(['light', 'dark']),
 	device_category: valueSet(['mobile', 'tablet', 'desktop']),
-	section: valueSet<LandingSection>(['hero', 'selected_work', 'investment', 'ideal_fit', 'platform_audit']),
+	section: valueSet<LandingSection>([
+		'hero',
+		'selected_work',
+		'investment',
+		'ideal_fit',
+		'platform_audit',
+	]),
 	navigation: valueSet(['mobile']),
 	cta_label: valueSet<CtaLabel>([
-		'platform_audit', 'quick_start', 'schedule_call', 'book_call', 'case_studies',
-		'pricing_guidance', 'solution', 'case_study', 'email',
+		'platform_audit',
+		'quick_start',
+		'schedule_call',
+		'book_call',
+		'case_studies',
+		'pricing_guidance',
+		'solution',
+		'case_study',
+		'email',
 	]),
 	link_type: valueSet(['social', 'partner']),
 	form: valueSet(['platform_audit', 'quick_start']),
-	step_name: valueSet(['quick_start', 'contact', 'platform', 'problems', 'readiness', 'next_step']),
-	project_type: valueSet<ProjectType>(['lms', 'dashboard', 'internal_tool', 'saas_portal', 'rebuild', 'not_sure']),
-	budget_range: valueSet<BudgetRange>(['audit_first', 'starter', 'focused', 'expanded']),
-	timeline: valueSet<Timeline>(['immediate', 'this_quarter', 'next_quarter', 'researching']),
-	field_category: valueSet<FormFieldCategory>(['contact', 'platform', 'free_text', 'readiness', 'next_step']),
+	step_name: valueSet([
+		'quick_start',
+		'contact',
+		'platform',
+		'problems',
+		'readiness',
+		'next_step',
+	]),
+	project_type: valueSet<ProjectType>([
+		'lms',
+		'dashboard',
+		'internal_tool',
+		'saas_portal',
+		'rebuild',
+		'not_sure',
+	]),
+	budget_range: valueSet<BudgetRange>([
+		'audit_first',
+		'starter',
+		'focused',
+		'expanded',
+	]),
+	timeline: valueSet<Timeline>([
+		'immediate',
+		'this_quarter',
+		'next_quarter',
+		'researching',
+	]),
+	field_category: valueSet<FormFieldCategory>([
+		'contact',
+		'platform',
+		'free_text',
+		'readiness',
+		'next_step',
+	]),
 	reason: valueSet(['required', 'email']),
 	from: valueSet(['en', 'ar', 'system', 'light', 'dark']),
 	to: valueSet(['en', 'ar', 'system', 'light', 'dark']),
@@ -77,11 +136,17 @@ export function isAnalyticsEnabled() {
 function isSafeAnalyticsValue(key: string, value: unknown) {
 	if (typeof value === 'boolean') return true;
 	if (typeof value === 'number') {
-		return Number.isFinite(value) &&
-			((key === 'step' && Number.isInteger(value) && value >= 1 && value <= 5) ||
-				(key === 'scroll_depth' && [25, 50, 75, 100].includes(value)));
+		return (
+			Number.isFinite(value) &&
+			((key === 'step' &&
+				Number.isInteger(value) &&
+				value >= 1 &&
+				value <= 5) ||
+				(key === 'scroll_depth' && [25, 50, 75, 100].includes(value)))
+		);
 	}
-	if (typeof value !== 'string' || value.length > 100 || /[\r\n\0]/.test(value)) return false;
+	if (typeof value !== 'string' || value.length > 100 || /[\r\n\0]/.test(value))
+		return false;
 	if (key === 'path' || key === 'landing_page') {
 		return safePath.test(value) && !piiShapedValue.test(value);
 	}
@@ -89,12 +154,18 @@ function isSafeAnalyticsValue(key: string, value: unknown) {
 		if (!safeReferrer.test(value)) return false;
 		return !ipShapedValue.test(new URL(value).hostname);
 	}
-	if (key === 'funnel_version') return /^\d{4}-\d{2}$/.test(value);
-	if (key === 'campaign_id' || key.endsWith('_campaign_id')) return safeCampaignId.test(value);
-	if (key === 'link_id' || key.endsWith('_link_id')) return safeLinkId.test(value);
+	if (key === 'funnel_version') return value === FUNNEL_VERSION;
+	if (key === 'campaign_id' || key.endsWith('_campaign_id'))
+		return safeCampaignId.test(value);
+	if (key === 'link_id' || key.endsWith('_link_id'))
+		return safeLinkId.test(value);
 	if (key === 'industry_segment') return isPublicIcpCategory(value);
 	if (categoricalValues[key]) return categoricalValues[key].has(value);
-	return safeIdentifier.test(value) && !piiShapedValue.test(value) && !ipShapedValue.test(value);
+	return (
+		safeIdentifier.test(value) &&
+		!piiShapedValue.test(value) &&
+		!ipShapedValue.test(value)
+	);
 }
 
 export function sanitizeAnalyticsPath(path: string) {
@@ -138,9 +209,14 @@ export function trackAnalyticsEvent<E extends AnalyticsEventName>(
 }
 
 /** Send one native Umami pageview without search, hash, referrer, or event data. */
-export function trackAnalyticsPageView(path: string, options: { dedupeKey?: string } = {}) {
+export function trackAnalyticsPageView(
+	path: string,
+	options: { dedupeKey?: string } = {},
+) {
 	if (typeof window === 'undefined' || !isAnalyticsEnabled()) return false;
-	const key = options.dedupeKey ? `native_page_view:${options.dedupeKey}` : undefined;
+	const key = options.dedupeKey
+		? `native_page_view:${options.dedupeKey}`
+		: undefined;
 	if (key && sent.has(key)) return false;
 	try {
 		if (!window.umami) return false;

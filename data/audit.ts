@@ -9,6 +9,22 @@ export const enquiryProjectTypes = [
 
 export const enquiryCopy = {
 	en: {
+		heroTitle: 'Start with a clearer plan.',
+		heroDescription:
+			'Tell us a little about your organisation and what you need. We will take it from there.',
+		heroEyebrow: 'YOUR PLATFORM AUDIT',
+		fieldsHint: 'Four details. No lengthy brief.',
+		nextHint: 'Send your enquiry, then choose a call time if you are ready.',
+		namePlaceholder: 'Your full name',
+		emailPlaceholder: 'you@company.com',
+		industryPlaceholder: 'Select your organisation type',
+		needPlaceholder: 'Select a platform need',
+		requiredError: 'Please complete this field.',
+		emailError: 'Enter a valid email address.',
+		tooLongError: 'Please shorten this answer.',
+		proofLink: 'View Case Studies',
+		supportingLabel: 'Built around your operation',
+
 		eyebrow: 'Platform Audit',
 		title: 'Tell us what you need help with',
 		description: 'Share a few details so we can start the conversation.',
@@ -23,7 +39,7 @@ export const enquiryCopy = {
 		needs: 'Your needs',
 		details: 'Your details',
 		need: 'What do you need help with?',
-		industry: 'Industry',
+		industry: 'Organisation type',
 		choose: 'Choose an option',
 		options: [
 			'Learning platform',
@@ -67,6 +83,22 @@ export const enquiryCopy = {
 		directHint: 'Ready to talk? You can book without completing this form.',
 	},
 	ar: {
+		heroTitle: 'ابدأ بخطة أكثر وضوحاً.',
+		heroDescription:
+			'أخبرنا قليلاً عن مؤسستك وما تحتاجه لنحدد الخطوة التالية معاً.',
+		heroEyebrow: 'تدقيق منصتك',
+		fieldsHint: 'أربع معلومات. دون شرح مطول.',
+		nextHint: 'أرسل استفسارك، ثم اختر موعداً للمكالمة عندما تكون مستعداً.',
+		namePlaceholder: 'اسمك الكامل',
+		emailPlaceholder: 'you@company.com',
+		industryPlaceholder: 'اختر نوع مؤسستك',
+		needPlaceholder: 'اختر احتياج المنصة',
+		requiredError: 'يرجى إكمال هذا الحقل.',
+		emailError: 'أدخل عنوان بريد إلكتروني صالحاً.',
+		tooLongError: 'يرجى اختصار الإجابة.',
+		proofLink: 'عرض دراسات الحالة',
+		supportingLabel: 'مصمم حول طريقة عملك',
+
 		eyebrow: 'تدقيق المنصة',
 		title: 'أخبرنا بما تحتاج إلى المساعدة فيه',
 		description: 'شارك بعض التفاصيل لنبدأ الحديث.',
@@ -81,7 +113,7 @@ export const enquiryCopy = {
 		needs: 'احتياجاتك',
 		details: 'بياناتك',
 		need: 'بماذا تحتاج إلى المساعدة؟',
-		industry: 'القطاع',
+		industry: 'نوع المؤسسة',
 		choose: 'اختر خياراً',
 		options: [
 			'منصة تعلم',

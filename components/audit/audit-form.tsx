@@ -1,7 +1,9 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { ArrowRightIcon, CheckIcon, ShieldCheckIcon } from 'lucide-react';
 import { submitLead } from '@/app/actions/submit-lead';
+import { AuditSelect } from '@/components/audit/audit-select';
 import { BookingButton } from '@/components/audit/booking';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,17 +20,22 @@ import { useTheme } from '@/lib/theme-context';
 import { getAnalyticsContext } from '@/lib/analytics/context';
 import { trackAnalyticsEvent } from '@/lib/analytics/client';
 import { readAttribution } from '@/lib/analytics/attribution';
+import {
+	validateEnquiryFields,
+	type EnquiryFields,
+	type EnquiryFieldError,
+} from '@/lib/leads/enquiry-fields';
 
 export function AuditForm({ compact = false }: { compact?: boolean }) {
 	const { locale } = useLocale();
 	const { resolvedTheme } = useTheme();
 	const copy = enquiryCopy[locale];
 	const id = useId();
-	const formType: 'quick_start' | 'platform_audit' = compact
-		? 'quick_start'
-		: 'platform_audit';
+	const formType = compact
+		? ('quick_start' as const)
+		: ('platform_audit' as const);
 	const [step, setStep] = useState(1);
-	const [values, setValues] = useState({
+	const [values, setValues] = useState<EnquiryFields>({
 		name: '',
 		email: '',
 		need: '',
@@ -38,19 +45,21 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
 	});
 	const [pending, setPending] = useState(false);
 	const [error, setError] = useState('');
-	const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+	const [fieldErrors, setFieldErrors] = useState<
+		Partial<Record<keyof EnquiryFields, EnquiryFieldError>>
+	>({});
 	const [submitted, setSubmitted] = useState(false);
-	const form = useRef<HTMLFormElement>(null);
 	const heading = useRef<HTMLHeadingElement>(null);
+	const successHeading = useRef<HTMLHeadingElement>(null);
 	const started = useRef(false);
 	const completed = useRef(false);
 	const busy = useRef(false);
 	const key = useRef<string | null>(null);
-	const context = useRef<ReturnType<typeof getAnalyticsContext>>(null!);
+	const context = useRef(() => getAnalyticsContext(locale, resolvedTheme));
 	const currentStep = useRef(step);
 	const previousStep = useRef(step);
 	useEffect(() => {
-		context.current = getAnalyticsContext(locale, resolvedTheme);
+		context.current = () => getAnalyticsContext(locale, resolvedTheme);
 		currentStep.current = step;
 	}, [locale, resolvedTheme, step]);
 	useEffect(() => {
@@ -58,12 +67,15 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
 		previousStep.current = step;
 	}, [step]);
 	useEffect(() => {
+		if (submitted) successHeading.current?.focus();
+	}, [submitted]);
+	useEffect(() => {
 		function abandon() {
 			if (started.current && !completed.current)
 				trackAnalyticsEvent(
 					'lead_form_abandoned',
 					{
-						...context.current,
+						...context.current(),
 						form: formType,
 						step: currentStep.current,
 						step_name: compact
@@ -81,24 +93,26 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
 			abandon();
 		};
 	}, [compact, formType, id]);
-	function update(field: keyof typeof values, value: string) {
-		if (!started.current) {
-			started.current = true;
-			trackAnalyticsEvent('lead_form_started', {
-				...context.current,
-				form: formType,
-			});
-		}
+	function start() {
+		if (started.current) return;
+		started.current = true;
+		trackAnalyticsEvent('lead_form_started', {
+			...context.current(),
+			form: formType,
+		});
+	}
+	function update(field: keyof EnquiryFields, value: string) {
+		start();
 		setValues((current) => ({ ...current, [field]: value }));
-		setFieldErrors((current) => ({ ...current, [`${id}-${field}`]: '' }));
+		setFieldErrors((current) => ({ ...current, [field]: undefined }));
 		setError('');
 	}
 	async function send(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 		if (busy.current) return;
-		if (!form.current?.reportValidity()) return;
+		start();
 		const properties = {
-			...context.current,
+			...context.current(),
 			form: formType,
 			step,
 			step_name: compact
@@ -106,7 +120,32 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
 				: step === 1
 					? ('platform' as const)
 					: ('contact' as const),
+			industry_segment: values.industry
+				? (values.industry as PublicIcpCategory)
+				: undefined,
 		};
+		const invalid = validateEnquiryFields(
+			values,
+			compact ? 'hero' : step === 1 ? 'needs' : 'contact',
+		);
+		setFieldErrors(invalid);
+		const firstError = Object.keys(invalid)[0] as
+			| keyof EnquiryFields
+			| undefined;
+		if (firstError) {
+			trackAnalyticsEvent('lead_form_validation_failed', {
+				...properties,
+				field_category:
+					firstError === 'name' || firstError === 'email'
+						? 'contact'
+						: 'platform',
+				reason: invalid[firstError] === 'email' ? 'email' : 'required',
+			});
+			window.requestAnimationFrame(() =>
+				document.getElementById(`${id}-${firstError}`)?.focus(),
+			);
+			return;
+		}
 		if (!compact && step === 1) {
 			trackAnalyticsEvent('lead_form_step_completed', properties, {
 				dedupeKey: `${id}:1`,
@@ -117,27 +156,27 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
 		busy.current = true;
 		setPending(true);
 		setError('');
-		key.current ??= crypto.randomUUID();
-		const base = {
-			idempotencyKey: key.current,
-			locale,
-			pathname: window.location.pathname,
-			attribution: readAttribution(),
-			honeypot: String(
-				new FormData(event.currentTarget).get('fax_number') ?? '',
-			),
-			fullName: values.name,
-			email: values.email,
-			projectType: values.need,
-		};
 		try {
+			key.current ??= crypto.randomUUID();
+			const base = {
+				idempotencyKey: key.current,
+				locale,
+				pathname: window.location.pathname,
+				attribution: readAttribution(),
+				honeypot: String(
+					new FormData(event.currentTarget).get('fax_number') ?? '',
+				),
+				fullName: values.name,
+				email: values.email,
+				projectType: values.need,
+				icp_category: values.industry as PublicIcpCategory,
+			};
 			const result = await submitLead(
 				compact
 					? { ...base, formType: 'quick_start' }
 					: {
 							...base,
 							formType: 'platform_audit',
-							icp_category: values.industry as PublicIcpCategory,
 							company: values.company,
 							problems: values.note,
 						},
@@ -152,7 +191,11 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
 			});
 			trackAnalyticsEvent(
 				'lead_form_submitted',
-				{ ...context.current, form: formType },
+				{
+					...context.current(),
+					form: formType,
+					industry_segment: values.industry as PublicIcpCategory,
+				},
 				{ dedupeKey: id },
 			);
 			setSubmitted(true);
@@ -163,76 +206,155 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
 			setPending(false);
 		}
 	}
-	const selectClass =
-		'min-h-12 w-full border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50';
-	const label = (text: string, optional = false) => (
-		<>
-			{text}{' '}
-			<span className='font-normal text-muted-foreground'>
-				({optional ? copy.optional : copy.required})
-			</span>
-		</>
-	);
+	const inputClass =
+		'min-h-12 rounded-lg bg-background/70 px-3.5 py-3 text-base transition-colors hover:border-primary/60 md:min-h-12 md:px-3.5 md:py-3 md:text-sm';
+	const errorText = (field: keyof EnquiryFields) =>
+		fieldErrors[field] === 'email'
+			? copy.emailError
+			: fieldErrors[field] === 'too_long'
+				? copy.tooLongError
+				: copy.requiredError;
+	function fieldError(field: keyof EnquiryFields) {
+		return fieldErrors[field] ? (
+			<p
+				id={`${id}-${field}-error`}
+				className='mt-2 flex gap-1.5 text-xs leading-5 text-destructive'
+				role='alert'
+			>
+				<span aria-hidden>!</span>
+				{errorText(field)}
+			</p>
+		) : null;
+	}
+	function label(field: keyof EnquiryFields, text: string, optional = false) {
+		return (
+			<Label
+				htmlFor={`${id}-${field}`}
+				className='mb-2.5 flex gap-1.5 text-[13px] font-medium'
+			>
+				{text}
+				<span className='font-normal text-muted-foreground'>
+					{optional ? `(${copy.optional})` : '*'}
+				</span>
+			</Label>
+		);
+	}
+	function textField(
+		field: 'name' | 'email' | 'company',
+		title: string,
+		placeholder?: string,
+	) {
+		return (
+			<div className='min-w-0'>
+				{label(field, title, field === 'company')}
+				<Input
+					id={`${id}-${field}`}
+					name={field}
+					type={field === 'email' ? 'email' : 'text'}
+					autoComplete={
+						field === 'name'
+							? 'name'
+							: field === 'email'
+								? 'email'
+								: 'organization'
+					}
+					required={field !== 'company'}
+					value={values[field]}
+					onChange={(event) => update(field, event.target.value)}
+					placeholder={placeholder}
+					maxLength={field === 'name' ? 120 : field === 'email' ? 254 : 160}
+					aria-invalid={Boolean(fieldErrors[field])}
+					aria-describedby={
+						fieldErrors[field] ? `${id}-${field}-error` : undefined
+					}
+					className={inputClass}
+				/>
+				{fieldError(field)}
+			</div>
+		);
+	}
+	function selectField(
+		field: 'need' | 'industry',
+		title: string,
+		placeholder: string,
+		items: { value: string; label: string }[],
+	) {
+		return (
+			<div className='min-w-0'>
+				{label(field, title)}
+				<AuditSelect
+					id={`${id}-${field}`}
+					value={values[field]}
+					onValueChange={(value) => update(field, value)}
+					items={items}
+					placeholder={placeholder}
+					disabled={pending}
+					invalid={Boolean(fieldErrors[field])}
+					describedBy={fieldErrors[field] ? `${id}-${field}-error` : undefined}
+				/>
+				{fieldError(field)}
+			</div>
+		);
+	}
+	const panelClass =
+		'relative rounded-2xl border border-border bg-card p-5 shadow-[0_20px_70px_-40px_var(--brand-dark)] sm:p-8';
 	if (submitted)
 		return (
-			<div className='border border-border bg-card p-6 md:p-8'>
-				<div role='status'>
-					<h2 className='text-2xl font-semibold'>{copy.success}</h2>
-					<p className='mt-3 leading-7 text-muted-foreground'>
-						{copy.successDescription}
-					</p>
-				</div>
+			<div className={`${panelClass} flex min-h-96 flex-col justify-center`}>
+				<span className='mb-6 flex size-12 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-brand-readable'>
+					<CheckIcon className='size-5' aria-hidden />
+				</span>
+				<h2
+					ref={successHeading}
+					tabIndex={-1}
+					className='text-3xl leading-tight font-semibold tracking-tight outline-none'
+				>
+					{copy.success}
+				</h2>
+				<p className='mt-4 text-sm leading-7 text-muted-foreground'>
+					{copy.successDescription}
+				</p>
 				<BookingButton
 					name={values.name}
 					email={values.email}
-					className='mt-6 h-12 w-full sm:w-auto'
+					className='mt-7 min-h-12 w-full rounded-lg'
 				/>
 			</div>
 		);
 	return (
 		<form
-			ref={form}
 			onSubmit={send}
-			className='border border-border bg-card p-5 sm:p-8'
-			onInvalidCapture={(event) => {
-				const target = event.target as HTMLInputElement;
-				setFieldErrors((current) => ({
-					...current,
-					[target.id]: target.validationMessage,
-				}));
-				trackAnalyticsEvent('lead_form_validation_failed', {
-					...context.current,
-					form: formType,
-					step,
-					step_name: compact
-						? 'quick_start'
-						: step === 1
-							? 'platform'
-							: 'contact',
-					field_category:
-						target.type === 'email' || target.autocomplete === 'name'
-							? 'contact'
-							: 'platform',
-					reason: target.validity.typeMismatch ? 'email' : 'required',
-				});
-			}}
+			noValidate
+			className={panelClass}
+			aria-labelledby={`${id}-title`}
 		>
-			{!compact && (
-				<div className='mb-7 border-b border-border pb-5'>
-					<p className='font-mono text-xs text-primary'>
-						{locale === 'ar' ? `الخطوة ${step} من 2` : `Step ${step} of 2`}
+			<div className='mb-6'>
+				<p className='mb-3 text-[10px] font-semibold tracking-[0.16em] text-brand-readable uppercase'>
+					{compact
+						? copy.heroEyebrow
+						: locale === 'ar'
+							? `الخطوة ${step} من 2`
+							: `Step ${step} of 2`}
+				</p>
+				<h2
+					id={`${id}-title`}
+					ref={heading}
+					tabIndex={-1}
+					className='text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.035em] outline-none'
+				>
+					{compact ? copy.heroTitle : step === 1 ? copy.needs : copy.details}
+				</h2>
+				{compact && (
+					<p className='mt-3 text-sm leading-6 text-muted-foreground'>
+						{copy.heroDescription}
 					</p>
-					<h2
-						ref={heading}
-						tabIndex={-1}
-						className='mt-2 text-2xl font-semibold outline-none'
-					>
-						{step === 1 ? copy.needs : copy.details}
-					</h2>
-				</div>
-			)}
+				)}
+			</div>
+			<p className='mb-4 text-xs text-muted-foreground'>
+				{locale === 'ar' ? '* حقول مطلوبة' : '* Required fields'}
+			</p>
 			<fieldset disabled={pending} className='space-y-5'>
-				<div className='hidden' aria-hidden='true'>
+				<div className='hidden' aria-hidden>
 					<label htmlFor={`${id}-fax`}>Fax</label>
 					<input
 						id={`${id}-fax`}
@@ -241,207 +363,106 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
 						autoComplete='off'
 					/>
 				</div>
+				{(compact || step === 2) && (
+					<div className={compact ? 'grid gap-5 sm:grid-cols-2' : 'grid gap-5'}>
+						{textField('name', copy.name, copy.namePlaceholder)}
+						{textField('email', copy.email, copy.emailPlaceholder)}
+					</div>
+				)}
 				{(compact || step === 1) && (
 					<>
-						<div className='space-y-2'>
-							<Label htmlFor={`${id}-need`}>{label(copy.need)}</Label>
-							<select
-								id={`${id}-need`}
-								aria-invalid={Boolean(fieldErrors[`${id}-need`])}
-								aria-describedby={`${id}-need-error`}
-								value={values.need}
-								onChange={(event) => update('need', event.target.value)}
-								required
-								className={selectClass}
-							>
-								<option value='' disabled>
-									{copy.choose}
-								</option>
-								{enquiryProjectTypes.map((value, index) => (
-									<option key={value} value={value}>
-										{copy.options[index]}
-									</option>
-								))}
-							</select>
-							<p
-								id={`${id}-need-error`}
-								className='text-sm text-destructive'
-								aria-live='polite'
-							>
-								{fieldErrors[`${id}-need`]}
-							</p>
-						</div>
-						{!compact && (
-							<>
-								<div className='space-y-2'>
-									<Label htmlFor={`${id}-industry`}>
-										{label(copy.industry)}
-									</Label>
-									<select
-										id={`${id}-industry`}
-										aria-invalid={Boolean(fieldErrors[`${id}-industry`])}
-										aria-describedby={`${id}-industry-error`}
-										required
-										value={values.industry}
-										onChange={(event) => update('industry', event.target.value)}
-										className={selectClass}
-									>
-										<option value='' disabled>
-											{copy.choose}
-										</option>
-										{publicIcpCategories.map((category) => (
-											<option key={category.value} value={category.value}>
-												{getPublicIcpCategoryLabel(category.value, locale)}
-											</option>
-										))}
-									</select>
-									<p
-										id={`${id}-industry-error`}
-										className='text-sm text-destructive'
-										aria-live='polite'
-									>
-										{fieldErrors[`${id}-industry`]}
-									</p>
-								</div>
-								<div className='space-y-2'>
-									<Label htmlFor={`${id}-note`}>{label(copy.note, true)}</Label>
-									<Textarea
-										id={`${id}-note`}
-										aria-invalid={Boolean(fieldErrors[`${id}-note`])}
-										aria-describedby={`${id}-hint ${id}-note-error`}
-										value={values.note}
-										onChange={(event) => update('note', event.target.value)}
-										rows={3}
-										maxLength={1000}
-									/>
-									<p
-										id={`${id}-note-error`}
-										className='text-sm text-destructive'
-										aria-live='polite'
-									>
-										{fieldErrors[`${id}-note`]}
-									</p>
-									<p
-										id={`${id}-hint`}
-										className='text-xs leading-5 text-muted-foreground'
-									>
-										{copy.noteHint}
-									</p>
-								</div>
-							</>
+						{selectField(
+							'industry',
+							copy.industry,
+							copy.industryPlaceholder,
+							publicIcpCategories.map((category) => ({
+								value: category.value,
+								label: getPublicIcpCategoryLabel(category.value, locale)!,
+							})),
 						)}
-					</>
-				)}
-				{(compact || step === 2) && (
-					<>
-						<div className='space-y-2'>
-							<Label htmlFor={`${id}-name`}>{label(copy.name)}</Label>
-							<Input
-								id={`${id}-name`}
-								aria-invalid={Boolean(fieldErrors[`${id}-name`])}
-								aria-describedby={`${id}-name-error`}
-								autoComplete='name'
-								required
-								pattern={'.*\\S.*'}
-								maxLength={120}
-								value={values.name}
-								onChange={(event) => update('name', event.target.value)}
-								className='h-12'
-							/>
-							<p
-								id={`${id}-name-error`}
-								className='text-sm text-destructive'
-								aria-live='polite'
-							>
-								{fieldErrors[`${id}-name`]}
-							</p>
-						</div>
-						<div className='space-y-2'>
-							<Label htmlFor={`${id}-email`}>{label(copy.email)}</Label>
-							<Input
-								id={`${id}-email`}
-								aria-invalid={Boolean(fieldErrors[`${id}-email`])}
-								aria-describedby={`${id}-email-error`}
-								type='email'
-								autoComplete='email'
-								required
-								maxLength={254}
-								value={values.email}
-								onChange={(event) => update('email', event.target.value)}
-								className='h-12'
-							/>
-							<p
-								id={`${id}-email-error`}
-								className='text-sm text-destructive'
-								aria-live='polite'
-							>
-								{fieldErrors[`${id}-email`]}
-							</p>
-						</div>
+						{selectField(
+							'need',
+							copy.need,
+							copy.needPlaceholder,
+							enquiryProjectTypes.map((value, index) => ({
+								value,
+								label: copy.options[index],
+							})),
+						)}
 						{!compact && (
-							<div className='space-y-2'>
-								<Label htmlFor={`${id}-company`}>
-									{label(copy.company, true)}
-								</Label>
-								<Input
-									id={`${id}-company`}
-									aria-invalid={Boolean(fieldErrors[`${id}-company`])}
-									aria-describedby={`${id}-company-error`}
-									autoComplete='organization'
-									maxLength={160}
-									value={values.company}
-									onChange={(event) => update('company', event.target.value)}
-									className='h-12'
+							<div>
+								{label('note', copy.note, true)}
+								<Textarea
+									id={`${id}-note`}
+									value={values.note}
+									onChange={(event) => update('note', event.target.value)}
+									rows={3}
+									maxLength={1000}
+									aria-describedby={`${id}-note-hint`}
+									className='rounded-lg bg-background/70 px-3.5 py-3 text-base md:text-sm'
 								/>
 								<p
-									id={`${id}-company-error`}
-									className='text-sm text-destructive'
-									aria-live='polite'
+									id={`${id}-note-hint`}
+									className='mt-2 text-xs leading-5 text-muted-foreground'
 								>
-									{fieldErrors[`${id}-company`]}
+									{copy.noteHint}
 								</p>
+								{fieldError('note')}
 							</div>
 						)}
 					</>
 				)}
+				{!compact && step === 2 && textField('company', copy.company)}
 				{error && (
 					<p role='alert' className='text-sm leading-6 text-destructive'>
 						{error}
 					</p>
 				)}
-				<div className='flex flex-wrap gap-3 border-t border-border pt-5'>
+				<div className='flex gap-3 pt-1'>
 					{!compact && step === 2 && (
 						<Button
 							type='button'
 							variant='outline'
-							className='h-12'
+							className='min-h-12 rounded-lg'
 							onClick={() => {
 								trackAnalyticsEvent('lead_form_step_back', {
-									...context.current,
+									...context.current(),
 									form: formType,
 									step,
 									step_name: 'contact',
 								});
 								setError('');
+								setFieldErrors({});
 								setStep(1);
 							}}
 						>
 							{copy.back}
 						</Button>
 					)}
-					<Button type='submit' className='h-12 flex-1' aria-busy={pending}>
+					<Button
+						type='submit'
+						className='min-h-12 flex-1 rounded-lg px-4 text-sm font-semibold'
+						aria-busy={pending}
+					>
 						{pending
 							? copy.submitting
 							: !compact && step === 1
 								? copy.next
 								: copy.submit}
+						<ArrowRightIcon className='ms-auto size-4 rtl-flip' aria-hidden />
 					</Button>
 				</div>
 			</fieldset>
-			<p className='mt-4 text-xs leading-5 text-muted-foreground'>
-				{copy.privacy}
-			</p>
-			{error && <BookingButton className='mt-4' />}
+			{compact && (
+				<p className='mt-3 text-center text-xs leading-5 text-muted-foreground'>
+					{copy.nextHint}
+				</p>
+			)}
+			<div className='mt-6 flex items-start gap-2.5 border-t border-border/70 pt-4 text-[11px] leading-5 text-muted-foreground'>
+				<ShieldCheckIcon className='mt-0.5 size-4 shrink-0' aria-hidden />
+				<p>{copy.privacy}</p>
+			</div>
+			{error && <BookingButton className='mt-4 min-h-11 w-full rounded-lg' />}
 		</form>
 	);
 }
