@@ -8,7 +8,7 @@ export const caseStudies: CaseStudy[] = [
 		industry: 'Business Operations',
 		projectType: 'Growth Operations CRM',
 		summary:
-			'Luxa gained a private growth and sales workspace connecting website demand, lead ownership, follow-up, team access, and product feedback in one operating view.',
+			'Our own sales workspace brings enquiries, assigned leads, and follow-up history together, alongside website analytics.',
 		outcomes: [
 			'Website attention can be traced into qualified demand and concrete sales action',
 			'Every opportunity has a visible owner, buying context, history, and next step',
@@ -17,7 +17,7 @@ export const caseStudies: CaseStudy[] = [
 		context:
 			'Luxa needed a practical bridge between its public funnel and the daily work required after a lead arrives. Website analytics, incoming enquiries, sales follow-up, team access, and product feedback all needed to support the same commercial process.',
 		problem:
-			'Marketing insight and sales execution often live in separate tools. Activity ends as isolated charts, leads become scattered records, and ownership or next actions are difficult to verify. The team needed one reliable operating picture from audience interest to sales action.',
+			'After an enquiry arrives, someone needs to take responsibility, understand the request, and follow up. Luxa needed a way to manage those steps alongside website analytics without mixing personal lead details into analytics data.',
 		constraints: [
 			'Administrators and sales executives needed distinct role-based views and data boundaries',
 			'Analytics had to remain privacy-safe and separate from personally identifiable lead data',
@@ -27,7 +27,7 @@ export const caseStudies: CaseStudy[] = [
 		designed:
 			'Luxa organized the workspace around seven connected operating areas: overview, leads, sales guidance, feedback, analytics, team access, and system readiness. Administrators see the whole demand and sales picture, while sales executives see only the opportunities and follow-up risks assigned to them.',
 		built:
-			'A role-based growth operations CRM connecting live website intelligence to the daily sales pipeline. It includes ordered conversion views, a searchable lead command center, assignment and follow-up workflows, detailed opportunity timelines, secure team invitations, session controls, protected export, an embedded sales guide, and a visible product feedback loop.',
+			'A CRM with separate admin and sales views, a searchable lead list, assignment and follow-up tools, opportunity history, team invitations, export controls, a sales guide, and product feedback.',
 		modules: [
 			'Growth operations overview',
 			'Demand signal room',
@@ -45,7 +45,7 @@ export const caseStudies: CaseStudy[] = [
 			'Umami Analytics',
 		],
 		meaning:
-			'When acquisition and sales live in separate tools, leaders can see activity without being able to manage conversion. A shared operating layer turns demand data into assigned work, consistent follow-up, and accountable decisions without forcing the sales team to work inside analytics software.',
+			'The workspace connects a new enquiry to an assigned person and a recorded next step. Sales staff can manage follow-up while administrators review activity across the team.',
 		image: {
 			src: '/images/luxa-dashboard (10).png',
 			alt: 'Luxa growth operations cockpit connecting live website demand with conversion and lead activity',
@@ -96,16 +96,16 @@ export const caseStudies: CaseStudy[] = [
 		industry: 'SaaS Founders',
 		projectType: 'Admin Console',
 		summary:
-			'Restock gained an internal command center for supervising users, receipt processing, OCR performance, platform analytics, and live system health from one protected workspace.',
+			'Restock’s admin console brings user accounts, receipt processing, text-recognition checks, and system status into one workspace.',
 		outcomes: [
 			'Platform activity and operational exceptions became visible in one admin workspace',
 			'Receipt processing can be reviewed by status, with failed OCR surfaced for follow-up',
 			'User oversight, growth analytics, and infrastructure health now share one navigation model',
 		],
 		context:
-			'Restock turns receipt scans into structured spending records. As the product moved beyond its customer-facing workflow, the team needed an internal surface for understanding adoption, monitoring OCR results, reviewing users, and checking whether the service was healthy.',
+			'Restock turns receipt scans into spending records. The team needed admin tools to review users, check text-recognition results, and monitor the service.',
 		problem:
-			'Without a dedicated admin console, product and support work would require jumping between raw records, infrastructure tools, and one-off checks. The team needed a legible operating layer around the platform, not another customer dashboard.',
+			'Reviewing users, processing issues, and system status meant consulting separate records and tools. An admin console could bring those checks into one place.',
 		constraints: [
 			'The console needed to separate internal administration from the customer product',
 			'Operational status and failed OCR states had to remain easy to distinguish at a glance',
@@ -166,14 +166,14 @@ export const caseStudies: CaseStudy[] = [
 		industry: 'SaaS Founders',
 		projectType: 'SaaS Portal',
 		summary:
-			'A link-management product gained a focused dashboard for creating short links, reviewing activity, and inspecting analytics without leaving the app.',
+			'Lynkz brings short-link creation, saved links, and click reports into the same dashboard.',
 		outcomes: [
 			'The product moved from link creation alone to a more complete operator workspace',
 			'Analytics became visible through dedicated overview, geography, device, and referrer views',
-			'The interface gave the founder a stronger SaaS surface for demos and customer feedback',
+			'The interface provides screens the founder can use for demos and customer feedback',
 		],
 		context:
-			'Lynkz needed a credible application surface around a simple promise: shorten links, organize them, and make click activity easier to understand. The product had to feel useful quickly without pretending to be a mature analytics suite.',
+			'Lynkz needed an interface for creating and organising short links, then reviewing their click activity. The design focused on those tasks at the product’s MVP stage.',
 		problem:
 			'The experience needed to combine creation, management, and reporting in one product flow. If analytics lived too far away from link creation, the core loop would feel fragmented.',
 		constraints: [
@@ -195,7 +195,7 @@ export const caseStudies: CaseStudy[] = [
 		],
 		stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
 		meaning:
-			'For early SaaS products, the platform surface is part of the pitch. A focused portal can make the product easier to evaluate before the full feature roadmap exists.',
+			'Putting link creation and reporting together gives users a direct route from making a link to checking how it is used.',
 		image: {
 			src: '/images/lynkz-snapshot2.png',
 			alt: 'Lynkz analytics dashboard showing link performance views',
@@ -221,7 +221,7 @@ export const caseStudies: CaseStudy[] = [
 		industry: 'Education',
 		projectType: 'School Management System (SMS)',
 		summary:
-			'Rawdah gained an institute operations dashboard for faculty, students, attendance, payroll, curriculum, and AI-assisted administrative insight.',
+			'Rawdah’s school dashboard brings teacher records, attendance, payroll views, and curriculum navigation together, with an AI copilot interface concept.',
 		outcomes: [
 			'Leadership can inspect school operations from one structured workspace',
 			'Teacher records, workload, attendance, and payroll context sit together',
@@ -237,9 +237,9 @@ export const caseStudies: CaseStudy[] = [
 			'Sensitive areas like payroll and student performance needed a measured, high-trust presentation',
 		],
 		designed:
-			'Luxa organized the system around an institutional command center: a persistent navigation rail, clear academic and operations groupings, faculty tables, summary cards, and intelligence prompts tied to real administrative questions.',
+			'We grouped academic and administrative tasks in one navigation, with teacher tables, summary cards, and prompts tied to questions school staff need to answer.',
 		built:
-			'A custom school management system with an institutional overview, teacher management, staff and student navigation, attendance and payroll surfaces, curriculum access, notifications, and an AI copilot interface.',
+			'A school management interface with an overview, teacher management, staff and student navigation, attendance and payroll views, curriculum access, notifications, and an AI copilot panel.',
 		modules: [
 			'Institutional dashboard',
 			'Teacher roster',
@@ -250,7 +250,7 @@ export const caseStudies: CaseStudy[] = [
 		],
 		stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
 		meaning:
-			'Education platforms work best when they are shaped around the institution, not just courses. The dashboard makes school operations legible before deeper automation is added.',
+			'The dashboard organises school records and tasks before deeper automation is added. Its AI copilot panel is an interface concept, rather than evidence of automated decisions.',
 		image: {
 			src: '/images/rawdah-snapshot2.png',
 			alt: 'Rawdah school management system teacher dashboard with faculty roster and operational metrics',
@@ -281,9 +281,9 @@ export const caseStudies: CaseStudy[] = [
 		industry: 'Education',
 		projectType: 'Landing Page',
 		summary:
-			'Rawdah received a refined public landing page built to support awareness, parent confidence, and enrolment conversations around the school brand.',
+			'Rawdah’s public page introduces the school and its programmes, helping parents find information before asking about enrolment.',
 		outcomes: [
-			'The school gained a dedicated publicity surface for prospective families',
+			'Prospective families have a dedicated page to learn about the school',
 			'The page gives Rawdah a stronger first impression for campaigns and shared links',
 			'The layout creates a clearer bridge from parent interest to enrolment intent',
 		],
@@ -297,7 +297,7 @@ export const caseStudies: CaseStudy[] = [
 			'The enrolment path had to remain visible from the first screen',
 		],
 		designed:
-			'Luxa treated the page like a high-trust conversion surface: strong typography, deep navy and gold contrast, bilingual identity cues, and a navigation structure that keeps families oriented.',
+			'We used the school’s navy and gold palette, bilingual content, and straightforward navigation to help parents find programme information.',
 		built:
 			'A public landing page for Rawdah with campaign-ready hero messaging, programme navigation, enrolment CTA, dark premium visual system, and curriculum sections below the fold.',
 		modules: [
@@ -310,7 +310,7 @@ export const caseStudies: CaseStudy[] = [
 		],
 		stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
 		meaning:
-			'Public school pages do not need invented product depth. They need the right level of trust, clarity, and specificity for parents deciding whether to take the next step.',
+			'The page brings programme information and enrolment options together so parents can understand the offer and choose a next step.',
 		image: {
 			src: '/images/rawdah-landing-snapshot.png',
 			alt: 'Rawdah landing page for school publicity and enrolment conversion',

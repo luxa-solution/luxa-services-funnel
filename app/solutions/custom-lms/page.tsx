@@ -7,7 +7,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'Custom LMS Platforms',
 	description:
-		'Luxa builds custom LMS platforms for course businesses, academies, and training companies, student portals, paid enrollment, course delivery, and admin operations.',
+		'Custom learning platforms from Luxa that connect enrolment, payments, lessons, and student progress with the way your team teaches.',
 };
 
 export default async function CustomLMSPage() {

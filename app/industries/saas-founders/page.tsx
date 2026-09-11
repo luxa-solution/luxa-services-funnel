@@ -7,7 +7,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'Luxa for SaaS Founders',
 	description:
-		'Portal and platform builds for SaaS founders, auth, billing, customer dashboards, and admin consoles engineered from validated MVP to scalable platform.',
+		'Luxa builds customer accounts, subscription tools, and admin dashboards for founders developing their software product beyond its first version.',
 };
 
 export default async function SaaSFoundersIndustryPage() {

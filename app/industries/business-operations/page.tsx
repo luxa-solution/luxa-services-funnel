@@ -7,7 +7,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'Luxa for Business Operations',
 	description:
-		'Dashboards and internal systems for operations teams, executive overviews, approval workflows, audit logs, and reporting that replaces spreadsheet coordination.',
+		'Luxa builds dashboards and internal tools to connect job status, approvals, and reporting for teams managing deliveries, orders, and daily operations.',
 };
 
 export default async function BusinessOperationsIndustryPage() {

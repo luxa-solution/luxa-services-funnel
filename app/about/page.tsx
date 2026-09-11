@@ -14,7 +14,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'About',
 	description:
-		'Luxa designs and builds custom business systems (dashboards, LMS platforms, internal tools, and SaaS portals) for teams that have outgrown generic software.',
+		'Learn why Luxa builds custom software to help teams spend less time chasing information, and how we plan, design, and deliver the work.',
 };
 
 export default async function AboutPage() {

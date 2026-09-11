@@ -1,5 +1,10 @@
 import Link from 'next/link';
-import { ArrowRightIcon, CheckIcon } from 'lucide-react';
+import {
+	ArrowRightIcon,
+	ScanLineIcon,
+	LayersIcon,
+	RouteIcon,
+} from 'lucide-react';
 import { Container } from '@/components/marketing/container';
 import { AuditForm } from '@/components/audit/audit-form';
 import { enquiryCopy } from '@/data/audit';
@@ -9,6 +14,7 @@ import type { Locale } from '@/lib/locale';
 export function HeroSection({ locale }: { locale: Locale }) {
 	const copy = homepageCopy[locale];
 	const audit = enquiryCopy[locale];
+	const outcomeIcons = [ScanLineIcon, LayersIcon, RouteIcon];
 	return (
 		<header
 			data-analytics-section='hero'
@@ -38,17 +44,32 @@ export function HeroSection({ locale }: { locale: Locale }) {
 						{audit.proofLink}
 						<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
 					</Link>
-					<ul className='mt-9 hidden max-w-lg gap-3 border-t border-border/70 pt-6 text-sm leading-6 text-secondary-foreground lg:grid'>
-						{audit.benefits.map((benefit) => (
-							<li key={benefit} className='flex gap-3'>
-								<CheckIcon
-									className='mt-1 size-4 shrink-0 text-brand-readable'
-									aria-hidden
-								/>
-								{benefit}
-							</li>
-						))}
-					</ul>
+					<ol className='mt-9 hidden grid-cols-3 gap-5 lg:grid'>
+						{copy.heroOutcomes.map((outcome, index) => {
+							const Icon = outcomeIcons[index];
+							return (
+								<li key={outcome.label} className='relative min-w-0'>
+									<div className='mb-4 flex items-center gap-3'>
+										<span className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-brand-readable'>
+											<Icon className='size-5' aria-hidden />
+										</span>
+										{index < 2 && (
+											<span className='h-px flex-1 bg-border' aria-hidden />
+										)}
+									</div>
+									<p className='text-[10px] font-semibold tracking-widest text-brand-readable uppercase'>
+										{outcome.label}
+									</p>
+									<h2 className='mt-2 text-sm leading-5 font-semibold'>
+										{outcome.title}
+									</h2>
+									<p className='mt-2 text-xs leading-5 text-muted-foreground'>
+										{outcome.description}
+									</p>
+								</li>
+							);
+						})}
+					</ol>
 				</div>
 				<div
 					id='hero-audit'

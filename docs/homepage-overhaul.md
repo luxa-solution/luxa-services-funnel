@@ -16,7 +16,7 @@ These public pages reveal interaction patterns, not their conversion performance
 ## Answers to the design questions
 
 - **Is this the best hero?** It is a testable starting point: an immediate custom-software proposition, concrete platform examples, four visible fields, and a case-study link. Desktop pairs explanation and form; mobile puts a short explanation first and the form directly after it. Cold visitors can inspect work before enquiring.
-- **Is the copy useful?** “Custom software. Built around your workflow.” identifies the service and fit. Supporting copy names dashboards, learning platforms and internal systems. “Send audit enquiry” accurately describes submission; sending does not silently book a call.
+- **Is the copy useful?** “Less chasing updates. More time for the work.” leads with the everyday problem. The eyebrow and supporting text identify custom business software, learning platforms, dashboards and internal tools. “Start a conversation” welcomes general platform enquiries; sending does not silently book a call. The hero explains context, options and next steps through three connected outcome panels. See the [copy voice guide](copy-voice.md) for the full editorial pass.
 - **Is the font appropriate?** Retain Plus Jakarta Sans for a consistent, readable interface and headline. A new font family alone does not establish premium positioning or conversion performance. Arabic retains the site's locale typography.
 - **Is the composition premium?** Use a calm dark surface, strong scale, restrained borders, aligned form controls and real interface imagery. Remove homepage scroll reveals that can hide content. Quality comes from spacing, readability and usable states as well as visual treatment.
 - **Should sections move?** Yes: proposition/enquiry → selected work → solution outcomes → audit process → target organisations → investment and FAQs → closing enquiry/booking actions. Show evidence before longer explanations. Keep one enquiry form.
@@ -30,6 +30,7 @@ These public pages reveal interaction patterns, not their conversion performance
 - Dedicated audit has two steps, retained answers when going back, optional challenge/company information, and no mandatory budget or timeline.
 - shadcn Select supports keyboard navigation, wrapping long labels and RTL. Errors identify fields and focus the first invalid control. Pending, failure and success states remain in the page.
 - Booking uses `/book-call`, without a modal. Contact prefill uses short-lived session storage; blocked storage does not prevent booking. The external scheduler loads on the booking page.
+- Booking loading uses a decorative calendar skeleton with a screen-reader status; the iframe stays inaccessible until a trusted ready event. A delayed or failed load shows a compact recovery panel with retry and a direct link instead of an empty iframe.
 
 ## Measurement and next experiment
 
@@ -42,3 +43,5 @@ The next useful controlled experiment is four-field hero enquiry versus direct b
 ## Release verification
 
 Apply the existing nullable-company migration before deployment; check the private dashboard's handling of absent qualification. Verify persistence against the staging database. Confirm the actual Platform Audit Calendly event URL and availability: the configured account URL is not proof that visitors can select an audit slot. Local simulated success and calendar tests do not replace those release checks.
+
+A read-only check during the follow-up submission investigation found `company` still listed as required in the connected Supabase schema. The existing migration must be applied there; frontend changes do not remove that database constraint. The available service-key data API does not provide SQL migration access.

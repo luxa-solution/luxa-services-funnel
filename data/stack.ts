@@ -2,9 +2,9 @@ import type { StackItem } from '@/types/marketing';
 
 export const stackItems: StackItem[] = [
 	{
-		title: 'Fit-for-purpose stack',
+		title: 'Technology your team can maintain',
 		description:
-			'We choose the stack around the job: speed, maintainability, integrations, budget, and the team that will live with the platform after launch.',
+			'We consider running costs, integrations, and who will look after the software when choosing the tools for your project.',
 	},
 	{
 		title: 'Structured data model',
@@ -29,7 +29,7 @@ export const stackItems: StackItem[] = [
 	{
 		title: 'Secure authentication',
 		description:
-			'Authentication and permissions are validated where they matter, with clear boundaries between public, customer, staff, and admin surfaces.',
+			'Sign-in and permission checks protect customer, staff, and admin areas, including checks on the server before data is accessed.',
 	},
 	{
 		title: 'Traceable admin flows',
