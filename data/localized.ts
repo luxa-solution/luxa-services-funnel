@@ -7,7 +7,7 @@ export const localizedSite = {
 		primaryCTA: { label: 'Book a Platform Audit', href: '/book-call' },
 		secondaryCTA: { label: 'View Case Studies', href: '/case-studies' },
 		footerDescription:
-			'Business systems, built for control. Dashboards, LMS platforms, internal tools, and SaaS portals, designed around your workflow, not the other way around.',
+			'Custom software for managing records, following up on work, and helping your team serve customers and learners.',
 		scheduleCall: 'Schedule a call',
 		copyrightSuffix: 'All rights reserved.',
 		footerTagline:
@@ -17,7 +17,7 @@ export const localizedSite = {
 		primaryCTA: { label: 'احجز تدقيق المنصة', href: '/book-call' },
 		secondaryCTA: { label: 'شاهد دراسات الحالة', href: '/case-studies' },
 		footerDescription:
-			'أنظمة أعمال مصممة للتحكم: لوحات بيانات، منصات تعلم، أدوات داخلية، وبوابات SaaS مبنية حول سير عملك الفعلي.',
+			'برمجيات مخصصة لتنظيم السجلات ومتابعة العمل ومساعدة فريقك على خدمة العملاء والمتعلمين.',
 		scheduleCall: 'حدّد موعد مكالمة',
 		copyrightSuffix: 'جميع الحقوق محفوظة.',
 		footerTagline: 'لوحات بيانات ومنصات تعلم وأدوات داخلية وبوابات SaaS مخصصة.',
@@ -431,7 +431,7 @@ export const marketingCopy = {
 			scheduleCall: 'Schedule a call',
 			problem: 'Problem',
 			built: 'Built',
-			inspectableSnapshot: 'Inspectable snapshot',
+			inspectableSnapshot: 'Project screenshot',
 			viewBuildDetails: 'View build details',
 			openLiveProject: 'Open live project',
 			deliverable: 'Deliverable',
@@ -446,29 +446,29 @@ export const marketingCopy = {
 			audienceEyebrow: 'Who this is for',
 			audienceTitle: 'Built for teams like yours.',
 			problemsEyebrow: 'Problems it solves',
-			problemsTitle: 'The pain this platform removes.',
+			problemsTitle: 'Does any of this sound familiar?',
 			modulesEyebrow: 'Core modules',
-			modulesTitle: 'What the platform typically includes.',
+			modulesTitle: 'What we can include.',
 			modulesDescription:
-				'Scope is defined in the audit, these are the modules most builds draw from.',
+				'We choose the features with you after understanding the task. These are possible parts of the build.',
 			practiceEyebrow: 'In practice',
 			practiceTitle: 'How the system runs day to day.',
 			processEyebrow: 'How we work',
-			processTitle: 'From audit to launch, in controlled phases.',
+			processTitle: 'How we plan, build, and review the work.',
 		},
 		industryPage: {
-			patternEyebrow: 'The pattern we see',
-			patternTitle: 'Where the workflow breaks down.',
+			patternEyebrow: 'Everyday challenges',
+			patternTitle: 'Where time gets lost.',
 			solutionsEyebrow: 'Relevant Luxa solutions',
 			solutionsTitle: 'What we typically build here.',
 			modulesEyebrow: 'Common modules',
-			modulesTitle: 'Frequently scoped together.',
-			operatingEyebrow: 'Operating layer',
-			operatingTitle: 'What the workflow becomes.',
+			modulesTitle: 'Tasks the system can bring together.',
+			operatingEyebrow: 'In practice',
+			operatingTitle: 'Follow a task through the system.',
 			operatingDescription:
 				'A business operations build should make work visible, approvals traceable, and reporting less dependent on manual assembly.',
 			relatedEyebrow: 'Related work',
-			relatedTitle: 'A comparable engagement.',
+			relatedTitle: 'Take a look at a related project.',
 		},
 	},
 	ar: {
@@ -476,7 +476,7 @@ export const marketingCopy = {
 			scheduleCall: 'حدّد موعد مكالمة',
 			problem: 'المشكلة',
 			built: 'ما تم بناؤه',
-			inspectableSnapshot: 'لقطة قابلة للفحص',
+			inspectableSnapshot: 'صورة من المشروع',
 			viewBuildDetails: 'عرض تفاصيل البناء',
 			openLiveProject: 'فتح المشروع المباشر',
 			deliverable: 'المخرج',
@@ -491,29 +491,29 @@ export const marketingCopy = {
 			audienceEyebrow: 'لمن هذا',
 			audienceTitle: 'مصمم لفرق مثل فريقك.',
 			problemsEyebrow: 'المشكلات التي يحلها',
-			problemsTitle: 'الألم الذي تزيله هذه المنصة.',
+			problemsTitle: 'هل تواجه شيئاً من هذا؟',
 			modulesEyebrow: 'الوحدات الأساسية',
-			modulesTitle: 'ما الذي تتضمنه المنصة عادة.',
+			modulesTitle: 'ما يمكن أن يشمله المشروع.',
 			modulesDescription:
-				'يتم تحديد النطاق في التدقيق، وهذه هي الوحدات التي تعتمد عليها معظم المشاريع.',
+				'نختار الخصائص معك بعد فهم المهمة. هذه بعض الأجزاء التي قد تحتاجها.',
 			practiceEyebrow: 'في التطبيق',
 			practiceTitle: 'كيف يعمل النظام يوميا.',
 			processEyebrow: 'كيف نعمل',
-			processTitle: 'من التدقيق إلى الإطلاق بمراحل مضبوطة.',
+			processTitle: 'كيف نخطط للعمل ونبنيه ونراجعه.',
 		},
 		industryPage: {
-			patternEyebrow: 'النمط الذي نراه',
-			patternTitle: 'أين يتعطل سير العمل.',
+			patternEyebrow: 'تحديات يومية',
+			patternTitle: 'أين يضيع الوقت؟',
 			solutionsEyebrow: 'حلول Luxa المناسبة',
 			solutionsTitle: 'ما نبنيه عادة هنا.',
 			modulesEyebrow: 'وحدات شائعة',
-			modulesTitle: 'غالبا ما يتم تحديدها معا.',
-			operatingEyebrow: 'طبقة التشغيل',
-			operatingTitle: 'كيف يصبح سير العمل.',
+			modulesTitle: 'مهام يمكن للنظام جمعها.',
+			operatingEyebrow: 'في التطبيق',
+			operatingTitle: 'تابع مهمة عبر النظام.',
 			operatingDescription:
 				'يجب أن يجعل بناء عمليات الأعمال العمل مرئيا، والموافقات قابلة للتتبع، والتقارير أقل اعتمادا على التجميع اليدوي.',
 			relatedEyebrow: 'عمل مرتبط',
-			relatedTitle: 'تجربة مشابهة.',
+			relatedTitle: 'ألق نظرة على مشروع ذي صلة.',
 		},
 	},
 } satisfies Record<
@@ -566,59 +566,59 @@ export const pricingPageCopy = {
 	en: {
 		hero: {
 			eyebrow: 'Pricing guidance',
-			title: 'Guidance ranges, not fixed packages.',
+			title: 'Plan a budget for what you need to build.',
 			description:
-				'Every platform is scoped around workflows, roles, integrations, and launch expectations. These ranges show what engagements typically look like. The Platform Audit confirms the right path before anything is built.',
+				'A tool for one approval process is a different project from a learning platform with payments and several staff roles. These ranges give you a starting point; we agree on a quote once the work is defined.',
 		},
 		rangeNote:
 			'All ranges are guidance, not quotes. Final scope and investment are confirmed after the Platform Audit and System Blueprint.',
 		factors: {
 			eyebrow: 'What moves the range',
-			title: 'Factors that shape the investment.',
+			title: 'What affects the price?',
 			description:
-				'Pricing follows scope. These are the variables that matter most when we plan a build.',
+				'The work involved depends on what the system must do and how it connects to what you already use.',
 		},
 		includedTitle: 'Included in every engagement',
 		excludedTitle: 'Not included by default',
 		faq: {
 			eyebrow: 'Common questions',
-			title: 'Pricing and process, answered.',
+			title: 'Questions about cost and working together.',
 			description:
-				"If your question isn't here, the fastest way to get a real answer is the Platform Audit.",
+				'Here are answers to the questions you may have before getting in touch.',
 		},
 		booking: {
-			title: 'Want a real number for your project?',
+			title: 'Let’s talk about your budget and priorities.',
 			description:
-				"Book a Platform Audit. We'll review the workflows, roles, and integrations, then map the right build path and a realistic investment range.",
+				'Tell us what matters most. We’ll discuss what the project could involve and what we need to know before quoting.',
 		},
 	},
 	ar: {
 		hero: {
 			eyebrow: 'إرشاد التسعير',
-			title: 'نطاقات إرشادية، لا باقات ثابتة.',
+			title: 'خطط لميزانية ما تحتاج إلى بنائه.',
 			description:
-				'كل منصة تحدد حول سير العمل والأدوار والتكاملات وتوقعات الإطلاق. تعرض هذه النطاقات شكل المشاريع عادة، ويؤكد تدقيق المنصة المسار الصحيح قبل البناء.',
+				'أداة لإجراء موافقة واحد تختلف عن منصة تعلم تشمل المدفوعات وأدواراً متعددة للفريق. تمنحك هذه النطاقات نقطة بداية، ونتفق على السعر بعد تحديد العمل المطلوب.',
 		},
 		rangeNote:
 			'كل النطاقات إرشادية وليست عروض أسعار. يتم تأكيد النطاق والاستثمار بعد تدقيق المنصة ومخطط النظام.',
 		factors: {
 			eyebrow: 'ما الذي يحرك النطاق',
-			title: 'العوامل التي تشكل الاستثمار.',
+			title: 'ما الذي يؤثر في السعر؟',
 			description:
-				'يتبع التسعير النطاق. هذه هي المتغيرات الأهم عند تخطيط البناء.',
+				'يعتمد حجم العمل على ما يجب أن يفعله النظام وكيف يتصل بالأدوات التي تستخدمها.',
 		},
 		includedTitle: 'مشمول في كل مشروع',
 		excludedTitle: 'غير مشمول افتراضيا',
 		faq: {
 			eyebrow: 'أسئلة شائعة',
-			title: 'التسعير والعملية بإجابات واضحة.',
+			title: 'أسئلة عن التكلفة والعمل معنا.',
 			description:
-				'إذا لم تجد سؤالك هنا، فأسرع طريق لإجابة حقيقية هو تدقيق المنصة.',
+				'إجابات عن الأسئلة التي قد تخطر ببالك قبل التواصل معنا.',
 		},
 		booking: {
-			title: 'تريد رقما حقيقيا لمشروعك؟',
+			title: 'لنتحدث عن ميزانيتك وأولوياتك.',
 			description:
-				'ناقش ما تريد بناءه. سننظر إلى سير العمل والأدوار والتكاملات ثم نوجهك إلى الخطوة الصحيحة: بناء جديد أو إعادة بناء أو تدقيق منصة أعمق.',
+				'أخبرنا بما يهمك أكثر. نناقش ما قد يشمله المشروع وما نحتاج إلى معرفته قبل تقديم السعر.',
 		},
 	},
 } satisfies Record<
@@ -638,59 +638,59 @@ export const aboutPageCopy = {
 	en: {
 		hero: {
 			eyebrow: 'About Luxa',
-			title: 'Built for businesses that have outgrown their tools.',
+			title: 'Your team’s time should go into the work.',
 			description:
-				'Luxa is a platform partner for teams whose operations no longer fit inside spreadsheets, template LMS products, or off-the-shelf software. We design and build the system your workflow actually needs.',
+				'We build Luxa around a simple belief: people should be able to do their jobs without constantly chasing information. Our work brings records, tasks, and decisions into software that makes sense to the people using it.',
 		},
 		beliefsHeading: {
 			eyebrow: 'What we believe',
-			title: 'Principles that shape every build.',
+			title: 'What you can expect from us.',
 		},
 		buildHeading: {
 			eyebrow: 'What we build',
-			title: 'Four system types. One operational standard.',
+			title: 'From student records to customer accounts.',
 			description:
-				'Different surfaces, same foundations: role-based access, clear workflows, and reporting your leadership can trust.',
+				'The setting changes, but the questions are similar: who needs this information, what can they do with it, and what happens next?',
 		},
 		processHeading: {
 			eyebrow: 'How we work',
-			title: 'A process built around clarity.',
+			title: 'You should know what we’re building and why.',
 			description:
-				'Every engagement moves through the same phases; each one ends with a deliverable you keep, whether or not you continue.',
+				'We work through planning, design, development, and testing in stages you can review. We agree on the scope and deliverables with you before the work starts.',
 		},
 		standardsHeading: {
 			eyebrow: 'Engineering standards',
-			title: 'Built with the stack that fits the work.',
+			title: 'Software your team can keep using.',
 			description:
-				'Luxa is not tied to one vendor recipe. We choose practical, widely supported tools around the workflow, risk, budget, and long-term maintainability of each platform.',
+				'We choose technology with maintenance, running costs, and your team’s needs in mind. The work includes how people sign in, who can change records, and how updates are released.',
 		},
 		beliefs: [
 			{
-				title: 'Systems should match the workflow',
+				title: 'Understand the work first',
 				description:
-					'Generic tools force your team to work the way the software works. We build the reverse: software shaped around how your business already operates.',
+					'We ask your team to walk us through real tasks. That helps us keep what works and find the steps that need to change.',
 			},
 			{
-				title: 'Diagnosis before development',
+				title: 'Ask before we build',
 				description:
-					'Every engagement starts with a Platform Audit. Scoping failures kill platform projects, so we front-load the thinking, not the code.',
+					'We discuss the problem, the people involved, and the constraints before recommending software. A familiar tool may already solve part of it.',
 			},
 			{
-				title: 'Scope honesty over scope creep',
+				title: 'Be clear about the scope',
 				description:
-					"We'd rather tell you not to build something than sell you a system you don't need. Ranges are guidance, recommendations are honest.",
+					'We explain what is included, what needs more investigation, and what can wait. You should understand the recommendation before deciding to proceed.',
 			},
 			{
-				title: 'Operational software is serious software',
+				title: 'Plan for everyday use',
 				description:
-					"Role-based access, audit trails, and reliable reporting aren't add-ons. They're the baseline for systems businesses depend on.",
+					'A useful screen is only part of the job. We also plan permissions, record history, testing, and handover so your team can use and maintain the system.',
 			},
 		],
 		whatWeBuild: [
 			{
 				title: 'Business dashboards',
 				description:
-					'Executive overviews, live analytics, CRM workflows, and reporting that turn visibility into accountable action.',
+					'Dashboards that bring sales, outstanding work, and team responsibilities into one view.',
 			},
 			{
 				title: 'Custom LMS platforms',
@@ -705,55 +705,55 @@ export const aboutPageCopy = {
 			{
 				title: 'SaaS portals',
 				description:
-					'Auth, billing, customer dashboards, and admin consoles: engineered from validated MVP to scalable platform.',
+					'Customer accounts, subscriptions, and admin tools for teams building a software product.',
 			},
 		],
 		bookingDescription:
-			'Bring the workflow problem. The Platform Audit turns it into a build plan.',
+			'Tell us about a task your team struggles with. We’ll discuss what is happening and what might help.',
 	},
 	ar: {
 		hero: {
 			eyebrow: 'عن Luxa',
-			title: 'مصممة للأعمال التي تجاوزت أدواتها.',
+			title: 'وقت فريقك يستحق أن يذهب لإنجاز العمل.',
 			description:
-				'Luxa شريك منصات للفرق التي لم تعد عملياتها تناسب الجداول أو منتجات LMS القالبية أو البرامج الجاهزة. نصمم ونبني النظام الذي يحتاجه سير عملك فعلا.',
+				'نبني Luxa على قناعة بسيطة: ينبغي أن يتمكن الناس من أداء عملهم دون متابعة مستمرة للحصول على المعلومات. نجمع السجلات والمهام والقرارات في برمجيات يفهمها من يستخدمها.',
 		},
 		beliefsHeading: {
 			eyebrow: 'ما نؤمن به',
-			title: 'مبادئ تشكل كل بناء.',
+			title: 'ما يمكنك توقعه منا.',
 		},
 		buildHeading: {
 			eyebrow: 'ما نبنيه',
-			title: 'أربعة أنواع أنظمة. معيار تشغيلي واحد.',
+			title: 'من سجلات الطلاب إلى حسابات العملاء.',
 			description:
-				'أسطح مختلفة وأسس واحدة: صلاحيات حسب الدور، سير عمل واضح، وتقارير تثق بها القيادة.',
+				'يختلف المجال، لكن الأسئلة متشابهة: من يحتاج هذه المعلومة؟ ماذا يمكنه أن يفعل بها؟ وما الخطوة التالية؟',
 		},
 		processHeading: {
 			eyebrow: 'كيف نعمل',
-			title: 'عملية مبنية حول الوضوح.',
+			title: 'من حقك أن تعرف ما نبنيه ولماذا.',
 			description:
-				'يمر كل مشروع بالمراحل نفسها، وتنتهي كل مرحلة بمخرج تحتفظ به سواء أكملت أم لا.',
+				'نمر بالتخطيط والتصميم والتطوير والاختبار في مراحل يمكنك مراجعتها. نتفق معك على النطاق وما سنسلمه قبل بدء العمل.',
 		},
 		standardsHeading: {
 			eyebrow: 'معايير هندسية',
-			title: 'نبني بالتقنية التي تناسب العمل.',
+			title: 'برمجيات يستطيع فريقك الاستمرار في استخدامها.',
 			description:
-				'Luxa ليست مرتبطة بوصفة بائع واحد. نختار أدوات عملية ومدعومة حول سير العمل والمخاطر والميزانية وقابلية الصيانة.',
+				'نختار التقنية مع مراعاة الصيانة وتكاليف التشغيل واحتياجات فريقك. يشمل العمل تسجيل الدخول وصلاحيات تعديل السجلات وطريقة إصدار التحديثات.',
 		},
 		beliefs: [
-			{ title: 'يجب أن يطابق النظام سير العمل', description: 'الأدوات العامة تجبر الفريق على طريقة عمل البرنامج. نحن نبني العكس: برنامج يشبه طريقة عملك.' },
-			{ title: 'تشخيص قبل التطوير', description: 'يبدأ كل مشروع بتدقيق منصة. فشل النطاق يقتل مشاريع المنصات، لذلك نضع التفكير قبل الكود.' },
-			{ title: 'صدق النطاق قبل تضخم النطاق', description: 'نفضل أن نقول لك لا تبن شيئا على أن نبيعك نظاما لا تحتاجه. النطاقات إرشاد والتوصيات صادقة.' },
-			{ title: 'البرمجيات التشغيلية عمل جاد', description: 'الصلاحيات وسجلات التدقيق والتقارير الموثوقة ليست إضافات. إنها الأساس للأنظمة التي تعتمد عليها الأعمال.' },
+			{ title: 'نفهم العمل أولاً', description: 'نطلب من فريقك شرح مهام فعلية. يساعدنا ذلك على الحفاظ على ما يعمل جيداً وتحديد الخطوات التي تحتاج إلى تغيير.' },
+			{ title: 'نسأل قبل أن نبني', description: 'نناقش المشكلة والأشخاص المعنيين والقيود قبل اقتراح البرنامج. فقد تحل أداة تستخدمها بالفعل جزءاً منها.' },
+			{ title: 'نوضح نطاق العمل', description: 'نشرح ما يشمله المشروع وما يحتاج إلى دراسة وما يمكن تأجيله، حتى تفهم التوصية قبل اتخاذ القرار.' },
+			{ title: 'نخطط للاستخدام اليومي', description: 'الشاشة المفيدة جزء من العمل. نخطط أيضاً للصلاحيات وسجل التغييرات والاختبار والتسليم حتى يتمكن فريقك من استخدام النظام وصيانته.' },
 		],
 		whatWeBuild: [
-			{ title: 'لوحات بيانات الأعمال', description: 'نظرات تنفيذية وتحليلات حية وسير CRM وتقارير تحول الرؤية إلى إجراء واضح المسؤولية.' },
+			{ title: 'لوحات بيانات الأعمال', description: 'لوحات تجمع المبيعات والعمل المتبقي ومسؤوليات الفريق في عرض واحد.' },
 			{ title: 'منصات LMS مخصصة', description: 'بوابات طلاب وتسجيل مدفوع وتقديم دورات وتشغيل إدارة للتعليم والتدريب.' },
 			{ title: 'أدوات داخلية', description: 'سير عمل وموافقات وبوابات داخلية تزيل الخطوات اليدوية التي تمسك العمليات.' },
-			{ title: 'بوابات SaaS', description: 'مصادقة وفوترة ولوحات عملاء وإدارة، من MVP مثبت إلى منصة قابلة للتوسع.' },
+			{ title: 'بوابات SaaS', description: 'حسابات عملاء واشتراكات وأدوات إدارة للفرق التي تبني منتجاً برمجياً.' },
 		],
 		bookingDescription:
-			'أحضر مشكلة سير العمل. يحولها تدقيق المنصة إلى خطة بناء.',
+			'أخبرنا عن مهمة يجد فريقك صعوبة فيها. نناقش ما يحدث وما قد يساعده.',
 	},
 } satisfies Record<
 	Locale,
@@ -773,27 +773,27 @@ export const caseStudiesPageCopy = {
 	en: {
 		hero: {
 			eyebrow: 'Case Studies',
-			title: 'What changed when the system matched the workflow.',
+			title: 'The work, from problem to screen.',
 			description:
-				'Real engagement patterns and qualitative outcomes: no invented metrics, no inflated claims. Just what the problem was, what we built, and what it changed.',
+				'Explore the projects below to see what each organisation needed, what we designed and built, and how the screens support the work.',
 		},
 		booking: {
 			title: 'Facing a similar problem?',
 			description:
-				"Book a Platform Audit. We'll map the workflow problem and recommend whether to build, rebuild, or improve the tools you already have.",
+				'Tell us which parts feel familiar. We’ll discuss how the problem shows up in your organisation.',
 		},
 	},
 	ar: {
 		hero: {
 			eyebrow: 'أعمال مختارة',
-			title: 'ما الذي تغير عندما طابق النظام سير العمل.',
+			title: 'المشروع من المشكلة إلى الشاشة.',
 			description:
-				'أنماط مشاريع ونتائج نوعية حقيقية: بلا أرقام مخترعة أو ادعاءات منتفخة. فقط المشكلة، وما بنيناه، وما الذي تغير.',
+				'استكشف المشاريع التالية: ما احتاجته كل مؤسسة، وما صممناه وبنيناه، وكيف تدعم الشاشات العمل.',
 		},
 		booking: {
 			title: 'تواجه مشكلة مشابهة؟',
 			description:
-				'أحضر مشكلة سير العمل أو فكرة البناء. سنساعدك على تحديد هل تحتاج بناء جديدا أو إعادة بناء أو تدقيق منصة أعمق.',
+				'أخبرنا بما يشبه تجربتك. نناقش كيف تظهر المشكلة في مؤسستك.',
 		},
 	},
 } satisfies Record<

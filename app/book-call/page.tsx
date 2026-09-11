@@ -8,7 +8,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'Book a Platform Audit',
 	description:
-		'Choose a time for your Luxa Platform Audit. Discuss your workflows, platform gaps, and the right next step.',
+		'Book a Platform Audit with Luxa to discuss what you want to build or improve, the tools you use today, and where to start.',
 };
 export default async function BookCallPage() {
 	const locale = await getServerLocale();

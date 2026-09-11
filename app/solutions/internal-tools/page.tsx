@@ -7,7 +7,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'Internal Tools',
 	description:
-		'Luxa builds internal tools that replace spreadsheets and manual coordination, staff workflows, approvals, internal portals, and reporting with role-based permissions.',
+		'Luxa builds internal tools that give staff one place to submit requests, review approvals, and track work through to completion.',
 };
 
 export default async function InternalToolsPage() {

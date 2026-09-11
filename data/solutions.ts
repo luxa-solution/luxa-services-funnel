@@ -8,13 +8,13 @@ export const solutions: Solution[] = [
 		shortTitle: 'Custom LMS',
 		href: '/solutions/custom-lms',
 		summary:
-			'Learning platforms built around your cohorts, content model, admin workflows, and learner experience.',
+			'Keep enrolment, payments, lessons, and student progress together so staff can spend less time reconciling records.',
 		idealFor: ['Cohort programs', 'Training portals', 'Learner dashboards'],
 		hero: {
 			eyebrow: 'Custom LMS Platforms',
-			title: 'A learning platform shaped around your program, not a template.',
+			title: 'Enrolment, lessons, and progress in one place.',
 			description:
-				'Course businesses, academies, and training companies use Luxa to replace template LMS tools with a platform that matches their delivery model: cohorts, content, payments, staff workflows, and reporting in one system.',
+				'If your team checks one tool for payments and another for student access, a simple question can turn into an admin task. We build learning platforms that connect those records to the way you teach.',
 		},
 		audience: [
 			'Course businesses that have outgrown Teachable, Thinkific, or similar tools',
@@ -112,7 +112,7 @@ export const solutions: Solution[] = [
 		shortTitle: 'Dashboards',
 		href: '/solutions/business-dashboards',
 		summary:
-			'Decision surfaces that connect live data, team ownership, and next actions in one operating view.',
+			'See sales, outstanding tasks, and who is responsible without collecting updates from several tools.',
 		idealFor: [
 			'Growth and sales teams',
 			'Leadership reporting',
@@ -120,9 +120,9 @@ export const solutions: Solution[] = [
 		],
 		hero: {
 			eyebrow: 'Business Dashboards',
-			title: 'One live view of your operation, instead of asking around.',
+			title: 'Know what needs attention without asking around.',
 			description:
-				'Luxa dashboards connect live data to the people and actions behind it, replacing status meetings, spreadsheet reports, and disconnected CRM views with one operating system.',
+				'When sales, finance, and operations keep separate records, even a weekly update takes work. We build dashboards that bring the relevant information together and show who needs to act.',
 		},
 		audience: [
 			'Operations leads coordinating work across spreadsheets and chat',
@@ -144,7 +144,7 @@ export const solutions: Solution[] = [
 			{
 				title: 'Approvals leave no trail',
 				description:
-					'Sign-offs happen in chat and email, so accountability and history are unrecoverable.',
+					'Sign-offs spread across chat and email make it hard to find who approved a request and why.',
 			},
 			{
 				title: "Tools don't share a picture",
@@ -219,13 +219,13 @@ export const solutions: Solution[] = [
 		shortTitle: 'Internal Tools',
 		href: '/solutions/internal-tools',
 		summary:
-			'Role-based tools that replace manual coordination and give teams one reliable place to run work.',
+			'Give staff one place to submit requests, review approvals, and track a job through to completion.',
 		idealFor: ['Admin workflows', 'Approvals', 'Process automation'],
 		hero: {
 			eyebrow: 'Internal Tools',
-			title: 'Replace the spreadsheet that runs your business.',
+			title: 'Keep work moving after the first request.',
 			description:
-				'Teams use Luxa internal tools to move critical processes out of spreadsheets, inboxes, and memory, into a system with roles, rules, and a reliable record of what happened.',
+				'A request arrives in chat, approval happens by email, and someone updates a spreadsheet. We build internal tools that keep the details, the decision, and the next task together.',
 		},
 		audience: [
 			'Teams running core processes on shared spreadsheets',
@@ -242,12 +242,12 @@ export const solutions: Solution[] = [
 			{
 				title: 'Shared spreadsheets break silently',
 				description:
-					'Overwrites, stale copies, and permission chaos, with no history of who changed what.',
+					'Accidental edits and outdated copies make it difficult to know which record to use or who last changed it.',
 			},
 			{
 				title: 'Coordination eats management time',
 				description:
-					'Chasing updates and re-entering data across tools is a full-time job nobody was hired for.',
+					'Chasing updates and copying information between tools takes time away from the work a manager needs to oversee.',
 			},
 			{
 				title: 'No-code hit its ceiling',
@@ -322,20 +322,20 @@ export const solutions: Solution[] = [
 		shortTitle: 'SaaS Portals',
 		href: '/solutions/saas-portals',
 		summary:
-			'Customer, partner, and admin portal experiences for founders who need a platform surface that supports growth.',
+			'Help customers manage their accounts and subscriptions, with admin tools for the team supporting them.',
 		idealFor: ['Customer portals', 'Founder MVPs', 'Admin consoles'],
 		hero: {
 			eyebrow: 'SaaS Portals',
 			title:
-				'The platform surface your SaaS needs, engineered, not improvised.',
+				'Give customers a place to manage their account.',
 			description:
-				'Founders use Luxa to build the customer portals, admin consoles, and MVP platforms their product depends on, with auth, billing, and permissions done properly from the start.',
+				'Customers need to sign in, check their plan, and make changes. Your team needs to help them without editing the database. We build both sides of that experience.',
 		},
 		audience: [
 			'Founders taking a validated idea from prototype to real product',
-			'SaaS teams whose customer or admin surface is holding back growth',
+			'SaaS teams that need better customer or admin tools',
 			'Businesses productizing an internal capability for customers',
-			"Teams rebuilding a first version that wasn't engineered to scale",
+			'Teams rebuilding an early version as product requirements change',
 		],
 		problems: [
 			{
@@ -349,7 +349,7 @@ export const solutions: Solution[] = [
 					'Account changes, billing questions, and status checks all route through your inbox.',
 			},
 			{
-				title: "There's no real admin surface",
+				title: 'The team needs admin tools',
 				description:
 					'Support and operations work happens in the database or ad-hoc scripts instead of a console.',
 			},
@@ -373,7 +373,7 @@ export const solutions: Solution[] = [
 			{
 				title: 'Customer dashboard',
 				description:
-					'The self-serve surface where customers see status, manage their account, and get value.',
+					'A place for customers to check status and manage their accounts.',
 			},
 			{
 				title: 'Admin console',

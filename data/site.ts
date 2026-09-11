@@ -5,7 +5,7 @@ export const site = {
 	name: business.brandName,
 	url: business.websiteUrl,
 	description:
-		'Luxa designs and builds custom dashboards, LMS platforms, portals, and internal systems around the way each business actually works.',
+		'Luxa builds custom learning platforms, dashboards, internal tools, and customer portals that help teams manage records, follow up on work, and serve their users.',
 	/** Central contact details used by every booking and email CTA. */
 	contact: {
 		email: business.contact.email,

@@ -7,7 +7,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'Luxa for Healthcare Training',
 	description:
-		'Training platforms for healthcare training teams, structured delivery, progress visibility, coordinator dashboards, and audit-ready training records.',
+		'Luxa builds software for hospital and clinic training teams to organise assignments, completion records, reminders, and renewals.',
 };
 
 export default async function HealthcareTrainingIndustryPage() {

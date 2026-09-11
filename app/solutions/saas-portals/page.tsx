@@ -7,7 +7,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'SaaS Portals',
 	description:
-		'Luxa builds SaaS portal platforms for founders, auth, billing, customer dashboards, admin consoles, and API integrations engineered from MVP to scale.',
+		'Luxa builds customer portals for account and subscription management, with admin tools for the team supporting your users.',
 };
 
 export default async function SaaSPortalsPage() {

@@ -7,7 +7,7 @@ export const pricingRanges: PricingRange[] = [
 		name: 'Audit & Scope',
 		range: 'Exploratory',
 		description:
-			'For teams that need Luxa to map the platform opportunity before committing to a build.',
+			'For teams that need help deciding what to build and what to leave for later.',
 		bestFor: [
 			'Unclear scope',
 			'Multiple workflow pains',
@@ -24,10 +24,10 @@ export const pricingRanges: PricingRange[] = [
 		name: 'Starter Build',
 		range: investmentRanges.starter,
 		description:
-			'A focused platform surface: one core workflow, a tight dashboard, or a small internal tool done properly.',
+			'One main task, a small internal tool, or a dashboard for a specific team.',
 		bestFor: ['Single workflow', 'Small portal', 'Focused dashboard'],
 		includes: [
-			'System blueprint for the scoped surface',
+			'A plan for the agreed tasks and screens',
 			'UX/UI design and build',
 			'Role-based access and launch support',
 		],
@@ -37,11 +37,11 @@ export const pricingRanges: PricingRange[] = [
 		name: 'Focused Platform',
 		range: investmentRanges.focused,
 		description:
-			'A fuller platform with multiple roles, workflows, payments, and a complete user experience.',
+			'Several connected tasks and user roles, with payments or reporting where needed.',
 		bestFor: ['Custom LMS', 'Internal operations system', 'SaaS portal MVP'],
 		includes: [
 			'Full blueprint: roles, data model, workflows',
-			'Designed admin and user surfaces',
+			'Screens for your team and users',
 			'Payments, reporting, and structured launch',
 		],
 	},
@@ -50,7 +50,7 @@ export const pricingRanges: PricingRange[] = [
 		name: 'Expanded Platform',
 		range: investmentRanges.expanded,
 		description:
-			'A larger platform effort with deeper workflow complexity, integrations, or multi-phase expansion.',
+			'A broader system with more integrations, complex processes, or several planned releases.',
 		bestFor: ['Multi-role systems', 'Integrated workflows', 'Longer roadmap'],
 		includes: [
 			'Phased delivery plan',
@@ -64,7 +64,7 @@ export const pricingFactors = [
 	{
 		title: 'Roles and permissions',
 		description:
-			'Each user role adds screens, rules, and testing surface: admin, manager, instructor, student, or staff.',
+			'Each role may need different screens, permissions, and tests: for example, a manager, instructor, or student.',
 	},
 	{
 		title: 'Workflow complexity',

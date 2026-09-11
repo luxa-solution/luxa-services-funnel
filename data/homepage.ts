@@ -3,72 +3,72 @@ export const homepageCopy = {
 		heroOutcomes: [
 			{
 				label: 'Your context',
-				title: 'Start with the real problem',
+				title: 'Tell us what takes too long',
 				description:
-					'A new idea, disconnected tools, or a system you have outgrown.',
+					'Chasing payments, finding a record, or getting an approval. Start there.',
 			},
 			{
 				label: 'Your options',
-				title: 'Find the right approach',
+				title: 'Look at what needs to change',
 				description:
-					'Explore a custom build, a better workflow, or an existing platform.',
+					'We’ll discuss what your tools already do well and where you need help.',
 			},
 			{
 				label: 'Your next step',
-				title: 'Move forward with clarity',
+				title: 'Decide what comes first',
 				description:
-					'Understand what to explore next before committing to a build.',
+					'Agree on the problem to investigate before planning the software.',
 			},
 		],
 		eyebrow: 'Custom business software',
-		title: 'Custom software.',
-		accent: 'Built around your workflow.',
+		title: 'Less chasing updates.',
+		accent: 'More time for the work.',
 		description:
-			'Replace disconnected tools with dashboards, learning platforms, and internal systems designed for the way your organisation works.',
+			'When records sit in spreadsheets and updates live in chat, everyday work takes longer. Luxa builds custom learning platforms, dashboards, and internal tools that bring it together.',
 		proofEyebrow: 'Selected work',
-		proofTitle: 'See the systems behind the promise.',
+		proofTitle: 'A closer look at our work.',
 		proofDescription:
-			'Explore what we built, the workflow it supports, and the decisions behind it.',
-		solutionsEyebrow: 'Built for the work',
-		solutionsTitle: 'Less work around your tools. More work moving forward.',
+			'See how we organised school records and sales follow-up, with screens and an explanation of each project.',
+		solutionsEyebrow: 'What we build',
+		solutionsTitle: 'Software for the tasks your team handles every day.',
 		solutionsDescription:
-			'Start with the operating problem. Shape the platform around the people, processes, and information that need to connect.',
+			'Checking enrolment, reviewing sales, approving a request, or helping a customer manage their account. The task gives us a place to start.',
 		explore: 'Explore the solution',
 		outcomes: [
-			'Deliver learning in one place',
-			'See the operation clearly',
-			'Move work through the right steps',
-			'Give customers a better workspace',
+			'Keep enrolment and learning connected',
+			'See what needs attention today',
+			'Keep requests and approvals moving',
+			'Let customers manage their accounts',
 		],
 		processEyebrow: 'A clear first step',
-		processTitle: 'A conversation before a commitment.',
+		processTitle: 'Let’s talk about what is getting in the way.',
 		processDescription:
-			'You do not need a technical specification to start. A Platform Audit helps us understand the problem and decide what is worth building.',
+			'A Platform Audit is a conversation about your work and the tools behind it. Bring a problem or an idea; we’ll help you work out what needs a closer look.',
 		process: [
 			{
 				title: 'Share the essentials',
 				description:
-					'Tell us your organisation type and platform need. Four fields start the conversation.',
+					'Tell us your organisation type and what you need help with. Choose “Help me decide” if you’re unsure.',
 			},
 			{
-				title: 'Talk through the workflow',
+				title: 'Walk us through a real task',
 				description:
-					'Discuss what is getting in the way, who uses the system, and what needs to improve.',
+					'Where does it start? Who handles it? Where do people have to chase an update or enter the same information again?',
 			},
 			{
 				title: 'Agree on the next step',
 				description:
-					'Explore whether to build, improve an existing platform, or define the scope further.',
+					'Discuss whether to improve what you have, explore a custom build, or do more planning first.',
 			},
 		],
-		fitEyebrow: 'Your operating context matters',
-		fitTitle: 'Different organisations. The same need for clarity.',
+		fitEyebrow: 'Who we work with',
+		fitTitle: 'The details depend on your organisation.',
 		fitDescription:
-			'We focus on these organisation types. Your specific workflow shapes the solution.',
+			'For a school, it might be fees and attendance. For a logistics team, delayed deliveries. We focus on the organisations below and ask how the work happens in yours.',
 		investmentEyebrow: 'Investment guidance',
-		investmentTitle: 'A useful starting point for planning.',
+		investmentTitle: 'What should you budget?',
 		investmentDescription:
-			'Custom builds typically start at {amount}. Scope, integrations, and workflow complexity shape the final investment.',
+			'Custom builds typically start at {amount}. The number of users, tasks, and tools we need to connect will shape the quote.',
 		pricingLink: 'Explore pricing guidance',
 		faqTitle: 'Before you get in touch',
 		faqs: [
@@ -88,78 +88,78 @@ export const homepageCopy = {
 					'No. Your enquiry is sent first. You can then choose a call time on the booking page when you are ready.',
 			},
 		],
-		closingTitle: 'Bring the workflow. Let’s find the next step.',
+		closingTitle: 'What would you like to make easier?',
 		closingDescription:
-			'Send a short enquiry or choose a time to talk about your platform.',
+			'Tell us what your team is working around, or what you want to build. You don’t need all the answers yet.',
 		backToForm: 'Send an enquiry',
 	},
 	ar: {
 		heroOutcomes: [
 			{
 				label: 'سياق عملك',
-				title: 'ابدأ بالمشكلة الفعلية',
+				title: 'أخبرنا بما يستغرق وقتك',
 				description:
-					'فكرة جديدة أو أدوات منفصلة أو نظام لم يعد يلبي احتياجاتك.',
+					'متابعة دفعة، أو البحث عن سجل، أو انتظار موافقة. لنبدأ من هناك.',
 			},
 			{
 				label: 'خياراتك',
-				title: 'حدد النهج المناسب',
-				description: 'استكشف بناءً مخصصاً أو تحسين سير العمل أو منصة قائمة.',
+				title: 'نناقش ما يحتاج إلى تغيير',
+				description: 'نتعرف على ما تؤديه أدواتك جيداً وأين تحتاج إلى مساعدة.',
 			},
 			{
 				label: 'خطوتك التالية',
-				title: 'تقدم بوضوح',
-				description: 'حدد ما يستحق الاستكشاف قبل الالتزام ببناء المنصة.',
+				title: 'نحدد ما نبدأ به',
+				description: 'نتفق على المشكلة التي تستحق الدراسة قبل التخطيط للبرنامج.',
 			},
 		],
 		eyebrow: 'برمجيات أعمال مخصصة',
-		title: 'برمجيات مخصصة.',
-		accent: 'مصممة حول سير عملك.',
+		title: 'وقت أقل في المتابعة.',
+		accent: 'ووقت أكثر لإنجاز العمل.',
 		description:
-			'استبدل الأدوات المنفصلة بلوحات بيانات ومنصات تعلم وأنظمة داخلية مصممة لطريقة عمل مؤسستك.',
+			'حين تتوزع السجلات بين الجداول والتحديثات بين المحادثات، تستغرق المهام اليومية وقتاً أطول. نبني في Luxa منصات تعلم ولوحات بيانات وأدوات داخلية تجمعها في مكان واحد.',
 		proofEyebrow: 'أعمال مختارة',
-		proofTitle: 'شاهد الأنظمة وراء الوعد.',
-		proofDescription: 'استكشف ما بنيناه وسير العمل الذي يدعمه والقرارات وراءه.',
-		solutionsEyebrow: 'مصمم للعمل',
-		solutionsTitle: 'عقبات أقل مع أدواتك. تقدم أكبر في عملك.',
+		proofTitle: 'ألق نظرة أقرب على أعمالنا.',
+		proofDescription: 'شاهد كيف نظمنا سجلات مدرسة ومتابعة المبيعات، مع صور للشاشات وشرح لكل مشروع.',
+		solutionsEyebrow: 'ما نبنيه',
+		solutionsTitle: 'برمجيات للمهام التي يتولاها فريقك يومياً.',
 		solutionsDescription:
-			'ابدأ بالمشكلة التشغيلية، ثم صمم المنصة حول الأشخاص والعمليات والمعلومات التي تحتاج إلى الترابط.',
+			'مراجعة التسجيل أو المبيعات، والموافقة على طلب، ومساعدة عميل في إدارة حسابه. نبدأ من المهمة نفسها.',
 		explore: 'استكشف الحل',
 		outcomes: [
-			'قدم التعلم في مكان واحد',
-			'شاهد عملياتك بوضوح',
-			'أنجز العمل عبر الخطوات المناسبة',
-			'امنح عملاءك مساحة عمل أفضل',
+			'اربط التسجيل بالتعلم',
+			'اعرف ما يحتاج إلى اهتمامك اليوم',
+			'تابع الطلبات والموافقات',
+			'دع العملاء يديرون حساباتهم',
 		],
 		processEyebrow: 'خطوة أولى واضحة',
-		processTitle: 'محادثة قبل الالتزام.',
+		processTitle: 'لنتحدث عما يعطل العمل.',
 		processDescription:
-			'لا تحتاج إلى مواصفات تقنية للبدء. يساعدنا تدقيق المنصة على فهم المشكلة وتحديد ما يستحق البناء.',
+			'تدقيق المنصة محادثة عن عملك والأدوات التي تعتمد عليها. شاركنا مشكلة أو فكرة لنحدد معاً ما يحتاج إلى دراسة.',
 		process: [
 			{
 				title: 'شارك الأساسيات',
 				description:
-					'أخبرنا بنوع مؤسستك واحتياج منصتك. أربع معلومات لبدء المحادثة.',
+					'أخبرنا بنوع مؤسستك وما تحتاج إلى المساعدة فيه. يمكنك اختيار المساعدة في تحديد احتياجك.',
 			},
 			{
-				title: 'ناقش سير العمل',
+				title: 'اشرح لنا مهمة فعلية',
 				description:
-					'ناقش ما يعوق العمل ومن يستخدم النظام وما يحتاج إلى تحسين.',
+					'أين تبدأ؟ من يتولاها؟ وأين يضطر الفريق إلى متابعة تحديث أو إدخال المعلومة نفسها مرة أخرى؟',
 			},
 			{
 				title: 'اتفق على الخطوة التالية',
 				description:
-					'استكشف إمكانية البناء أو تحسين منصة قائمة أو تحديد النطاق بشكل أدق.',
+					'نناقش تحسين ما لديك أو دراسة بناء مخصص أو استكمال التخطيط أولاً.',
 			},
 		],
-		fitEyebrow: 'سياق عملك مهم',
-		fitTitle: 'مؤسسات مختلفة. وحاجة مشتركة إلى الوضوح.',
+		fitEyebrow: 'من نخدم',
+		fitTitle: 'التفاصيل تختلف من مؤسسة إلى أخرى.',
 		fitDescription:
-			'نركز على أنواع المؤسسات التالية، ويحدد سير عملك الخاص الحل المناسب.',
+			'قد تكون الرسوم والحضور في مدرسة، أو تأخر التسليم لدى شركة لوجستية. نركز على المؤسسات التالية ونسأل كيف يجري العمل في مؤسستك.',
 		investmentEyebrow: 'إرشادات الاستثمار',
-		investmentTitle: 'نقطة بداية مفيدة للتخطيط.',
+		investmentTitle: 'ما الميزانية التي تحتاجها؟',
 		investmentDescription:
-			'تبدأ المشاريع المخصصة عادة من {amount}. ويحدد النطاق والتكاملات وتعقيد سير العمل الاستثمار النهائي.',
+			'تبدأ المشاريع المخصصة عادة من {amount}. ويتحدد السعر بحسب المستخدمين والمهام والأدوات التي تحتاج إلى ربطها.',
 		pricingLink: 'استكشف إرشادات التسعير',
 		faqTitle: 'قبل التواصل معنا',
 		faqs: [
@@ -179,8 +179,8 @@ export const homepageCopy = {
 					'لا. يتم إرسال استفسارك أولاً، ويمكنك بعدها اختيار موعد للمكالمة من صفحة الحجز عندما تكون مستعداً.',
 			},
 		],
-		closingTitle: 'شارك سير عملك. لنحدد الخطوة التالية.',
-		closingDescription: 'أرسل استفساراً قصيراً أو اختر موعداً للحديث عن منصتك.',
+		closingTitle: 'ما الذي تريد أن يصبح أسهل؟',
+		closingDescription: 'أخبرنا بما يضطر فريقك إلى تجاوزه يومياً، أو بما تريد بناءه. لا تحتاج إلى جميع الإجابات الآن.',
 		backToForm: 'أرسل استفساراً',
 	},
 } as const;

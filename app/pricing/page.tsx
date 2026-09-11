@@ -23,7 +23,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'Pricing Guidance',
 	description:
-		'Luxa pricing guidance for platform audits, starter builds, focused platforms, and expanded platform engagements: ranges, not fixed packages.',
+		'Plan a budget for custom software with Luxa. See indicative price ranges, what affects the cost, and how we agree on the scope of a project.',
 };
 
 export default async function PricingPage() {

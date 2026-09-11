@@ -4,17 +4,17 @@ export const faqs: FAQ[] = [
 	{
 		question: 'Is Luxa a software agency?',
 		answer:
-			'Luxa is a custom platform partner focused on LMS platforms, dashboards, internal tools, and SaaS portals. We diagnose the operational problem first, then build the system that solves it.',
+			'Yes. We design and build custom learning platforms, dashboards, internal tools, and customer portals. We start by understanding the work your team needs to do.',
 	},
 	{
 		question: 'Do you sell fixed packages?',
 		answer:
-			'No. Pricing ranges are guidance only, because scope depends on workflows, roles, data, integrations, and launch expectations. The Platform Audit produces a concrete range for your specific build.',
+			'We scope each project separately. The ranges on this page help you plan; we agree on the work and price once the requirements are understood.',
 	},
 	{
 		question: 'What happens in a Platform Audit?',
 		answer:
-			'Luxa reviews your current process, tools, and roles, identifies the highest-value platform opportunities, and recommends a scoped build path with a realistic investment range.',
+			'We talk through your current process, where it gets difficult, and what you want to change. From there, we discuss whether to improve your tools, investigate a custom build, or do more planning.',
 	},
 	{
 		question: 'Can Luxa work with our existing tools?',
@@ -24,7 +24,7 @@ export const faqs: FAQ[] = [
 	{
 		question: 'How long does a typical build take?',
 		answer:
-			'It depends on scope. Focused builds often ship their first working milestone within weeks of the blueprint being approved. The audit gives you a realistic timeline before you commit.',
+			'The timing depends on the tasks, integrations, and testing involved. We agree on a delivery plan once the scope is understood, with milestones you can review along the way.',
 	},
 	{
 		question: 'Who owns the platform after launch?',
@@ -34,11 +34,11 @@ export const faqs: FAQ[] = [
 	{
 		question: "What if we're not sure what we need yet?",
 		answer:
-			"That's exactly what the Platform Audit is for. Many teams arrive with a symptom, slow reporting, spreadsheet chaos, a limiting LMS, and leave with a mapped system and a phased plan.",
+			'You can start with a problem: checking who has paid, following up on an approval, or finding the latest figures. We’ll ask questions to understand it before discussing software.',
 	},
 	{
 		question: 'Do you provide support after launch?',
 		answer:
-			'Yes. Care Plans cover monitoring, fixes, and iterative improvements. Platforms evolve with the business, and most clients continue with a monthly retainer after launch.',
+			'Yes. We can agree on a Care Plan for monitoring, fixes, and further improvements. We discuss the scope and cost of ongoing support separately.',
 	},
 ];

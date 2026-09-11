@@ -7,7 +7,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'Business Dashboards',
 	description:
-		'Luxa builds operational dashboards, executive overviews, approval workflows, payments, audit logs, and role-based reporting for teams replacing manual coordination.',
+		'Custom dashboards from Luxa to bring sales, outstanding tasks, and team responsibilities together without collecting updates from several tools.',
 };
 
 export default async function BusinessDashboardsPage() {

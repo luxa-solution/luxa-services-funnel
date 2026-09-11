@@ -68,17 +68,17 @@ export const funnelCopy = {
 		},
 		solutions: {
 			eyebrow: 'Solutions',
-			title: 'Systems shaped around the work.',
+			title: 'What does your team need to get done?',
 			description:
-				'Luxa designs the operating layer your team, customers, or learners actually need. Start with the workflow; choose the right system after.',
+				'Enrol learners, check delivery status, approve requests, or manage customer accounts. We build software around those tasks and the people responsible for them.',
 			idealFor: 'Common fit',
 		},
 		booking: {
 			eyebrow: 'Platform Audit',
-			title: 'Bring the workflow problem. Leave with a clear build direction.',
+			title: 'Show us where the work gets stuck.',
 			description:
-				'We will review what is breaking, what the system needs to control, and whether the right move is to build, rebuild, or improve what you already have.',
-			points: ['Workflow diagnosis', 'Recommended scope', 'Investment direction'],
+				'Bring a task, a problem, or a product idea. We’ll ask how things work today and discuss what could help.',
+			points: ['Your current process', 'What needs to change', 'Where to start'],
 			primary: 'Book a Platform Audit',
 			shortPrimary: 'Book an Audit',
 			schedulePrefix: 'Prefer a conversation first?',
@@ -86,7 +86,7 @@ export const funnelCopy = {
 		},
 		footer: {
 			description:
-				'Custom business systems built around the way your operation actually works.',
+				'We build custom software to help teams spend less time chasing information and more time doing their work.',
 			navigationLabel: 'Footer navigation',
 		},
 	},
@@ -122,24 +122,24 @@ export const funnelCopy = {
 		},
 		solutions: {
 			eyebrow: 'الحلول',
-			title: 'أنظمة تتشكل حول العمل.',
+			title: 'ما الذي يحتاج فريقك إلى إنجازه؟',
 			description:
-				'تصمم Luxa طبقة التشغيل التي يحتاجها فريقك أو عملاؤك أو المتعلمون فعلا. نبدأ من سير العمل ثم نختار النظام المناسب.',
+				'تسجيل متعلمين أو متابعة تسليم أو اعتماد طلبات أو إدارة حسابات العملاء. نبني البرنامج حول هذه المهام ومن يتولاها.',
 			idealFor: 'ملاءمة شائعة',
 		},
 		booking: {
 			eyebrow: 'تدقيق المنصة',
-			title: 'أحضر مشكلة سير العمل. واخرج باتجاه واضح للبناء.',
+			title: 'أرنا أين يتعطل العمل.',
 			description:
-				'سنراجع ما يتعطل، وما الذي يجب أن يتحكم فيه النظام، وهل الخطوة الصحيحة هي البناء أو إعادة البناء أو تحسين ما لديك.',
-			points: ['تشخيص سير العمل', 'نطاق موصى به', 'اتجاه الاستثمار'],
+				'شاركنا مهمة أو مشكلة أو فكرة منتج. نسأل كيف يجري العمل اليوم ونناقش ما قد يساعدك.',
+			points: ['طريقتك الحالية', 'ما يحتاج إلى تغيير', 'من أين نبدأ'],
 			primary: 'احجز تدقيق المنصة',
 			shortPrimary: 'احجز التدقيق',
 			schedulePrefix: 'تفضل محادثة أولا؟',
 			schedule: 'حدّد موعد مكالمة',
 		},
 		footer: {
-			description: 'أنظمة أعمال مخصصة مبنية حول طريقة عمل عملياتك الفعلية.',
+			description: 'نبني برمجيات مخصصة لتقضي الفرق وقتاً أقل في البحث عن المعلومات ووقتاً أكثر في إنجاز العمل.',
 			navigationLabel: 'تنقل التذييل',
 		},
 	},

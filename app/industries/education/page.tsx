@@ -7,7 +7,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'Luxa for Education',
 	description:
-		'Custom learning platforms for education businesses, student portals, paid enrollment, course delivery, instructor tools, and admin operations built around your program.',
+		'Luxa builds learning and admin platforms that connect student enrolment, fees, lessons, and progress for schools and online academies.',
 };
 
 export default async function EducationIndustryPage() {

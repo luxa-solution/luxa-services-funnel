@@ -11,7 +11,7 @@ import { getServerLocale } from '@/lib/locale-server';
 export const metadata: Metadata = {
 	title: 'Solutions',
 	description:
-		'An overview of the custom dashboards, learning platforms, internal tools, and SaaS portals Luxa builds around real workflows.',
+		'Explore custom learning platforms, business dashboards, internal tools, and customer portals from Luxa, with examples of the tasks each can support.',
 };
 
 export default async function SolutionsPage() {
