@@ -1,15 +1,11 @@
 import Link from 'next/link';
-import {
-	ArrowRightIcon,
-	CalendarClockIcon,
-	CheckIcon,
-} from 'lucide-react';
+import { ArrowRightIcon, CalendarClockIcon, CheckIcon } from 'lucide-react';
 
 import { PointerField } from '@/components/marketing/pointer-field';
 import { Button } from '@/components/ui/button';
 import { funnelCopy } from '@/data/funnel';
 import { localizedSite } from '@/data/localized';
-import { site } from '@/data/site';
+import { enquiryCopy } from '@/data/audit';
 import { getServerLocale } from '@/lib/locale-server';
 import { cn } from '@/lib/utils';
 
@@ -35,7 +31,8 @@ export async function BookingCTA({
 			className={cn(
 				'relative isolate overflow-hidden border border-border bg-card px-6 py-7 shadow-[0_36px_120px_-72px_color-mix(in_oklch,var(--foreground)_65%,transparent)] md:px-10 md:py-10 lg:px-12 lg:py-12',
 				className,
-			)}>
+			)}
+		>
 			<div
 				aria-hidden
 				className='pointer-events-none absolute inset-0 bg-grid-lines opacity-25'
@@ -79,7 +76,8 @@ export async function BookingCTA({
 							{copy.points.map((point, index) => (
 								<li
 									key={point}
-									className='flex items-center gap-3 py-3 text-sm font-medium text-secondary-foreground'>
+									className='flex items-center gap-3 py-3 text-sm font-medium text-secondary-foreground'
+								>
 									<span className='font-mono text-[10px] text-primary'>
 										0{index + 1}
 									</span>
@@ -95,7 +93,8 @@ export async function BookingCTA({
 						<Button
 							size='lg'
 							className='group mt-5 h-13 w-full rounded-none px-6 text-sm font-semibold'
-							render={<Link href={cta.href} />}>
+							render={<Link href={cta.href} />}
+						>
 							{copy.primary}
 							<ArrowRightIcon
 								data-icon='inline-end'
@@ -105,17 +104,12 @@ export async function BookingCTA({
 
 						{showSecondary ? (
 							<p className='mt-4 text-xs text-muted-foreground'>
-								{copy.schedulePrefix}{' '}
 								<a
-									href={site.contact.calendlyUrl}
-									target='_blank'
-									rel='noopener noreferrer'
-									className='inline-flex items-center gap-1.5 rounded-sm font-semibold text-secondary-foreground underline decoration-border underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50'>
-									<CalendarClockIcon
-										className='size-3.5'
-										aria-hidden
-									/>
-									{copy.schedule}
+									href='/audit'
+									className='inline-flex items-center gap-1.5 rounded-sm font-semibold text-secondary-foreground underline decoration-border underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50'
+								>
+									<CalendarClockIcon className='size-3.5' aria-hidden />
+									{enquiryCopy[locale].enquiryLink}
 								</a>
 							</p>
 						) : null}

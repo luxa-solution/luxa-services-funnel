@@ -36,6 +36,7 @@
 	--color-secondary: var(--secondary);
 	--color-primary-foreground: var(--primary-foreground);
 	--color-primary: var(--primary);
+	--color-brand-readable: var(--brand-readable);
 	--color-popover-foreground: var(--popover-foreground);
 	--color-popover: var(--popover);
 	--color-card-foreground: var(--card-foreground);
@@ -55,6 +56,7 @@
 	--brand-light: #fbfcfd;
 	--brand-teal: #12bbbb;
 	--brand-dark: #1a1d22;
+	--brand-readable: color-mix(in oklch, var(--brand-teal) 55%, var(--brand-dark));
 	--background: var(--brand-light);
 	--foreground: var(--brand-dark);
 	--card: color-mix(in oklch, var(--brand-light) 96%, var(--brand-teal));
@@ -101,6 +103,7 @@
 }
 
 .dark {
+	--brand-readable: var(--brand-teal);
 	--background: var(--brand-dark);
 	--foreground: var(--brand-light);
 	--card: color-mix(in oklch, var(--brand-dark) 94%, var(--brand-teal));

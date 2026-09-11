@@ -12,37 +12,40 @@ type BaseLeadSubmission = {
 	honeypot?: string;
 	fullName: string;
 	email: string;
-	company: string;
+	company?: string;
 };
 
 export type QuickStartSubmission = BaseLeadSubmission & {
 	formType: 'quick_start';
 	projectType: string;
+	icp_category?: PublicIcpCategory;
 };
 
 export type PlatformAuditSubmission = BaseLeadSubmission & {
 	formType: 'platform_audit';
-	website: string;
+	website?: string;
 	projectType: string;
 	icp_category: PublicIcpCategory;
-	systemStatus: string;
-	problems: string;
-	improveFirst: string;
-	budget: string;
-	timeline: string;
-	decisionStage: string;
-	context: string;
-	nextStep: string;
+	systemStatus?: string;
+	problems?: string;
+	improveFirst?: string;
+	budget?: string;
+	timeline?: string;
+	decisionStage?: string;
+	context?: string;
+	nextStep?: string;
 };
 
-export type LeadSubmissionInput = QuickStartSubmission | PlatformAuditSubmission;
+export type LeadSubmissionInput =
+	| QuickStartSubmission
+	| PlatformAuditSubmission;
 
 export type LeadSubmissionResult =
 	| { success: true; submissionId: string }
 	| {
 			success: false;
 			code: 'invalid' | 'rate_limited' | 'configuration' | 'unavailable';
-		};
+	  };
 
 export type ValidatedLeadSubmission = {
 	idempotency_key: string;
@@ -51,7 +54,7 @@ export type ValidatedLeadSubmission = {
 	pathname: string;
 	full_name: string;
 	email: string;
-	company: string;
+	company: string | null;
 	website: string | null;
 	project_type: string;
 	industry: string | null;

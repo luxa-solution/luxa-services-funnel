@@ -76,7 +76,7 @@ export default function ErrorPage({
 					<Button
 						variant='ghost'
 						className='h-11 px-5 text-muted-foreground hover:text-foreground'
-						render={<Link href='/audit' />}>
+						render={<Link href='/book-call' />}>
 						{copy.startAudit}
 					</Button>
 				</div>

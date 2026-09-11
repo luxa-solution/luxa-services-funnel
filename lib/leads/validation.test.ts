@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { investmentRanges } from '../../data/business';
+import { publicIcpCategories } from '../../data/icp-categories';
 import type { LeadSubmissionInput } from './types';
 import { validateLeadSubmission } from './validation';
 
@@ -36,6 +37,73 @@ const audit: LeadSubmissionInput = {
 };
 
 describe('lead submission validation', () => {
+	it('persists every public hero segment and rejects internal qualification', () => {
+		for (const category of publicIcpCategories) {
+			const result = validateLeadSubmission({
+				...base,
+				formType: 'quick_start',
+				projectType: 'Not sure',
+				icp_category: category.value,
+			});
+			expect(result.success).toBe(true);
+			if (result.success)
+				expect(result.data).toMatchObject({
+					industry: category.value,
+					icp_category: category.value,
+				});
+		}
+		expect(
+			validateLeadSubmission({
+				...base,
+				formType: 'quick_start',
+				projectType: 'Not sure',
+				icp_category: 'not_icp',
+			} as unknown as LeadSubmissionInput).success,
+		).toBe(false);
+	});
+	it('accepts a three-field enquiry without inventing company information', () => {
+		const result = validateLeadSubmission({
+			...base,
+			company: undefined,
+			formType: 'quick_start',
+			projectType: 'Not sure',
+		});
+		expect(result.success).toBe(true);
+		if (result.success) expect(result.data.company).toBeNull();
+	});
+
+	it('accepts a minimal audit and preserves absent qualification as null', () => {
+		const result = validateLeadSubmission({
+			...base,
+			company: undefined,
+			formType: 'platform_audit',
+			projectType: 'Dashboard',
+			icp_category: 'other',
+		});
+		expect(result.success).toBe(true);
+		if (result.success)
+			expect(result.data).toMatchObject({
+				company: null,
+				website: null,
+				problems: null,
+				budget: null,
+				timeline: null,
+				decision_stage: null,
+			});
+	});
+
+	it('rejects malformed optional information instead of silently dropping it', () => {
+		expect(
+			validateLeadSubmission({ ...audit, company: 'x'.repeat(161) }).success,
+		).toBe(false);
+		expect(
+			validateLeadSubmission({ ...audit, context: 'x'.repeat(5001) }).success,
+		).toBe(false);
+		expect(
+			validateLeadSubmission({ ...audit, website: 'x'.repeat(501) }).success,
+		).toBe(false);
+	});
+
 	it('normalizes a valid quick-start lead', () => {
 		const result = validateLeadSubmission({
 			...base,
@@ -63,12 +131,16 @@ describe('lead submission validation', () => {
 
 	it('rejects internal and unknown ICP classifications from the public form', () => {
 		expect(
-			validateLeadSubmission({ ...audit, icp_category: 'not_icp' } as unknown as LeadSubmissionInput)
-				.success,
+			validateLeadSubmission({
+				...audit,
+				icp_category: 'not_icp',
+			} as unknown as LeadSubmissionInput).success,
 		).toBe(false);
 		expect(
-			validateLeadSubmission({ ...audit, icp_category: 'unknown' } as unknown as LeadSubmissionInput)
-				.success,
+			validateLeadSubmission({
+				...audit,
+				icp_category: 'unknown',
+			} as unknown as LeadSubmissionInput).success,
 		).toBe(false);
 	});
 
@@ -77,7 +149,8 @@ describe('lead submission validation', () => {
 			validateLeadSubmission({ ...audit, email: 'not-an-email' }).success,
 		).toBe(false);
 		expect(
-			validateLeadSubmission({ ...audit, website: 'javascript:alert(1)' }).success,
+			validateLeadSubmission({ ...audit, website: 'javascript:alert(1)' })
+				.success,
 		).toBe(false);
 	});
 

@@ -9,13 +9,11 @@ export function Eyebrow({ children, className }: EyebrowProps) {
 	return (
 		<p
 			className={cn(
-				'inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-primary uppercase',
+				'inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-brand-readable uppercase',
 				className,
-			)}>
-			<span
-				aria-hidden
-				className='h-px w-6 bg-primary/60'
-			/>
+			)}
+		>
+			<span aria-hidden className='h-px w-6 bg-primary/60' />
 			{children}
 		</p>
 	);
@@ -42,7 +40,8 @@ export function SectionHeading({
 				'max-w-2xl space-y-4',
 				align === 'center' && 'mx-auto text-center',
 				className,
-			)}>
+			)}
+		>
 			{eyebrow ? (
 				<Eyebrow className={cn(align === 'center' && 'justify-center')}>
 					{eyebrow}

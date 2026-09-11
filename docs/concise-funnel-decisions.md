@@ -1,3 +1,5 @@
+> Historical design record. The layout and hero decisions below are superseded by [the homepage overhaul](homepage-overhaul.md): a four-field hero enquiry, normal booking navigation, and a two-step dedicated audit.
+
 # Concise funnel decisions
 
 ## Conversion goal

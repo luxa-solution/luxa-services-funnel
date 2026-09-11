@@ -13,7 +13,7 @@ export const site = {
 	},
 	primaryCTA: {
 		label: 'Book a Platform Audit',
-		href: '/audit',
+		href: '/book-call',
 	} satisfies CTA,
 	secondaryCTA: {
 		label: 'View Case Studies',

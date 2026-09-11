@@ -1,141 +1,37 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-	ArrowRightIcon,
-	CalendarClockIcon,
-	CheckIcon,
-	MailIcon,
-} from 'lucide-react';
-
-import { PageHeader } from '@/components/marketing/page-header';
+import { BookingCalendar } from '@/components/audit/booking';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
-import { Button } from '@/components/ui/button';
-import { bookCallPageCopy } from '@/data/localized';
-import { mailtoHref, site } from '@/data/site';
+import { enquiryCopy } from '@/data/audit';
 import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
-	title: 'Book a Call',
+	title: 'Book a Platform Audit',
 	description:
-		'Book your Luxa Platform Audit call, a focused working session on your workflows, platform gaps, and the right build plan.',
+		'Choose a time for your Luxa Platform Audit. Discuss your workflows, platform gaps, and the right next step.',
 };
-
 export default async function BookCallPage() {
 	const locale = await getServerLocale();
-	const copy = bookCallPageCopy[locale];
-
+	const copy = enquiryCopy[locale];
 	return (
-		<>
-			<PageHeader
-				eyebrow={copy.hero.eyebrow}
-				title={copy.hero.title}
-				description={copy.hero.description}
-			/>
-
-			<SectionWrapper className='grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16'>
-				<div className='space-y-10'>
-					<section className='space-y-4'>
-						<h2 className='text-xl font-semibold tracking-tight md:text-2xl'>
-							{copy.coversTitle}
-						</h2>
-						<ul className='space-y-3'>
-							{copy.callCovers.map((item) => (
-								<li
-									key={item}
-									className='flex items-start gap-3 leading-7'>
-									<CheckIcon
-										className='mt-1.5 size-4 shrink-0 text-accent-teal'
-										aria-hidden
-									/>
-									{item}
-								</li>
-							))}
-						</ul>
-					</section>
-
-					<section className='space-y-4'>
-						<h2 className='text-xl font-semibold tracking-tight md:text-2xl'>
-							{copy.fitTitle}
-						</h2>
-						<ul className='space-y-3'>
-							{copy.goodFit.map((item) => (
-								<li
-									key={item}
-									className='flex items-start gap-3 leading-7 text-muted-foreground'>
-									<span
-										aria-hidden
-										className='mt-3 size-1.5 shrink-0 rounded-full bg-primary'
-									/>
-									{item}
-								</li>
-							))}
-						</ul>
-					</section>
-
-					<section className='surface-elevated rounded-2xl p-6'>
-						<h2 className='text-sm font-semibold tracking-tight'>
-							{copy.auditNudge.title}
-						</h2>
-						<p className='mt-2 text-sm leading-6 text-muted-foreground'>
-							{copy.auditNudge.description}
-						</p>
-						<Button
-							variant='outline'
-							className='mt-4 h-10'
-							render={<Link href='/audit' />}>
-							{copy.auditNudge.cta}
-							<ArrowRightIcon
-								className='rtl-flip'
-								aria-hidden
-							/>
-						</Button>
-					</section>
+		<SectionWrapper spacing='compact'>
+			<div className='mx-auto max-w-5xl'>
+				<h1 className='text-3xl font-semibold tracking-tight md:text-5xl'>
+					{copy.book}
+				</h1>
+				<p className='mt-4 max-w-2xl leading-7 text-muted-foreground'>
+					{copy.bookingDescription}
+				</p>
+				<div className='mt-8 border border-border bg-card pt-4'>
+					<BookingCalendar />
 				</div>
-
-				{/* TODO(scheduling): replace the external Calendly link with an embedded
-				    calendar (Cal.com/Calendly embed) once the backend phase begins. */}
-				<aside className='gradient-border-panel surface-liquid-glass h-fit rounded-2xl p-8 text-center lg:sticky lg:top-24'>
-					<span className='mx-auto flex size-12 items-center justify-center rounded-xl border border-primary/25 bg-accent/60 text-primary'>
-						<CalendarClockIcon
-							className='size-5'
-							aria-hidden
-						/>
-					</span>
-					<h2 className='mt-5 text-lg font-semibold tracking-tight'>
-						{copy.scheduler.title}
-					</h2>
-					<p className='mt-2 text-sm leading-6 text-muted-foreground'>
-						{copy.scheduler.description}
-					</p>
-					<div className='mt-6 flex flex-col gap-3'>
-						<Button
-							className='h-11 w-full shadow-[0_0_24px_-8px_var(--color-primary)]'
-							render={
-								<a
-									href={site.contact.calendlyUrl}
-									target='_blank'
-									rel='noopener noreferrer'
-								/>
-							}>
-							{copy.scheduler.schedule}
-							<ArrowRightIcon
-								className='rtl-flip'
-								aria-hidden
-							/>
-						</Button>
-						<Button
-							variant='outline'
-							className='h-11 w-full'
-							render={<a href={mailtoHref} />}>
-							<MailIcon aria-hidden />
-							{copy.scheduler.email} {site.contact.email}
-						</Button>
-					</div>
-					<p className='mt-4 text-xs text-muted-foreground'>
-						{copy.scheduler.note}
-					</p>
-				</aside>
-			</SectionWrapper>
-		</>
+				<Link
+					href='/audit'
+					className='mt-6 inline-block rounded-sm text-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring'
+				>
+					{copy.enquiryLink}
+				</Link>
+			</div>
+		</SectionWrapper>
 	);
 }

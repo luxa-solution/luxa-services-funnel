@@ -4,7 +4,7 @@ import { investmentRanges } from '@/data/business';
 
 export const localizedSite = {
 	en: {
-		primaryCTA: { label: 'Book a Platform Audit', href: '/audit' },
+		primaryCTA: { label: 'Book a Platform Audit', href: '/book-call' },
 		secondaryCTA: { label: 'View Case Studies', href: '/case-studies' },
 		footerDescription:
 			'Business systems, built for control. Dashboards, LMS platforms, internal tools, and SaaS portals, designed around your workflow, not the other way around.',
@@ -14,7 +14,7 @@ export const localizedSite = {
 			'Custom dashboards, LMS platforms, internal tools, and SaaS portals.',
 	},
 	ar: {
-		primaryCTA: { label: 'احجز تدقيق المنصة', href: '/audit' },
+		primaryCTA: { label: 'احجز تدقيق المنصة', href: '/book-call' },
 		secondaryCTA: { label: 'شاهد دراسات الحالة', href: '/case-studies' },
 		footerDescription:
 			'أنظمة أعمال مصممة للتحكم: لوحات بيانات، منصات تعلم، أدوات داخلية، وبوابات SaaS مبنية حول سير عملك الفعلي.',

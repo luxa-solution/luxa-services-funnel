@@ -140,6 +140,13 @@ describe('tracking safety', () => {
 		);
 	});
 
+	it('keeps invitee details out of booking analytics', () => {
+		expect(sanitizeAnalyticsProperties('booking_completed', {
+			...context, email: 'visitor@example.com', full_name: 'Visitor',
+			payload: { invitee: { uri: 'private' } },
+		})).toEqual(context);
+	});
+
 	it('is disabled outside production', () => {
 		vi.stubEnv('NODE_ENV', 'test');
 		expect(
