@@ -2,7 +2,9 @@
 
 The `/pricing` route opens with four required fields: name, email, public organisation segment and platform need. A project note is optional (1,000 characters maximum). Confirmation stays inline; booking is a separate, optional action. No immediate price or automatic appointment is promised.
 
-Public guidance remains available without submitting: the new-build starting amount is visible, with three illustrative scope cards in an accessible disclosure. Values come from the existing business pricing data. Improvements to existing tools are discussed before proposing a custom build.
+Public guidance remains available without submitting. The entry panel presents focused improvements from $1.5k, explicitly scoped to an existing workflow or tool with scope and price agreed first. Full-platform ranges remain in an accessible disclosure. Values come from business pricing data; the entry engagement is separate from the new-build tiers. Straight edges and a connected numbered grid follow the existing visual direction.
+
+FAQs across the homepage, quote page and shared bilingual content now focus on starting with a problem, prioritising a budget, retaining useful tools and growing in stages. Answers retain clear scope, pricing and booking expectations.
 
 ## Existing lead storage contract
 

@@ -16,7 +16,7 @@ export function PricingRangeCard({
 				? LayersIcon
 				: NetworkIcon;
 	return (
-		<article className='flex h-full flex-col rounded-[0.875rem] border border-border bg-background/70 p-6'>
+		<article className='flex h-full flex-col border border-border bg-background/70 p-6'>
 			<Icon
 				aria-hidden
 				className='mb-6 size-6 text-brand-readable'

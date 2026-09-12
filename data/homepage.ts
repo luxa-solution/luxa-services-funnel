@@ -70,22 +70,22 @@ export const homepageCopy = {
 		investmentDescription:
 			'Custom builds typically start at {amount}. The number of users, tasks, and tools we need to connect will shape the quote.',
 		pricingLink: 'Explore pricing guidance',
-		faqTitle: 'Before you get in touch',
+		faqTitle: 'Let’s find your starting point',
 		faqs: [
 			{
-				question: 'Do I need a detailed brief?',
+				question: 'Can we start with the problem we want to solve?',
 				answer:
-					'No. Start with your organisation type and the platform you need. We can discuss the workflow and clarify the scope together.',
+					'Absolutely. Tell us what takes too much time, where information gets lost, or what you want your team to do more easily. A finished brief is optional; we can work through the needs together.',
 			},
 			{
-				question: 'Will you always recommend custom software?',
+				question: 'Could a small change make our work easier?',
 				answer:
-					'No. We first look at the work and what is causing the difficulty. Improving a process or connecting tools you already use may be enough. We recommend a custom build only when it fits the need.',
+					'It could. Improving a process or connecting tools you already use may be enough to remove a recurring difficulty. We understand the workflow first and recommend a custom build only when it fits the need.',
 			},
 			{
-				question: 'Does sending an enquiry book a call?',
+				question: 'How do we take the first step with Luxa?',
 				answer:
-					'No. Your enquiry is sent first. You can then choose a call time on the booking page when you are ready.',
+					'Share a few details using the form above. We’ll review your enquiry and get in touch to explore what could help. Prefer a conversation? You can choose a call time separately; sending the form does not book one automatically.',
 			},
 		],
 		closingTitle: 'What would you like to make easier?',
@@ -161,22 +161,22 @@ export const homepageCopy = {
 		investmentDescription:
 			'تبدأ المشاريع المخصصة عادة من {amount}. ويتحدد السعر بحسب المستخدمين والمهام والأدوات التي تحتاج إلى ربطها.',
 		pricingLink: 'استكشف إرشادات التسعير',
-		faqTitle: 'قبل التواصل معنا',
+		faqTitle: 'لنجد نقطة البداية المناسبة لك',
 		faqs: [
 			{
-				question: 'هل أحتاج إلى وصف تفصيلي؟',
+				question: 'هل يمكن أن نبدأ بالمشكلة التي نريد حلها؟',
 				answer:
-					'لا. ابدأ بنوع مؤسستك والمنصة التي تحتاجها، ويمكننا مناقشة سير العمل وتوضيح النطاق معاً.',
+					'بالتأكيد. أخبرنا بما يستغرق وقتاً طويلاً أو أين تضيع المعلومات أو ما تريد أن ينجزه فريقك بسهولة أكبر. لا يلزم وصف مكتمل، ويمكننا تحديد الاحتياجات معاً.',
 			},
 			{
-				question: 'هل تقترحون دائماً برنامجاً مخصصاً؟',
+				question: 'هل يمكن لتغيير صغير أن يجعل عملنا أسهل؟',
 				answer:
-					'لا. ننظر أولاً إلى العمل وسبب الصعوبة. قد يكفي تحسين إجراء أو ربط الأدوات التي تستخدمها. نقترح البناء المخصص فقط عندما يناسب الحاجة.',
+					'قد يكفي تحسين إجراء أو ربط الأدوات التي تستخدمها لإزالة صعوبة متكررة. نفهم سير العمل أولاً، ونقترح البناء المخصص عندما يناسب الحاجة.',
 			},
 			{
-				question: 'هل إرسال الاستفسار يحجز مكالمة؟',
+				question: 'كيف نبدأ مع Luxa؟',
 				answer:
-					'لا. يتم إرسال استفسارك أولاً، ويمكنك بعدها اختيار موعد للمكالمة من صفحة الحجز عندما تكون مستعداً.',
+					'شارك بعض التفاصيل في النموذج أعلاه. نراجع استفسارك ونتواصل لمناقشة ما قد يساعدك. وإذا فضلت الحديث، يمكنك حجز موعد بشكل منفصل؛ إرسال النموذج لا يحجز مكالمة تلقائياً.',
 			},
 		],
 		closingTitle: 'ما الذي تريد أن يصبح أسهل؟',

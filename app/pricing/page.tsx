@@ -1,11 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-	ArrowUpRightIcon,
-	LayersIcon,
-	NetworkIcon,
-	RouteIcon,
-} from 'lucide-react';
+import { ArrowUpRightIcon } from 'lucide-react';
 import { AuditForm } from '@/components/audit/audit-form';
 import { PricingRangeCard } from '@/components/marketing/pricing-range-card';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
@@ -30,7 +25,6 @@ export default async function PricingPage() {
 	const locale = await getServerLocale();
 	const copy = quoteCopy[locale];
 	const pricing = getLocalizedPricing(locale);
-	const icons = [LayersIcon, NetworkIcon, RouteIcon];
 	return (
 		<>
 			<SectionWrapper
@@ -89,9 +83,9 @@ export default async function PricingPage() {
 				</div>
 			</SectionWrapper>
 			<SectionWrapper spacing='compact' analyticsSection='investment'>
-				<div className='overflow-hidden rounded-[1.25rem] border border-border bg-card/60'>
-					<div className='grid gap-8 p-6 md:p-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16'>
-						<div>
+				<div className='overflow-hidden border border-border bg-card/60'>
+					<div className='grid lg:grid-cols-[1.2fr_1fr]'>
+						<div className='p-6 md:p-10 lg:p-12'>
 							<p className='text-xs font-semibold uppercase tracking-[0.14em] text-brand-readable'>
 								{copy.guidanceEyebrow}
 							</p>
@@ -102,18 +96,24 @@ export default async function PricingPage() {
 								{copy.guidanceDescription}
 							</p>
 						</div>
-						<div className='rounded-[0.875rem] border border-border bg-background/60 p-6'>
-							<p className='text-sm font-medium'>{copy.newBuild}</p>
-							<div className='mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1'>
+						<div className='relative bg-primary/[0.06] p-6 md:p-10 lg:p-12'>
+							<span
+								aria-hidden
+								className='absolute inset-y-8 start-0 hidden w-px bg-primary/30 lg:block'
+							/>
+							<p className='text-sm font-medium text-brand-readable'>
+								{copy.entryScope}
+							</p>
+							<div className='mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1'>
 								<span className='text-sm text-muted-foreground'>
 									{copy.startingAt}
 								</span>
 								<span
 									dir='ltr'
-									className='text-4xl font-semibold tracking-tight'
+									className='text-6xl font-medium leading-none tracking-[-0.06em] md:text-7xl'
 								>
 									{formatInvestmentAmount(
-										business.investment.tiers.starter.minimumThousands,
+										business.investment.focusedImprovement.minimumThousands,
 									)}
 								</span>
 								<span className='text-xs text-muted-foreground'>USD</span>
@@ -121,6 +121,16 @@ export default async function PricingPage() {
 							<p className='mt-4 text-xs leading-6 text-muted-foreground'>
 								{copy.minimumNote}
 							</p>
+							<Link
+								href='#quote-request'
+								className='mt-6 inline-flex min-h-11 items-center gap-3 text-sm font-medium underline decoration-primary/40 underline-offset-8 hover:decoration-current'
+							>
+								{copy.entryCta}
+								<ArrowUpRightIcon
+									aria-hidden
+									className='size-4 rtl:-scale-x-100'
+								/>
+							</Link>
 						</div>
 					</div>
 					<Accordion className='border-t border-border px-6 md:px-10'>
@@ -150,14 +160,20 @@ export default async function PricingPage() {
 				<h2 className='mt-12 text-xl font-semibold tracking-tight'>
 					{copy.factorsTitle}
 				</h2>
-				<div className='mt-6 grid gap-8 md:grid-cols-3'>
+				<div className='mt-6 grid gap-px border border-border bg-border md:grid-cols-3'>
 					{copy.factors.map((factor, i) => {
-						const Icon = icons[i];
 						return (
-							<div key={factor.title} className='border-t border-border pt-5'>
-								<Icon aria-hidden className='mb-4 size-5 text-brand-readable' />
-								<h3 className='text-base font-medium'>{factor.title}</h3>
-								<p className='mt-2 text-sm leading-6 text-muted-foreground'>
+							<div key={factor.title} className='bg-background p-6 md:p-8'>
+								<span
+									aria-hidden
+									className='mb-8 block text-sm font-medium tabular-nums text-brand-readable'
+								>
+									{String(i + 1).padStart(2, '0')}
+								</span>
+								<h3 className='max-w-60 text-xl font-medium leading-snug tracking-tight'>
+									{factor.title}
+								</h3>
+								<p className='mt-3 text-sm leading-7 text-muted-foreground'>
 									{factor.description}
 								</p>
 							</div>
@@ -167,13 +183,18 @@ export default async function PricingPage() {
 			</SectionWrapper>
 			<SectionWrapper spacing='compact'>
 				<div className='grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-16'>
-					<h2 className='text-3xl font-semibold tracking-tight'>
-						{copy.faqTitle}
-					</h2>
-					<Accordion>
+					<div>
+						<h2 className='max-w-sm text-3xl font-semibold tracking-tight md:text-4xl'>
+							{copy.faqTitle}
+						</h2>
+						<p className='mt-5 max-w-sm text-sm leading-7 text-muted-foreground'>
+							{copy.faqIntro}
+						</p>
+					</div>
+					<Accordion className='border border-border bg-card/40 px-5 md:px-8'>
 						{copy.faqs.map((faq) => (
 							<AccordionItem key={faq.question} value={faq.question}>
-								<AccordionTrigger className='py-5 text-base'>
+								<AccordionTrigger className='min-h-20 gap-6 py-6 text-start text-base leading-6 hover:text-brand-readable'>
 									{faq.question}
 								</AccordionTrigger>
 								<AccordionContent className='text-sm leading-7 text-muted-foreground'>

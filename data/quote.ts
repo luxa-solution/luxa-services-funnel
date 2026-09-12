@@ -23,13 +23,14 @@ export const quoteCopy = {
 		],
 		workLink: 'See what we’ve built',
 		guidanceEyebrow: 'A little guidance for planning',
-		guidanceTitle: 'Understand the cost before committing.',
+		guidanceTitle: 'Start with what matters most.',
 		guidanceDescription:
 			'A process improvement, an integration, and a new platform are different pieces of work. We first establish which one you need.',
-		newBuild: 'For a new custom build',
-		startingAt: 'Typically starts at',
+		entryScope: 'Focused improvements',
+		startingAt: 'From',
+		entryCta: 'Discuss a smaller project',
 		minimumNote:
-			'This is guidance for building a new system. It is not a minimum fee for asking a question or discussing improvements to existing tools.',
+			'For a clearly defined improvement to an existing workflow or tool. We agree the scope and price with you first. Full platform builds are quoted separately.',
 		rangeDisclosure: 'See example build ranges',
 		rangeNote:
 			'Examples for planning, not fixed packages or a quote. Your scope determines the final price.',
@@ -51,27 +52,29 @@ export const quoteCopy = {
 					'Data migration, testing, handover, and the order of delivery.',
 			},
 		],
-		faqTitle: 'Before you request a quote',
+		faqTitle: 'A smaller start. Room to grow.',
+		faqIntro:
+			'You don’t need to have the whole project mapped out. Here’s how we can find a useful first step together.',
 		faqs: [
 			{
-				question: 'Will I get a price immediately?',
+				question: 'Can we start with one improvement and build from there?',
 				answer:
-					'No. We review the request and clarify the scope first. A few form fields cannot tell us everything needed for a reliable quote.',
+					'Yes. We can focus on one clearly defined task in your existing workflow or tools, then discuss further work as your needs develop. Tell us what would make the biggest difference first; we’ll agree a manageable scope and quote before work begins.',
 			},
 			{
-				question: 'Do I need to know my budget?',
+				question: 'How can we make the most of our budget?',
 				answer:
-					'No. If you have a budget or deadline in mind, you can mention it in the optional project note. We can discuss priorities together.',
+					'Share a budget if you have one, and we’ll discuss what to prioritise, what can wait, and where existing tools could help. You can also enquire without a figure in mind. We clarify the work before giving you a quote.',
 			},
 			{
-				question: 'What if I only need to improve an existing system?',
+				question: 'Could the tools we already use do more for us?',
 				answer:
-					'Tell us about it. We consider process changes and connecting or improving existing tools before recommending new software.',
+					'They could. A better approval process, a useful integration, or clearer reporting may be enough. We look at what is working and where your team gets stuck before recommending what to improve, connect, or build.',
 			},
 			{
-				question: 'Does this request book a call?',
+				question: 'What happens after we share our idea?',
 				answer:
-					'No. Your request is saved first. You can choose a call time afterwards if you want to talk it through.',
+					'We review your request and get in touch to understand the details and discuss a useful next step. Your request is saved on this page. If you’d like to talk it through, you can then choose a call time; submitting the form does not book one automatically.',
 			},
 		],
 		form: {
@@ -112,13 +115,14 @@ export const quoteCopy = {
 		],
 		workLink: 'شاهد ما بنيناه',
 		guidanceEyebrow: 'إرشادات للتخطيط',
-		guidanceTitle: 'افهم التكلفة قبل الالتزام.',
+		guidanceTitle: 'ابدأ بما يهمك أكثر.',
 		guidanceDescription:
 			'تحسين إجراء وربط أدوات وبناء منصة جديدة أعمال مختلفة. نحدد أولاً ما تحتاجه.',
-		newBuild: 'لبناء نظام مخصص جديد',
-		startingAt: 'يبدأ عادة من',
+		entryScope: 'تحسينات محددة النطاق',
+		startingAt: 'ابتداءً من',
+		entryCta: 'ناقش مشروعاً أصغر',
 		minimumNote:
-			'هذا تقدير لبناء نظام جديد، وليس حداً أدنى لطرح سؤال أو مناقشة تحسين الأدوات الحالية.',
+			'لتحسين محدد في إجراء عمل أو أداة قائمة. نتفق معك على النطاق والسعر أولاً. بناء منصة كاملة له عرض سعر منفصل.',
 		rangeDisclosure: 'اطلع على أمثلة لنطاقات البناء',
 		rangeNote:
 			'أمثلة للتخطيط وليست باقات ثابتة أو عرض سعر. يحدد نطاق مشروعك السعر النهائي.',
@@ -139,27 +143,29 @@ export const quoteCopy = {
 				description: 'نقل البيانات والاختبار والتسليم وترتيب مراحل العمل.',
 			},
 		],
-		faqTitle: 'قبل طلب عرض سعر',
+		faqTitle: 'بداية أصغر، ومجال للنمو.',
+		faqIntro:
+			'لا تحتاج إلى رسم المشروع بالكامل مسبقاً. هكذا يمكننا إيجاد خطوة أولى مفيدة معاً.',
 		faqs: [
 			{
-				question: 'هل سأحصل على السعر فوراً؟',
+				question: 'هل يمكن أن نبدأ بتحسين واحد ثم نتوسع؟',
 				answer:
-					'لا. نراجع الطلب ونوضح النطاق أولاً. لا تكفي بعض حقول النموذج لمعرفة كل ما يلزم لتقديم سعر موثوق.',
+					'نعم. يمكننا التركيز على مهمة محددة في إجراءاتك أو أدواتك الحالية، ثم مناقشة أعمال إضافية مع تطور احتياجاتك. أخبرنا بما سيصنع الفرق الأكبر أولاً، ونتفق على نطاق مناسب وسعر واضح قبل بدء العمل.',
 			},
 			{
-				question: 'هل يجب أن أعرف ميزانيتي؟',
+				question: 'كيف نستفيد من ميزانيتنا بأفضل شكل؟',
 				answer:
-					'لا. إذا كانت لديك ميزانية أو مهلة محددة، يمكنك ذكرها في ملاحظة المشروع الاختيارية. نناقش الأولويات معاً.',
+					'شارك ميزانيتك إن كانت محددة، ونناقش الأولويات وما يمكن تأجيله وكيف قد تساعد الأدوات الحالية. ويمكنك التواصل دون مبلغ محدد أيضاً. نوضح العمل المطلوب قبل تقديم عرض السعر.',
 			},
 			{
-				question: 'ماذا لو أردت تحسين نظام قائم فقط؟',
+				question: 'هل يمكن أن نستفيد أكثر من أدواتنا الحالية؟',
 				answer:
-					'أخبرنا عنه. ندرس تغيير الإجراءات وربط الأدوات القائمة أو تحسينها قبل اقتراح برنامج جديد.',
+					'قد يكون ذلك ممكناً. ربما يكفي تحسين الموافقات أو ربط أداتين أو توضيح التقارير. نفهم ما يعمل جيداً وأين يتعطل فريقك قبل اقتراح ما يحتاج إلى تحسين أو ربط أو بناء.',
 			},
 			{
-				question: 'هل يحجز هذا الطلب مكالمة؟',
+				question: 'ما الخطوة التالية بعد مشاركة فكرتنا؟',
 				answer:
-					'لا. نحفظ طلبك أولاً، ويمكنك بعد ذلك اختيار موعد إذا أردت مناقشة التفاصيل.',
+					'نراجع طلبك ونتواصل لفهم التفاصيل ومناقشة خطوة مفيدة. يُحفظ طلبك في هذه الصفحة، ويمكنك بعدها اختيار موعد إن أردت الحديث. إرسال النموذج لا يحجز مكالمة تلقائياً.',
 			},
 		],
 		form: {
