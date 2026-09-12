@@ -85,7 +85,7 @@ const categoricalValues: Record<string, ReadonlySet<string>> = {
 		'email',
 	]),
 	link_type: valueSet(['social', 'partner']),
-	form: valueSet(['platform_audit', 'quick_start']),
+	form: valueSet(['platform_audit', 'quick_start', 'quote_request']),
 	step_name: valueSet([
 		'quick_start',
 		'contact',

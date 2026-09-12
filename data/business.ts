@@ -12,6 +12,7 @@ export const business = {
 	investment: {
 		currencySymbol: '$',
 		thousandsSuffix: 'k',
+		focusedImprovement: { minimumThousands: 1.5 },
 		tiers: {
 			starter: { minimumThousands: 8, maximumThousands: 15 },
 			focused: { minimumThousands: 15, maximumThousands: 35 },
