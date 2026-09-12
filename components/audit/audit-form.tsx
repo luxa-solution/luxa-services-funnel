@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { enquiryCopy, enquiryProjectTypes } from '@/data/audit';
+import { quoteCopy } from '@/data/quote';
 import {
 	publicIcpCategories,
 	getPublicIcpCategoryLabel,
@@ -26,14 +27,27 @@ import {
 	type EnquiryFieldError,
 } from '@/lib/leads/enquiry-fields';
 
-export function AuditForm({ compact = false }: { compact?: boolean }) {
+export function AuditForm({
+	compact: compactProp = false,
+	intent,
+}: {
+	compact?: boolean;
+	intent?: 'quote_request';
+}) {
+	const isQuote = intent === 'quote_request';
+	const compact = compactProp || isQuote;
 	const { locale } = useLocale();
 	const { resolvedTheme } = useTheme();
-	const copy = enquiryCopy[locale];
+	const copy = {
+		...enquiryCopy[locale],
+		...(isQuote ? quoteCopy[locale].form : {}),
+	};
 	const id = useId();
-	const formType = compact
-		? ('quick_start' as const)
-		: ('platform_audit' as const);
+	const formType = isQuote
+		? ('quote_request' as const)
+		: compact
+			? ('quick_start' as const)
+			: ('platform_audit' as const);
 	const [step, setStep] = useState(1);
 	const [values, setValues] = useState<EnquiryFields>({
 		name: '',
@@ -173,7 +187,13 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
 			};
 			const result = await submitLead(
 				compact
-					? { ...base, formType: 'quick_start' }
+					? {
+							...base,
+							formType: 'quick_start',
+							...(isQuote
+								? { intent: 'quote_request' as const, projectNote: values.note }
+								: {}),
+						}
 					: {
 							...base,
 							formType: 'platform_audit',
@@ -389,7 +409,7 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
 								label: copy.options[index],
 							})),
 						)}
-						{!compact && (
+						{(!compact || isQuote) && (
 							<div>
 								{label('note', copy.note, true)}
 								<Textarea
@@ -398,7 +418,8 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
 									onChange={(event) => update('note', event.target.value)}
 									rows={3}
 									maxLength={1000}
-									aria-describedby={`${id}-note-hint`}
+									aria-invalid={Boolean(fieldErrors.note)}
+									aria-describedby={`${id}-note-hint${fieldErrors.note ? ` ${id}-note-error` : ''}`}
 									className='rounded-lg bg-background/70 px-3.5 py-3 text-base md:text-sm'
 								/>
 								<p

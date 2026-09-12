@@ -37,6 +37,48 @@ const audit: LeadSubmissionInput = {
 };
 
 describe('lead submission validation', () => {
+	it('saves quote intent and optional project context without requiring a company', () => {
+		const quote = {
+			...base,
+			company: undefined,
+			pathname: '/pricing',
+			formType: 'quick_start' as const,
+			intent: 'quote_request' as const,
+			projectType: 'Not sure',
+			icp_category: 'school' as const,
+		};
+		for (const projectNote of [
+			undefined,
+			'  Connect our existing reporting tools.  ',
+		]) {
+			const result = validateLeadSubmission({ ...quote, projectNote });
+			expect(result.success).toBe(true);
+			if (result.success)
+				expect(result.data).toMatchObject({
+					form_type: 'quick_start',
+					next_step: 'quote_request',
+					pathname: '/pricing',
+					company: null,
+					icp_category: 'school',
+					problems: projectNote?.trim() ?? null,
+				});
+		}
+		for (const invalid of [
+			{ intent: 'unknown' },
+			{ icp_category: undefined },
+			{ projectNote: 'x'.repeat(1001) },
+		]) {
+			expect(
+				validateLeadSubmission({
+					...quote,
+					...invalid,
+				} as unknown as LeadSubmissionInput).success,
+			).toBe(false);
+		}
+		const general = validateLeadSubmission({ ...quote, intent: undefined });
+		if (general.success) expect(general.data.next_step).toBeNull();
+		expect(general.success).toBe(true);
+	});
 	it('persists every public hero segment and rejects internal qualification', () => {
 		for (const category of publicIcpCategories) {
 			const result = validateLeadSubmission({

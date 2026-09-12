@@ -42,6 +42,6 @@ The next useful controlled experiment is four-field hero enquiry versus direct b
 
 ## Release verification
 
-Apply the existing nullable-company migration before deployment; check the private dashboard's handling of absent qualification. Verify persistence against the staging database. Confirm the actual Platform Audit Calendly event URL and availability: the configured account URL is not proof that visitors can select an audit slot. Local simulated success and calendar tests do not replace those release checks.
+For a fresh database, apply the existing nullable-company migration and check the private dashboard's handling of absent qualification. The connected database constraint is resolved as recorded below. Confirm the actual Platform Audit Calendly event URL and availability: the configured account URL is not proof that visitors can select an audit slot. Local simulated calendar tests do not replace that check.
 
-A read-only check during the follow-up submission investigation found `company` still listed as required in the connected Supabase schema. The existing migration must be applied there; frontend changes do not remove that database constraint. The available service-key data API does not provide SQL migration access.
+Resolved September 12, 2026: the owner applied the nullable-company migration and confirmed successful hero submissions. A subsequent read-only check of the connected Supabase schema confirmed that `company` is optional. The earlier constraint warning is no longer a release blocker.

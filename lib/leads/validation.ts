@@ -112,6 +112,15 @@ export function validateLeadSubmission(
 	};
 
 	if (input.formType === 'quick_start') {
+		if (input.intent !== undefined && input.intent !== 'quote_request')
+			return { success: false };
+		const projectNote = optionalText(input.projectNote, 1000);
+		if (projectNote === undefined) return { success: false };
+		if (
+			input.intent === 'quote_request' &&
+			!isPublicIcpCategory(input.icp_category)
+		)
+			return { success: false };
 		// Accept older enquiries without a segment, but never accept internal CRM values.
 		if (
 			input.icp_category !== undefined &&
@@ -128,13 +137,13 @@ export function validateLeadSubmission(
 				industry: input.icp_category ?? null,
 				icp_category: input.icp_category ?? null,
 				system_status: null,
-				problems: null,
+				problems: projectNote,
 				improve_first: null,
 				budget: null,
 				timeline: null,
 				decision_stage: null,
 				context: null,
-				next_step: null,
+				next_step: input.intent === 'quote_request' ? 'quote_request' : null,
 			},
 		};
 	}
