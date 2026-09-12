@@ -5,7 +5,7 @@ export const processSteps: ProcessStep[] = [
 		title: 'Platform Audit',
 		description:
 			'We ask how a task works today, who handles it, and where the tools make it harder. Together, we identify what needs a closer look.',
-		deliverable: 'Audit findings and a recommended build path',
+		deliverable: 'Audit findings and recommended next steps',
 	},
 	{
 		title: 'System Blueprint',

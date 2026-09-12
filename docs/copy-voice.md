@@ -2,13 +2,17 @@
 
 ## The idea behind the voice
 
-Luxa builds software to help people spend less time chasing information and more time doing their work. Explain that purpose through tasks readers recognise: checking fees, following up on an approval, finding a delivery update, or helping a customer change their account.
+The company-approved mission is: **Luxa exists to make growing organisations easier to run by building connected systems around the way they actually work.**
 
-This wording draws from the existing company direction. It is not a fabricated founder story or a claim about measured customer results. A founder-written mission can refine it when available.
+The accompanying belief is: **Businesses should adapt software to their work, not their work to software.** The English wording and its Arabic translation live in `data/positioning.ts` and appear on the About page.
+
+Less time chasing information, repeating work, and managing disconnected tools is a supporting benefit. Explain it through tasks readers recognise: checking fees, following up on an approval, finding a delivery update, or helping a customer change their account.
+
+Understand the workflow and diagnose the cause first. Compare a process improvement, connecting existing tools, and new software before recommending an approach. A rebuild or custom system is not the default answer. Sell the improvement to the business rather than the code.
 
 ## Applying the supplied LinkedIn principle to a website
 
-The useful principle is relevance: name the reader's problem, explain it in familiar language, and make the next step meaningful. The homepage must still explain what Luxa sells immediately, so the problem-led headline sits alongside “Custom business software” and a description of the services.
+The useful principle is relevance: name the reader's problem, explain it in familiar language, and make the next step meaningful. The homepage leads with “Make your organisation easier to run,” alongside “Custom business software” and a description of the services.
 
 The website does not adopt feed tactics, hashtags, engagement questions, invented customer counts, or claims about LinkedIn ranking. Industry examples describe possible situations; they are not presented as client case studies. Each industry page narrows the task rather than repeating the homepage with a different label.
 
@@ -28,7 +32,7 @@ The website does not adopt feed tactics, hashtags, engagement questions, invente
 
 | Before | After | Reason |
 | --- | --- | --- |
-| Custom software. Built around your workflow. | Less chasing updates. More time for the work. | Lead with the human purpose while retaining the service explanation beside it. |
+| Custom software. Built around your workflow. | Make your organisation easier to run. | Lead with the company mission while retaining the service explanation beside it. |
 | Decision surfaces that connect live data, team ownership, and next actions in one operating view. | See sales, outstanding tasks, and who is responsible without collecting updates from several tools. | Replace abstractions with what the dashboard helps someone do. |
 | Operational visibility instead of operational guesswork. | Which jobs are delayed, and who is handling them? | Give an operations reader a recognisable question. |
 | Principles that shape every build. | What you can expect from us. | Connect company values to the working relationship. |

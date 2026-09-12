@@ -1,6 +1,7 @@
 import type { Locale } from '@/lib/locale';
 import type { FooterGroup, NavItem } from '@/types/marketing';
 import { investmentRanges } from '@/data/business';
+import { positioning } from '@/data/positioning';
 
 export const localizedSite = {
 	en: {
@@ -638,9 +639,9 @@ export const aboutPageCopy = {
 	en: {
 		hero: {
 			eyebrow: 'About Luxa',
-			title: 'Your team’s time should go into the work.',
+			title: 'Built around the way you work.',
 			description:
-				'We build Luxa around a simple belief: people should be able to do their jobs without constantly chasing information. Our work brings records, tasks, and decisions into software that makes sense to the people using it.',
+				positioning.en.mission,
 		},
 		beliefsHeading: {
 			eyebrow: 'What we believe',
@@ -666,14 +667,14 @@ export const aboutPageCopy = {
 		},
 		beliefs: [
 			{
-				title: 'Understand the work first',
+				title: 'Software should fit the work',
 				description:
-					'We ask your team to walk us through real tasks. That helps us keep what works and find the steps that need to change.',
+					positioning.en.belief,
 			},
 			{
 				title: 'Ask before we build',
 				description:
-					'We discuss the problem, the people involved, and the constraints before recommending software. A familiar tool may already solve part of it.',
+					'We understand the workflow before recommending software. The answer may be a process change, connecting existing tools, or building something new. We compare those options with you.',
 			},
 			{
 				title: 'Be clear about the scope',
@@ -714,9 +715,9 @@ export const aboutPageCopy = {
 	ar: {
 		hero: {
 			eyebrow: 'عن Luxa',
-			title: 'وقت فريقك يستحق أن يذهب لإنجاز العمل.',
+			title: 'مصمم حول طريقة عملك.',
 			description:
-				'نبني Luxa على قناعة بسيطة: ينبغي أن يتمكن الناس من أداء عملهم دون متابعة مستمرة للحصول على المعلومات. نجمع السجلات والمهام والقرارات في برمجيات يفهمها من يستخدمها.',
+				positioning.ar.mission,
 		},
 		beliefsHeading: {
 			eyebrow: 'ما نؤمن به',
@@ -741,8 +742,8 @@ export const aboutPageCopy = {
 				'نختار التقنية مع مراعاة الصيانة وتكاليف التشغيل واحتياجات فريقك. يشمل العمل تسجيل الدخول وصلاحيات تعديل السجلات وطريقة إصدار التحديثات.',
 		},
 		beliefs: [
-			{ title: 'نفهم العمل أولاً', description: 'نطلب من فريقك شرح مهام فعلية. يساعدنا ذلك على الحفاظ على ما يعمل جيداً وتحديد الخطوات التي تحتاج إلى تغيير.' },
-			{ title: 'نسأل قبل أن نبني', description: 'نناقش المشكلة والأشخاص المعنيين والقيود قبل اقتراح البرنامج. فقد تحل أداة تستخدمها بالفعل جزءاً منها.' },
+			{ title: 'البرمجيات تناسب العمل', description: positioning.ar.belief },
+			{ title: 'نسأل قبل أن نبني', description: 'نفهم سير العمل قبل اقتراح البرنامج. قد يكون الحل تغيير إجراء أو ربط أدوات قائمة أو بناء شيء جديد. نقارن هذه الخيارات معك.' },
 			{ title: 'نوضح نطاق العمل', description: 'نشرح ما يشمله المشروع وما يحتاج إلى دراسة وما يمكن تأجيله، حتى تفهم التوصية قبل اتخاذ القرار.' },
 			{ title: 'نخطط للاستخدام اليومي', description: 'الشاشة المفيدة جزء من العمل. نخطط أيضاً للصلاحيات وسجل التغييرات والاختبار والتسليم حتى يتمكن فريقك من استخدام النظام وصيانته.' },
 		],
