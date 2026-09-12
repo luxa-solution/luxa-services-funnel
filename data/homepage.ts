@@ -17,14 +17,14 @@ export const homepageCopy = {
 				label: 'Your next step',
 				title: 'Decide what comes first',
 				description:
-					'Agree on the problem to investigate before planning the software.',
+					'Compare a process change, connecting existing tools, or a custom build.',
 			},
 		],
 		eyebrow: 'Custom business software',
-		title: 'Less chasing updates.',
-		accent: 'More time for the work.',
+		title: 'Make your organisation',
+		accent: 'easier to run.',
 		description:
-			'When records sit in spreadsheets and updates live in chat, everyday work takes longer. Luxa builds custom learning platforms, dashboards, and internal tools that bring it together.',
+			'Less time chasing information and repeating work. We connect and build learning platforms, dashboards, portals, and internal systems around how your organisation works.',
 		proofEyebrow: 'Selected work',
 		proofTitle: 'A closer look at our work.',
 		proofDescription:
@@ -43,7 +43,7 @@ export const homepageCopy = {
 		processEyebrow: 'A clear first step',
 		processTitle: 'Let’s talk about what is getting in the way.',
 		processDescription:
-			'A Platform Audit is a conversation about your work and the tools behind it. Bring a problem or an idea; we’ll help you work out what needs a closer look.',
+			'A Platform Audit starts with how the work happens. Sometimes the process needs changing, sometimes the tools need connecting, and sometimes new software helps. We look at the cause before recommending a solution.',
 		process: [
 			{
 				title: 'Share the essentials',
@@ -58,7 +58,7 @@ export const homepageCopy = {
 			{
 				title: 'Agree on the next step',
 				description:
-					'Discuss whether to improve what you have, explore a custom build, or do more planning first.',
+					'Discuss what needs improving, connecting, or building, and what can stay as it is.',
 			},
 		],
 		fitEyebrow: 'Who we work with',
@@ -78,9 +78,9 @@ export const homepageCopy = {
 					'No. Start with your organisation type and the platform you need. We can discuss the workflow and clarify the scope together.',
 			},
 			{
-				question: 'Can Luxa improve an existing platform?',
+				question: 'Will you always recommend custom software?',
 				answer:
-					'Yes. An audit can explore the gaps in an existing system and whether improving it or rebuilding it makes more sense.',
+					'No. We first look at the work and what is causing the difficulty. Improving a process or connecting tools you already use may be enough. We recommend a custom build only when it fits the need.',
 			},
 			{
 				question: 'Does sending an enquiry book a call?',
@@ -109,14 +109,14 @@ export const homepageCopy = {
 			{
 				label: 'خطوتك التالية',
 				title: 'نحدد ما نبدأ به',
-				description: 'نتفق على المشكلة التي تستحق الدراسة قبل التخطيط للبرنامج.',
+				description: 'نقارن بين تغيير إجراء أو ربط أدوات قائمة أو بناء برنامج مخصص.',
 			},
 		],
 		eyebrow: 'برمجيات أعمال مخصصة',
-		title: 'وقت أقل في المتابعة.',
-		accent: 'ووقت أكثر لإنجاز العمل.',
+		title: 'اجعل إدارة مؤسستك',
+		accent: 'أسهل.',
 		description:
-			'حين تتوزع السجلات بين الجداول والتحديثات بين المحادثات، تستغرق المهام اليومية وقتاً أطول. نبني في Luxa منصات تعلم ولوحات بيانات وأدوات داخلية تجمعها في مكان واحد.',
+			'وقت أقل في البحث عن المعلومات وتكرار العمل. نربط ونبني منصات تعلم ولوحات بيانات وبوابات وأنظمة داخلية حول طريقة عمل مؤسستك.',
 		proofEyebrow: 'أعمال مختارة',
 		proofTitle: 'ألق نظرة أقرب على أعمالنا.',
 		proofDescription: 'شاهد كيف نظمنا سجلات مدرسة ومتابعة المبيعات، مع صور للشاشات وشرح لكل مشروع.',
@@ -134,7 +134,7 @@ export const homepageCopy = {
 		processEyebrow: 'خطوة أولى واضحة',
 		processTitle: 'لنتحدث عما يعطل العمل.',
 		processDescription:
-			'تدقيق المنصة محادثة عن عملك والأدوات التي تعتمد عليها. شاركنا مشكلة أو فكرة لنحدد معاً ما يحتاج إلى دراسة.',
+			'يبدأ تدقيق المنصة بفهم طريقة العمل. قد يحتاج الإجراء إلى تغيير أو الأدوات إلى ربط، وقد يفيد برنامج جديد. نبحث السبب قبل اقتراح الحل.',
 		process: [
 			{
 				title: 'شارك الأساسيات',
@@ -149,7 +149,7 @@ export const homepageCopy = {
 			{
 				title: 'اتفق على الخطوة التالية',
 				description:
-					'نناقش تحسين ما لديك أو دراسة بناء مخصص أو استكمال التخطيط أولاً.',
+					'نناقش ما يحتاج إلى تحسين أو ربط أو بناء، وما يمكن أن يبقى كما هو.',
 			},
 		],
 		fitEyebrow: 'من نخدم',
@@ -169,9 +169,9 @@ export const homepageCopy = {
 					'لا. ابدأ بنوع مؤسستك والمنصة التي تحتاجها، ويمكننا مناقشة سير العمل وتوضيح النطاق معاً.',
 			},
 			{
-				question: 'هل يمكن لـ Luxa تحسين منصة قائمة؟',
+				question: 'هل تقترحون دائماً برنامجاً مخصصاً؟',
 				answer:
-					'نعم. يمكن للتدقيق استكشاف الثغرات في النظام القائم وتحديد ما إذا كان تحسينه أو إعادة بنائه أنسب.',
+					'لا. ننظر أولاً إلى العمل وسبب الصعوبة. قد يكفي تحسين إجراء أو ربط الأدوات التي تستخدمها. نقترح البناء المخصص فقط عندما يناسب الحاجة.',
 			},
 			{
 				question: 'هل إرسال الاستفسار يحجز مكالمة؟',
