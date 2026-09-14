@@ -1,5 +1,17 @@
 # Luxa homepage and audit design decisions
 
+## Hero refinement — 14 September 2026
+
+Adapted the supplied visual reference to Luxa's dark and teal theme, while preserving the approved mission headline. The existing Instrument Serif font now accents “easier to run”; interface text retains Plus Jakarta Sans and Arabic retains its locale typography. Light mode remains supported.
+
+The hero pairs a prominent **Book a Platform Audit** link to `/book-call` with **View Case Studies**. The framed four-field enquiry remains a separate action with its existing validation, submission, and booking semantics. Three short benefits replace the longer audit-process cards. A compact strip links to the existing Luxa sales workspace and Rawdah case studies using their actual screenshots and localized metadata.
+
+The composition uses CSS and existing optimized images, with no added animation library, external assets, integrations, invented metrics, logos, or testimonials. Mobile benefits stay in a compact row to keep the form close to the proposition. Booking and case-study links remain keyboard accessible; screenshot hover effects respect reduced motion.
+
+Validation: lint, typecheck, production build, and 53 existing tests passed. Local Chromium checks covered English and Arabic, dark and light themes, widths from 320px to 1440px, overflow, form validation, and runtime errors. All core routes returned successfully with a Luxa title, description, and one h1. Conversion and retention uplift remains unmeasured; use the existing measurement plan below.
+
+The following records the earlier design baseline and its rationale.
+
 Reviewed 11 September 2026. The objective is more qualified Platform Audit bookings with less enquiry abandonment. Conversion uplift remains unmeasured; visual polish and competitor patterns are hypotheses, not evidence of Luxa's conversion rate.
 
 ## Reference review
