@@ -1,14 +1,14 @@
 # Luxa homepage and audit design decisions
 
-## Hero refinement — 14 September 2026
+## Hero refinement ? 14 September 2026
 
-Adapted the supplied visual reference to Luxa's dark and teal theme, while preserving the approved mission headline. The existing Instrument Serif font now accents “easier to run”; interface text retains Plus Jakarta Sans and Arabic retains its locale typography. Light mode remains supported.
+The final composition uses a quiet service label, the approved mission headline in one sans-serif style, a short explanation, and a primary **Book a Platform Audit** button linking to `/book-call`. **View Case Studies** is a secondary text link. Consistent spacing groups related content; two icon-and-text blocks explain the approach without dividing lines or competing button treatments.
 
-The hero pairs a prominent **Book a Platform Audit** link to `/book-call` with **View Case Studies**. The framed four-field enquiry remains a separate action with its existing validation, submission, and booking semantics. Three short benefits replace the longer audit-process cards. A compact strip links to the existing Luxa sales workspace and Rawdah case studies using their actual screenshots and localized metadata.
+Removed the repeated project-preview strip so the hero leads directly to the full Selected Work section. Also removed the italic display accent, CTA glow, decorative dividers, redundant booking hint, and outer form frame. The existing four-field enquiry form retains its validation, submission, and booking semantics. Dark/teal and light themes, Arabic/RTL, mobile stacking, and keyboard focus states remain supported.
 
-The composition uses CSS and existing optimized images, with no added animation library, external assets, integrations, invented metrics, logos, or testimonials. Mobile benefits stay in a compact row to keep the form close to the proposition. Booking and case-study links remain keyboard accessible; screenshot hover effects respect reduced motion.
+A generated image is intentionally omitted: beside a full enquiry form it would introduce another focal point, while real project screenshots already supply evidence in the next section. No new dependencies, assets, integrations, testimonials, or performance claims are introduced.
 
-Validation: lint, typecheck, production build, and 53 existing tests passed. Local Chromium checks covered English and Arabic, dark and light themes, widths from 320px to 1440px, overflow, form validation, and runtime errors. All core routes returned successfully with a Luxa title, description, and one h1. Conversion and retention uplift remains unmeasured; use the existing measurement plan below.
+Validation includes lint, typecheck, the 53 existing tests, and local Chromium checks for responsive layout, English/Arabic, light/dark themes, form validation, and core-route metadata/headings. Conversion and retention uplift remains unmeasured; use the existing measurement plan below.
 
 The following records the earlier design baseline and its rationale.
 

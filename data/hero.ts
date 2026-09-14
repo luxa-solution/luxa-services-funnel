@@ -1,39 +1,44 @@
 ﻿import type { Locale } from '@/lib/locale';
 
+type Benefit = { title: string; description: string };
 type HeroCopy = {
 	eyebrow: string;
 	description: string;
-	bookingHint: string;
-	benefits: [string, string, string];
-	proofEyebrow: string;
-	proofTitle: string;
+	benefitsLabel: string;
+	benefits: [Benefit, Benefit];
 };
 
 export const heroCopy = {
 	en: {
-		eyebrow: 'Custom platforms. Connected operations.',
+		eyebrow: 'Custom software for growing organisations',
 		description:
-			'Bring your people, information, and everyday work together. We build learning platforms, dashboards, and internal systems around how your organisation actually works.',
-		bookingHint: 'Start with a conversation about what you want to improve.',
+			'We build learning platforms, dashboards, and internal systems that connect your information and simplify your team’s everyday work.',
+		benefitsLabel: 'How we approach your platform',
 		benefits: [
-			'Built around your workflow',
-			'Connect the tools you rely on',
-			'A clear next step for your platform',
+			{
+				title: 'Built around your work',
+				description: 'Your people and processes shape the platform.',
+			},
+			{
+				title: 'Connect what you have',
+				description: 'Bring useful tools together before adding new ones.',
+			},
 		],
-		proofEyebrow: 'Explore our work',
-		proofTitle: 'See connected systems in practice.',
 	},
 	ar: {
-		eyebrow: 'منصات مخصصة. أعمال مترابطة.',
+		eyebrow: 'برمجيات مخصصة للمؤسسات النامية',
 		description:
-			'اجمع فريقك ومعلوماتك ومهامك اليومية في أنظمة مترابطة. نبني منصات تعلم ولوحات بيانات وأنظمة داخلية تناسب طريقة عمل مؤسستك.',
-		bookingHint: 'ابدأ بمحادثة حول ما تريد تحسينه.',
+			'نبني منصات تعلم ولوحات بيانات وأنظمة داخلية تربط معلوماتك وتسهّل العمل اليومي لفريقك.',
+		benefitsLabel: 'كيف نعمل على منصتك',
 		benefits: [
-			'مصمم لطريقة عملك',
-			'ربط الأدوات التي تعتمد عليها',
-			'خطوة تالية واضحة لمنصتك',
+			{
+				title: 'مصمم لطريقة عملك',
+				description: 'نبني المنصة وفق احتياجات فريقك وإجراءات عملك.',
+			},
+			{
+				title: 'اربط أدواتك الحالية',
+				description: 'نربط الأدوات المفيدة قبل إضافة أدوات جديدة.',
+			},
 		],
-		proofEyebrow: 'استكشف أعمالنا',
-		proofTitle: 'شاهد كيف نربط الأنظمة عملياً.',
 	},
 } satisfies Record<Locale, HeroCopy>;
