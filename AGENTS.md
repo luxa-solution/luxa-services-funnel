@@ -108,3 +108,7 @@ Do not commit implementation work directly to `main`.
 
 - Luxa uses square corners for app surfaces and controls: cards, panels, images, buttons, fields, menus, badges, and chips. Use `rounded-none`; keep the shared radius token at zero. Do not introduce pill shapes or arbitrary corner radii.
 - Circular radio indicators are a semantic control exception, not a surface style.
+
+## UI workflow
+
+For layout, typography, spacing, or visual consistency work, read and apply [visual-hierarchy](.agents/skills/visual-hierarchy/SKILL.md). Keep hierarchy rules in that skill and shared style roles in `app/globals.css`.

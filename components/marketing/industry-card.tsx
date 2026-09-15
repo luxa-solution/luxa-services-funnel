@@ -34,10 +34,11 @@ export function IndustryCard({ industry }: IndustryCardProps) {
 					accent.hairline,
 				)}
 			/>
-			<h3 className='text-base font-semibold tracking-tight'>
+			<h3 className='vh-card-title'>
 				<Link
 					href={industry.href}
-					className='outline-none after:absolute after:inset-0 after:rounded-none focus-visible:after:ring-3 focus-visible:after:ring-ring/50'>
+					className='outline-none after:absolute after:inset-0 after:rounded-none focus-visible:after:ring-3 focus-visible:after:ring-ring/50'
+				>
 					{industry.title}
 				</Link>
 			</h3>
@@ -46,9 +47,7 @@ export function IndustryCard({ industry }: IndustryCardProps) {
 			</p>
 			<ul className='mt-4 space-y-1.5 text-xs text-secondary-foreground'>
 				{industry.commonNeeds.map((need) => (
-					<li
-						key={need}
-						className='flex items-center gap-2'>
+					<li key={need} className='flex items-center gap-2'>
 						<span
 							aria-hidden
 							className={cn('size-1 rounded-none', accent.dot)}
@@ -57,7 +56,7 @@ export function IndustryCard({ industry }: IndustryCardProps) {
 					</li>
 				))}
 			</ul>
-			<p className='mt-5 flex items-center gap-1.5 border-t border-border/60 pt-4 text-sm font-medium text-primary'>
+			<p className='mt-6 flex items-center gap-2 text-sm font-medium text-primary'>
 				See how it applies
 				<ArrowRightIcon
 					className='size-4 transition-transform group-hover:translate-x-0.5'

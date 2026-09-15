@@ -16,9 +16,7 @@ export default async function BookCallPage() {
 	return (
 		<SectionWrapper patterned spacing='compact' reveal={false}>
 			<div className='mx-auto max-w-5xl'>
-				<h1 className='text-3xl font-semibold tracking-tight md:text-5xl'>
-					{copy.book}
-				</h1>
+				<h1 className='vh-page-title '>{copy.book}</h1>
 				<p className='mt-4 max-w-2xl leading-7 text-muted-foreground'>
 					{copy.bookingDescription}
 				</p>

@@ -37,7 +37,7 @@ export default async function NotFound() {
 				<p className='font-mono text-xs font-semibold tracking-[0.2em] text-primary'>
 					{copy.eyebrow}
 				</p>
-				<h1 className='mt-6 text-4xl font-semibold tracking-tight text-balance md:text-5xl'>
+				<h1 className='vh-page-title mt-6'>
 					{copy.titleStart}{' '}
 					<em className='serif-accent text-primary'>{copy.titleAccent}</em>
 					{copy.titleEnd}
@@ -48,18 +48,16 @@ export default async function NotFound() {
 				<div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
 					<Button
 						className='h-11 px-6 shadow-[0_0_24px_-8px_color-mix(in_oklch,var(--primary)_40%,transparent)] bg-primary text-primary-foreground hover:bg-primary/95'
-						render={<Link href='/' />}>
-						<HomeIcon
-							aria-hidden
-							data-icon='inline-start'
-							className='size-4'
-						/>
+						render={<Link href='/' />}
+					>
+						<HomeIcon aria-hidden data-icon='inline-start' className='size-4' />
 						{copy.returnHome}
 					</Button>
 					<Button
 						variant='outline'
 						className='h-11 px-6'
-						render={<Link href='/book-call' />}>
+						render={<Link href='/book-call' />}
+					>
 						{copy.startAudit}
 						<ArrowRightIcon
 							aria-hidden
@@ -70,7 +68,8 @@ export default async function NotFound() {
 					<Button
 						variant='ghost'
 						className='h-11 px-5 text-muted-foreground hover:text-foreground'
-						render={<Link href='/case-studies' />}>
+						render={<Link href='/case-studies' />}
+					>
 						{copy.viewWork}
 					</Button>
 				</div>

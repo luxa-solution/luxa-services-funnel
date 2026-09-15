@@ -793,3 +793,25 @@
 		rotate: 180deg;
 	}
 }
+
+/* Shared visual roles: see .agents/skills/visual-hierarchy/SKILL.md. */
+@layer components {
+	.vh-page-title {
+		@apply text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.12] font-semibold tracking-[-0.045em] text-balance;
+	}
+	.vh-section-title {
+		@apply text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.2] font-semibold tracking-tight text-balance;
+	}
+	.vh-card-title {
+		@apply text-xl leading-7 font-semibold tracking-tight;
+	}
+	.vh-eyebrow {
+		@apply text-xs leading-5 font-medium tracking-[0.08em] text-muted-foreground uppercase;
+	}
+	.vh-supporting {
+		@apply max-w-[60ch] text-base leading-7 text-muted-foreground md:text-lg md:leading-8;
+	}
+	.vh-icon-block {
+		@apply flex size-10 shrink-0 items-center justify-center rounded-none bg-muted/60 text-muted-foreground;
+	}
+}

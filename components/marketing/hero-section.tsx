@@ -24,10 +24,8 @@ export function HeroSection({ locale }: { locale: Locale }) {
 			<Container className='relative grid gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-20 xl:gap-24'>
 				<div className='min-w-0'>
 					<div className='max-w-xl'>
-						<p className='text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase'>
-							{hero.eyebrow}
-						</p>
-						<h1 className='mt-5 text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.12] font-semibold tracking-[-0.045em] text-balance'>
+						<p className='vh-eyebrow'>{hero.eyebrow}</p>
+						<h1 className='vh-page-title mt-5'>
 							{copy.title}{' '}
 							<span className='block text-brand-readable'>{copy.accent}</span>
 						</h1>
@@ -59,7 +57,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
 							const Icon = benefitIcons[index];
 							return (
 								<li key={benefit.title} className='flex items-start gap-3'>
-									<span className='flex size-9 shrink-0 items-center justify-center rounded-none bg-muted/60 text-muted-foreground'>
+									<span className='vh-icon-block'>
 										<Icon aria-hidden className='size-4' />
 									</span>
 									<div className='min-w-0'>

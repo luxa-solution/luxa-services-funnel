@@ -20,16 +20,14 @@ export function FeatureCard({
 			className={cn(
 				'group surface-elevated card-lift relative rounded-none p-6 hover:border-primary/35',
 				className,
-			)}>
+			)}
+		>
 			{Icon ? (
-				<div className='mb-4 inline-flex size-10 items-center justify-center rounded-none border border-primary/20 bg-linear-to-br from-primary/15 to-primary/5 text-primary transition-colors group-hover:border-primary/35'>
-					<Icon
-						className='size-5'
-						aria-hidden
-					/>
+				<div className='mb-4 vh-icon-block'>
+					<Icon className='size-5' aria-hidden />
 				</div>
 			) : null}
-			<h3 className='text-base font-semibold tracking-tight'>{title}</h3>
+			<h3 className='vh-card-title'>{title}</h3>
 			<p className='mt-2 text-sm leading-6 text-muted-foreground'>
 				{description}
 			</p>

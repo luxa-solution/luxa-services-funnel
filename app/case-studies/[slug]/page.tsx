@@ -87,9 +87,7 @@ export default async function CaseStudyDetailPage({
 								</Badge>
 								<Badge variant='outline'>{caseStudy.industry}</Badge>
 							</div>
-							<h1 className='mt-6 text-[clamp(2.65rem,5vw,5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance'>
-								{caseStudy.title}
-							</h1>
+							<h1 className='vh-page-title mt-6'>{caseStudy.title}</h1>
 						</div>
 						<div className='animate-rise animate-rise-delay-2 border-s border-primary/35 ps-6 md:ps-8'>
 							<p className='text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
@@ -106,7 +104,8 @@ export default async function CaseStudyDetailPage({
 											target='_blank'
 											rel='noreferrer'
 										/>
-									}>
+									}
+								>
 									{copy.openLiveProject}
 									<ExternalLinkIcon data-icon='inline-end' />
 								</Button>
@@ -152,7 +151,8 @@ export default async function CaseStudyDetailPage({
 							{caseStudy.constraints.map((constraint) => (
 								<li
 									key={constraint}
-									className='flex items-start gap-3 leading-7 text-muted-foreground'>
+									className='flex items-start gap-3 leading-7 text-muted-foreground'
+								>
 									<span
 										aria-hidden
 										className='mt-2.5 size-1.5 shrink-0 rounded-none bg-chart-4'
@@ -182,12 +182,14 @@ export default async function CaseStudyDetailPage({
 										className={cn(
 											'surface-elevated overflow-hidden rounded-none',
 											index === 0 && 'sm:col-span-2',
-										)}>
+										)}
+									>
 										<div
 											className={cn(
 												'relative overflow-hidden border-b border-border/60 bg-background',
 												index === 0 ? 'aspect-[16/8]' : 'aspect-[16/9]',
-											)}>
+											)}
+										>
 											<Image
 												src={snapshot.src}
 												alt={snapshot.alt}
@@ -208,9 +210,7 @@ export default async function CaseStudyDetailPage({
 					<DetailSection title={copy.qualitativeOutcome}>
 						<ul className='space-y-2.5'>
 							{caseStudy.outcomes.map((outcome) => (
-								<li
-									key={outcome}
-									className='flex items-start gap-3 leading-7'>
+								<li key={outcome} className='flex items-start gap-3 leading-7'>
 									<CheckIcon
 										className='mt-1.5 size-4 shrink-0 text-accent-teal'
 										aria-hidden
@@ -236,9 +236,7 @@ export default async function CaseStudyDetailPage({
 						</h2>
 						<ul className='mt-4 space-y-2 text-sm text-muted-foreground'>
 							{caseStudy.modules.map((module) => (
-								<li
-									key={module}
-									className='flex items-center gap-2'>
+								<li key={module} className='flex items-center gap-2'>
 									<span
 										aria-hidden
 										className='size-1 rounded-none bg-primary/70'
@@ -256,7 +254,8 @@ export default async function CaseStudyDetailPage({
 							{caseStudy.stack.map((item) => (
 								<li
 									key={item}
-									className='rounded-none border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground'>
+									className='rounded-none border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground'
+								>
 									{item}
 								</li>
 							))}
@@ -265,9 +264,7 @@ export default async function CaseStudyDetailPage({
 				</aside>
 			</SectionWrapper>
 
-			<SectionWrapper
-				spacing='compact'
-				className='pt-0'>
+			<SectionWrapper spacing='compact' className='pt-0'>
 				<BookingCTA
 					title={copy.bookingTitle}
 					description={copy.bookingDescription}
