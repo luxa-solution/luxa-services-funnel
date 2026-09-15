@@ -1,5 +1,6 @@
 ﻿import Link from 'next/link';
 import { ArrowRightIcon, LayersIcon, NetworkIcon } from 'lucide-react';
+import { EditorialBackdrop } from '@/components/marketing/editorial-backdrop';
 import { Container } from '@/components/marketing/container';
 import { AuditForm } from '@/components/audit/audit-form';
 import { Button } from '@/components/ui/button';
@@ -15,8 +16,12 @@ export function HeroSection({ locale }: { locale: Locale }) {
 	const hero = heroCopy[locale];
 	const labels = localizedSite[locale];
 	return (
-		<header data-analytics-section='hero' className='bg-background'>
-			<Container className='grid gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-20 xl:gap-24'>
+		<header
+			data-analytics-section='hero'
+			className='relative isolate overflow-hidden border-b border-border/70 bg-hero-glow'
+		>
+			<EditorialBackdrop />
+			<Container className='relative grid gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-20 xl:gap-24'>
 				<div className='min-w-0'>
 					<div className='max-w-xl'>
 						<p className='text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase'>

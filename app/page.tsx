@@ -11,7 +11,7 @@ import {
 import { HeroSection } from '@/components/marketing/hero-section';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
-import { Button } from '@/components/ui/button';
+import { BookingCTA } from '@/components/marketing/booking-cta';
 import {
 	Accordion,
 	AccordionItem,
@@ -232,30 +232,11 @@ export default async function HomePage() {
 				</div>
 			</SectionWrapper>
 			<SectionWrapper reveal={false} id='audit-cta' spacing='compact'>
-				<div className='rounded-3xl border border-primary/20 bg-primary/10 px-6 py-10 text-center sm:px-12 sm:py-14'>
-					<h2 className='mx-auto max-w-3xl text-3xl leading-tight font-semibold tracking-tight text-balance md:text-5xl'>
-						{copy.closingTitle}
-					</h2>
-					<p className='mx-auto mt-5 max-w-xl text-base leading-7 text-muted-foreground'>
-						{copy.closingDescription}
-					</p>
-					<div className='mt-7 flex flex-col justify-center gap-3 sm:flex-row'>
-						<Button
-							className='min-h-12 rounded-lg px-6'
-							render={<Link href='#hero-audit' />}
-						>
-							{copy.backToForm}
-							<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
-						</Button>
-						<Button
-							variant='outline'
-							className='min-h-12 rounded-lg bg-background px-6'
-							render={<Link href='/book-call' />}
-						>
-							{labels.primaryCTA.label}
-						</Button>
-					</div>
-				</div>
+				<BookingCTA
+					title={copy.closingTitle}
+					description={copy.closingDescription}
+					secondaryHref='#hero-audit'
+				/>
 			</SectionWrapper>
 		</>
 	);

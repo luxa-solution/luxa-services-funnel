@@ -14,7 +14,7 @@ export default async function BookCallPage() {
 	const locale = await getServerLocale();
 	const copy = enquiryCopy[locale];
 	return (
-		<SectionWrapper spacing='compact' reveal={false}>
+		<SectionWrapper patterned spacing='compact' reveal={false}>
 			<div className='mx-auto max-w-5xl'>
 				<h1 className='text-3xl font-semibold tracking-tight md:text-5xl'>
 					{copy.book}

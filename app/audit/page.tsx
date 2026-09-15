@@ -16,6 +16,7 @@ export default async function AuditPage() {
 	const copy = enquiryCopy[locale];
 	return (
 		<SectionWrapper
+			patterned
 			reveal={false}
 			className='grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20'
 			spacing='compact'

@@ -13,6 +13,7 @@ type BookingCTAProps = {
 	title?: string;
 	description?: string;
 	showSecondary?: boolean;
+	secondaryHref?: string;
 	className?: string;
 };
 
@@ -20,6 +21,7 @@ export async function BookingCTA({
 	title,
 	description,
 	showSecondary = true,
+	secondaryHref = '/audit',
 	className,
 }: BookingCTAProps) {
 	const locale = await getServerLocale();
@@ -28,6 +30,7 @@ export async function BookingCTA({
 
 	return (
 		<div
+			data-marketing-component='booking-cta'
 			className={cn(
 				'relative isolate overflow-hidden border border-border bg-card px-6 py-7 shadow-[0_36px_120px_-72px_color-mix(in_oklch,var(--foreground)_65%,transparent)] md:px-10 md:py-10 lg:px-12 lg:py-12',
 				className,
@@ -104,13 +107,13 @@ export async function BookingCTA({
 
 						{showSecondary ? (
 							<p className='mt-4 text-xs text-muted-foreground'>
-								<a
-									href='/audit'
+								<Link
+									href={secondaryHref}
 									className='inline-flex items-center gap-1.5 rounded-sm font-semibold text-secondary-foreground underline decoration-border underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50'
 								>
 									<CalendarClockIcon className='size-3.5' aria-hidden />
 									{enquiryCopy[locale].enquiryLink}
-								</a>
+								</Link>
 							</p>
 						) : null}
 					</div>

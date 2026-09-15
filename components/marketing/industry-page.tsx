@@ -101,7 +101,7 @@ export async function IndustryPage({ industry }: IndustryPageProps) {
 				variant='glow'
 				spacing='compact'>
 				{showOperationsMockup ? (
-					<div className='grid items-center gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]'>
+					<div className='grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]'>
 						<div className='space-y-5'>
 							<SectionHeading
 								eyebrow={copy.industryPage.operatingEyebrow}

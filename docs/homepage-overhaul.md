@@ -1,5 +1,13 @@
 # Luxa homepage and audit design decisions
 
+## Shared hero and closing CTA styling ? 15 September 2026
+
+Restored the homepage hero's grid, geometric accents, and pointer treatment through the existing `EditorialBackdrop`, while retaining the simplified content hierarchy. Pricing, enquiry, and booking sections use the same backdrop through an opt-in `SectionWrapper` prop; standard page headers and case-study headers already use it.
+
+The homepage closing panel now uses `BookingCTA`, matching solution, industry, case-study, and About pages. Pricing also uses this shared closing panel. The primary action books a Platform Audit; the quieter secondary link returns to the local enquiry form on home/pricing and `/audit` elsewhere. Enquiry and booking pages keep their existing forms without adding a redundant booking panel.
+
+The shared components remain the source of styling for future changes. Existing English/Arabic copy, theme tokens, reduced-motion behavior, and form submission logic are preserved.
+
 ## Hero refinement ? 14 September 2026
 
 The final composition uses a quiet service label, the approved mission headline in one sans-serif style, a short explanation, and a primary **Book a Platform Audit** button linking to `/book-call`. **View Case Studies** is a secondary text link. Consistent spacing groups related content; two icon-and-text blocks explain the approach without dividing lines or competing button treatments.
