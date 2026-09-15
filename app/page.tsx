@@ -69,7 +69,7 @@ export default async function HomePage() {
 					/>
 					<Link
 						href='/case-studies'
-						className='inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
+						className='inline-flex min-h-11 items-center gap-2 rounded-none text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
 					>
 						{labels.secondaryCTA.label}
 						<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
@@ -80,9 +80,9 @@ export default async function HomePage() {
 						<article key={study.slug} className='group min-w-0'>
 							<Link
 								href={study.href}
-								className='block rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
+								className='block rounded-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
 							>
-								<div className='relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-7'>
+								<div className='relative aspect-[16/10] overflow-hidden rounded-none border border-border bg-card p-5 sm:p-7'>
 									<Image
 										src={study.image.src}
 										alt={study.image.alt}
@@ -123,10 +123,10 @@ export default async function HomePage() {
 						return (
 							<Card
 								key={solution.slug}
-								className='group min-w-0 rounded-2xl border border-border bg-background p-6 shadow-none ring-0 sm:p-8'
+								className='group min-w-0 rounded-none border border-border bg-background p-6 shadow-none ring-0 sm:p-8'
 							>
 								<div className='mb-4 flex items-center justify-between'>
-									<span className='flex size-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-brand-readable'>
+									<span className='flex size-11 items-center justify-center rounded-none border border-primary/20 bg-primary/10 text-brand-readable'>
 										<Icon className='size-5' aria-hidden />
 									</span>
 									<span className='text-xs font-medium text-muted-foreground'>
@@ -141,7 +141,7 @@ export default async function HomePage() {
 								</p>
 								<Link
 									href={`/solutions#${solution.slug}`}
-									className='mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-md text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
+									className='mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-none text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
 								>
 									{copy.explore}
 									<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
@@ -187,7 +187,7 @@ export default async function HomePage() {
 						{targetIcpCategories.map((category) => (
 							<li
 								key={category.value}
-								className='max-w-full rounded-full border border-border bg-background px-4 py-2.5 text-sm leading-6 text-secondary-foreground'
+								className='max-w-full rounded-none border border-border bg-background px-4 py-2.5 text-sm leading-6 text-secondary-foreground'
 							>
 								{getIcpCategoryLabel(category.value, locale)}
 							</li>
@@ -208,7 +208,7 @@ export default async function HomePage() {
 						/>
 						<Link
 							href='/pricing'
-							className='mt-6 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
+							className='mt-6 inline-flex min-h-11 items-center gap-2 rounded-none text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
 						>
 							{copy.pricingLink}
 							<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />

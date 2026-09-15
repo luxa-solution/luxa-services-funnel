@@ -43,7 +43,7 @@ export function PricingRangeCard({
 						<li key={item} className='flex gap-3 text-sm leading-6'>
 							<span
 								aria-hidden
-								className='mt-2.5 size-1 shrink-0 rounded-full bg-brand-readable'
+								className='mt-2.5 size-1 shrink-0 rounded-none bg-brand-readable'
 							/>
 							{item}
 						</li>

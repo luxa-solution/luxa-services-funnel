@@ -80,7 +80,7 @@
 	--chart-3: color-mix(in oklch, var(--brand-teal) 45%, var(--brand-dark));
 	--chart-4: color-mix(in oklch, var(--brand-teal) 25%, var(--brand-dark));
 	--chart-5: var(--brand-dark);
-	--radius: 0.125rem;
+	--radius: 0rem;
 	--ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 	--accent-teal: var(--brand-teal);
 	--surface-elevated: color-mix(in oklch, var(--brand-light) 94%, var(--brand-teal));

@@ -26,7 +26,7 @@ export function IndustryCard({ industry }: IndustryCardProps) {
 	const accent = industryAccents[industry.slug] ?? industryAccents.education;
 
 	return (
-		<article className='group surface-elevated card-lift relative flex flex-col overflow-hidden rounded-2xl p-6 hover:border-primary/40'>
+		<article className='group surface-elevated card-lift relative flex flex-col overflow-hidden rounded-none p-6 hover:border-primary/40'>
 			<span
 				aria-hidden
 				className={cn(
@@ -37,7 +37,7 @@ export function IndustryCard({ industry }: IndustryCardProps) {
 			<h3 className='text-base font-semibold tracking-tight'>
 				<Link
 					href={industry.href}
-					className='outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-3 focus-visible:after:ring-ring/50'>
+					className='outline-none after:absolute after:inset-0 after:rounded-none focus-visible:after:ring-3 focus-visible:after:ring-ring/50'>
 					{industry.title}
 				</Link>
 			</h3>
@@ -51,7 +51,7 @@ export function IndustryCard({ industry }: IndustryCardProps) {
 						className='flex items-center gap-2'>
 						<span
 							aria-hidden
-							className={cn('size-1 rounded-full', accent.dot)}
+							className={cn('size-1 rounded-none', accent.dot)}
 						/>
 						{need}
 					</li>

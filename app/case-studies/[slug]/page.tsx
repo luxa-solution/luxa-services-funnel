@@ -114,8 +114,8 @@ export default async function CaseStudyDetailPage({
 						</div>
 					</div>
 
-					<figure className='surface-glass animate-rise animate-rise-delay-3 mt-14 rounded-2xl p-1.5 md:mt-18 md:p-2'>
-						<div className='relative aspect-[16/8] overflow-hidden rounded-xl border border-border/60 bg-background'>
+					<figure className='surface-glass animate-rise animate-rise-delay-3 mt-14 rounded-none p-1.5 md:mt-18 md:p-2'>
+						<div className='relative aspect-[16/8] overflow-hidden rounded-none border border-border/60 bg-background'>
 							<Image
 								src={caseStudy.image.src}
 								alt={caseStudy.image.alt}
@@ -155,7 +155,7 @@ export default async function CaseStudyDetailPage({
 									className='flex items-start gap-3 leading-7 text-muted-foreground'>
 									<span
 										aria-hidden
-										className='mt-2.5 size-1.5 shrink-0 rounded-full bg-chart-4'
+										className='mt-2.5 size-1.5 shrink-0 rounded-none bg-chart-4'
 									/>
 									{constraint}
 								</li>
@@ -180,7 +180,7 @@ export default async function CaseStudyDetailPage({
 									<figure
 										key={snapshot.src}
 										className={cn(
-											'surface-elevated overflow-hidden rounded-2xl',
+											'surface-elevated overflow-hidden rounded-none',
 											index === 0 && 'sm:col-span-2',
 										)}>
 										<div
@@ -230,7 +230,7 @@ export default async function CaseStudyDetailPage({
 
 				{/* Facts sidebar */}
 				<aside className='h-fit space-y-6 lg:sticky lg:top-24'>
-					<div className='surface-elevated rounded-2xl p-6'>
+					<div className='surface-elevated rounded-none p-6'>
 						<h2 className='text-xs font-semibold tracking-[0.14em] text-secondary-foreground uppercase'>
 							{copy.keyModules}
 						</h2>
@@ -241,14 +241,14 @@ export default async function CaseStudyDetailPage({
 									className='flex items-center gap-2'>
 									<span
 										aria-hidden
-										className='size-1 rounded-full bg-primary/70'
+										className='size-1 rounded-none bg-primary/70'
 									/>
 									{module}
 								</li>
 							))}
 						</ul>
 					</div>
-					<div className='surface-elevated rounded-2xl p-6'>
+					<div className='surface-elevated rounded-none p-6'>
 						<h2 className='text-xs font-semibold tracking-[0.14em] text-secondary-foreground uppercase'>
 							{copy.stack}
 						</h2>
@@ -256,7 +256,7 @@ export default async function CaseStudyDetailPage({
 							{caseStudy.stack.map((item) => (
 								<li
 									key={item}
-									className='rounded-md border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground'>
+									className='rounded-none border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground'>
 									{item}
 								</li>
 							))}

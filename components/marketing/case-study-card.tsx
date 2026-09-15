@@ -24,7 +24,7 @@ export function CaseStudyCard({ caseStudy, locale = 'en' }: CaseStudyCardProps) 
 	const copy = marketingCopy[locale].labels;
 
 	return (
-		<article className='group surface-elevated card-lift relative flex flex-col overflow-hidden rounded-2xl hover:border-primary/40'>
+		<article className='group surface-elevated card-lift relative flex flex-col overflow-hidden rounded-none hover:border-primary/40'>
 			<div className='relative aspect-[16/9] overflow-hidden border-b border-border/60 bg-background'>
 				<Image
 					src={caseStudy.image.src}
@@ -48,14 +48,14 @@ export function CaseStudyCard({ caseStudy, locale = 'en' }: CaseStudyCardProps) 
 				<h3 className='text-lg font-semibold tracking-tight'>
 					<Link
 						href={caseStudy.href}
-						className='rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50'>
+						className='rounded-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50'>
 						{caseStudy.title}
 					</Link>
 				</h3>
 				<p className='mt-2 text-sm leading-6 text-muted-foreground'>
 					{caseStudy.summary}
 				</p>
-				<div className='mt-4 flex-1 space-y-3 rounded-xl border border-border/60 bg-background/35 p-4 text-sm'>
+				<div className='mt-4 flex-1 space-y-3 rounded-none border border-border/60 bg-background/35 p-4 text-sm'>
 					<p>
 						<span className='block text-[10px] font-bold tracking-widest text-muted-foreground uppercase'>
 							{copy.problem}
@@ -94,7 +94,7 @@ export function CaseStudyCard({ caseStudy, locale = 'en' }: CaseStudyCardProps) 
 						href={caseStudy.liveUrl}
 						target='_blank'
 						rel='noreferrer'
-						className='mt-2 inline-flex w-fit items-center gap-1.5 rounded-md text-xs font-medium text-secondary-foreground outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50'>
+						className='mt-2 inline-flex w-fit items-center gap-1.5 rounded-none text-xs font-medium text-secondary-foreground outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50'>
 						{copy.openLiveProject}
 						<ExternalLinkIcon
 							className='size-3.5'

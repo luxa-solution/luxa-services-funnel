@@ -15,11 +15,11 @@ export function ProcessTimeline({ steps, locale = 'en' }: ProcessTimelineProps) 
 			{steps.map((step, index) => (
 				<li
 					key={step.title}
-					className='group surface-elevated card-lift relative flex flex-col rounded-2xl p-6 hover:border-primary/35'>
+					className='group surface-elevated card-lift relative flex flex-col rounded-none p-6 hover:border-primary/35'>
 					<div className='flex items-center gap-3'>
 						<span
 							aria-hidden
-							className='inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-linear-to-br from-primary/15 to-primary/5 font-mono text-sm font-semibold text-primary'>
+							className='inline-flex size-8 shrink-0 items-center justify-center rounded-none border border-primary/25 bg-linear-to-br from-primary/15 to-primary/5 font-mono text-sm font-semibold text-primary'>
 							{String(index + 1).padStart(2, '0')}
 						</span>
 						<h3 className='text-base font-semibold tracking-tight'>

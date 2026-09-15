@@ -37,7 +37,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
 					</div>
 					<div className='mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6'>
 						<Button
-							className='min-h-12 w-full rounded-lg px-5 text-sm sm:w-auto'
+							className='min-h-12 w-full rounded-none px-5 text-sm sm:w-auto'
 							render={<Link href={labels.primaryCTA.href} />}
 						>
 							{labels.primaryCTA.label}
@@ -45,7 +45,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
 						</Button>
 						<Link
 							href={labels.secondaryCTA.href}
-							className='inline-flex min-h-12 items-center gap-2 rounded-md text-sm font-medium text-muted-foreground underline decoration-transparent underline-offset-4 outline-none transition-colors hover:text-foreground hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50'
+							className='inline-flex min-h-12 items-center gap-2 rounded-none text-sm font-medium text-muted-foreground underline decoration-transparent underline-offset-4 outline-none transition-colors hover:text-foreground hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50'
 						>
 							{labels.secondaryCTA.label}
 							<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
@@ -59,7 +59,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
 							const Icon = benefitIcons[index];
 							return (
 								<li key={benefit.title} className='flex items-start gap-3'>
-									<span className='flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground'>
+									<span className='flex size-9 shrink-0 items-center justify-center rounded-none bg-muted/60 text-muted-foreground'>
 										<Icon aria-hidden className='size-4' />
 									</span>
 									<div className='min-w-0'>

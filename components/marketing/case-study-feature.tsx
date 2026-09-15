@@ -43,11 +43,11 @@ export function CaseStudyFeature({
 					)}>
 					<div
 						aria-hidden
-						className='absolute -inset-3 rounded-3xl bg-linear-to-br from-primary/12 via-primary/8 to-primary/4 blur-xl'
+						className='absolute -inset-3 rounded-none bg-linear-to-br from-primary/12 via-primary/8 to-primary/4 blur-xl'
 					/>
-					<div className='proof-media-frame relative overflow-hidden rounded-2xl p-1.5'>
+					<div className='proof-media-frame relative overflow-hidden rounded-none p-1.5'>
 						<div
-							className='relative aspect-[2/1] overflow-hidden rounded-xl border border-border/60 bg-background'>
+							className='relative aspect-[2/1] overflow-hidden rounded-none border border-border/60 bg-background'>
 							<Image
 								src={caseStudy.image.src}
 								alt={caseStudy.image.alt}
@@ -78,7 +78,7 @@ export function CaseStudyFeature({
 							<h3 className='max-w-xl text-2xl font-semibold tracking-tight text-balance md:text-3xl'>
 								<Link
 									href={caseStudy.href}
-									className='rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50'>
+									className='rounded-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50'>
 									{caseStudy.title}
 								</Link>
 							</h3>
@@ -129,7 +129,7 @@ export function CaseStudyFeature({
 						{visibleModules.map((module) => (
 							<span
 								key={module}
-								className='rounded-md border border-border/70 bg-background/45 px-2.5 py-1 text-xs text-secondary-foreground'>
+								className='rounded-none border border-border/70 bg-background/45 px-2.5 py-1 text-xs text-secondary-foreground'>
 								{module}
 							</span>
 						))}

@@ -109,7 +109,7 @@ export async function BookingCTA({
 							<p className='mt-4 text-xs text-muted-foreground'>
 								<Link
 									href={secondaryHref}
-									className='inline-flex items-center gap-1.5 rounded-sm font-semibold text-secondary-foreground underline decoration-border underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50'
+									className='inline-flex items-center gap-1.5 rounded-none font-semibold text-secondary-foreground underline decoration-border underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50'
 								>
 									<CalendarClockIcon className='size-3.5' aria-hidden />
 									{enquiryCopy[locale].enquiryLink}

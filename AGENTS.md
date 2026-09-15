@@ -103,3 +103,8 @@ For every implementation task:
 6. Include the pull-request URL in the final handoff.
 
 Do not commit implementation work directly to `main`.
+
+## Shape consistency
+
+- Luxa uses square corners for app surfaces and controls: cards, panels, images, buttons, fields, menus, badges, and chips. Use `rounded-none`; keep the shared radius token at zero. Do not introduce pill shapes or arbitrary corner radii.
+- Circular radio indicators are a semantic control exception, not a surface style.

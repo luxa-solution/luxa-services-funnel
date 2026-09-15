@@ -147,7 +147,7 @@ export function BookingCalendar({ name, email }: Prefill) {
 			{status === 'loading' && (
 				<div className='p-6 sm:p-10' role='status'>
 					<div className='flex items-start gap-4'>
-						<span className='flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-brand-readable'>
+						<span className='flex size-12 shrink-0 items-center justify-center rounded-none bg-primary/10 text-brand-readable'>
 							<CalendarDaysIcon className='size-6' aria-hidden />
 						</span>
 						<div>
@@ -164,26 +164,26 @@ export function BookingCalendar({ name, email }: Prefill) {
 						aria-hidden
 						className='mt-8 grid gap-8 motion-safe:animate-pulse sm:grid-cols-[1.4fr_1fr]'
 					>
-						<div className='rounded-xl border border-border bg-background/50 p-5 sm:p-7'>
+						<div className='rounded-none border border-border bg-background/50 p-5 sm:p-7'>
 							<div className='mb-8 flex justify-between'>
-								<span className='h-4 w-28 rounded bg-muted' />
-								<span className='h-4 w-12 rounded bg-muted' />
+								<span className='h-4 w-28 rounded-none bg-muted' />
+								<span className='h-4 w-12 rounded-none bg-muted' />
 							</div>
 							<div className='grid grid-cols-7 gap-3'>
 								{Array.from({ length: 35 }, (_, i) => (
 									<span
 										key={i}
-										className='aspect-square max-h-10 rounded-md bg-muted/80'
+										className='aspect-square max-h-10 rounded-none bg-muted/80'
 									/>
 								))}
 							</div>
 						</div>
 						<div className='hidden space-y-4 sm:block'>
-							<span className='mb-7 block h-4 w-32 rounded bg-muted' />
+							<span className='mb-7 block h-4 w-32 rounded-none bg-muted' />
 							{Array.from({ length: 5 }, (_, i) => (
 								<div
 									key={i}
-									className='h-12 rounded-lg border border-border bg-background/50'
+									className='h-12 rounded-none border border-border bg-background/50'
 								/>
 							))}
 						</div>
@@ -195,7 +195,7 @@ export function BookingCalendar({ name, email }: Prefill) {
 					role='status'
 					className='flex min-h-80 flex-col items-center justify-center px-6 py-12 text-center'
 				>
-					<span className='mb-5 flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-brand-readable'>
+					<span className='mb-5 flex size-14 items-center justify-center rounded-none bg-primary/10 text-brand-readable'>
 						<CalendarDaysIcon className='size-7' aria-hidden />
 					</span>
 					<h2 className='text-2xl font-semibold tracking-tight'>
@@ -221,7 +221,7 @@ export function BookingCalendar({ name, email }: Prefill) {
 					role='status'
 					className='flex items-start gap-4 border-b border-border p-6'
 				>
-					<span className='flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-brand-readable'>
+					<span className='flex size-10 shrink-0 items-center justify-center rounded-none bg-primary/10 text-brand-readable'>
 						<CheckIcon className='size-5' aria-hidden />
 					</span>
 					<div>
@@ -246,7 +246,7 @@ export function BookingCalendar({ name, email }: Prefill) {
 					href={site.contact.calendlyUrl}
 					target='_blank'
 					rel='noopener noreferrer'
-					className='inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring'
+					className='inline-flex min-h-11 items-center gap-2 rounded-none text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring'
 				>
 					{copy.external}
 					<ArrowUpRightIcon className='size-4' aria-hidden />

@@ -22,12 +22,12 @@ export default async function BookCallPage() {
 				<p className='mt-4 max-w-2xl leading-7 text-muted-foreground'>
 					{copy.bookingDescription}
 				</p>
-				<div className='mt-8 overflow-hidden rounded-xl border border-border bg-card shadow-sm'>
+				<div className='mt-8 overflow-hidden rounded-none border border-border bg-card shadow-sm'>
 					<BookingCalendar />
 				</div>
 				<Link
 					href='/audit'
-					className='mt-6 inline-block rounded-sm text-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring'
+					className='mt-6 inline-block rounded-none text-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring'
 				>
 					{copy.enquiryLink}
 				</Link>
