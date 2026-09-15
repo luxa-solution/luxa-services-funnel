@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import {
 	Geist_Mono,
-	Instrument_Serif,
+	Dancing_Script,
 	Plus_Jakarta_Sans,
 } from 'next/font/google';
 import { AppProviders } from '@/components/app-providers';
@@ -26,14 +26,14 @@ const geistMono = Geist_Mono({
 });
 
 /**
- * Display accent only, italic serif words inside headings, small editorial
+ * Display accent only, short cursive phrases inside headings, small editorial
  * marks. Never body copy, forms, nav, or dense UI.
  */
-const instrumentSerif = Instrument_Serif({
-	variable: '--font-instrument-serif',
+const dancingScript = Dancing_Script({
+	variable: '--font-dancing-script',
 	subsets: ['latin'],
-	weight: '400',
-	style: ['normal', 'italic'],
+	weight: '600',
+	preload: false,
 });
 
 export const metadata: Metadata = {
@@ -75,7 +75,7 @@ export default async function RootLayout({
 			dir={localeConfig.dir}
 			suppressHydrationWarning
 			data-theme-mode={theme}
-			className={`${jakartaSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${resolvedTheme === 'dark' ? 'dark' : ''} h-full antialiased`}>
+			className={`${jakartaSans.variable} ${geistMono.variable} ${dancingScript.variable} ${resolvedTheme === 'dark' ? 'dark' : ''} h-full antialiased`}>
 			<body className='flex min-h-full flex-col'>
 				<AppProviders
 					initialLocale={locale}

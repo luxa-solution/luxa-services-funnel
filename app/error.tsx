@@ -42,7 +42,7 @@ export default function ErrorPage({
 				</p>
 				<h1 className='vh-page-title mt-6'>
 					{copy.titleStart}{' '}
-					<em className='serif-accent text-primary'>{copy.titleAccent}</em>
+					<em className='script-accent text-primary'>{copy.titleAccent}</em>
 					{copy.titleEnd}
 				</h1>
 				<p className='mx-auto mt-5 max-w-md text-base leading-7 text-muted-foreground'>
