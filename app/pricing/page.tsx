@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRightIcon } from 'lucide-react';
 import { AuditForm } from '@/components/audit/audit-form';
+import { BookingCTA } from '@/components/marketing/booking-cta';
 import { PricingRangeCard } from '@/components/marketing/pricing-range-card';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import {
@@ -28,6 +29,7 @@ export default async function PricingPage() {
 	return (
 		<>
 			<SectionWrapper
+				patterned
 				reveal={false}
 				analyticsSection='hero'
 				className='pt-12 md:pt-20'
@@ -37,9 +39,7 @@ export default async function PricingPage() {
 						<p className='text-xs font-semibold uppercase tracking-[0.16em] text-brand-readable'>
 							{copy.eyebrow}
 						</p>
-						<h1 className='mt-5 max-w-xl text-4xl font-semibold leading-[1.08] tracking-tight text-balance md:text-6xl'>
-							{copy.title}
-						</h1>
+						<h1 className='vh-page-title mt-5 max-w-xl'>{copy.title}</h1>
 						<p className='mt-6 max-w-lg text-base leading-7 text-muted-foreground md:text-lg'>
 							{copy.description}
 						</p>
@@ -204,6 +204,9 @@ export default async function PricingPage() {
 						))}
 					</Accordion>
 				</div>
+			</SectionWrapper>
+			<SectionWrapper spacing='compact' reveal={false}>
+				<BookingCTA secondaryHref='#quote-request' />
 			</SectionWrapper>
 		</>
 	);

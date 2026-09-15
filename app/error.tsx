@@ -40,9 +40,9 @@ export default function ErrorPage({
 				<p className='font-mono text-xs font-semibold tracking-[0.2em] text-accent-teal'>
 					{copy.eyebrow}
 				</p>
-				<h1 className='mt-6 text-4xl font-semibold tracking-tight text-balance md:text-5xl'>
+				<h1 className='vh-page-title mt-6'>
 					{copy.titleStart}{' '}
-					<em className='serif-accent text-primary'>{copy.titleAccent}</em>
+					<em className='script-accent text-primary'>{copy.titleAccent}</em>
 					{copy.titleEnd}
 				</h1>
 				<p className='mx-auto mt-5 max-w-md text-base leading-7 text-muted-foreground'>
@@ -56,27 +56,24 @@ export default function ErrorPage({
 				<div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
 					<Button
 						className='h-11 px-6 shadow-[0_0_24px_-8px_color-mix(in_oklch,var(--primary)_40%,transparent)]'
-						onClick={() => unstable_retry()}>
-						<RotateCcwIcon
-							aria-hidden
-							className='me-1.5 size-4'
-						/>
+						onClick={() => unstable_retry()}
+					>
+						<RotateCcwIcon aria-hidden className='me-1.5 size-4' />
 						{copy.tryAgain}
 					</Button>
 					<Button
 						variant='outline'
 						className='h-11 px-6'
-						render={<Link href='/' />}>
-						<HomeIcon
-							aria-hidden
-							className='me-1.5 size-4'
-						/>
+						render={<Link href='/' />}
+					>
+						<HomeIcon aria-hidden className='me-1.5 size-4' />
 						{copy.returnHome}
 					</Button>
 					<Button
 						variant='ghost'
 						className='h-11 px-5 text-muted-foreground hover:text-foreground'
-						render={<Link href='/book-call' />}>
+						render={<Link href='/book-call' />}
+					>
 						{copy.startAudit}
 					</Button>
 				</div>

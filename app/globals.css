@@ -9,7 +9,7 @@
 	--color-foreground: var(--foreground);
 	--font-sans: var(--font-jakarta-sans);
 	--font-mono: var(--font-geist-mono);
-	--font-serif: var(--font-instrument-serif);
+	--font-script: var(--font-dancing-script);
 	--font-heading: var(--font-sans);
 	--color-sidebar-ring: var(--sidebar-ring);
 	--color-sidebar-border: var(--sidebar-border);
@@ -80,7 +80,7 @@
 	--chart-3: color-mix(in oklch, var(--brand-teal) 45%, var(--brand-dark));
 	--chart-4: color-mix(in oklch, var(--brand-teal) 25%, var(--brand-dark));
 	--chart-5: var(--brand-dark);
-	--radius: 0.125rem;
+	--radius: 0rem;
 	--ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 	--accent-teal: var(--brand-teal);
 	--surface-elevated: color-mix(in oklch, var(--brand-light) 94%, var(--brand-teal));
@@ -657,13 +657,15 @@
 		letter-spacing: 0;
 	}
 
-	/* ---------- Serif display accent ---------- */
-	/* Single italic word inside a heading, editorial, sparing. */
-	.serif-accent {
-		font-family: var(--font-serif);
-		font-style: italic;
-		font-weight: 400;
-		letter-spacing: 0.01em;
+	/* Cursive display phrases only. Arabic retains its readable heading face. */
+	.script-accent {
+		font-style: normal;
+	}
+	.script-accent:lang(en) {
+		font-family: var(--font-script), cursive;
+		font-weight: 600;
+		letter-spacing: 0;
+		line-height: 1.2;
 	}
 
 	/* ---------- Form step transition ---------- */
@@ -791,5 +793,27 @@
 	}
 	[dir='rtl'] .rtl-flip {
 		rotate: 180deg;
+	}
+}
+
+/* Shared visual roles: see .agents/skills/visual-hierarchy/SKILL.md. */
+@layer components {
+	.vh-page-title {
+		@apply text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.12] font-semibold tracking-[-0.045em] text-balance;
+	}
+	.vh-section-title {
+		@apply text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.2] font-semibold tracking-tight text-balance;
+	}
+	.vh-card-title {
+		@apply text-xl leading-7 font-semibold tracking-tight;
+	}
+	.vh-eyebrow {
+		@apply text-xs leading-5 font-medium tracking-[0.08em] text-muted-foreground uppercase;
+	}
+	.vh-supporting {
+		@apply max-w-[60ch] text-base leading-7 text-muted-foreground md:text-lg md:leading-8;
+	}
+	.vh-icon-block {
+		@apply flex size-10 shrink-0 items-center justify-center rounded-none bg-muted/60 text-muted-foreground;
 	}
 }

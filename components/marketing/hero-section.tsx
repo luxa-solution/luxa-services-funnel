@@ -1,75 +1,77 @@
-import Link from 'next/link';
-import {
-	ArrowRightIcon,
-	ScanLineIcon,
-	LayersIcon,
-	RouteIcon,
-} from 'lucide-react';
+﻿import Link from 'next/link';
+import { ArrowRightIcon, LayersIcon, NetworkIcon } from 'lucide-react';
+import { EditorialBackdrop } from '@/components/marketing/editorial-backdrop';
 import { Container } from '@/components/marketing/container';
 import { AuditForm } from '@/components/audit/audit-form';
-import { enquiryCopy } from '@/data/audit';
+import { Button } from '@/components/ui/button';
 import { homepageCopy } from '@/data/homepage';
+import { heroCopy } from '@/data/hero';
+import { localizedSite } from '@/data/localized';
 import type { Locale } from '@/lib/locale';
+
+const benefitIcons = [LayersIcon, NetworkIcon];
 
 export function HeroSection({ locale }: { locale: Locale }) {
 	const copy = homepageCopy[locale];
-	const audit = enquiryCopy[locale];
-	const outcomeIcons = [ScanLineIcon, LayersIcon, RouteIcon];
+	const hero = heroCopy[locale];
+	const labels = localizedSite[locale];
 	return (
 		<header
 			data-analytics-section='hero'
-			className='relative isolate border-b border-border/60 bg-background'
+			className='relative isolate overflow-hidden border-b border-border/70 bg-hero-glow'
 		>
-			<div
-				aria-hidden
-				className='pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_15%,color-mix(in_oklch,var(--primary)_9%,transparent),transparent_60%)]'
-			/>
-			<Container className='grid gap-9 py-9 sm:gap-12 sm:py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-20 xl:gap-24'>
+			<EditorialBackdrop />
+			<Container className='relative grid gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-20 xl:gap-24'>
 				<div className='min-w-0'>
-					<p className='text-[11px] font-semibold tracking-[0.16em] text-brand-readable uppercase'>
-						{copy.eyebrow}
-					</p>
-					<h1 className='mt-5 max-w-2xl text-[clamp(2.4rem,4.7vw,4.5rem)] leading-[1.04] font-semibold tracking-[-0.055em] text-balance'>
-						{copy.title}
-						<br />
-						<span className='text-brand-readable'>{copy.accent}</span>
-					</h1>
-					<p className='mt-6 max-w-lg text-base leading-7 text-muted-foreground lg:text-lg lg:leading-8'>
-						{copy.description}
-					</p>
-					<Link
-						href='/case-studies'
-						className='mt-6 inline-flex min-h-11 items-center gap-3 rounded-md text-sm font-semibold underline decoration-border underline-offset-8 outline-none transition-colors hover:text-brand-readable focus-visible:ring-3 focus-visible:ring-ring/50'
+					<div className='max-w-xl'>
+						<p className='vh-eyebrow'>{hero.eyebrow}</p>
+						<h1 className='vh-page-title mt-5'>
+							{copy.title}{' '}
+							<span className='script-accent block text-brand-readable'>{copy.accent}</span>
+						</h1>
+						<p className='mt-6 max-w-[30rem] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8'>
+							{hero.description}
+						</p>
+					</div>
+					<div className='mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6'>
+						<Button
+							className='min-h-12 w-full rounded-none px-5 text-sm sm:w-auto'
+							render={<Link href={labels.primaryCTA.href} />}
+						>
+							{labels.primaryCTA.label}
+							<ArrowRightIcon className='ms-2 size-4 rtl-flip' aria-hidden />
+						</Button>
+						<Link
+							href={labels.secondaryCTA.href}
+							className='inline-flex min-h-12 items-center gap-2 rounded-none text-sm font-medium text-muted-foreground underline decoration-transparent underline-offset-4 outline-none transition-colors hover:text-foreground hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50'
+						>
+							{labels.secondaryCTA.label}
+							<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
+						</Link>
+					</div>
+					<ul
+						className='mt-10 grid gap-6 sm:grid-cols-2 sm:gap-5 lg:mt-12'
+						aria-label={hero.benefitsLabel}
 					>
-						{audit.proofLink}
-						<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
-					</Link>
-					<ol className='mt-9 hidden grid-cols-3 gap-5 lg:grid'>
-						{copy.heroOutcomes.map((outcome, index) => {
-							const Icon = outcomeIcons[index];
+						{hero.benefits.map((benefit, index) => {
+							const Icon = benefitIcons[index];
 							return (
-								<li key={outcome.label} className='relative min-w-0'>
-									<div className='mb-4 flex items-center gap-3'>
-										<span className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-brand-readable'>
-											<Icon className='size-5' aria-hidden />
-										</span>
-										{index < 2 && (
-											<span className='h-px flex-1 bg-border' aria-hidden />
-										)}
+								<li key={benefit.title} className='flex items-start gap-3'>
+									<span className='vh-icon-block'>
+										<Icon aria-hidden className='size-4' />
+									</span>
+									<div className='min-w-0'>
+										<p className='text-sm leading-5 font-medium'>
+											{benefit.title}
+										</p>
+										<p className='mt-1.5 max-w-60 text-xs leading-5 text-muted-foreground'>
+											{benefit.description}
+										</p>
 									</div>
-									<p className='text-[10px] font-semibold tracking-widest text-brand-readable uppercase'>
-										{outcome.label}
-									</p>
-									<h2 className='mt-2 text-sm leading-5 font-semibold'>
-										{outcome.title}
-									</h2>
-									<p className='mt-2 text-xs leading-5 text-muted-foreground'>
-										{outcome.description}
-									</p>
 								</li>
 							);
 						})}
-					</ol>
+					</ul>
 				</div>
 				<div
 					id='hero-audit'

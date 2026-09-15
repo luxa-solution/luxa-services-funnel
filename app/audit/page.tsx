@@ -16,6 +16,7 @@ export default async function AuditPage() {
 	const copy = enquiryCopy[locale];
 	return (
 		<SectionWrapper
+			patterned
 			reveal={false}
 			className='grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20'
 			spacing='compact'
@@ -24,9 +25,7 @@ export default async function AuditPage() {
 				<p className='text-xs font-semibold tracking-[0.14em] text-brand-readable uppercase'>
 					{copy.eyebrow}
 				</p>
-				<h1 className='mt-5 text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.04] font-semibold tracking-[-0.04em] text-balance'>
-					{copy.pageTitle}
-				</h1>
+				<h1 className='vh-page-title mt-5'>{copy.pageTitle}</h1>
 				<p className='mt-6 max-w-lg leading-7 text-muted-foreground'>
 					{copy.pageDescription}
 				</p>

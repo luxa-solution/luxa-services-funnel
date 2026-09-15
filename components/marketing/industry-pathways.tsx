@@ -40,7 +40,7 @@ export function IndustryPathways({
 						href={industry.href}
 						className='group grid gap-5 py-6 outline-none transition-colors hover:bg-card/20 focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:px-4'>
 						<div className='flex items-start gap-4'>
-							<span className='mt-1 flex size-10 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-background/45 text-primary transition-all duration-200 group-hover:border-primary/35 group-hover:bg-primary/10 group-hover:scale-[1.03]'>
+							<span className='mt-1 flex size-10 shrink-0 items-center justify-center rounded-none border border-border/70 bg-background/45 text-primary transition-all duration-200 group-hover:border-primary/35 group-hover:bg-primary/10 group-hover:scale-[1.03]'>
 								<Icon
 									className='size-4.5'
 									aria-hidden
@@ -68,7 +68,7 @@ export function IndustryPathways({
 											className='flex items-center gap-2'>
 											<span
 												aria-hidden
-												className='size-1 rounded-full bg-primary/70'
+												className='size-1 rounded-none bg-primary/70'
 											/>
 											{need}
 										</li>
@@ -77,7 +77,7 @@ export function IndustryPathways({
 							</div>
 							<span
 								className={cn(
-									'mt-1 inline-flex size-9 items-center justify-center rounded-full border border-border/70 text-primary transition-all duration-200',
+									'mt-1 inline-flex size-9 items-center justify-center rounded-none border border-border/70 text-primary transition-all duration-200',
 									'group-hover:border-primary/45 group-hover:bg-primary/10',
 									isAr ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1',
 								)}

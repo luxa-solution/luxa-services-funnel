@@ -13,6 +13,7 @@ type BookingCTAProps = {
 	title?: string;
 	description?: string;
 	showSecondary?: boolean;
+	secondaryHref?: string;
 	className?: string;
 };
 
@@ -20,6 +21,7 @@ export async function BookingCTA({
 	title,
 	description,
 	showSecondary = true,
+	secondaryHref = '/audit',
 	className,
 }: BookingCTAProps) {
 	const locale = await getServerLocale();
@@ -28,6 +30,7 @@ export async function BookingCTA({
 
 	return (
 		<div
+			data-marketing-component='booking-cta'
 			className={cn(
 				'relative isolate overflow-hidden border border-border bg-card px-6 py-7 shadow-[0_36px_120px_-72px_color-mix(in_oklch,var(--foreground)_65%,transparent)] md:px-10 md:py-10 lg:px-12 lg:py-12',
 				className,
@@ -63,7 +66,7 @@ export async function BookingCTA({
 
 				<div className='grid gap-10 pt-8 lg:grid-cols-[minmax(0,7fr)_minmax(20rem,4fr)] lg:items-end lg:gap-20'>
 					<div>
-						<h2 className='max-w-4xl text-[clamp(2.2rem,4.3vw,4.6rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance'>
+						<h2 className='max-w-4xl vh-section-title'>
 							{title ?? copy.title}
 						</h2>
 						<p className='mt-5 max-w-2xl text-sm leading-6 text-muted-foreground md:text-base md:leading-7'>
@@ -72,15 +75,12 @@ export async function BookingCTA({
 					</div>
 
 					<div className='relative'>
-						<ul className='divide-y divide-border/70 border-y border-border/70'>
-							{copy.points.map((point, index) => (
+						<ul className='space-y-4'>
+							{copy.points.map((point) => (
 								<li
 									key={point}
-									className='flex items-center gap-3 py-3 text-sm font-medium text-secondary-foreground'
+									className='flex items-center gap-3 text-sm font-medium text-secondary-foreground'
 								>
-									<span className='font-mono text-[10px] text-primary'>
-										0{index + 1}
-									</span>
 									{point}
 									<CheckIcon
 										className='ms-auto size-4 text-accent-teal'
@@ -92,7 +92,7 @@ export async function BookingCTA({
 
 						<Button
 							size='lg'
-							className='group mt-5 h-13 w-full rounded-none px-6 text-sm font-semibold'
+							className='group mt-8 min-h-12 w-full rounded-none px-6 text-sm font-semibold'
 							render={<Link href={cta.href} />}
 						>
 							{copy.primary}
@@ -104,13 +104,13 @@ export async function BookingCTA({
 
 						{showSecondary ? (
 							<p className='mt-4 text-xs text-muted-foreground'>
-								<a
-									href='/audit'
-									className='inline-flex items-center gap-1.5 rounded-sm font-semibold text-secondary-foreground underline decoration-border underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50'
+								<Link
+									href={secondaryHref}
+									className='inline-flex items-center gap-1.5 rounded-none font-semibold text-secondary-foreground underline decoration-border underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50'
 								>
 									<CalendarClockIcon className='size-3.5' aria-hidden />
 									{enquiryCopy[locale].enquiryLink}
-								</a>
+								</Link>
 							</p>
 						) : null}
 					</div>

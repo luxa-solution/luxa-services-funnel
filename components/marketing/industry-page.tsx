@@ -85,10 +85,10 @@ export async function IndustryPage({ industry }: IndustryPageProps) {
 					{industry.modules.map((module) => (
 						<li
 							key={module}
-							className='flex items-start gap-3 rounded-xl border border-border/70 bg-card/60 px-4 py-3 text-sm leading-6 text-secondary-foreground'>
+							className='flex items-start gap-3 rounded-none border border-border/70 bg-card/60 px-4 py-3 text-sm leading-6 text-secondary-foreground'>
 							<span
 								aria-hidden
-								className='mt-2 size-1.5 shrink-0 rounded-full bg-primary'
+								className='mt-2 size-1.5 shrink-0 rounded-none bg-primary'
 							/>
 							{module}
 						</li>
@@ -101,7 +101,7 @@ export async function IndustryPage({ industry }: IndustryPageProps) {
 				variant='glow'
 				spacing='compact'>
 				{showOperationsMockup ? (
-					<div className='grid items-center gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]'>
+					<div className='grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]'>
 						<div className='space-y-5'>
 							<SectionHeading
 								eyebrow={copy.industryPage.operatingEyebrow}

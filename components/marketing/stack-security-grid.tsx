@@ -35,12 +35,10 @@ export async function StackSecurityGrid() {
 				return (
 					<article
 						key={item.title}
-						className='surface-elevated card-lift rounded-2xl p-5 hover:border-primary/35'>
-						<div className='mb-3 inline-flex size-9 items-center justify-center rounded-lg border border-primary/20 bg-linear-to-br from-primary/15 to-primary/5 text-primary'>
-							<Icon
-								className='size-4'
-								aria-hidden
-							/>
+						className='surface-elevated card-lift rounded-none p-5 hover:border-primary/35'
+					>
+						<div className='mb-3 inline-flex size-9 items-center justify-center rounded-none border border-primary/20 bg-linear-to-br from-primary/15 to-primary/5 text-primary'>
+							<Icon className='size-4' aria-hidden />
 						</div>
 						<h3 className='text-sm font-semibold tracking-tight'>
 							{item.title}

@@ -14,20 +14,18 @@ export default async function BookCallPage() {
 	const locale = await getServerLocale();
 	const copy = enquiryCopy[locale];
 	return (
-		<SectionWrapper spacing='compact' reveal={false}>
+		<SectionWrapper patterned spacing='compact' reveal={false}>
 			<div className='mx-auto max-w-5xl'>
-				<h1 className='text-3xl font-semibold tracking-tight md:text-5xl'>
-					{copy.book}
-				</h1>
+				<h1 className='vh-page-title '>{copy.book}</h1>
 				<p className='mt-4 max-w-2xl leading-7 text-muted-foreground'>
 					{copy.bookingDescription}
 				</p>
-				<div className='mt-8 overflow-hidden rounded-xl border border-border bg-card shadow-sm'>
+				<div className='mt-8 overflow-hidden rounded-none border border-border bg-card shadow-sm'>
 					<BookingCalendar />
 				</div>
 				<Link
 					href='/audit'
-					className='mt-6 inline-block rounded-sm text-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring'
+					className='mt-6 inline-block rounded-none text-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring'
 				>
 					{copy.enquiryLink}
 				</Link>

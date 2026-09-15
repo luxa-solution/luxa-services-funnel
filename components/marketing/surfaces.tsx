@@ -19,7 +19,7 @@ export function PremiumSurface({
 }: SurfaceProps) {
 	return (
 		<Tag
-			className={cn('surface-premium rounded-2xl', className)}
+			className={cn('surface-premium rounded-none', className)}
 			{...rest}>
 			{children}
 		</Tag>
@@ -38,7 +38,7 @@ export function GlassCard({
 }: SurfaceProps) {
 	return (
 		<Tag
-			className={cn('surface-glass rounded-2xl', className)}
+			className={cn('surface-glass rounded-none', className)}
 			{...rest}>
 			{children}
 		</Tag>
@@ -57,7 +57,7 @@ export function FloatingGlassPanel({
 }: SurfaceProps) {
 	return (
 		<Tag
-			className={cn('surface-liquid-glass rounded-2xl', className)}
+			className={cn('surface-liquid-glass rounded-none', className)}
 			{...rest}>
 			{children}
 		</Tag>

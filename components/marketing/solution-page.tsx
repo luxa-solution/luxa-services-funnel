@@ -46,10 +46,10 @@ export async function SolutionPage({ solution }: SolutionPageProps) {
 					{solution.audience.map((item) => (
 						<li
 							key={item}
-							className='flex items-start gap-3 rounded-xl border border-border/70 bg-card/60 px-4 py-3 text-sm leading-6 text-secondary-foreground'>
+							className='flex items-start gap-3 rounded-none border border-border/70 bg-card/60 px-4 py-3 text-sm leading-6 text-secondary-foreground'>
 							<span
 								aria-hidden
-								className='mt-2 size-1.5 shrink-0 rounded-full bg-primary'
+								className='mt-2 size-1.5 shrink-0 rounded-none bg-primary'
 							/>
 							{item}
 						</li>

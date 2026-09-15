@@ -36,14 +36,14 @@ export function DashboardMockupFrame({
 		<div className={cn('relative', className)}>
 			<div
 				aria-hidden
-				className='pointer-events-none absolute -inset-6 rounded-[2rem] bg-[radial-gradient(26rem_16rem_at_50%_18%,color-mix(in_oklch,var(--primary)_14%,transparent),transparent_72%),radial-gradient(20rem_14rem_at_88%_80%,color-mix(in_oklch,var(--primary)_8%,transparent),transparent_70%)]'
+				className='pointer-events-none absolute -inset-6 rounded-none bg-[radial-gradient(26rem_16rem_at_50%_18%,color-mix(in_oklch,var(--primary)_14%,transparent),transparent_72%),radial-gradient(20rem_14rem_at_88%_80%,color-mix(in_oklch,var(--primary)_8%,transparent),transparent_70%)]'
 			/>
 			<div
 				role='img'
 				aria-label={copy.dashboardAria}
-				className='relative overflow-visible rounded-2xl border border-border/80 bg-card shadow-[0_24px_80px_-32px_color-mix(in_oklch,var(--primary)_40%,transparent)] ring-1 ring-foreground/5 ring-inset'>
-				<div className='absolute -right-3 -top-5 z-20 hidden items-center gap-3 rounded-2xl border border-primary/20 bg-popover/90 px-4 py-3 shadow-[0_18px_48px_-24px_color-mix(in_oklch,var(--primary)_65%,transparent)] backdrop-blur-md sm:flex'>
-					<span className='flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-teal/15 text-accent-teal ring-1 ring-accent-teal/25'>
+				className='relative overflow-visible rounded-none border border-border/80 bg-card shadow-[0_24px_80px_-32px_color-mix(in_oklch,var(--primary)_40%,transparent)] ring-1 ring-foreground/5 ring-inset'>
+				<div className='absolute -right-3 -top-5 z-20 hidden items-center gap-3 rounded-none border border-primary/20 bg-popover/90 px-4 py-3 shadow-[0_18px_48px_-24px_color-mix(in_oklch,var(--primary)_65%,transparent)] backdrop-blur-md sm:flex'>
+					<span className='flex size-8 shrink-0 items-center justify-center rounded-none bg-accent-teal/15 text-accent-teal ring-1 ring-accent-teal/25'>
 						<CheckCircle2Icon
 							className='size-4'
 							aria-hidden
@@ -59,14 +59,14 @@ export function DashboardMockupFrame({
 					</span>
 				</div>
 
-				<div className='overflow-hidden rounded-2xl bg-card'>
+				<div className='overflow-hidden rounded-none bg-card'>
 					<div className='flex items-center justify-between border-b border-border/70 bg-popover/70 px-4 py-2.5 backdrop-blur-sm'>
 						<div
 							className='flex items-center gap-1.5'
 							aria-hidden>
-							<span className='size-2.5 rounded-full bg-border' />
-							<span className='size-2.5 rounded-full bg-border' />
-							<span className='size-2.5 rounded-full bg-border' />
+							<span className='size-2.5 rounded-none bg-border' />
+							<span className='size-2.5 rounded-none bg-border' />
+							<span className='size-2.5 rounded-none bg-border' />
 						</div>
 						<p className='text-xs font-medium text-muted-foreground'>
 							{copy.operationsOverview}
@@ -87,20 +87,20 @@ export function DashboardMockupFrame({
 									aria-hidden
 								/>
 								<span>{copy.signedInAs}</span>
-								<span className='rounded-md bg-primary/10 px-1.5 py-0.5 font-medium text-primary'>
+								<span className='rounded-none bg-primary/10 px-1.5 py-0.5 font-medium text-primary'>
 									{copy.admin}
 								</span>
 							</div>
 							<div
 								className='flex gap-1.5 text-[10px] font-medium text-muted-foreground'
 								aria-hidden>
-								<span className='rounded-md border border-border/80 px-1.5 py-0.5'>
+								<span className='rounded-none border border-border/80 px-1.5 py-0.5'>
 									{copy.manager}
 								</span>
-								<span className='rounded-md border border-border/80 px-1.5 py-0.5'>
+								<span className='rounded-none border border-border/80 px-1.5 py-0.5'>
 									{copy.staff}
 								</span>
-								<span className='rounded-md border border-border/80 px-1.5 py-0.5'>
+								<span className='rounded-none border border-border/80 px-1.5 py-0.5'>
 									{copy.viewer}
 								</span>
 							</div>
@@ -110,7 +110,7 @@ export function DashboardMockupFrame({
 							{copy.metrics.map((metric) => (
 								<div
 									key={metric.label}
-									className='rounded-xl border border-border/70 bg-background/60 p-3'>
+									className='rounded-none border border-border/70 bg-background/60 p-3'>
 									<p className='truncate text-[11px] text-muted-foreground'>
 										{metric.label}
 									</p>
@@ -128,7 +128,7 @@ export function DashboardMockupFrame({
 							))}
 						</div>
 
-						<div className='overflow-hidden rounded-xl border border-border/70 bg-background/60'>
+						<div className='overflow-hidden rounded-none border border-border/70 bg-background/60'>
 							<div className='flex items-center justify-between border-b border-border/70 px-3 py-2'>
 								<p className='text-xs font-semibold'>{copy.workflowStatus}</p>
 								<p className='text-[10px] text-muted-foreground'>
@@ -150,7 +150,7 @@ export function DashboardMockupFrame({
 										</div>
 										<span
 											className={cn(
-												'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium',
+												'shrink-0 rounded-none px-2 py-0.5 text-[10px] font-medium',
 												statusStyles[workflow.status],
 											)}>
 											{workflow.status}
@@ -162,7 +162,7 @@ export function DashboardMockupFrame({
 					</div>
 				</div>
 
-				<div className='absolute -bottom-5 left-6 hidden rounded-full border border-primary/20 bg-popover/90 px-4 py-2 text-xs font-semibold text-secondary-foreground shadow-[0_16px_40px_-24px_color-mix(in_oklch,var(--primary)_75%,transparent)] backdrop-blur-md sm:block'>
+				<div className='absolute -bottom-5 left-6 hidden rounded-none border border-primary/20 bg-popover/90 px-4 py-2 text-xs font-semibold text-secondary-foreground shadow-[0_16px_40px_-24px_color-mix(in_oklch,var(--primary)_75%,transparent)] backdrop-blur-md sm:block'>
 					<span className='inline-flex items-center gap-2'>
 						<ShieldCheckIcon
 							className='size-3.5 text-primary'

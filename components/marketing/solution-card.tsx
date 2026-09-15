@@ -28,17 +28,16 @@ export function SolutionCard({ solution, locale = 'en' }: SolutionCardProps) {
 	const exploreLabel = locale === 'ar' ? 'استكشف' : 'Explore';
 
 	return (
-		<article className='group surface-elevated card-lift relative flex flex-col rounded-2xl p-6 hover:border-primary/40 md:p-7'>
+		<article className='group surface-elevated card-lift relative flex flex-col rounded-none p-6 hover:border-primary/40 md:p-8'>
 			<div className='flex items-center gap-3'>
-				<span
-					aria-hidden
-					className='flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 to-primary/5 text-primary transition-colors group-hover:border-primary/40'>
+				<span aria-hidden className='vh-icon-block'>
 					<Icon className='size-4.5' />
 				</span>
-				<h3 className='text-lg font-semibold tracking-tight'>
+				<h3 className='vh-card-title'>
 					<Link
 						href={solution.href}
-						className='outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-3 focus-visible:after:ring-ring/50'>
+						className='outline-none after:absolute after:inset-0 after:rounded-none focus-visible:after:ring-3 focus-visible:after:ring-ring/50'
+					>
 						{solution.title}
 					</Link>
 				</h3>
@@ -50,12 +49,13 @@ export function SolutionCard({ solution, locale = 'en' }: SolutionCardProps) {
 				{solution.idealFor.map((item) => (
 					<li
 						key={item}
-						className='rounded-md border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground'>
+						className='rounded-none border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground'
+					>
 						{item}
 					</li>
 				))}
 			</ul>
-			<p className='mt-5 flex items-center gap-1.5 border-t border-border/60 pt-4 text-sm font-medium text-primary'>
+			<p className='mt-6 flex items-center gap-2 text-sm font-medium text-primary'>
 				{exploreLabel} {solution.shortTitle}
 				<ArrowRightIcon
 					className='rtl-flip size-4 transition-transform group-hover:translate-x-0.5'

@@ -227,7 +227,7 @@ export function AuditForm({
 		}
 	}
 	const inputClass =
-		'min-h-12 rounded-lg bg-background/70 px-3.5 py-3 text-base transition-colors hover:border-primary/60 md:min-h-12 md:px-3.5 md:py-3 md:text-sm';
+		'min-h-12 rounded-none bg-background/70 px-3.5 py-3 text-base transition-colors hover:border-primary/60 md:min-h-12 md:px-3.5 md:py-3 md:text-sm';
 	const errorText = (field: keyof EnquiryFields) =>
 		fieldErrors[field] === 'email'
 			? copy.emailError
@@ -317,11 +317,11 @@ export function AuditForm({
 		);
 	}
 	const panelClass =
-		'relative rounded-2xl border border-border bg-card p-5 shadow-[0_20px_70px_-40px_var(--brand-dark)] sm:p-8';
+		'relative rounded-none border border-border bg-card p-5 shadow-[0_20px_70px_-40px_var(--brand-dark)] sm:p-8';
 	if (submitted)
 		return (
 			<div className={`${panelClass} flex min-h-96 flex-col justify-center`}>
-				<span className='mb-6 flex size-12 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-brand-readable'>
+				<span className='mb-6 flex size-12 items-center justify-center rounded-none border border-primary/25 bg-primary/10 text-brand-readable'>
 					<CheckIcon className='size-5' aria-hidden />
 				</span>
 				<h2
@@ -337,7 +337,7 @@ export function AuditForm({
 				<BookingButton
 					name={values.name}
 					email={values.email}
-					className='mt-7 min-h-12 w-full rounded-lg'
+					className='mt-7 min-h-12 w-full rounded-none'
 				/>
 			</div>
 		);
@@ -420,7 +420,7 @@ export function AuditForm({
 									maxLength={1000}
 									aria-invalid={Boolean(fieldErrors.note)}
 									aria-describedby={`${id}-note-hint${fieldErrors.note ? ` ${id}-note-error` : ''}`}
-									className='rounded-lg bg-background/70 px-3.5 py-3 text-base md:text-sm'
+									className='rounded-none bg-background/70 px-3.5 py-3 text-base md:text-sm'
 								/>
 								<p
 									id={`${id}-note-hint`}
@@ -444,7 +444,7 @@ export function AuditForm({
 						<Button
 							type='button'
 							variant='outline'
-							className='min-h-12 rounded-lg'
+							className='min-h-12 rounded-none'
 							onClick={() => {
 								trackAnalyticsEvent('lead_form_step_back', {
 									...context.current(),
@@ -462,7 +462,7 @@ export function AuditForm({
 					)}
 					<Button
 						type='submit'
-						className='min-h-12 flex-1 rounded-lg px-4 text-sm font-semibold'
+						className='min-h-12 flex-1 rounded-none px-4 text-sm font-semibold'
 						aria-busy={pending}
 					>
 						{pending
@@ -483,7 +483,7 @@ export function AuditForm({
 				<ShieldCheckIcon className='mt-0.5 size-4 shrink-0' aria-hidden />
 				<p>{copy.privacy}</p>
 			</div>
-			{error && <BookingButton className='mt-4 min-h-11 w-full rounded-lg' />}
+			{error && <BookingButton className='mt-4 min-h-11 w-full rounded-none' />}
 		</form>
 	);
 }

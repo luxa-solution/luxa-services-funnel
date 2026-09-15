@@ -39,10 +39,10 @@ export function MarketingNavbar() {
 				<Link
 					href='/'
 					aria-current={pathname === '/' ? 'page' : undefined}
-					className='group flex min-w-0 items-center gap-2.5 rounded-md text-base font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-lg'>
+					className='group flex min-w-0 items-center gap-2.5 rounded-none text-base font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-lg'>
 					<span
 						aria-hidden
-						className='relative inline-flex size-8 shrink-0 overflow-hidden rounded-lg bg-black ring-1 ring-primary/25 ring-inset transition-transform duration-300 ease-out group-hover:rotate-3'>
+						className='relative inline-flex size-8 shrink-0 overflow-hidden rounded-none bg-black ring-1 ring-primary/25 ring-inset transition-transform duration-300 ease-out group-hover:rotate-3'>
 						<Image
 							src='/images/luxa-logo.png'
 							alt=''
@@ -132,7 +132,7 @@ export function MarketingNavbar() {
 								<Link
 									href={cta.href}
 									onClick={() => setMobileOpen(false)}
-									className='group flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50'>
+									className='group flex min-h-12 w-full items-center justify-center gap-2 rounded-none bg-primary px-6 text-sm font-semibold text-primary-foreground outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50'>
 									{cta.label}
 									<ArrowRightIcon
 										className='rtl-flip size-4 transition-transform group-hover:translate-x-0.5'

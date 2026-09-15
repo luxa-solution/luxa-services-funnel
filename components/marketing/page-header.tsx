@@ -24,19 +24,19 @@ export function PageHeader({
 	return (
 		<header className='relative isolate overflow-hidden border-b border-border/70 bg-hero-glow'>
 			<EditorialBackdrop />
-			<Container className='relative grid gap-10 py-18 md:py-24 lg:max-w-7xl lg:grid-cols-[minmax(0,7fr)_minmax(20rem,4fr)] lg:items-end lg:gap-24 lg:py-28'>
+			<Container className='relative grid gap-10 py-16 md:py-24 lg:max-w-7xl lg:grid-cols-[minmax(0,7fr)_minmax(20rem,4fr)] lg:items-end lg:gap-24 lg:py-24'>
 				<div className='max-w-4xl'>
 					{eyebrow ? (
 						<div className='animate-rise'>
 							<Eyebrow>{eyebrow}</Eyebrow>
 						</div>
 					) : null}
-					<h1 className='animate-rise animate-rise-delay-1 mt-6 text-[clamp(2.65rem,5vw,5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance'>
+					<h1 className='vh-page-title animate-rise animate-rise-delay-1 mt-6'>
 						{title}
 					</h1>
 				</div>
 
-				<div className='animate-rise animate-rise-delay-2 border-s border-primary/35 ps-6 md:ps-8'>
+				<div className='animate-rise animate-rise-delay-2 min-w-0'>
 					<p className='max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>
 						{description}
 					</p>
@@ -47,7 +47,7 @@ export function PageHeader({
 					) : null}
 					{primaryCTA || secondaryCTA ? (
 						<CTAButtonGroup
-							className='mt-7'
+							className='mt-8'
 							primaryCTA={primaryCTA}
 							secondaryCTA={secondaryCTA}
 						/>

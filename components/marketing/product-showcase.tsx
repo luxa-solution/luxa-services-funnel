@@ -40,8 +40,8 @@ export function ProductShowcase({ className }: ProductShowcaseProps) {
 			{showcaseItems.map((item) => (
 				<figure
 					key={item.src}
-					className='group card-lift surface-glass relative overflow-hidden rounded-2xl border-border/70 p-1.5 hover:border-primary/30'>
-					<div className='screenshot-veil relative aspect-[16/10] overflow-hidden rounded-xl'>
+					className='group card-lift surface-glass relative overflow-hidden rounded-none border-border/70 p-1.5 hover:border-primary/30'>
+					<div className='screenshot-veil relative aspect-[16/10] overflow-hidden rounded-none'>
 						<Image
 							src={item.src}
 							alt={item.alt}
@@ -63,7 +63,7 @@ export function ProductShowcase({ className }: ProductShowcaseProps) {
 			<div className='md:col-span-2'>
 				<Link
 					href='/case-studies'
-					className='group inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50'>
+					className='group inline-flex items-center gap-1.5 rounded-none text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50'>
 					See how these systems were scoped and built
 					<ArrowRightIcon
 						className='size-4 transition-transform group-hover:translate-x-0.5'

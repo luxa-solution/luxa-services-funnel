@@ -21,10 +21,10 @@ export function SiteFooter() {
 					<div className='max-w-sm'>
 						<Link
 							href='/'
-							className='inline-flex items-center gap-2.5 rounded-md text-lg font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50'>
+							className='inline-flex items-center gap-2.5 rounded-none text-lg font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50'>
 							<span
 								aria-hidden
-								className='relative inline-flex size-8 overflow-hidden rounded-lg bg-black ring-1 ring-primary/25 ring-inset'>
+								className='relative inline-flex size-8 overflow-hidden rounded-none bg-black ring-1 ring-primary/25 ring-inset'>
 								<Image
 									src='/images/luxa-logo.png'
 									alt=''
@@ -46,7 +46,7 @@ export function SiteFooter() {
 								<li key={item.href}>
 									<Link
 										href={item.href}
-										className='rounded-md text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50'>
+										className='rounded-none text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50'>
 										{item.label}
 									</Link>
 								</li>
@@ -62,7 +62,7 @@ export function SiteFooter() {
 					</p>
 					<a
 						href={mailtoHref}
-						className='w-fit rounded-md outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50'>
+						className='w-fit rounded-none outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50'>
 						{site.contact.email}
 					</a>
 				</div>
