@@ -831,7 +831,7 @@ export const auditFormCopy = {
 		budgetRanges: [
 			'Exploring: audit first',
 			investmentRanges.starter,
-			investmentRanges.focused,
+			'Budget to agree after scoping',
 			investmentRanges.expanded,
 		],
 		timelines: ['As soon as possible', 'This quarter', 'Next quarter', 'Researching for later'],
@@ -908,7 +908,7 @@ export const auditFormCopy = {
 		budgetRanges: [
 			'استكشاف: التدقيق أولا',
 			investmentRanges.starter,
-			investmentRanges.focused,
+			'تحدد الميزانية بعد الاتفاق على النطاق',
 			investmentRanges.expanded,
 		],
 		timelines: ['في أقرب وقت', 'هذا الربع', 'الربع القادم', 'بحث لوقت لاحق'],

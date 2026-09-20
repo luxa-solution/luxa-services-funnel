@@ -10,34 +10,21 @@ export const business = {
 		bookingUrl: 'https://calendly.com/hello-luxasolution',
 	},
 	investment: {
-		currencySymbol: '$',
-		thousandsSuffix: 'k',
-		focusedImprovement: { minimumThousands: 1.5 },
-		tiers: {
-			starter: { minimumThousands: 8, maximumThousands: 15 },
-			focused: { minimumThousands: 15, maximumThousands: 35 },
-			expanded: { minimumThousands: 35 },
-		},
+		currency: 'NGN',
+		currencySymbol: '₦',
+		fullBuild: { minimum: 1_000_000, maximum: 6_000_000 },
 	},
 } as const;
 
-export type InvestmentTier = keyof typeof business.investment.tiers;
-
-export function formatInvestmentAmount(thousands: number) {
-	return `${business.investment.currencySymbol}${thousands}${business.investment.thousandsSuffix}`;
+export function formatInvestmentAmount(amount: number) {
+	return `${business.investment.currencySymbol}${new Intl.NumberFormat('en-NG').format(amount)}`;
 }
 
-export function getInvestmentRange(tier: InvestmentTier) {
-	const range = business.investment.tiers[tier];
-	const minimum = formatInvestmentAmount(range.minimumThousands);
+export const fullBuildRange = `${formatInvestmentAmount(business.investment.fullBuild.minimum)}–${formatInvestmentAmount(business.investment.fullBuild.maximum)}`;
 
-	return 'maximumThousands' in range
-		? `${minimum}-${formatInvestmentAmount(range.maximumThousands)}`
-		: `${minimum}+`;
-}
-
+// Retained keys support existing budget labels without inventing new price bands.
 export const investmentRanges = {
-	starter: getInvestmentRange('starter'),
-	focused: getInvestmentRange('focused'),
-	expanded: getInvestmentRange('expanded'),
+	starter: fullBuildRange,
+	focused: fullBuildRange,
+	expanded: `${formatInvestmentAmount(business.investment.fullBuild.maximum)}+`,
 } as const;

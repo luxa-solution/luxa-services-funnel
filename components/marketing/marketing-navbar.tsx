@@ -55,7 +55,7 @@ export function MarketingNavbar() {
 					<span className='truncate'>{site.name}</span>
 				</Link>
 
-				<div className='hidden h-full items-center gap-1 md:flex'>
+				<div className='hidden h-full items-center gap-1 lg:flex'>
 					{navigation.map((item) => (
 						<Link
 							key={item.href}
@@ -84,7 +84,7 @@ export function MarketingNavbar() {
 								<Button
 									variant='outline'
 									size='icon-lg'
-									className='size-11 md:hidden'
+									className='size-11 lg:hidden'
 									data-analytics-navigation-trigger
 									aria-label={isArabic ? 'افتح قائمة التنقل' : 'Open navigation menu'}
 								/>

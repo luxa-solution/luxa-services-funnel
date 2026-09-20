@@ -26,9 +26,9 @@ export const homepageCopy = {
 		description:
 			'Less time chasing information and repeating work. We connect and build learning platforms, dashboards, portals, and internal systems around how your organisation works.',
 		proofEyebrow: 'Selected work',
-		proofTitle: 'A closer look at our work.',
+		proofTitle: 'Live software. Decisions you can inspect.',
 		proofDescription:
-			'See how we organised school records and sales follow-up, with screens and an explanation of each project.',
+			'Explore deployed systems for school operations and our own sales team. See the problem, the design decisions, and the software we built.',
 		solutionsEyebrow: 'What we build',
 		solutionsTitle: 'Software for the tasks your team handles every day.',
 		solutionsDescription:
@@ -41,9 +41,9 @@ export const homepageCopy = {
 			'Let customers manage their accounts',
 		],
 		processEyebrow: 'A clear first step',
-		processTitle: 'Let’s talk about what is getting in the way.',
+		processTitle: 'Start with the decision you need to make.',
 		processDescription:
-			'A Platform Audit starts with how the work happens. Sometimes the process needs changing, sometimes the tools need connecting, and sometimes new software helps. We look at the cause before recommending a solution.',
+			'An audit helps establish what to improve, connect, design, or build. Its depth depends on the problem; the next engagement is scoped separately.',
 		process: [
 			{
 				title: 'Share the essentials',
@@ -62,13 +62,13 @@ export const homepageCopy = {
 			},
 		],
 		fitEyebrow: 'Who we work with',
-		fitTitle: 'The details depend on your organisation.',
+		fitTitle: 'Built around how Nigerian businesses work.',
 		fitDescription:
-			'For a school, it might be fees and attendance. For a logistics team, delayed deliveries. We focus on the organisations below and ask how the work happens in yours.',
+			'From a school managing fees to a company coordinating approvals or a founder launching a product: we start with your people, your operating constraints, and the work that needs to get done.',
 		investmentEyebrow: 'Investment guidance',
 		investmentTitle: 'What should you budget?',
 		investmentDescription:
-			'Custom builds typically start at {amount}. The number of users, tasks, and tools we need to connect will shape the quote.',
+			'Plan around {amount} for a full software build. Complexity, integrations, and web plus mobile requirements shape the final quote. Fixes, audits, and design work are scoped separately.',
 		pricingLink: 'Explore pricing guidance',
 		faqTitle: 'Let’s find your starting point',
 		faqs: [
@@ -118,8 +118,8 @@ export const homepageCopy = {
 		description:
 			'وقت أقل في البحث عن المعلومات وتكرار العمل. نربط ونبني منصات تعلم ولوحات بيانات وبوابات وأنظمة داخلية حول طريقة عمل مؤسستك.',
 		proofEyebrow: 'أعمال مختارة',
-		proofTitle: 'ألق نظرة أقرب على أعمالنا.',
-		proofDescription: 'شاهد كيف نظمنا سجلات مدرسة ومتابعة المبيعات، مع صور للشاشات وشرح لكل مشروع.',
+		proofTitle: 'برمجيات قيد الاستخدام وقرارات يمكنك فهمها.',
+		proofDescription: 'استكشف أنظمة تعمل لإدارة مدرسة وفريق مبيعاتنا. تعرف على المشكلة وقرارات التصميم والبرنامج الذي بنيناه.',
 		solutionsEyebrow: 'ما نبنيه',
 		solutionsTitle: 'برمجيات للمهام التي يتولاها فريقك يومياً.',
 		solutionsDescription:
@@ -132,9 +132,9 @@ export const homepageCopy = {
 			'دع العملاء يديرون حساباتهم',
 		],
 		processEyebrow: 'خطوة أولى واضحة',
-		processTitle: 'لنتحدث عما يعطل العمل.',
+		processTitle: 'ابدأ بالقرار الذي تحتاج إلى اتخاذه.',
 		processDescription:
-			'يبدأ تدقيق المنصة بفهم طريقة العمل. قد يحتاج الإجراء إلى تغيير أو الأدوات إلى ربط، وقد يفيد برنامج جديد. نبحث السبب قبل اقتراح الحل.',
+			'يساعد التدقيق على تحديد ما يحتاج إلى تحسين أو ربط أو تصميم أو بناء. يتوقف عمقه على المشكلة ويحدد نطاق المرحلة التالية بشكل مستقل.',
 		process: [
 			{
 				title: 'شارك الأساسيات',
@@ -153,13 +153,13 @@ export const homepageCopy = {
 			},
 		],
 		fitEyebrow: 'من نخدم',
-		fitTitle: 'التفاصيل تختلف من مؤسسة إلى أخرى.',
+		fitTitle: 'مصمم لطريقة عمل الشركات في نيجيريا.',
 		fitDescription:
-			'قد تكون الرسوم والحضور في مدرسة، أو تأخر التسليم لدى شركة لوجستية. نركز على المؤسسات التالية ونسأل كيف يجري العمل في مؤسستك.',
+			'من مدرسة تدير الرسوم إلى شركة تنسق الموافقات أو مؤسس يطلق منتجاً، نبدأ بفريقك وقيود التشغيل والمهام المطلوب إنجازها.',
 		investmentEyebrow: 'إرشادات الاستثمار',
 		investmentTitle: 'ما الميزانية التي تحتاجها؟',
 		investmentDescription:
-			'تبدأ المشاريع المخصصة عادة من {amount}. ويتحدد السعر بحسب المستخدمين والمهام والأدوات التي تحتاج إلى ربطها.',
+			'للتخطيط، يتراوح بناء برنامج كامل بين {amount}. تؤثر درجة التعقيد والربط ومتطلبات الويب والجوال على السعر النهائي. تحدد أعمال الإصلاح والتدقيق والتصميم بنطاق مستقل.',
 		pricingLink: 'استكشف إرشادات التسعير',
 		faqTitle: 'لنجد نقطة البداية المناسبة لك',
 		faqs: [

@@ -4,6 +4,7 @@ import { BookingCalendar } from '@/components/audit/booking';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { enquiryCopy } from '@/data/audit';
 import { getServerLocale } from '@/lib/locale-server';
+import { buyerJourney } from '@/data/buyer-journey';
 
 export const metadata: Metadata = {
 	title: 'Book a Platform Audit',
@@ -20,6 +21,7 @@ export default async function BookCallPage() {
 				<p className='mt-4 max-w-2xl leading-7 text-muted-foreground'>
 					{copy.bookingDescription}
 				</p>
+				<p className='mt-4 max-w-2xl text-sm leading-7 text-muted-foreground'>{buyerJourney[locale].auditTerms}</p>
 				<div className='mt-8 overflow-hidden rounded-none border border-border bg-card shadow-sm'>
 					<BookingCalendar />
 				</div>

@@ -11,6 +11,7 @@ import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { caseStudies } from '@/data/case-studies';
+import { buyerJourney } from '@/data/buyer-journey';
 import { caseStudyDetailCopy } from '@/data/localized';
 import { getLocalizedCaseStudies } from '@/data/localized-marketing';
 import { getServerLocale } from '@/lib/locale-server';
@@ -88,6 +89,7 @@ export default async function CaseStudyDetailPage({
 								<Badge variant='outline'>{caseStudy.industry}</Badge>
 							</div>
 							<h1 className='vh-page-title mt-6'>{caseStudy.title}</h1>
+							<p className='mt-4 text-sm text-muted-foreground'>{caseStudy.slug === 'luxa-growth-sales-workspace' ? buyerJourney[locale].internalLabel : buyerJourney[locale].proofLabel}</p>
 						</div>
 						<div className='animate-rise animate-rise-delay-2 border-s border-primary/35 ps-6 md:ps-8'>
 							<p className='text-base leading-7 text-muted-foreground md:text-lg md:leading-8'>

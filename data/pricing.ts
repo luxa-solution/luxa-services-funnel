@@ -21,10 +21,10 @@ export const pricingRanges: PricingRange[] = [
 	},
 	{
 		id: 'starter',
-		name: 'Starter Build',
+		name: 'Full software build',
 		range: investmentRanges.starter,
 		description:
-			'One main task, a small internal tool, or a dashboard for a specific team.',
+			'Indicative guidance for a scoped platform. Complexity and web plus mobile requirements determine the final quote.',
 		bestFor: ['Single workflow', 'Small portal', 'Focused dashboard'],
 		includes: [
 			'A plan for the agreed tasks and screens',
@@ -34,28 +34,28 @@ export const pricingRanges: PricingRange[] = [
 	},
 	{
 		id: 'focused',
-		name: 'Focused Platform',
-		range: investmentRanges.focused,
+		name: 'Fixes & improvements',
+		range: 'Quoted to scope',
 		description:
-			'Several connected tasks and user roles, with payments or reporting where needed.',
+			'A focused change to an existing system, workflow, or integration. Agree the work and price before implementation.',
 		bestFor: ['Custom LMS', 'Internal operations system', 'SaaS portal MVP'],
 		includes: [
-			'Full blueprint: roles, data model, workflows',
-			'Screens for your team and users',
-			'Payments, reporting, and structured launch',
+			'Review of the affected workflow',
+			'A scoped fix or integration',
+			'Testing and handover of the change',
 		],
 	},
 	{
 		id: 'expanded',
-		name: 'Expanded Platform',
-		range: investmentRanges.expanded,
+		name: 'Architecture & design',
+		range: 'Quoted to scope',
 		description:
-			'A broader system with more integrations, complex processes, or several planned releases.',
+			'Plan the system or design the experience before committing to development. Agree the outputs and fee for this engagement.',
 		bestFor: ['Multi-role systems', 'Integrated workflows', 'Longer roadmap'],
 		includes: [
-			'Phased delivery plan',
-			'Integrations and advanced workflows',
-			'Ongoing iteration partnership',
+			'Architecture and workflow planning',
+			'Interface design and prototyping',
+			'Implementation priorities and phases',
 		],
 	},
 ];

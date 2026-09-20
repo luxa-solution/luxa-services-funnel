@@ -27,7 +27,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
 						<p className='vh-eyebrow'>{hero.eyebrow}</p>
 						<h1 className='vh-page-title mt-5'>
 							{copy.title}{' '}
-							<span className='script-accent block text-brand-readable'>{copy.accent}</span>
+							<span className='block text-brand-readable'>{copy.accent}</span>
 						</h1>
 						<p className='mt-6 max-w-[30rem] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8'>
 							{hero.description}

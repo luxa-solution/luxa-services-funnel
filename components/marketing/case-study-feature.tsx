@@ -10,6 +10,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { marketingCopy } from '@/data/localized';
+import { buyerJourney } from '@/data/buyer-journey';
 import type { Locale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import type { CaseStudy } from '@/types/marketing';
@@ -68,6 +69,7 @@ export function CaseStudyFeature({
 
 				<div className={cn('space-y-6', isReversed && 'lg:order-1')}>
 					<div className='space-y-4'>
+						<p className='text-sm text-muted-foreground'>{caseStudy.slug === 'luxa-growth-sales-workspace' ? buyerJourney[locale].internalLabel : buyerJourney[locale].proofLabel}</p>
 						<div className='flex flex-wrap gap-2'>
 							<Badge className='border border-primary/25 bg-primary/10 text-primary'>
 								{caseStudy.projectType}

@@ -11,7 +11,8 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from '@/components/ui/accordion';
-import { business, formatInvestmentAmount } from '@/data/business';
+import { fullBuildRange } from '@/data/business';
+import { buyerJourney } from '@/data/buyer-journey';
 import { getLocalizedPricing } from '@/data/localized-marketing';
 import { quoteCopy } from '@/data/quote';
 import { getServerLocale } from '@/lib/locale-server';
@@ -110,17 +111,16 @@ export default async function PricingPage() {
 								</span>
 								<span
 									dir='ltr'
-									className='text-6xl font-medium leading-none tracking-[-0.06em] md:text-7xl'
+									className='text-2xl font-semibold leading-snug tracking-tight sm:text-3xl'
 								>
-									{formatInvestmentAmount(
-										business.investment.focusedImprovement.minimumThousands,
-									)}
+									{fullBuildRange}
 								</span>
-								<span className='text-xs text-muted-foreground'>USD</span>
+								<span className='text-xs text-muted-foreground'>NGN</span>
 							</div>
 							<p className='mt-4 text-xs leading-6 text-muted-foreground'>
 								{copy.minimumNote}
 							</p>
+							<p className='mt-4 text-sm leading-7 text-muted-foreground'>{buyerJourney[locale].auditTerms}</p>
 							<Link
 								href='#quote-request'
 								className='mt-6 inline-flex min-h-11 items-center gap-3 text-sm font-medium underline decoration-primary/40 underline-offset-8 hover:decoration-current'

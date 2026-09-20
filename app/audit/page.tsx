@@ -4,6 +4,7 @@ import { BookingButton } from '@/components/audit/booking';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { enquiryCopy } from '@/data/audit';
 import { getServerLocale } from '@/lib/locale-server';
+import { AuditScope } from '@/components/marketing/audit-scope';
 
 export const metadata: Metadata = {
 	title: 'Platform Audit',
@@ -29,16 +30,6 @@ export default async function AuditPage() {
 				<p className='mt-6 max-w-lg leading-7 text-muted-foreground'>
 					{copy.pageDescription}
 				</p>
-				<ol className='mt-8 hidden lg:block divide-y divide-border border-y border-border'>
-					{copy.benefits.map((benefit, index) => (
-						<li key={benefit} className='flex gap-4 py-4 text-sm'>
-							<span className='font-mono text-xs text-brand-readable'>
-								0{index + 1}
-							</span>
-							{benefit}
-						</li>
-					))}
-				</ol>
 				<p className='mt-7 text-sm leading-6 text-muted-foreground'>
 					{copy.directHint}
 				</p>
@@ -47,6 +38,7 @@ export default async function AuditPage() {
 			<div>
 				<AuditForm />
 			</div>
+			<div className='lg:col-span-2'><AuditScope locale={locale} /></div>
 		</SectionWrapper>
 	);
 }

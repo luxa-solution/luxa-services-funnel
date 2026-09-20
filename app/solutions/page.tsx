@@ -1,4 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ProjectStartingPoint } from '@/components/marketing/project-starting-point';
+import { buyerJourney } from '@/data/buyer-journey';
+import { SectionHeading } from '@/components/marketing/section-heading';
 
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { PageHeader } from '@/components/marketing/page-header';
@@ -30,6 +34,10 @@ export default async function SolutionsPage() {
 			/>
 
 			<SectionWrapper>
+				<SectionHeading title={buyerJourney[locale].startTitle} description={buyerJourney[locale].startDescription} />
+				<ProjectStartingPoint locale={locale} />
+			</SectionWrapper>
+			<SectionWrapper reveal={false}>
 				<div className='divide-y divide-border/70 border-y border-border/70'>
 					{solutions.map((solution, index) => (
 						<article
@@ -49,6 +57,7 @@ export default async function SolutionsPage() {
 									<p className='mt-3 max-w-2xl text-base leading-7 text-muted-foreground'>
 										{solution.summary}
 									</p>
+									<Link href={solution.href} className='mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-readable underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring'>{locale === 'ar' ? 'استكشف الحل' : 'Explore the solution'}<span className='sr-only'>: {solution.title}</span></Link>
 								</div>
 								<div>
 									<p className='text-xs font-semibold tracking-[0.14em] text-secondary-foreground uppercase'>
