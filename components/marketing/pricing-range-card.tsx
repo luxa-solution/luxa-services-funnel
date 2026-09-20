@@ -27,9 +27,6 @@ export function PricingRangeCard({
 			</h3>
 			<p className='mt-3 text-2xl font-semibold tracking-tight'>
 				<bdi>{pricingRange.range}</bdi>
-				<span className='ms-2 text-xs font-normal text-muted-foreground'>
-					USD
-				</span>
 			</p>
 			<p className='mt-4 flex-1 text-sm leading-6 text-muted-foreground'>
 				{pricingRange.description}

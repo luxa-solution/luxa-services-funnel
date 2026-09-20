@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { funnelCopy } from '@/data/funnel';
 import { localizedSite } from '@/data/localized';
 import { enquiryCopy } from '@/data/audit';
+import { buyerJourney } from '@/data/buyer-journey';
 import { getServerLocale } from '@/lib/locale-server';
 import { cn } from '@/lib/utils';
 
@@ -72,6 +73,7 @@ export async function BookingCTA({
 						<p className='mt-5 max-w-2xl text-sm leading-6 text-muted-foreground md:text-base md:leading-7'>
 							{description ?? copy.description}
 						</p>
+						<p className='mt-4 max-w-2xl text-sm leading-6 text-muted-foreground'>{buyerJourney[locale].auditTerms}</p>
 					</div>
 
 					<div className='relative'>

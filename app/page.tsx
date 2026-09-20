@@ -20,11 +20,11 @@ import {
 } from '@/components/ui/accordion';
 import { Card } from '@/components/ui/card';
 import { homepageCopy } from '@/data/homepage';
-import { business, formatInvestmentAmount } from '@/data/business';
-import {
-	getIcpCategoryLabel,
-	targetIcpCategories,
-} from '@/data/icp-categories';
+import { fullBuildRange } from '@/data/business';
+import { buyerJourney } from '@/data/buyer-journey';
+import { AuditScope } from '@/components/marketing/audit-scope';
+import { ProjectStartingPoint } from '@/components/marketing/project-starting-point';
+import { EngagementJourney } from '@/components/marketing/engagement-journey';
 import { localizedSite } from '@/data/localized';
 import {
 	getLocalizedCaseStudies,
@@ -34,7 +34,7 @@ import { site } from '@/data/site';
 import { getServerLocale } from '@/lib/locale-server';
 
 export const metadata: Metadata = {
-	title: { absolute: 'Luxa | Custom Software Built Around Your Workflow' },
+	title: { absolute: 'Luxa | Software Architecture, Design & Development in Nigeria' },
 	description: site.description,
 };
 const solutionIcons = [
@@ -54,9 +54,7 @@ export default async function HomePage() {
 		),
 	);
 	const solutions = getLocalizedSolutions(locale);
-	const minimumInvestment = formatInvestmentAmount(
-		business.investment.tiers.starter.minimumThousands,
-	);
+	const journey = buyerJourney[locale];
 	return (
 		<>
 			<HeroSection locale={locale} />
@@ -92,6 +90,7 @@ export default async function HomePage() {
 									/>
 								</div>
 								<div className='px-1 pt-5'>
+									<p className='mb-3 text-sm text-muted-foreground'>{study.slug === 'luxa-growth-sales-workspace' ? journey.internalLabel : journey.proofLabel}</p>
 									<p className='text-[11px] font-semibold tracking-[0.12em] text-brand-readable uppercase'>
 										{study.projectType}
 									</p>
@@ -111,7 +110,11 @@ export default async function HomePage() {
 					))}
 				</div>
 			</SectionWrapper>
-			<SectionWrapper reveal={false} variant='tinted'>
+			<SectionWrapper reveal={false} variant='tinted' id='starting-point'>
+				<SectionHeading eyebrow={journey.startEyebrow} title={journey.startTitle} description={journey.startDescription} />
+				<ProjectStartingPoint locale={locale} />
+			</SectionWrapper>
+			<SectionWrapper reveal={false}>
 				<SectionHeading
 					eyebrow={copy.solutionsEyebrow}
 					title={copy.solutionsTitle}
@@ -140,7 +143,7 @@ export default async function HomePage() {
 									{solution.summary}
 								</p>
 								<Link
-									href={`/solutions#${solution.slug}`}
+									href={solution.href}
 									className='mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-none text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
 								>
 									{copy.explore}
@@ -152,29 +155,14 @@ export default async function HomePage() {
 				</div>
 			</SectionWrapper>
 			<SectionWrapper reveal={false}>
-				<SectionHeading
-					eyebrow={copy.processEyebrow}
-					title={copy.processTitle}
-					description={copy.processDescription}
-				/>
-				<ol className='mt-10 grid gap-8 md:grid-cols-3'>
-					{copy.process.map((step, index) => (
-						<li key={step.title} className='border-t border-border pt-6'>
-							<span className='font-mono text-sm text-brand-readable'>
-								0{index + 1}
-							</span>
-							<h3 className='mt-4 text-lg font-semibold'>{step.title}</h3>
-							<p className='mt-3 text-sm leading-7 text-muted-foreground'>
-								{step.description}
-							</p>
-						</li>
-					))}
-				</ol>
+				<AuditScope locale={locale} />
+			</SectionWrapper>
+			<SectionWrapper reveal={false} variant='tinted' id='how-we-work'>
+				<EngagementJourney locale={locale} />
 			</SectionWrapper>
 			<SectionWrapper
 				reveal={false}
 				analyticsSection='ideal_fit'
-				variant='tinted'
 				spacing='compact'
 			>
 				<div className='grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-16'>
@@ -183,16 +171,17 @@ export default async function HomePage() {
 						title={copy.fitTitle}
 						description={copy.fitDescription}
 					/>
-					<ul className='flex flex-wrap content-start gap-2.5'>
-						{targetIcpCategories.map((category) => (
-							<li
-								key={category.value}
-								className='max-w-full rounded-none border border-border bg-background px-4 py-2.5 text-sm leading-6 text-secondary-foreground'
-							>
-								{getIcpCategoryLabel(category.value, locale)}
-							</li>
-						))}
-					</ul>
+					<div>
+						<h3 className='vh-card-title'>{journey.assuranceTitle}</h3>
+						<ul className='mt-6 grid gap-6 sm:grid-cols-2'>
+							{journey.assurances.map((item) => (
+								<li key={item.title}>
+									<h4 className='text-base font-semibold'>{item.title}</h4>
+									<p className='mt-2 text-sm leading-7 text-muted-foreground'>{item.description}</p>
+								</li>
+							))}
+						</ul>
+					</div>
 				</div>
 			</SectionWrapper>
 			<SectionWrapper reveal={false} analyticsSection='investment'>
@@ -203,7 +192,7 @@ export default async function HomePage() {
 							title={copy.investmentTitle}
 							description={copy.investmentDescription.replace(
 								'{amount}',
-								minimumInvestment,
+								fullBuildRange,
 							)}
 						/>
 						<Link

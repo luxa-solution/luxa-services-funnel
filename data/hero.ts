@@ -10,9 +10,9 @@ type HeroCopy = {
 
 export const heroCopy = {
 	en: {
-		eyebrow: 'Custom software for growing organisations',
+		eyebrow: 'Software architecture, design & development · Nigeria',
 		description:
-			'We build learning platforms, dashboards, and internal systems that connect your information and simplify your team’s everyday work.',
+			'When disconnected tools slow your team down, or a new idea needs the right foundation, Luxa helps you plan, design, and build the software your business needs.',
 		benefitsLabel: 'How we approach your platform',
 		benefits: [
 			{
@@ -26,9 +26,9 @@ export const heroCopy = {
 		],
 	},
 	ar: {
-		eyebrow: 'برمجيات مخصصة للمؤسسات النامية',
+		eyebrow: 'هندسة البرمجيات وتصميمها وتطويرها · نيجيريا',
 		description:
-			'نبني منصات تعلم ولوحات بيانات وأنظمة داخلية تربط معلوماتك وتسهّل العمل اليومي لفريقك.',
+			'عندما تعطل الأدوات المنفصلة فريقك أو تحتاج فكرة جديدة إلى أساس مناسب، تساعدك Luxa على تخطيط وتصميم وبناء البرنامج الذي يحتاجه عملك.',
 		benefitsLabel: 'كيف نعمل على منصتك',
 		benefits: [
 			{

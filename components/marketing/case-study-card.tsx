@@ -4,6 +4,7 @@ import { ArrowRightIcon, CheckIcon, ExternalLinkIcon } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { marketingCopy } from '@/data/localized';
+import { buyerJourney } from '@/data/buyer-journey';
 import type { Locale } from '@/lib/locale';
 import type { CaseStudy } from '@/types/marketing';
 
@@ -45,6 +46,7 @@ export function CaseStudyCard({ caseStudy, locale = 'en' }: CaseStudyCardProps) 
 				</div>
 			</div>
 			<div className='flex flex-1 flex-col p-6'>
+				<p className='mb-3 text-sm text-muted-foreground'>{caseStudy.slug === 'luxa-growth-sales-workspace' ? buyerJourney[locale].internalLabel : buyerJourney[locale].proofLabel}</p>
 				<h3 className='text-lg font-semibold tracking-tight'>
 					<Link
 						href={caseStudy.href}

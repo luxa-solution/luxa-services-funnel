@@ -37,6 +37,7 @@ export function SectionWrapper({
 			aria-labelledby={ariaLabelledby}
 			className={cn(
 				patterned && 'relative isolate overflow-hidden bg-hero-glow',
+				id && 'scroll-mt-24',
 				variant === 'tinted' && 'border-y border-border/60 bg-card/40',
 				variant === 'glow' && 'bg-section-glow',
 				variant === 'glow-accent' && 'bg-section-glow-accent',

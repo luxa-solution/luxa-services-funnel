@@ -1,4 +1,5 @@
 import { BookingCTA } from '@/components/marketing/booking-cta';
+import { CaseStudyCard } from '@/components/marketing/case-study-card';
 import { DashboardMockupFrame } from '@/components/marketing/dashboard-mockup-frame';
 import { FeatureGrid } from '@/components/marketing/feature-grid';
 import { LMSPreviewFrame } from '@/components/marketing/lms-preview-frame';
@@ -9,7 +10,8 @@ import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { PremiumSurface } from '@/components/marketing/surfaces';
 import { WorkflowPreview } from '@/components/marketing/workflow-preview';
 import { localizedSite, marketingCopy } from '@/data/localized';
-import { getLocalizedProcessSteps } from '@/data/localized-marketing';
+import { getLocalizedCaseStudies, getLocalizedProcessSteps } from '@/data/localized-marketing';
+import { buyerJourney } from '@/data/buyer-journey';
 import { getServerLocale } from '@/lib/locale-server';
 import type { Solution } from '@/types/marketing';
 
@@ -22,6 +24,13 @@ export async function SolutionPage({ solution }: SolutionPageProps) {
 	const copy = marketingCopy[locale];
 	const cta = localizedSite[locale];
 	const processSteps = getLocalizedProcessSteps(locale);
+	const evidenceSlugs: Record<string, string> = {
+		'custom-lms': 'rawdah-school-management-system',
+		'business-dashboards': 'luxa-growth-sales-workspace',
+		'internal-tools': 'luxa-growth-sales-workspace',
+		'saas-portals': 'restock-platform-admin-console',
+	};
+	const evidence = getLocalizedCaseStudies(locale).find((study) => study.slug === evidenceSlugs[solution.slug]);
 	const PreviewFrame =
 		solution.slug === 'custom-lms' ? LMSPreviewFrame : DashboardMockupFrame;
 
@@ -35,6 +44,21 @@ export async function SolutionPage({ solution }: SolutionPageProps) {
 				primaryCTA={cta.primaryCTA}
 				secondaryCTA={cta.secondaryCTA}
 			/>
+			{evidence && (
+				<SectionWrapper reveal={false} className='grid items-start gap-8 lg:grid-cols-2 lg:gap-16'>
+					<div>
+						<SectionHeading
+							eyebrow={buyerJourney[locale].proofLabel}
+							title={locale === 'ar' ? 'شاهد كيف طبقنا هذا التفكير.' : 'See how this thinking becomes working software.'}
+							description={evidence.problem}
+						/>
+						<p className='mt-6 text-sm leading-7 text-muted-foreground'>
+							{locale === 'ar' ? 'هذا المشروع يوضح خبرة ذات صلة. نحدد احتياجات منصتك ونطاقها بشكل مستقل.' : 'This project demonstrates related experience. Your platform’s requirements and scope are defined separately.'}
+						</p>
+					</div>
+					<CaseStudyCard caseStudy={evidence} locale={locale} />
+				</SectionWrapper>
+			)}
 
 			{/* 2. Who it's for */}
 			<SectionWrapper spacing='compact'>

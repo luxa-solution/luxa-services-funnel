@@ -11,7 +11,8 @@ export const funnelNavigation = {
 		main: [
 			{ label: 'Solutions', href: '/solutions' },
 			{ label: 'Work', href: '/case-studies' },
-			{ label: 'Request a quote', href: '/pricing' },
+			{ label: 'Pricing', href: '/pricing' },
+			{ label: 'How we work', href: '/#how-we-work' },
 		],
 		footer: [
 			{ label: 'Solutions', href: '/solutions' },
@@ -24,7 +25,8 @@ export const funnelNavigation = {
 		main: [
 			{ label: 'الحلول', href: '/solutions' },
 			{ label: 'الأعمال', href: '/case-studies' },
-			{ label: 'طلب عرض سعر', href: '/pricing' },
+			{ label: 'التسعير', href: '/pricing' },
+			{ label: 'كيف نعمل', href: '/#how-we-work' },
 		],
 		footer: [
 			{ label: 'الحلول', href: '/solutions' },

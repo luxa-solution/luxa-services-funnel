@@ -5,7 +5,7 @@ export const site = {
 	name: business.brandName,
 	url: business.websiteUrl,
 	description:
-		'Luxa builds custom learning platforms, dashboards, internal tools, and customer portals that help teams manage records, follow up on work, and serve their users.',
+		'Luxa helps Nigerian businesses plan, design, build, and improve software. Explore live projects and book a Platform Audit to find your next step.',
 	/** Central contact details used by every booking and email CTA. */
 	contact: {
 		email: business.contact.email,

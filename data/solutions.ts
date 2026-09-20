@@ -102,7 +102,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			`Most custom LMS builds land in the Focused Platform range (${investmentRanges.focused}), depending on roles, payment model, and assessment complexity. A tightly scoped learner portal can start in the Starter Build range.`,
+			`Full software builds have an indicative range of ${investmentRanges.focused}. Roles, payments, and assessment requirements determine the scope and final quote.`,
 		auditNote:
 			'Use the Platform Audit to map learner, instructor, and admin workflows before choosing what to build first.',
 	},
@@ -209,7 +209,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			`A focused dashboard for one team typically starts in the Starter Build range (${investmentRanges.starter}). Multi-role systems with approvals, payments, and reporting usually land in the Focused Platform range.`,
+			`Full software builds have an indicative range of ${investmentRanges.starter}. Data sources, permissions, and reporting needs shape the final quote. Focused improvements are scoped separately.`,
 		auditNote:
 			'Use the Platform Audit to identify the decisions, sources, and workflows your dashboard should support first.',
 	},
@@ -312,7 +312,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			`A single-workflow internal tool typically starts in the Starter Build range (${investmentRanges.starter}). Tools spanning multiple roles and processes usually land in the Focused Platform range.`,
+			`Full software builds have an indicative range of ${investmentRanges.starter}. Roles, approvals, and integrations shape the final quote. A focused fix receives a separate scope and quote.`,
 		auditNote:
 			'Use the Platform Audit to decide which manual process deserves a custom internal tool first.',
 	},
@@ -416,7 +416,7 @@ export const solutions: Solution[] = [
 			],
 		},
 		pricingNote:
-			`A focused portal MVP typically lands in the Focused Platform range (${investmentRanges.focused}). Larger multi-role platforms with integrations move into the Expanded Platform range.`,
+			`Full software builds have an indicative range of ${investmentRanges.focused}. Complex platforms or combined web and mobile requirements may need a different budget, agreed after scoping.`,
 		auditNote:
 			'Use the Platform Audit to shape the customer, partner, or admin portal that supports your next SaaS milestone.',
 	},

@@ -26,12 +26,12 @@ export const quoteCopy = {
 		guidanceTitle: 'Start with what matters most.',
 		guidanceDescription:
 			'A process improvement, an integration, and a new platform are different pieces of work. We first establish which one you need.',
-		entryScope: 'Focused improvements',
-		startingAt: 'From',
-		entryCta: 'Discuss a smaller project',
+		entryScope: 'Full software builds',
+		startingAt: 'Indicative range',
+		entryCta: 'Discuss your scope',
 		minimumNote:
-			'For a clearly defined improvement to an existing workflow or tool. We agree the scope and price with you first. Full platform builds are quoted separately.',
-		rangeDisclosure: 'See example build ranges',
+			'A planning range, not a fixed package or price cap. Complexity, integrations, and web plus mobile requirements can change the budget. Fixes, design work, and audits receive a separate scope and quote.',
+		rangeDisclosure: 'Compare ways to work with Luxa',
 		rangeNote:
 			'Examples for planning, not fixed packages or a quote. Your scope determines the final price.',
 		factorsTitle: 'What shapes your quote',
@@ -118,12 +118,12 @@ export const quoteCopy = {
 		guidanceTitle: 'ابدأ بما يهمك أكثر.',
 		guidanceDescription:
 			'تحسين إجراء وربط أدوات وبناء منصة جديدة أعمال مختلفة. نحدد أولاً ما تحتاجه.',
-		entryScope: 'تحسينات محددة النطاق',
-		startingAt: 'ابتداءً من',
-		entryCta: 'ناقش مشروعاً أصغر',
+		entryScope: 'بناء برمجيات كاملة',
+		startingAt: 'نطاق استرشادي',
+		entryCta: 'ناقش نطاق مشروعك',
 		minimumNote:
-			'لتحسين محدد في إجراء عمل أو أداة قائمة. نتفق معك على النطاق والسعر أولاً. بناء منصة كاملة له عرض سعر منفصل.',
-		rangeDisclosure: 'اطلع على أمثلة لنطاقات البناء',
+			'نطاق للتخطيط وليس باقة ثابتة أو سقفاً للسعر. قد تغير درجة التعقيد والربط ومتطلبات الويب والجوال الميزانية. تحدد أعمال الإصلاح والتصميم والتدقيق بنطاق وسعر مستقلين.',
+		rangeDisclosure: 'قارن طرق العمل مع Luxa',
 		rangeNote:
 			'أمثلة للتخطيط وليست باقات ثابتة أو عرض سعر. يحدد نطاق مشروعك السعر النهائي.',
 		factorsTitle: 'ما الذي يشكل عرض سعرك؟',
