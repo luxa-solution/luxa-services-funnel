@@ -1,4 +1,6 @@
-import type { Metadata } from 'next';
+import { StructuredData } from '@/components/marketing/structured-data';
+import { serviceSchema } from '@/lib/seo';
+import { pageMetadata } from '@/lib/seo';
 
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { PageHeader } from '@/components/marketing/page-header';
@@ -8,11 +10,11 @@ import { localizedSite } from '@/data/localized';
 import { getLocalizedSolutions } from '@/data/localized-marketing';
 import { getServerLocale } from '@/lib/locale-server';
 
-export const metadata: Metadata = {
-	title: 'Solutions',
-	description:
-		'Explore custom learning platforms, business dashboards, internal tools, and customer portals from Luxa, with examples of the tasks each can support.',
-};
+export const metadata = pageMetadata(
+	'/solutions',
+	'Solutions',
+	'Explore custom learning platforms, business dashboards, internal tools, and customer portals from Luxa, with examples of the tasks each can support.',
+);
 
 export default async function SolutionsPage() {
 	const locale = await getServerLocale();
@@ -22,6 +24,16 @@ export default async function SolutionsPage() {
 
 	return (
 		<>
+			{solutions.map((solution) => (
+				<StructuredData
+					key={solution.slug}
+					data={serviceSchema(
+						solution.title,
+						solution.summary,
+						'/solutions#' + solution.slug,
+					)}
+				/>
+			))}
 			<PageHeader
 				eyebrow={copy.eyebrow}
 				title={copy.title}
@@ -35,11 +47,13 @@ export default async function SolutionsPage() {
 						<article
 							id={solution.slug}
 							key={solution.slug}
-							className='scroll-mt-24 py-9 first:pt-8 last:pb-8 md:py-12'>
+							className='scroll-mt-24 py-9 first:pt-8 last:pb-8 md:py-12'
+						>
 							<div className='grid gap-5 md:grid-cols-[4rem_minmax(0,5fr)_minmax(15rem,3fr)] md:gap-8'>
 								<p
 									aria-hidden
-									className='font-mono text-xs text-muted-foreground'>
+									className='font-mono text-xs text-muted-foreground'
+								>
 									{String(index + 1).padStart(2, '0')}
 								</p>
 								<div>
@@ -58,7 +72,8 @@ export default async function SolutionsPage() {
 										{solution.idealFor.map((item) => (
 											<li
 												key={item}
-												className='rounded-none border border-border/80 px-2.5 py-1 text-xs text-muted-foreground'>
+												className='rounded-none border border-border/80 px-2.5 py-1 text-xs text-muted-foreground'
+											>
 												{item}
 											</li>
 										))}
@@ -70,9 +85,7 @@ export default async function SolutionsPage() {
 				</div>
 			</SectionWrapper>
 
-			<SectionWrapper
-				spacing='compact'
-				className='pt-0'>
+			<SectionWrapper spacing='compact' className='pt-0'>
 				<BookingCTA />
 			</SectionWrapper>
 		</>

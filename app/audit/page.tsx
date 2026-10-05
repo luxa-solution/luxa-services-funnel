@@ -1,15 +1,16 @@
-import type { Metadata } from 'next';
+import { HeadingAccent } from '@/components/marketing/heading-accent';
+import { pageMetadata } from '@/lib/seo';
 import { AuditForm } from '@/components/audit/audit-form';
 import { BookingButton } from '@/components/audit/booking';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { enquiryCopy } from '@/data/audit';
 import { getServerLocale } from '@/lib/locale-server';
 
-export const metadata: Metadata = {
-	title: 'Platform Audit',
-	description:
-		'Send a short Luxa Platform Audit enquiry or book a call directly to discuss your workflows and the next step.',
-};
+export const metadata = pageMetadata(
+	'/audit',
+	'Platform Audit',
+	'Send a short Luxa Platform Audit enquiry or book a call directly to discuss your workflows and the next step.',
+);
 
 export default async function AuditPage() {
 	const locale = await getServerLocale();
@@ -25,7 +26,9 @@ export default async function AuditPage() {
 				<p className='text-xs font-semibold tracking-[0.14em] text-brand-readable uppercase'>
 					{copy.eyebrow}
 				</p>
-				<h1 className='vh-page-title mt-5'>{copy.pageTitle}</h1>
+				<h1 className='vh-page-title mt-5'>
+					<HeadingAccent>{copy.pageTitle}</HeadingAccent>
+				</h1>
 				<p className='mt-6 max-w-lg leading-7 text-muted-foreground'>
 					{copy.pageDescription}
 				</p>

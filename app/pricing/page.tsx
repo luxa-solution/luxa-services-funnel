@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+import { HeadingAccent } from '@/components/marketing/heading-accent';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { ArrowUpRightIcon } from 'lucide-react';
 import { AuditForm } from '@/components/audit/audit-form';
@@ -16,11 +17,11 @@ import { getLocalizedPricing } from '@/data/localized-marketing';
 import { quoteCopy } from '@/data/quote';
 import { getServerLocale } from '@/lib/locale-server';
 
-export const metadata: Metadata = {
-	title: 'Request a Quote & Pricing Guidance',
-	description:
-		'Tell Luxa what you want to improve or build. Request a tailored quote and explore indicative pricing for custom software.',
-};
+export const metadata = pageMetadata(
+	'/pricing',
+	'Request a Quote & Pricing Guidance',
+	'Tell Luxa what you want to improve or build. Request a tailored quote and explore indicative pricing for custom software.',
+);
 
 export default async function PricingPage() {
 	const locale = await getServerLocale();
@@ -39,7 +40,9 @@ export default async function PricingPage() {
 						<p className='text-xs font-semibold uppercase tracking-[0.16em] text-brand-readable'>
 							{copy.eyebrow}
 						</p>
-						<h1 className='vh-page-title mt-5 max-w-xl'>{copy.title}</h1>
+						<h1 className='vh-page-title mt-5 max-w-xl'>
+							<HeadingAccent>{copy.title}</HeadingAccent>
+						</h1>
 						<p className='mt-6 max-w-lg text-base leading-7 text-muted-foreground md:text-lg'>
 							{copy.description}
 						</p>

@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 import { SolutionPage } from '@/components/marketing/solution-page';
 import { getLocalizedSolutions } from '@/data/localized-marketing';
 import { getServerLocale } from '@/lib/locale-server';
 
-export const metadata: Metadata = {
-	title: 'Custom LMS Platforms',
-	description:
-		'Custom learning platforms from Luxa that connect enrolment, payments, lessons, and student progress with the way your team teaches.',
-};
+export const metadata = pageMetadata(
+	'/solutions/custom-lms',
+	'Custom LMS Platforms',
+	'Custom learning platforms from Luxa that connect enrolment, payments, lessons, and student progress with the way your team teaches.',
+);
 
 export default async function CustomLMSPage() {
 	const locale = await getServerLocale();

@@ -4,7 +4,11 @@ import * as React from 'react';
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 
-import { captureAttribution, parseAttribution, type Attribution } from '@/lib/analytics/attribution';
+import {
+	captureAttribution,
+	parseAttribution,
+	type Attribution,
+} from '@/lib/analytics/attribution';
 import {
 	isAnalyticsEnabled,
 	trackAnalyticsEvent,
@@ -21,7 +25,11 @@ import { useLocale } from '@/lib/locale-context';
 import { useTheme } from '@/lib/theme-context';
 
 function isNavigationCta(anchor: HTMLAnchorElement, label: CtaLabel | null) {
-	return Boolean(anchor.closest('nav') && label && ['platform_audit', 'book_call', 'schedule_call'].includes(label));
+	return Boolean(
+		anchor.closest('nav') &&
+		label &&
+		['platform_audit', 'book_call', 'schedule_call'].includes(label),
+	);
 }
 
 export function UmamiAnalytics() {
@@ -45,8 +53,14 @@ export function UmamiAnalytics() {
 	}, [locale, resolvedTheme]);
 
 	React.useEffect(() => {
-		const incoming = parseAttribution(new URL(window.location.href), document.referrer);
-		if (/^[a-f0-9]{12}$/.test(incoming.link_id ?? '') && /^cmp_[a-f0-9]{12}$/.test(incoming.campaign_id ?? '')) {
+		const incoming = parseAttribution(
+			new URL(window.location.href),
+			document.referrer,
+		);
+		if (
+			/^[a-f0-9]{12}$/.test(incoming.link_id ?? '') &&
+			/^cmp_[a-f0-9]{12}$/.test(incoming.campaign_id ?? '')
+		) {
 			landingAttributionRef.current = incoming;
 		} else {
 			landingAttributionRef.current = null;
@@ -89,26 +103,33 @@ export function UmamiAnalytics() {
 		if (!active) return;
 		const viewedSections = new Set<string>();
 		const pageView = pageViewSequenceRef.current;
-		const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-analytics-section]'));
+		const sections = Array.from(
+			document.querySelectorAll<HTMLElement>('[data-analytics-section]'),
+		);
 		if (!sections.length || !('IntersectionObserver' in window)) return;
 
-		const observer = new IntersectionObserver((entries) => {
-			for (const entry of entries) {
-				if (!entry.isIntersecting) continue;
-				const section = entry.target.getAttribute('data-analytics-section') as LandingSection | null;
-				if (!section || viewedSections.has(section)) continue;
-				viewedSections.add(section);
-				trackAnalyticsEvent(
-					'landing_section_viewed',
-					{
-						...getAnalyticsContext(localeRef.current, themeRef.current),
-						section,
-					},
-					{ dedupeKey: `${pageView}:${section}` },
-				);
-				observer.unobserve(entry.target);
-			}
-		}, { threshold: 0.35 });
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					const section = entry.target.getAttribute(
+						'data-analytics-section',
+					) as LandingSection | null;
+					if (!section || viewedSections.has(section)) continue;
+					viewedSections.add(section);
+					trackAnalyticsEvent(
+						'landing_section_viewed',
+						{
+							...getAnalyticsContext(localeRef.current, themeRef.current),
+							section,
+						},
+						{ dedupeKey: `${pageView}:${section}` },
+					);
+					observer.unobserve(entry.target);
+				}
+			},
+			{ threshold: 0.35 },
+		);
 
 		sections.forEach((section) => observer.observe(section));
 		return () => observer.disconnect();
@@ -165,33 +186,83 @@ export function UmamiAnalytics() {
 			const label = getCtaLabel(url);
 			const context = getAnalyticsContext(localeRef.current, themeRef.current);
 			const outboundLinkType = getOutboundLinkType(url, window.location.origin);
+			const project = anchor.getAttribute('data-project');
+			if (project) {
+				trackAnalyticsEvent('case_study_clicked', {
+					...context,
+					cta_label: 'case_study',
+					project_slug: project,
+					interaction:
+						url.origin !== window.location.origin
+							? 'live_site'
+							: url.pathname.startsWith('/images/')
+								? 'screenshot'
+								: 'context',
+				});
+				return;
+			}
+			if (
+				url.origin === window.location.origin &&
+				url.pathname.startsWith('/industries/')
+			) {
+				trackAnalyticsEvent('industry_navigation', {
+					...context,
+					industry_slug: url.pathname.split('/')[2],
+				});
+				return;
+			}
 
 			if (isNavigationCta(anchor, label)) {
-				trackAnalyticsEvent('navigation_cta_clicked', { ...context, cta_label: label! });
+				trackAnalyticsEvent('navigation_cta_clicked', {
+					...context,
+					cta_label: label!,
+				});
 			}
 			if (anchor.closest('[data-analytics-section="hero"]') && label) {
-				trackAnalyticsEvent('hero_cta_clicked', { ...context, cta_label: label });
+				trackAnalyticsEvent('hero_cta_clicked', {
+					...context,
+					cta_label: label,
+				});
 			}
 			if (label === 'solution') {
-				trackAnalyticsEvent('solution_cta_clicked', { ...context, cta_label: label });
+				trackAnalyticsEvent('solution_cta_clicked', {
+					...context,
+					cta_label: label,
+				});
 			}
 			if (label === 'pricing_guidance') {
-				trackAnalyticsEvent('pricing_cta_clicked', { ...context, cta_label: label });
+				trackAnalyticsEvent('pricing_cta_clicked', {
+					...context,
+					cta_label: label,
+				});
 				return;
 			}
 			if (label === 'email') {
 				trackAnalyticsEvent('email_clicked', { ...context, cta_label: label });
 				return;
 			}
-			if (label === 'platform_audit' || label === 'book_call' || label === 'schedule_call') {
-				trackAnalyticsEvent('book_call_clicked', { ...context, cta_label: label });
+			if (
+				label === 'platform_audit' ||
+				label === 'book_call' ||
+				label === 'schedule_call'
+			) {
+				trackAnalyticsEvent('book_call_clicked', {
+					...context,
+					cta_label: label,
+				});
 				if (pathname === '/pricing' && label !== 'book_call') {
-					trackAnalyticsEvent('pricing_cta_clicked', { ...context, cta_label: label });
+					trackAnalyticsEvent('pricing_cta_clicked', {
+						...context,
+						cta_label: label,
+					});
 				}
 				return;
 			}
 			if (label === 'case_studies' || label === 'case_study') {
-				trackAnalyticsEvent('case_study_clicked', { ...context, cta_label: label });
+				trackAnalyticsEvent('case_study_clicked', {
+					...context,
+					cta_label: label,
+				});
 				return;
 			}
 			if (outboundLinkType) {

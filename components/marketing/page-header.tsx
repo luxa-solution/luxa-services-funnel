@@ -1,3 +1,4 @@
+import { HeadingAccent } from '@/components/marketing/heading-accent';
 import { CTAButtonGroup } from '@/components/marketing/cta-button-group';
 import { Container } from '@/components/marketing/container';
 import { EditorialBackdrop } from '@/components/marketing/editorial-backdrop';
@@ -22,7 +23,7 @@ export function PageHeader({
 	secondaryCTA,
 }: PageHeaderProps) {
 	return (
-		<header className='relative isolate overflow-hidden border-b border-border/70 bg-hero-glow'>
+		<header className='relative isolate overflow-hidden bg-hero-glow'>
 			<EditorialBackdrop />
 			<Container className='relative grid gap-10 py-16 md:py-24 lg:max-w-7xl lg:grid-cols-[minmax(0,7fr)_minmax(20rem,4fr)] lg:items-end lg:gap-24 lg:py-24'>
 				<div className='max-w-4xl'>
@@ -32,7 +33,7 @@ export function PageHeader({
 						</div>
 					) : null}
 					<h1 className='vh-page-title animate-rise animate-rise-delay-1 mt-6'>
-						{title}
+						<HeadingAccent>{title}</HeadingAccent>
 					</h1>
 				</div>
 

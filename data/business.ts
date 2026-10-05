@@ -4,7 +4,8 @@
  */
 export const business = {
 	brandName: 'Luxa',
-	websiteUrl: 'https://www.luxasolution.com',
+	websiteUrl:
+		process.env.NEXT_PUBLIC_SITE_URL || 'https://luxa-funnel.vercel.app',
 	contact: {
 		email: 'hello@luxasolution.com',
 		bookingUrl: 'https://calendly.com/hello-luxasolution',

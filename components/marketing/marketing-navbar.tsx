@@ -15,7 +15,7 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from '@/components/ui/sheet';
-import { funnelCopy, funnelNavigation } from '@/data/funnel';
+import { funnelNavigation } from '@/data/funnel';
 import { localizedSite } from '@/data/localized';
 import { site } from '@/data/site';
 import { useLocale } from '@/lib/locale-context';
@@ -26,23 +26,25 @@ export function MarketingNavbar() {
 	const { locale, dir } = useLocale();
 	const navigation = funnelNavigation[locale].main;
 	const cta = localizedSite[locale].primaryCTA;
-	const shortCta = funnelCopy[locale].booking.shortPrimary;
 	const isArabic = locale === 'ar';
 	const isActive = (href: string) =>
 		pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
 
 	return (
-		<header className='sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-xl supports-backdrop-filter:bg-background/76'>
+		<header className='marketing-nav-shell sticky top-0 z-40 w-full sm:px-6 sm:pt-4'>
 			<nav
 				aria-label={isArabic ? 'التنقل الرئيسي' : 'Main navigation'}
-				className='mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6'>
+				className='marketing-nav mx-auto flex min-h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-5'
+			>
 				<Link
 					href='/'
 					aria-current={pathname === '/' ? 'page' : undefined}
-					className='group flex min-w-0 items-center gap-2.5 rounded-none text-base font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-lg'>
+					className='group flex min-w-0 items-center gap-2.5 rounded-none text-base font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-lg'
+				>
 					<span
 						aria-hidden
-						className='relative inline-flex size-8 shrink-0 overflow-hidden rounded-none bg-black ring-1 ring-primary/25 ring-inset transition-transform duration-300 ease-out group-hover:rotate-3'>
+						className='relative inline-flex size-8 shrink-0 overflow-hidden rounded-lg bg-black ring-1 ring-primary/25 ring-inset transition-transform duration-300 ease-out group-hover:rotate-3'
+					>
 						<Image
 							src='/images/luxa-logo.png'
 							alt=''
@@ -55,13 +57,14 @@ export function MarketingNavbar() {
 					<span className='truncate'>{site.name}</span>
 				</Link>
 
-				<div className='hidden h-full items-center gap-1 md:flex'>
+				<div className='hidden h-full items-center gap-1 lg:flex'>
 					{navigation.map((item) => (
 						<Link
 							key={item.href}
 							href={item.href}
 							aria-current={isActive(item.href) ? 'page' : undefined}
-							className='nav-editorial-link focus-visible:ring-3 focus-visible:ring-ring/50'>
+							className='nav-editorial-link focus-visible:ring-3 focus-visible:ring-ring/50'
+						>
 							{item.label}
 						</Link>
 					))}
@@ -70,30 +73,32 @@ export function MarketingNavbar() {
 				<div className='flex items-center gap-1.5 sm:gap-2'>
 					<ExperienceControls className='hidden sm:flex' />
 					<Button
-						className='hidden h-11 px-4 text-sm font-semibold min-[390px]:inline-flex'
-						render={<Link href={cta.href} />}>
-						<span className='sm:hidden'>{shortCta}</span>
-						<span className='hidden sm:inline'>{cta.label}</span>
+						className='marketing-button hidden h-11 px-4 text-sm font-semibold lg:inline-flex'
+						render={<Link href={cta.href} />}
+					>
+						{cta.label}
 					</Button>
 
-					<Sheet
-						open={mobileOpen}
-						onOpenChange={setMobileOpen}>
+					<Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
 						<SheetTrigger
 							render={
 								<Button
 									variant='outline'
 									size='icon-lg'
-									className='size-11 md:hidden'
+									className='size-11 bg-background/35 lg:hidden'
 									data-analytics-navigation-trigger
-									aria-label={isArabic ? 'افتح قائمة التنقل' : 'Open navigation menu'}
+									aria-label={
+										isArabic ? 'افتح قائمة التنقل' : 'Open navigation menu'
+									}
 								/>
-							}>
+							}
+						>
 							<MenuIcon aria-hidden />
 						</SheetTrigger>
 						<SheetContent
 							side={dir === 'rtl' ? 'left' : 'right'}
-							className='w-full max-w-none gap-0 sm:max-w-sm'>
+							className='w-full max-w-none gap-0 sm:max-w-sm'
+						>
 							<SheetHeader className='border-b border-border/70 px-5 py-4 pe-16'>
 								<SheetTitle className='text-lg'>
 									{isArabic ? 'التنقل' : 'Navigation'}
@@ -101,17 +106,17 @@ export function MarketingNavbar() {
 							</SheetHeader>
 							<nav
 								aria-label={isArabic ? 'تنقل الجوال' : 'Mobile navigation'}
-								className='flex-1 px-4 py-5'>
+								className='flex-1 px-4 py-5'
+							>
 								<ul className='space-y-1'>
 									{navigation.map((item) => (
 										<li key={item.href}>
 											<Link
 												href={item.href}
-												aria-current={
-													isActive(item.href) ? 'page' : undefined
-												}
+												aria-current={isActive(item.href) ? 'page' : undefined}
 												onClick={() => setMobileOpen(false)}
-												className='group flex min-h-12 items-center justify-between border-s border-transparent px-3 text-base font-semibold outline-none transition-[background-color,border-color,color] hover:border-primary/60 hover:bg-muted aria-[current=page]:border-primary aria-[current=page]:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50'>
+												className='group flex min-h-12 items-center justify-between border-s border-transparent px-3 text-base font-semibold outline-none transition-[background-color,border-color,color] hover:border-primary/60 hover:bg-muted aria-[current=page]:border-primary aria-[current=page]:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50'
+											>
 												{item.label}
 												<ArrowRightIcon
 													className='rtl-flip size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5'
@@ -132,7 +137,8 @@ export function MarketingNavbar() {
 								<Link
 									href={cta.href}
 									onClick={() => setMobileOpen(false)}
-									className='group flex min-h-12 w-full items-center justify-center gap-2 rounded-none bg-primary px-6 text-sm font-semibold text-primary-foreground outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50'>
+									className='marketing-button group flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50'
+								>
 									{cta.label}
 									<ArrowRightIcon
 										className='rtl-flip size-4 transition-transform group-hover:translate-x-0.5'

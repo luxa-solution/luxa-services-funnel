@@ -144,8 +144,7 @@ export function AuditForm({
 		);
 		setFieldErrors(invalid);
 		const firstError = Object.keys(invalid)[0] as
-			| keyof EnquiryFields
-			| undefined;
+			keyof EnquiryFields | undefined;
 		if (firstError) {
 			trackAnalyticsEvent('lead_form_validation_failed', {
 				...properties,
@@ -316,8 +315,7 @@ export function AuditForm({
 			</div>
 		);
 	}
-	const panelClass =
-		'relative rounded-none border border-border bg-card p-5 shadow-[0_20px_70px_-40px_var(--brand-dark)] sm:p-8';
+	const panelClass = 'surface-glass relative rounded-xl p-5 sm:p-8';
 	if (submitted)
 		return (
 			<div className={`${panelClass} flex min-h-96 flex-col justify-center`}>
@@ -349,7 +347,10 @@ export function AuditForm({
 			aria-labelledby={`${id}-title`}
 		>
 			<div className='mb-6'>
-				<p className='mb-3 text-[10px] font-semibold tracking-[0.16em] text-brand-readable uppercase'>
+				<p
+					aria-live='polite'
+					className='mb-3 text-sm font-medium text-muted-foreground'
+				>
 					{compact
 						? copy.heroEyebrow
 						: locale === 'ar'
@@ -370,6 +371,26 @@ export function AuditForm({
 					</p>
 				)}
 			</div>
+			{!compact && (
+				<div
+					className='mb-6 h-1 bg-muted'
+					role='progressbar'
+					aria-label={locale === 'ar' ? 'تقدم الاستفسار' : 'Enquiry progress'}
+					aria-valuemin={0}
+					aria-valuemax={2}
+					aria-valuenow={step}
+					aria-valuetext={
+						locale === 'ar'
+							? 'الخطوة ' + step + ' من 2'
+							: 'Step ' + step + ' of 2'
+					}
+				>
+					<div
+						className='h-full bg-primary'
+						style={{ width: (step / 2) * 100 + '%' }}
+					/>
+				</div>
+			)}
 			<p className='mb-4 text-xs text-muted-foreground'>
 				{locale === 'ar' ? '* حقول مطلوبة' : '* Required fields'}
 			</p>

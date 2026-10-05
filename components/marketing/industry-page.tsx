@@ -1,3 +1,5 @@
+import { StructuredData } from '@/components/marketing/structured-data';
+import { breadcrumbSchema } from '@/lib/seo';
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { CaseStudyCard } from '@/components/marketing/case-study-card';
 import { DashboardMockupFrame } from '@/components/marketing/dashboard-mockup-frame';
@@ -35,6 +37,12 @@ export async function IndustryPage({ industry }: IndustryPageProps) {
 
 	return (
 		<>
+			<StructuredData
+				data={breadcrumbSchema([
+					{ name: 'Luxa', path: '/' },
+					{ name: industry.title, path: industry.href },
+				])}
+			/>
 			{/* 1. Industry hero */}
 			<PageHeader
 				eyebrow={industry.hero.eyebrow}
@@ -51,10 +59,7 @@ export async function IndustryPage({ industry }: IndustryPageProps) {
 					title={copy.industryPage.patternTitle}
 				/>
 				<div className='mt-12'>
-					<FeatureGrid
-						features={industry.pains}
-						columns={2}
-					/>
+					<FeatureGrid features={industry.pains} columns={2} />
 				</div>
 			</SectionWrapper>
 
@@ -85,7 +90,8 @@ export async function IndustryPage({ industry }: IndustryPageProps) {
 					{industry.modules.map((module) => (
 						<li
 							key={module}
-							className='flex items-start gap-3 rounded-none border border-border/70 bg-card/60 px-4 py-3 text-sm leading-6 text-secondary-foreground'>
+							className='flex items-start gap-3 rounded-none border border-border/70 bg-card/60 px-4 py-3 text-sm leading-6 text-secondary-foreground'
+						>
 							<span
 								aria-hidden
 								className='mt-2 size-1.5 shrink-0 rounded-none bg-primary'
@@ -97,9 +103,7 @@ export async function IndustryPage({ industry }: IndustryPageProps) {
 			</SectionWrapper>
 
 			{/* 5. Example workflow */}
-			<SectionWrapper
-				variant='glow'
-				spacing='compact'>
+			<SectionWrapper variant='glow' spacing='compact'>
 				{showOperationsMockup ? (
 					<div className='grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]'>
 						<div className='space-y-5'>
@@ -134,10 +138,7 @@ export async function IndustryPage({ industry }: IndustryPageProps) {
 						title={copy.industryPage.relatedTitle}
 					/>
 					<div className='mt-10 grid gap-4 md:max-w-xl'>
-						<CaseStudyCard
-							caseStudy={caseStudy}
-							locale={locale}
-						/>
+						<CaseStudyCard caseStudy={caseStudy} locale={locale} />
 					</div>
 				</SectionWrapper>
 			) : null}

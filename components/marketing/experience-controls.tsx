@@ -2,11 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import {
-	LanguagesIcon,
-	MoonIcon,
-	SunIcon,
-} from 'lucide-react';
+import { LanguagesIcon, MoonIcon, SunIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { locales, type Locale } from '@/lib/locale';
@@ -74,7 +70,8 @@ export function ExperienceControls({ className }: { className?: string }) {
 		<div
 			className={cn('flex items-center gap-1.5', className)}
 			role='group'
-			aria-label={`${copy.language} / ${copy.theme}`}>
+			aria-label={`${copy.language} / ${copy.theme}`}
+		>
 			<Button
 				type='button'
 				variant='outline'
@@ -83,7 +80,8 @@ export function ExperienceControls({ className }: { className?: string }) {
 				aria-busy={isPending}
 				disabled={isPending}
 				onClick={() => handleLocaleChange(nextLocale)}
-				className='motion-toggle h-11 min-w-11 gap-2 bg-background/80 px-3'>
+				className='motion-toggle h-11 min-w-11 gap-2 bg-background/35 px-3'
+			>
 				<LanguagesIcon aria-hidden />
 				<span className='text-xs font-semibold'>
 					{locales[locale].shortLabel}
@@ -98,10 +96,9 @@ export function ExperienceControls({ className }: { className?: string }) {
 				aria-label={`${copy.switchTo} ${copy[nextTheme]} ${copy.theme.toLowerCase()}`}
 				title={`${copy.switchTo} ${copy[nextTheme]}`}
 				onClick={handleThemeChange}
-				className='motion-toggle size-11 bg-background/80'>
-				<span
-					key={resolvedTheme}
-					className='control-icon-swap'>
+				className='motion-toggle size-11 bg-background/35'
+			>
+				<span key={resolvedTheme} className='control-icon-swap'>
 					{resolvedTheme === 'dark' ? (
 						<MoonIcon aria-hidden />
 					) : (
