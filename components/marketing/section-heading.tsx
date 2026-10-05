@@ -1,3 +1,4 @@
+import { HeadingAccent } from '@/components/marketing/heading-accent';
 import { cn } from '@/lib/utils';
 
 type EyebrowProps = {
@@ -37,7 +38,9 @@ export function SectionHeading({
 					{eyebrow}
 				</Eyebrow>
 			) : null}
-			<h2 className='vh-section-title'>{title}</h2>
+			<h2 className='vh-section-title'>
+				<HeadingAccent>{title}</HeadingAccent>
+			</h2>
 			{description ? <p className='vh-supporting'>{description}</p> : null}
 		</div>
 	);

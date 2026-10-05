@@ -10,9 +10,7 @@ export function ProblemSection({ locale }: { locale: Locale }) {
 			<div className='mx-auto max-w-3xl text-center'>
 				<h2 className='editorial-title'>
 					{copy.title}
-					<span className='block font-normal text-muted-foreground'>
-						{copy.accent}
-					</span>
+					<span className='display-accent block'>{copy.accent}</span>
 				</h2>
 				<p className='vh-supporting mx-auto mt-6 max-w-2xl'>
 					{copy.description}

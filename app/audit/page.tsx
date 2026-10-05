@@ -1,3 +1,4 @@
+import { HeadingAccent } from '@/components/marketing/heading-accent';
 import { pageMetadata } from '@/lib/seo';
 import { AuditForm } from '@/components/audit/audit-form';
 import { BookingButton } from '@/components/audit/booking';
@@ -25,7 +26,9 @@ export default async function AuditPage() {
 				<p className='text-xs font-semibold tracking-[0.14em] text-brand-readable uppercase'>
 					{copy.eyebrow}
 				</p>
-				<h1 className='vh-page-title mt-5'>{copy.pageTitle}</h1>
+				<h1 className='vh-page-title mt-5'>
+					<HeadingAccent>{copy.pageTitle}</HeadingAccent>
+				</h1>
 				<p className='mt-6 max-w-lg leading-7 text-muted-foreground'>
 					{copy.pageDescription}
 				</p>

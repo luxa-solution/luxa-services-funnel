@@ -31,7 +31,7 @@ export function MarketingNavbar() {
 		pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
 
 	return (
-		<header className='marketing-nav-shell sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4'>
+		<header className='marketing-nav-shell sticky top-0 z-40 w-full sm:px-6 sm:pt-4'>
 			<nav
 				aria-label={isArabic ? 'التنقل الرئيسي' : 'Main navigation'}
 				className='marketing-nav mx-auto flex min-h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-5'
@@ -85,7 +85,7 @@ export function MarketingNavbar() {
 								<Button
 									variant='outline'
 									size='icon-lg'
-									className='size-11 lg:hidden'
+									className='size-11 bg-background/35 lg:hidden'
 									data-analytics-navigation-trigger
 									aria-label={
 										isArabic ? 'افتح قائمة التنقل' : 'Open navigation menu'

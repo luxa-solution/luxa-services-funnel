@@ -1,3 +1,4 @@
+import { HeadingAccent } from '@/components/marketing/heading-accent';
 import { CTAButtonGroup } from '@/components/marketing/cta-button-group';
 import { Container } from '@/components/marketing/container';
 import { EditorialBackdrop } from '@/components/marketing/editorial-backdrop';
@@ -32,7 +33,7 @@ export function PageHeader({
 						</div>
 					) : null}
 					<h1 className='vh-page-title animate-rise animate-rise-delay-1 mt-6'>
-						{title}
+						<HeadingAccent>{title}</HeadingAccent>
 					</h1>
 				</div>
 

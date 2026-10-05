@@ -14,7 +14,13 @@ export function SelectedWork({ locale }: { locale: Locale }) {
 		>
 			<div className='mb-10 flex flex-wrap items-end justify-between gap-6'>
 				<h2 className='editorial-title'>
-					{locale === 'ar' ? 'أعمال مختارة.' : 'Selected work, in focus.'}
+					{locale === 'ar' ? (
+						'أعمال مختارة.'
+					) : (
+						<>
+							Selected work, <span className='display-accent'>in focus.</span>
+						</>
+					)}
 				</h2>
 				<p className='max-w-sm text-base leading-7 text-muted-foreground'>
 					{copy.description}

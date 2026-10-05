@@ -9,7 +9,7 @@
 	--color-foreground: var(--foreground);
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);
-	--font-script: var(--font-instrument-serif);
+	--font-script: var(--font-breathine);
 	--font-heading: var(--font-sans);
 	--color-sidebar-ring: var(--sidebar-ring);
 	--color-sidebar-border: var(--sidebar-border);
@@ -58,6 +58,7 @@
 	--brand-dark: #10213b;
 	--brand-readable: #1559d8;
 	--background: var(--brand-light);
+	--canvas-background: var(--background);
 	--foreground: var(--brand-dark);
 	--card: color-mix(in oklch, var(--brand-light) 96%, var(--brand-teal));
 	--card-foreground: var(--brand-dark);
@@ -98,6 +99,10 @@
 		var(--brand-dark) 18%,
 		transparent
 	);
+	--glass-fill: color-mix(in srgb, var(--background) 72%, transparent);
+	--glass-solid: color-mix(in srgb, var(--background) 95%, #8fb7ff);
+	--glass-highlight: #ffffffb3;
+	--nav-glass-fill: color-mix(in srgb, var(--glass-solid) 58%, transparent);
 	--surface-glass-shadow: color-mix(
 		in oklch,
 		var(--brand-dark) 14%,
@@ -182,6 +187,10 @@
 		var(--brand-light) 16%,
 		transparent
 	);
+	--glass-fill: color-mix(in srgb, var(--background) 78%, transparent);
+	--glass-solid: color-mix(in srgb, var(--background) 93%, #8fb7ff);
+	--glass-highlight: #d9eaff14;
+	--nav-glass-fill: color-mix(in srgb, var(--glass-solid) 84%, transparent);
 	--surface-glass-shadow: color-mix(
 		in oklch,
 		var(--brand-dark) 80%,
@@ -224,6 +233,18 @@
 	}
 	body {
 		@apply bg-background text-foreground;
+		background-image:
+			radial-gradient(
+				85rem 48rem at 80% 0,
+				color-mix(in srgb, #79baff 15%, transparent),
+				transparent 72%
+			),
+			radial-gradient(
+				60rem 45rem at 0 16rem,
+				color-mix(in srgb, #68d5da 9%, transparent),
+				transparent 72%
+			);
+		background-repeat: no-repeat;
 		min-width: 20rem;
 		overflow-x: clip;
 		font-kerning: normal;
@@ -323,40 +344,42 @@
 	.bg-hero-glow {
 		background-image:
 			radial-gradient(
-				52rem 30rem at 78% -8%,
-				color-mix(in oklch, var(--primary) 16%, transparent),
-				transparent 65%
+				ellipse 80% 50% at 80% 50%,
+				color-mix(in srgb, #79baff 12%, transparent),
+				transparent 100%
 			),
 			radial-gradient(
-				40rem 26rem at 8% 12%,
-				color-mix(in oklch, var(--primary) 10%, transparent),
-				transparent 62%
-			),
-			radial-gradient(
-				30rem 20rem at 50% 110%,
-				color-mix(in oklch, var(--accent-teal) 8%, transparent),
-				transparent 70%
+				ellipse 60% 45% at 10% 50%,
+				color-mix(in srgb, #68d5da 7%, transparent),
+				transparent 100%
 			);
+	}
+	.section-tinted {
+		background-image: radial-gradient(
+			ellipse at 50% 50%,
+			color-mix(in srgb, var(--primary) 7%, transparent),
+			transparent 74%
+		);
 	}
 	.bg-section-glow {
 		background-image: radial-gradient(
-			44rem 22rem at 50% 0%,
+			ellipse 60% 45% at 50% 50%,
 			color-mix(in oklch, var(--primary) 9%, transparent),
-			transparent 65%
+			transparent 100%
 		);
 	}
 	.bg-section-glow-accent {
 		background-image: radial-gradient(
-			44rem 22rem at 50% 0%,
+			ellipse 60% 45% at 50% 50%,
 			color-mix(in oklch, var(--primary) 11%, transparent),
-			transparent 65%
+			transparent 100%
 		);
 	}
 	.bg-section-glow-teal {
 		background-image: radial-gradient(
-			44rem 22rem at 50% 0%,
+			ellipse 60% 45% at 50% 50%,
 			color-mix(in oklch, var(--accent-teal) 9%, transparent),
-			transparent 65%
+			transparent 100%
 		);
 	}
 
@@ -414,71 +437,49 @@
 			var(--card);
 		border: 1px solid color-mix(in oklch, var(--border) 80%, transparent);
 	}
-	/* Larger premium panel: gradient depth + subtle inner glow */
-	.surface-premium {
+	/* Shared glass material: readable solid fallback, then translucent depth. */
+	.surface-premium,
+	.surface-glass,
+	.surface-liquid-glass,
+	.surface-elevated {
 		background:
-			radial-gradient(
-				120% 90% at 50% 0%,
-				color-mix(in oklch, var(--primary) 7%, transparent),
-				transparent 48%
-			),
-			radial-gradient(
-				80% 80% at 100% 100%,
-				color-mix(in oklch, var(--primary) 5%, transparent),
-				transparent 55%
-			),
 			linear-gradient(
-				165deg,
-				var(--surface-elevated) 0%,
-				var(--card) 55%,
-				var(--surface-premium-end) 100%
-			);
-		border: 1px solid color-mix(in oklch, var(--border) 90%, transparent);
-		box-shadow: inset 0 1px 0
-			color-mix(in oklch, var(--foreground) 5%, transparent);
-	}
-	/* Glass: translucent blur surface with fallback */
-	.surface-glass {
-		background-color: color-mix(in oklch, var(--card) 92%, transparent);
+				135deg,
+				color-mix(in srgb, #8fcfff 8%, transparent),
+				transparent 65%
+			),
+			var(--glass-solid);
 		border: 1px solid var(--surface-glass-border);
 		box-shadow:
-			inset 0 1px 0 color-mix(in oklch, var(--foreground) 7%, transparent),
-			0 16px 48px -24px var(--surface-glass-shadow);
+			inset 0 1px 0 var(--glass-highlight),
+			0 18px 48px -34px var(--surface-glass-shadow);
 	}
-	@supports (backdrop-filter: blur(1px)) {
-		.surface-glass {
-			background-color: color-mix(in oklch, var(--card) 55%, transparent);
-			backdrop-filter: blur(16px) saturate(1.3);
-		}
-	}
-	/* Liquid glass: reserved for high-impact moments (hero panels, final CTA) */
-	.surface-liquid-glass {
-		background:
-			linear-gradient(
-				140deg,
-				color-mix(in oklch, var(--primary) 13%, transparent) 0%,
-				var(--liquid-middle) 34%,
-				color-mix(in oklch, var(--primary) 7%, transparent) 100%
-			),
-			var(--card);
-		border: 1px solid color-mix(in oklch, var(--border) 72%, transparent);
-		box-shadow:
-			inset 0 1px 0 color-mix(in oklch, var(--foreground) 9%, transparent),
-			inset 0 -20px 40px -30px
-				color-mix(in oklch, var(--primary) 16%, transparent),
-			0 24px 64px -32px color-mix(in oklch, var(--brand-dark) 90%, transparent);
-	}
-	@supports (backdrop-filter: blur(1px)) {
-		.surface-liquid-glass {
+	@supports (
+		(backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+	) {
+		.surface-premium,
+		.surface-glass,
+		.surface-liquid-glass,
+		.surface-elevated {
 			background:
 				linear-gradient(
-					140deg,
-					color-mix(in oklch, var(--primary) 10%, transparent) 0%,
-					var(--liquid-middle) 34%,
-					color-mix(in oklch, var(--primary) 6%, transparent) 100%
+					135deg,
+					color-mix(in srgb, #8fcfff 8%, transparent),
+					transparent 65%
 				),
-				color-mix(in oklch, var(--card) 45%, transparent);
-			backdrop-filter: blur(20px) saturate(1.35);
+				var(--glass-fill);
+			-webkit-backdrop-filter: blur(16px) saturate(1.15);
+			backdrop-filter: blur(16px) saturate(1.15);
+		}
+	}
+	@media (prefers-reduced-transparency: reduce) {
+		.surface-premium,
+		.surface-glass,
+		.surface-liquid-glass,
+		.surface-elevated {
+			background: var(--glass-solid);
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
 		}
 	}
 
@@ -743,7 +744,8 @@
 	}
 	.script-accent:lang(en) {
 		font-family: var(--font-script), cursive;
-		font-weight: 600;
+		font-weight: 400;
+		font-synthesis: none;
 		letter-spacing: 0;
 		line-height: 1.2;
 	}
@@ -903,20 +905,6 @@
 	}
 }
 
-@layer utilities {
-	.surface-premium,
-	.surface-liquid-glass,
-	.surface-elevated {
-		background: var(--card);
-		box-shadow: none;
-	}
-	.surface-glass {
-		background: var(--card);
-		backdrop-filter: none;
-		box-shadow: none;
-	}
-}
-
 /* Product-led marketing: shared type, composition, and evidence surfaces. */
 @layer components {
 	.hero-title {
@@ -934,11 +922,20 @@
 		text-wrap: balance;
 	}
 	.display-accent {
-		font-family: var(--font-instrument-serif), Georgia, serif;
-		font-style: italic;
+		font-family: var(--font-breathine), cursive;
+		font-style: normal;
+		font-synthesis: none;
+		font-size: 1.15em;
+		line-height: 1.2;
 		font-weight: 400;
-		letter-spacing: -0.025em;
+		letter-spacing: 0;
 		color: var(--brand-readable);
+	}
+	.display-accent.block {
+		margin-block-start: 0.22em;
+	}
+	html[lang='ar'] .display-accent.block {
+		margin-block-start: 0;
 	}
 	html[lang='ar'] .hero-title,
 	html[lang='ar'] .editorial-title {
@@ -946,6 +943,7 @@
 		letter-spacing: 0;
 	}
 	html[lang='ar'] .display-accent {
+		font-size: inherit;
 		font-family: inherit;
 		font-style: normal;
 		font-weight: 500;
@@ -970,14 +968,63 @@
 		box-shadow: 0 3px 8px color-mix(in oklch, var(--primary) 12%, transparent);
 	}
 	.marketing-nav-shell {
-		background: linear-gradient(var(--background) 60%, transparent);
+		background: transparent;
+	}
+	.marketing-nav,
+	.workflow-connected,
+	.capability-stage,
+	.industry-education,
+	.project-visual-stage {
+		border: 1px solid var(--surface-glass-border);
+		background:
+			linear-gradient(
+				135deg,
+				color-mix(in srgb, #8fcfff 10%, transparent),
+				transparent 70%
+			),
+			var(--glass-solid);
+		box-shadow:
+			inset 0 1px 0 var(--glass-highlight),
+			0 16px 48px -36px var(--surface-glass-shadow);
+	}
+	@supports (
+		(backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+	) {
+		.marketing-nav,
+		.workflow-connected,
+		.capability-stage,
+		.industry-education,
+		.project-visual-stage {
+			background:
+				linear-gradient(
+					135deg,
+					color-mix(in srgb, #8fcfff 10%, transparent),
+					transparent 70%
+				),
+				var(--glass-fill);
+			-webkit-backdrop-filter: blur(20px) saturate(1.15);
+			backdrop-filter: blur(20px) saturate(1.15);
+		}
+		.marketing-nav {
+			background: var(--nav-glass-fill);
+		}
 	}
 	.marketing-nav {
-		border: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
-		border-radius: 1.125rem;
-		background: var(--background);
-		box-shadow: 0 8px 32px -20px
-			color-mix(in oklch, var(--foreground) 30%, transparent);
+		border-radius: 0;
+		border-top: 0;
+		border-inline: 0;
+		box-shadow:
+			inset 0 -1px 0 var(--glass-highlight),
+			0 8px 32px -24px var(--surface-glass-shadow);
+	}
+	.marketing-nav :is(.motion-toggle, [data-analytics-navigation-trigger]) {
+		background: color-mix(in srgb, var(--background) 45%, transparent);
+	}
+	@media (min-width: 640px) {
+		.marketing-nav {
+			border: 1px solid var(--surface-glass-border);
+			border-radius: 1.125rem;
+		}
 	}
 	.nav-editorial-link {
 		font-weight: 500;
@@ -987,11 +1034,7 @@
 		bottom: 0.25rem;
 	}
 	.product-hero {
-		background: linear-gradient(
-			180deg,
-			var(--background) 50%,
-			color-mix(in srgb, var(--background) 97%, var(--primary))
-		);
+		background: transparent;
 	}
 	.hero-layout {
 		display: grid;
@@ -1039,8 +1082,8 @@
 	.product-frame {
 		overflow: hidden;
 		border-radius: 0.875rem;
-		background: #ffffff;
-		border: 1px solid #dce3ed;
+		background: var(--glass-solid);
+		border: 1px solid var(--surface-glass-border);
 		box-shadow:
 			0 24px 70px -30px #10213b50,
 			0 3px 12px #10213b0a;
@@ -1051,15 +1094,17 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.625rem 0.875rem;
-		background: #f3f5f8;
-		color: #5c6575;
+		background: linear-gradient(110deg, var(--glass-solid), var(--card));
+		color: var(--muted-foreground);
+		border-bottom: 1px solid var(--surface-glass-border);
+		box-shadow: inset 0 1px 0 var(--glass-highlight);
 	}
 	.product-chrome i {
 		display: block;
 		width: 5px;
 		height: 5px;
 		border-radius: 50%;
-		background: #a8b2c0;
+		background: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
 	}
 	.workflow-story {
 		display: grid;
@@ -1094,7 +1139,6 @@
 		text-align: start;
 		padding: 1.5rem;
 		border-radius: 0.875rem;
-		background: color-mix(in srgb, var(--background) 94%, var(--primary));
 	}
 	.workflow-connected li {
 		display: flex;
@@ -1108,7 +1152,6 @@
 		isolation: isolate;
 		overflow: hidden;
 		border-radius: 1.5rem;
-		background: color-mix(in srgb, var(--background) 94%, var(--primary));
 	}
 	.capability-stage::before {
 		content: '';
@@ -1131,7 +1174,6 @@
 	.industry-education {
 		overflow: hidden;
 		border-radius: 1.25rem;
-		background: color-mix(in srgb, var(--background) 94%, var(--primary));
 	}
 	.industry-education-visual {
 		margin-top: 2.5rem;
@@ -1210,16 +1252,21 @@
 	.project-visual-stage {
 		padding: clamp(0.75rem, 3vw, 2.5rem);
 		border-radius: 1.25rem;
-		background: color-mix(in srgb, var(--background) 91%, #73bbf5);
+		--work-tint: #73bbf5;
+		background-image: linear-gradient(
+			135deg,
+			color-mix(in srgb, var(--work-tint) 14%, transparent),
+			transparent 75%
+		);
 	}
 	.project-visual-stage[data-work-kind='logistics'] {
-		background: color-mix(in srgb, var(--background) 90%, #43cab4);
+		--work-tint: #43cab4;
 	}
 	.project-visual-stage[data-work-kind='saas'] {
-		background: color-mix(in srgb, var(--background) 92%, #929bea);
+		--work-tint: #929bea;
 	}
 	.project-visual-stage[data-work-kind='web_platforms'] {
-		background: color-mix(in srgb, var(--background) 91%, #aebcb9);
+		--work-tint: #aebcb9;
 	}
 	.project-image-link {
 		border: 1px solid color-mix(in oklch, var(--border) 60%, transparent);
@@ -1235,6 +1282,7 @@
 		border-radius: 0.75rem;
 	}
 	.audit-story {
+		padding-block: 3rem;
 		--background: #10213b;
 		--foreground: #f5f8ff;
 		--muted-foreground: #bdcce2;
@@ -1242,7 +1290,11 @@
 		--primary: #b1e7ff;
 		--primary-foreground: #10213b;
 		--border: #3a4e68;
-		background: var(--background);
+		background:
+			linear-gradient(to bottom, var(--canvas-background), transparent 8rem),
+			linear-gradient(to top, var(--canvas-background), transparent 8rem),
+			radial-gradient(ellipse at 90% 20%, #28547880, transparent 65%),
+			linear-gradient(140deg, #10213b, #142c49 55%, #10213b);
 		color: var(--foreground);
 	}
 	.audit-step-number {
@@ -1397,5 +1449,20 @@
 	a:focus-visible {
 		outline: 2px solid var(--ring);
 		outline-offset: 4px;
+	}
+}
+
+/* Transparency preferences cover floating navigation and the larger glass stages. */
+@layer components {
+	@media (prefers-reduced-transparency: reduce) {
+		.marketing-nav,
+		.workflow-connected,
+		.capability-stage,
+		.industry-education,
+		.project-visual-stage {
+			background: var(--glass-solid);
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
+		}
 	}
 }

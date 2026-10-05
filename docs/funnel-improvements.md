@@ -35,7 +35,7 @@ No form values or arbitrary destination URLs are added to analytics. Property al
 
 ## Scope
 
-New default visitors see the light theme. Saved dark/system preferences and theme switching are preserved. The revised visual direction uses Geist, occasional Instrument Serif emphasis, navy type, azure actions, intentional moderate radii, and pale blue/cyan atmosphere behind actual product screens. One navy audit section supplies contrast. Pointer-following effects and delayed reading transitions remain removed. Existing pricing, legal/contact navigation and the real enquiry/booking flow were retained.
+New default visitors see the light theme. Saved dark/system preferences and theme switching are preserved. The revised visual direction uses Geist, recurring Breathine emphasis, navy type, azure actions, intentional moderate radii, and pale blue/cyan atmosphere behind actual product screens. One navy audit section supplies contrast. Pointer-following effects and delayed reading transitions remain removed. Existing pricing, legal/contact navigation and the real enquiry/booking flow were retained.
 
 ## Validation
 
@@ -48,3 +48,13 @@ New default visitors see the light theme. Saved dark/system preferences and them
 - Funnel version is 2026-10-product-led-audit. No conversion uplift or Core Web Vitals improvement is claimed without production measurement.
 
 Follow-up verification: Markazul Bayaan is absent from the English/Arabic homepage and case-study HTML, the Education category now shows two projects, the sitemap excludes the draft, and its detail route returns 404. Lint, typecheck, and the production build passed after this change.
+
+## Glass and theme refinement
+
+Navigation now spans the full viewport below 640px, with no inset or rounded mobile container. The floating desktop navigation uses a translucent, blurred material over a shared blue/cyan page atmosphere; its outer shell and the hero stay transparent to avoid a hard background seam. Selected content panels, pricing cards, enquiry surfaces, and product presentation stages share theme-aware glass colors, subtle edge highlights, and soft shadows. Section tints fade to transparent, and the navy audit narrative has broad gradient transitions.
+
+Product screenshot chrome, borders, and frame backgrounds follow light/dark theme colors. The screenshots themselves remain faithful to the client interfaces. Reduced-transparency preferences and browsers without backdrop-filter get readable solid surfaces. Geist remains primary. Breathine Regular recurs through English hero/section accents, shared page headings, pricing, audit, and booking. The owner requested integration of the supplied download and will arrange its commercial/webfont license separately; asset provenance is recorded in app/fonts/README.md.
+
+Production build, lint, and typecheck passed. Targeted browser checks covered homepage, audit, pricing, solutions, and project detail at 320/375/768/1024/1440px in both locales and themes. Mobile navbar bounds match the viewport, frame styles differ by theme, mobile navigation and form errors work, reduced transparency disables blur, and no horizontal overflow or browser errors were detected.
+
+Typography follow-up: the self-hosted 23.4 KiB Breathine WOFF2 loaded in 108 page checks across nine representative routes, 320/375/1440px, both themes, and both locales. English headings use regular script without synthetic italic/bold; Arabic keeps its sans-serif. Final visual review adjusted script spacing and dark navbar opacity for readable strokes and overlays.

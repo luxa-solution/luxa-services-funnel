@@ -315,8 +315,7 @@ export function AuditForm({
 			</div>
 		);
 	}
-	const panelClass =
-		'relative rounded-none border border-border bg-card p-5 shadow-[0_20px_70px_-40px_var(--brand-dark)] sm:p-8';
+	const panelClass = 'surface-glass relative rounded-xl p-5 sm:p-8';
 	if (submitted)
 		return (
 			<div className={`${panelClass} flex min-h-96 flex-col justify-center`}>

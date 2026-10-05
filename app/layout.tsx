@@ -1,7 +1,8 @@
 import { StructuredData } from '@/components/marketing/structured-data';
 import { organisationSchema } from '@/lib/seo';
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import { AppProviders } from '@/components/app-providers';
 import { MarketingNavbar } from '@/components/marketing/marketing-navbar';
 import { SiteFooter } from '@/components/marketing/site-footer';
@@ -19,12 +20,13 @@ const geistMono = Geist_Mono({
 	subsets: ['latin'],
 });
 
-const instrumentSerif = Instrument_Serif({
-	variable: '--font-instrument-serif',
-	subsets: ['latin'],
+const breathine = localFont({
+	src: './fonts/Breathine.woff2',
+	variable: '--font-breathine',
 	weight: '400',
-	style: 'italic',
-	preload: false,
+	style: 'normal',
+	display: 'swap',
+	adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -66,7 +68,7 @@ export default async function RootLayout({
 			dir={localeConfig.dir}
 			suppressHydrationWarning
 			data-theme-mode={theme}
-			className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} ${resolvedTheme === 'dark' ? 'dark' : ''} h-full antialiased`}
+			className={`${geist.variable} ${geistMono.variable} ${breathine.variable} ${resolvedTheme === 'dark' ? 'dark' : ''} h-full antialiased`}
 		>
 			<body className='flex min-h-full flex-col'>
 				<a

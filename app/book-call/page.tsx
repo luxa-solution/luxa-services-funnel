@@ -1,4 +1,5 @@
-﻿import { pageMetadata } from '@/lib/seo';
+import { HeadingAccent } from '@/components/marketing/heading-accent';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { BookingCalendar } from '@/components/audit/booking';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
@@ -16,7 +17,9 @@ export default async function BookCallPage() {
 	return (
 		<SectionWrapper patterned spacing='compact' reveal={false}>
 			<div className='mx-auto max-w-5xl'>
-				<h1 className='vh-page-title '>{copy.book}</h1>
+				<h1 className='vh-page-title '>
+					<HeadingAccent>{copy.book}</HeadingAccent>
+				</h1>
 				<p className='mt-4 max-w-2xl leading-7 text-muted-foreground'>
 					{copy.bookingDescription}
 				</p>

@@ -13,7 +13,13 @@ export function CapabilityStory({ locale }: { locale: Locale }) {
 			<div className='capability-stage'>
 				<div className='relative z-10 px-6 pt-10 sm:px-12 sm:pt-14 lg:max-w-3xl'>
 					<h2 className='editorial-title'>
-						{locale === 'ar' ? 'برمجيات حول العمل.' : 'Built around the work.'}
+						{locale === 'ar' ? (
+							'برمجيات حول العمل.'
+						) : (
+							<>
+								Built around <span className='display-accent'>the work.</span>
+							</>
+						)}
 					</h2>
 					<p className='vh-supporting mt-5 max-w-xl'>{copy.description}</p>
 				</div>
