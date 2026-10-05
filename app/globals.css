@@ -1090,6 +1090,7 @@
 	}
 	.product-chrome {
 		display: flex;
+		direction: ltr;
 		justify-content: space-between;
 		align-items: center;
 		gap: 0.5rem;
@@ -1101,10 +1102,18 @@
 	}
 	.product-chrome i {
 		display: block;
-		width: 5px;
-		height: 5px;
+		width: 8px;
+		height: 8px;
 		border-radius: 50%;
-		background: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
+	}
+	.product-chrome i:nth-child(1) {
+		background: #ff5f57;
+	}
+	.product-chrome i:nth-child(2) {
+		background: #febc2e;
+	}
+	.product-chrome i:nth-child(3) {
+		background: #28c840;
 	}
 	.workflow-story {
 		display: grid;
