@@ -56,7 +56,11 @@
 	--brand-light: #fbfcfd;
 	--brand-teal: #12bbbb;
 	--brand-dark: #1a1d22;
-	--brand-readable: color-mix(in oklch, var(--brand-teal) 55%, var(--brand-dark));
+	--brand-readable: color-mix(
+		in oklch,
+		var(--brand-teal) 55%,
+		var(--brand-dark)
+	);
 	--background: var(--brand-light);
 	--foreground: var(--brand-dark);
 	--card: color-mix(in oklch, var(--brand-light) 96%, var(--brand-teal));
@@ -68,7 +72,11 @@
 	--secondary: color-mix(in oklch, var(--brand-light) 90%, var(--brand-dark));
 	--secondary-foreground: var(--brand-dark);
 	--muted: color-mix(in oklch, var(--brand-light) 92%, var(--brand-dark));
-	--muted-foreground: color-mix(in oklch, var(--brand-dark) 78%, var(--brand-teal));
+	--muted-foreground: color-mix(
+		in oklch,
+		var(--brand-dark) 78%,
+		var(--brand-teal)
+	);
 	--accent: color-mix(in oklch, var(--brand-light) 84%, var(--brand-teal));
 	--accent-foreground: var(--brand-dark);
 	--destructive: var(--brand-dark);
@@ -83,15 +91,47 @@
 	--radius: 0rem;
 	--ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 	--accent-teal: var(--brand-teal);
-	--surface-elevated: color-mix(in oklch, var(--brand-light) 94%, var(--brand-teal));
-	--surface-premium-end: color-mix(in oklch, var(--brand-light) 88%, var(--brand-teal));
-	--surface-glass-border: color-mix(in oklch, var(--brand-dark) 18%, transparent);
-	--surface-glass-shadow: color-mix(in oklch, var(--brand-dark) 14%, transparent);
+	--surface-elevated: color-mix(
+		in oklch,
+		var(--brand-light) 94%,
+		var(--brand-teal)
+	);
+	--surface-premium-end: color-mix(
+		in oklch,
+		var(--brand-light) 88%,
+		var(--brand-teal)
+	);
+	--surface-glass-border: color-mix(
+		in oklch,
+		var(--brand-dark) 18%,
+		transparent
+	);
+	--surface-glass-shadow: color-mix(
+		in oklch,
+		var(--brand-dark) 14%,
+		transparent
+	);
 	--liquid-middle: color-mix(in oklch, var(--card) 88%, transparent);
-	--screenshot-veil-start: color-mix(in oklch, var(--brand-light) 76%, transparent);
-	--screenshot-veil-mid: color-mix(in oklch, var(--brand-light) 42%, transparent);
-	--screenshot-veil-end: color-mix(in oklch, var(--brand-light) 14%, transparent);
-	--screenshot-veil-radial: color-mix(in oklch, var(--brand-light) 18%, transparent);
+	--screenshot-veil-start: color-mix(
+		in oklch,
+		var(--brand-light) 76%,
+		transparent
+	);
+	--screenshot-veil-mid: color-mix(
+		in oklch,
+		var(--brand-light) 42%,
+		transparent
+	);
+	--screenshot-veil-end: color-mix(
+		in oklch,
+		var(--brand-light) 14%,
+		transparent
+	);
+	--screenshot-veil-radial: color-mix(
+		in oklch,
+		var(--brand-light) 18%,
+		transparent
+	);
 	--sidebar: var(--surface-elevated);
 	--sidebar-foreground: var(--brand-dark);
 	--sidebar-primary: var(--brand-teal);
@@ -115,7 +155,11 @@
 	--secondary: color-mix(in oklch, var(--brand-dark) 88%, var(--brand-light));
 	--secondary-foreground: var(--brand-light);
 	--muted: color-mix(in oklch, var(--brand-dark) 84%, var(--brand-light));
-	--muted-foreground: color-mix(in oklch, var(--brand-light) 68%, var(--brand-dark));
+	--muted-foreground: color-mix(
+		in oklch,
+		var(--brand-light) 68%,
+		var(--brand-dark)
+	);
 	--accent: color-mix(in oklch, var(--brand-dark) 76%, var(--brand-teal));
 	--accent-foreground: var(--brand-light);
 	--destructive: var(--brand-teal);
@@ -128,15 +172,47 @@
 	--chart-4: color-mix(in oklch, var(--brand-teal) 38%, var(--brand-light));
 	--chart-5: var(--brand-light);
 	--accent-teal: var(--brand-teal);
-	--surface-elevated: color-mix(in oklch, var(--brand-dark) 88%, var(--brand-teal));
-	--surface-premium-end: color-mix(in oklch, var(--brand-dark) 96%, var(--brand-teal));
-	--surface-glass-border: color-mix(in oklch, var(--brand-light) 16%, transparent);
-	--surface-glass-shadow: color-mix(in oklch, var(--brand-dark) 80%, transparent);
+	--surface-elevated: color-mix(
+		in oklch,
+		var(--brand-dark) 88%,
+		var(--brand-teal)
+	);
+	--surface-premium-end: color-mix(
+		in oklch,
+		var(--brand-dark) 96%,
+		var(--brand-teal)
+	);
+	--surface-glass-border: color-mix(
+		in oklch,
+		var(--brand-light) 16%,
+		transparent
+	);
+	--surface-glass-shadow: color-mix(
+		in oklch,
+		var(--brand-dark) 80%,
+		transparent
+	);
 	--liquid-middle: color-mix(in oklch, var(--brand-dark) 85%, transparent);
-	--screenshot-veil-start: color-mix(in oklch, var(--brand-dark) 94%, transparent);
-	--screenshot-veil-mid: color-mix(in oklch, var(--brand-dark) 55%, transparent);
-	--screenshot-veil-end: color-mix(in oklch, var(--brand-dark) 38%, transparent);
-	--screenshot-veil-radial: color-mix(in oklch, var(--brand-dark) 25%, transparent);
+	--screenshot-veil-start: color-mix(
+		in oklch,
+		var(--brand-dark) 94%,
+		transparent
+	);
+	--screenshot-veil-mid: color-mix(
+		in oklch,
+		var(--brand-dark) 55%,
+		transparent
+	);
+	--screenshot-veil-end: color-mix(
+		in oklch,
+		var(--brand-dark) 38%,
+		transparent
+	);
+	--screenshot-veil-radial: color-mix(
+		in oklch,
+		var(--brand-dark) 25%,
+		transparent
+	);
 	--sidebar: var(--card);
 	--sidebar-foreground: var(--brand-light);
 	--sidebar-primary: var(--brand-teal);
@@ -293,8 +369,16 @@
 	/* ---------- Patterns ---------- */
 	.bg-grid-lines {
 		background-image:
-			linear-gradient(to right, color-mix(in oklch, var(--border) 22%, transparent) 1px, transparent 1px),
-			linear-gradient(to bottom, color-mix(in oklch, var(--border) 22%, transparent) 1px, transparent 1px);
+			linear-gradient(
+				to right,
+				color-mix(in oklch, var(--border) 22%, transparent) 1px,
+				transparent 1px
+			),
+			linear-gradient(
+				to bottom,
+				color-mix(in oklch, var(--border) 22%, transparent) 1px,
+				transparent 1px
+			);
 		background-size: 44px 44px;
 	}
 	.bg-dot-matrix {
@@ -328,7 +412,11 @@
 	/* Elevated card with a soft top edge highlight */
 	.surface-elevated {
 		background:
-			linear-gradient(to bottom, color-mix(in oklch, var(--primary) 5%, transparent), transparent 4.5rem),
+			linear-gradient(
+				to bottom,
+				color-mix(in oklch, var(--primary) 5%, transparent),
+				transparent 4.5rem
+			),
 			var(--card);
 		border: 1px solid color-mix(in oklch, var(--border) 80%, transparent);
 	}
@@ -352,7 +440,8 @@
 				var(--surface-premium-end) 100%
 			);
 		border: 1px solid color-mix(in oklch, var(--border) 90%, transparent);
-		box-shadow: inset 0 1px 0 color-mix(in oklch, var(--foreground) 5%, transparent);
+		box-shadow: inset 0 1px 0
+			color-mix(in oklch, var(--foreground) 5%, transparent);
 	}
 	/* Glass: translucent blur surface with fallback */
 	.surface-glass {
@@ -381,7 +470,8 @@
 		border: 1px solid color-mix(in oklch, var(--border) 72%, transparent);
 		box-shadow:
 			inset 0 1px 0 color-mix(in oklch, var(--foreground) 9%, transparent),
-			inset 0 -20px 40px -30px color-mix(in oklch, var(--primary) 16%, transparent),
+			inset 0 -20px 40px -30px
+				color-mix(in oklch, var(--primary) 16%, transparent),
 			0 24px 64px -32px color-mix(in oklch, var(--brand-dark) 90%, transparent);
 	}
 	@supports (backdrop-filter: blur(1px)) {
@@ -484,7 +574,8 @@
 	}
 	.card-lift:hover {
 		transform: translateY(-3px);
-		box-shadow: 0 20px 48px -28px color-mix(in oklch, var(--brand-dark) 90%, transparent);
+		box-shadow: 0 20px 48px -28px
+			color-mix(in oklch, var(--brand-dark) 90%, transparent);
 	}
 	.proof-media-frame {
 		background:
@@ -815,5 +906,33 @@
 	}
 	.vh-icon-block {
 		@apply flex size-10 shrink-0 items-center justify-center rounded-none bg-muted/60 text-muted-foreground;
+	}
+}
+
+/* Calm marketing surfaces: retain theme tokens and shared geometry. */
+@layer utilities {
+	.bg-hero-glow,
+	.bg-section-glow,
+	.bg-section-glow-accent,
+	.bg-section-glow-teal {
+		background-image: none;
+	}
+	.section-reveal,
+	.animate-rise {
+		animation: none;
+	}
+}
+
+@layer utilities {
+	.surface-premium,
+	.surface-liquid-glass,
+	.surface-elevated {
+		background: var(--card);
+		box-shadow: none;
+	}
+	.surface-glass {
+		background: var(--card);
+		backdrop-filter: none;
+		box-shadow: none;
 	}
 }

@@ -21,6 +21,7 @@ function isScheduleLink(url: URL) {
 }
 
 export function getCtaLabel(url: URL): CtaLabel | null {
+	if (url.hash === '#selected-work') return 'case_studies';
 	if (url.protocol === 'mailto:') return 'email';
 	if (isScheduleLink(url)) return 'schedule_call';
 	if (url.pathname === '/audit') return 'platform_audit';
@@ -28,15 +29,22 @@ export function getCtaLabel(url: URL): CtaLabel | null {
 	if (url.pathname === '/pricing') return 'pricing_guidance';
 	if (url.pathname === '/case-studies') return 'case_studies';
 	if (url.pathname.startsWith('/case-studies/')) return 'case_study';
-	if (url.pathname.startsWith('/solutions/')) return 'solution';
+	if (url.pathname === '/solutions' || url.pathname.startsWith('/solutions/'))
+		return 'solution';
 	return null;
 }
 
 export function getOutboundLinkType(url: URL, origin: string) {
-	if (url.origin === origin || url.protocol === 'mailto:' || isScheduleLink(url)) {
+	if (
+		url.origin === origin ||
+		url.protocol === 'mailto:' ||
+		isScheduleLink(url)
+	) {
 		return null;
 	}
-	return socialHosts.has(url.hostname) ? 'social' as const : 'partner' as const;
+	return socialHosts.has(url.hostname)
+		? ('social' as const)
+		: ('partner' as const);
 }
 
 export function getUnreachedScrollMilestones(
@@ -47,6 +55,11 @@ export function getUnreachedScrollMilestones(
 ) {
 	const available = scrollHeight - viewportHeight;
 	if (available <= 0) return [];
-	const depth = Math.min(100, Math.floor((Math.max(0, scrollTop) / available) * 100));
-	return scrollMilestones.filter((milestone) => depth >= milestone && !reached.has(milestone));
+	const depth = Math.min(
+		100,
+		Math.floor((Math.max(0, scrollTop) / available) * 100),
+	);
+	return scrollMilestones.filter(
+		(milestone) => depth >= milestone && !reached.has(milestone),
+	);
 }

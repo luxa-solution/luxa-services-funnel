@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowRightIcon, CalendarClockIcon, CheckIcon } from 'lucide-react';
 
-import { PointerField } from '@/components/marketing/pointer-field';
 import { Button } from '@/components/ui/button';
 import { funnelCopy } from '@/data/funnel';
 import { localizedSite } from '@/data/localized';
@@ -20,7 +19,7 @@ type BookingCTAProps = {
 export async function BookingCTA({
 	title,
 	description,
-	showSecondary = true,
+	showSecondary = false,
 	secondaryHref = '/audit',
 	className,
 }: BookingCTAProps) {
@@ -52,7 +51,6 @@ export async function BookingCTA({
 				aria-hidden
 				className='absolute end-0 top-0 size-8 border-b border-s border-border bg-background'
 			/>
-			<PointerField className='opacity-75' />
 
 			<div className='relative'>
 				<div className='flex items-center justify-between gap-4 border-b border-border/70 pb-4'>
@@ -95,7 +93,7 @@ export async function BookingCTA({
 							className='group mt-8 min-h-12 w-full rounded-none px-6 text-sm font-semibold'
 							render={<Link href={cta.href} />}
 						>
-							{copy.primary}
+							{cta.label}
 							<ArrowRightIcon
 								data-icon='inline-end'
 								className='rtl-flip ms-auto transition-transform group-hover:translate-x-1'

@@ -1,3 +1,6 @@
+import { ProjectDetail } from '@/components/marketing/project-detail';
+import { projects, getProjects } from '@/data/projects';
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -21,7 +24,12 @@ type CaseStudyPageProps = {
 };
 
 export function generateStaticParams() {
-	return caseStudies.map((caseStudy) => ({ slug: caseStudy.slug }));
+	return [
+		...new Set([
+			...caseStudies.map((p) => p.slug),
+			...projects.map((p) => p.slug),
+		]),
+	].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -29,17 +37,29 @@ export async function generateMetadata({
 }: CaseStudyPageProps): Promise<Metadata> {
 	const { slug } = await params;
 	const locale = await getServerLocale();
+	const project = getProjects(locale).find(
+		(p) => p.slug === slug && p.slug !== 'luxa-growth-sales-workspace',
+	);
+	if (project)
+		return pageMetadata(
+			'/case-studies/' + slug,
+			project.name + ' | Selected Work',
+			project.summary,
+			project.screenshots[0]?.src,
+		);
 	const copy = caseStudyDetailCopy[locale];
 	const caseStudy = getLocalizedCaseStudies(locale).find(
 		(item) => item.slug === slug,
 	);
 
-	return {
-		title: caseStudy
-			? `${caseStudy.title} | ${copy.metadataTitleSuffix}`
+	return pageMetadata(
+		'/case-studies/' + slug,
+		caseStudy
+			? caseStudy.title + ' | ' + copy.metadataTitleSuffix
 			: copy.metadataTitleSuffix,
-		description: caseStudy?.summary ?? copy.metadataFallbackDescription,
-	};
+		caseStudy?.summary ?? copy.metadataFallbackDescription,
+		caseStudy?.image.src,
+	);
 }
 
 function DetailSection({
@@ -64,6 +84,10 @@ export default async function CaseStudyDetailPage({
 }: CaseStudyPageProps) {
 	const { slug } = await params;
 	const locale = await getServerLocale();
+	const project = getProjects(locale).find(
+		(p) => p.slug === slug && p.slug !== 'luxa-growth-sales-workspace',
+	);
+	if (project) return <ProjectDetail project={project} locale={locale} />;
 	const copy = caseStudyDetailCopy[locale];
 	const caseStudy = getLocalizedCaseStudies(locale).find(
 		(item) => item.slug === slug,

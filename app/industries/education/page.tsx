@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 import { IndustryPage } from '@/components/marketing/industry-page';
 import { getLocalizedIndustries } from '@/data/localized-marketing';
 import { getServerLocale } from '@/lib/locale-server';
 
-export const metadata: Metadata = {
-	title: 'Luxa for Education',
-	description:
-		'Luxa builds learning and admin platforms that connect student enrolment, fees, lessons, and progress for schools and online academies.',
-};
+export const metadata = pageMetadata(
+	'/industries/education',
+	'Luxa for Education',
+	'Luxa builds learning and admin platforms that connect student enrolment, fees, lessons, and progress for schools and online academies.',
+);
 
 export default async function EducationIndustryPage() {
 	const locale = await getServerLocale();

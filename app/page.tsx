@@ -1,14 +1,7 @@
-import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import {
-	ArrowRightIcon,
-	GraduationCapIcon,
-	ChartNoAxesCombinedIcon,
-	WorkflowIcon,
-	PanelsTopLeftIcon,
-} from 'lucide-react';
 import { HeroSection } from '@/components/marketing/hero-section';
+import { ProblemSection } from '@/components/marketing/problem-section';
+import { SelectedWork } from '@/components/marketing/selected-work';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { BookingCTA } from '@/components/marketing/booking-cta';
@@ -18,182 +11,132 @@ import {
 	AccordionTrigger,
 	AccordionContent,
 } from '@/components/ui/accordion';
-import { Card } from '@/components/ui/card';
 import { homepageCopy } from '@/data/homepage';
 import { business, formatInvestmentAmount } from '@/data/business';
 import {
-	getIcpCategoryLabel,
-	targetIcpCategories,
-} from '@/data/icp-categories';
-import { localizedSite } from '@/data/localized';
-import {
-	getLocalizedCaseStudies,
 	getLocalizedSolutions,
+	getLocalizedIndustries,
 } from '@/data/localized-marketing';
-import { site } from '@/data/site';
+import { funnelImprovements } from '@/data/funnel-improvements';
 import { getServerLocale } from '@/lib/locale-server';
-
-export const metadata: Metadata = {
-	title: { absolute: 'Luxa | Custom Software Built Around Your Workflow' },
-	description: site.description,
-};
-const solutionIcons = [
-	GraduationCapIcon,
-	ChartNoAxesCombinedIcon,
-	WorkflowIcon,
-	PanelsTopLeftIcon,
-];
-
+import { pageMetadata } from '@/lib/seo';
+export const metadata = pageMetadata(
+	'/',
+	'Custom Business Systems & Platforms',
+	'Luxa helps education teams, operations businesses, logistics startups, and SaaS founders reduce manual work and connect important workflows. Book a Platform Audit.',
+);
 export default async function HomePage() {
-	const locale = await getServerLocale();
-	const copy = homepageCopy[locale];
-	const labels = localizedSite[locale];
-	const cases = getLocalizedCaseStudies(locale).filter((study) =>
-		['luxa-growth-sales-workspace', 'rawdah-school-management-system'].includes(
-			study.slug,
-		),
-	);
-	const solutions = getLocalizedSolutions(locale);
+	const locale = await getServerLocale(),
+		copy = homepageCopy[locale],
+		improvements = funnelImprovements[locale];
+	const solutions = getLocalizedSolutions(locale),
+		industries = getLocalizedIndustries(locale);
 	const minimumInvestment = formatInvestmentAmount(
 		business.investment.tiers.starter.minimumThousands,
 	);
 	return (
 		<>
 			<HeroSection locale={locale} />
-			<SectionWrapper reveal={false} analyticsSection='selected_work'>
-				<div className='flex flex-wrap items-end justify-between gap-6'>
-					<SectionHeading
-						eyebrow={copy.proofEyebrow}
-						title={copy.proofTitle}
-						description={copy.proofDescription}
-					/>
-					<Link
-						href='/case-studies'
-						className='inline-flex min-h-11 items-center gap-2 rounded-none text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
-					>
-						{labels.secondaryCTA.label}
-						<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
-					</Link>
-				</div>
-				<div className='mt-10 grid gap-7 md:grid-cols-2'>
-					{cases.map((study) => (
-						<article key={study.slug} className='group min-w-0'>
-							<Link
-								href={study.href}
-								className='block rounded-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
-							>
-								<div className='relative aspect-[16/10] overflow-hidden rounded-none border border-border bg-card p-5 sm:p-7'>
-									<Image
-										src={study.image.src}
-										alt={study.image.alt}
-										fill
-										sizes='(max-width: 768px) 100vw, 50vw'
-										className='object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.025]'
-									/>
-								</div>
-								<div className='px-1 pt-5'>
-									<p className='text-[11px] font-semibold tracking-[0.12em] text-brand-readable uppercase'>
-										{study.projectType}
-									</p>
-									<h3 className='mt-2 text-xl font-semibold tracking-tight sm:text-2xl'>
-										{study.title}
-									</h3>
-									<p className='mt-3 max-w-xl text-sm leading-6 text-muted-foreground'>
-										{study.summary}
-									</p>
-									<span className='mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold'>
-										{labels.secondaryCTA.label}
-										<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
-									</span>
-								</div>
-							</Link>
-						</article>
-					))}
-				</div>
-			</SectionWrapper>
+			<ProblemSection locale={locale} />
 			<SectionWrapper reveal={false} variant='tinted'>
 				<SectionHeading
 					eyebrow={copy.solutionsEyebrow}
 					title={copy.solutionsTitle}
 					description={copy.solutionsDescription}
 				/>
-				<div className='mt-10 grid gap-4 sm:grid-cols-2'>
-					{solutions.map((solution, index) => {
-						const Icon = solutionIcons[index] ?? WorkflowIcon;
-						return (
-							<Card
-								key={solution.slug}
-								className='group min-w-0 rounded-none border border-border bg-background p-6 shadow-none ring-0 sm:p-8'
+				<div className='mt-12 grid gap-x-16 sm:grid-cols-2'>
+					{solutions.map((solution, index) => (
+						<article
+							key={solution.slug}
+							className='border-t border-border py-8'
+						>
+							<h3 className='vh-card-title'>{copy.outcomes[index]}</h3>
+							<p className='mt-4 max-w-lg text-base leading-7 text-muted-foreground'>
+								{solution.summary}
+							</p>
+							<Link
+								href={'/solutions#' + solution.slug}
+								className='mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4'
 							>
-								<div className='mb-4 flex items-center justify-between'>
-									<span className='flex size-11 items-center justify-center rounded-none border border-primary/20 bg-primary/10 text-brand-readable'>
-										<Icon className='size-5' aria-hidden />
-									</span>
-									<span className='text-xs font-medium text-muted-foreground'>
-										{solution.shortTitle}
-									</span>
-								</div>
-								<h3 className='text-xl leading-snug font-semibold tracking-tight sm:text-2xl'>
-									{copy.outcomes[index]}
-								</h3>
-								<p className='mt-1 text-sm leading-7 text-muted-foreground'>
-									{solution.summary}
-								</p>
-								<Link
-									href={`/solutions#${solution.slug}`}
-									className='mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-none text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
-								>
-									{copy.explore}
-									<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
-								</Link>
-							</Card>
-						);
-					})}
+								{solution.shortTitle}
+								<span className='rtl-flip' aria-hidden>
+									→
+								</span>
+							</Link>
+						</article>
+					))}
 				</div>
 			</SectionWrapper>
-			<SectionWrapper reveal={false}>
+			<SectionWrapper reveal={false} analyticsSection='ideal_fit'>
+				<SectionHeading
+					eyebrow={copy.fitEyebrow}
+					title={copy.fitTitle}
+					description={copy.fitDescription}
+				/>
+				<div className='mt-12 grid gap-x-16 sm:grid-cols-2'>
+					{industries.map((industry) => (
+						<article
+							key={industry.slug}
+							className='border-t border-border py-8'
+						>
+							<h3 className='vh-card-title'>
+								<Link
+									href={industry.href}
+									className='underline-offset-4 hover:underline'
+								>
+									{industry.title}
+								</Link>
+							</h3>
+							<p className='mt-4 max-w-lg text-base leading-7 text-muted-foreground'>
+								{industry.summary}
+							</p>
+						</article>
+					))}
+				</div>
+				<p className='mt-4 max-w-2xl text-base leading-7 text-muted-foreground'>
+					{locale === 'ar'
+						? 'للشركات اللوجستية الناشئة، قد يبدأ ذلك بطلبات العملاء وتنسيق الموردين.'
+						: 'For logistics startups, that can start with customer orders and vendor coordination.'}{' '}
+					<Link
+						href='/case-studies/refil'
+						className='text-foreground underline underline-offset-4'
+					>
+						{locale === 'ar'
+							? 'استكشف مشروع Refil الجاري.'
+							: 'Explore the ongoing Refil project.'}
+					</Link>
+				</p>
+			</SectionWrapper>
+			<SelectedWork locale={locale} />
+			<SectionWrapper
+				reveal={false}
+				variant='tinted'
+				analyticsSection='platform_audit'
+			>
 				<SectionHeading
 					eyebrow={copy.processEyebrow}
 					title={copy.processTitle}
 					description={copy.processDescription}
 				/>
-				<ol className='mt-10 grid gap-8 md:grid-cols-3'>
+				<ol className='mt-12 grid gap-8 md:grid-cols-3'>
 					{copy.process.map((step, index) => (
-						<li key={step.title} className='border-t border-border pt-6'>
-							<span className='font-mono text-sm text-brand-readable'>
+						<li key={step.title} className='border-t border-border pt-8'>
+							<span className='text-sm text-muted-foreground' aria-hidden>
 								0{index + 1}
 							</span>
-							<h3 className='mt-4 text-lg font-semibold'>{step.title}</h3>
-							<p className='mt-3 text-sm leading-7 text-muted-foreground'>
+							<h3 className='vh-card-title mt-4'>{step.title}</h3>
+							<p className='mt-4 text-base leading-7 text-muted-foreground'>
 								{step.description}
 							</p>
 						</li>
 					))}
 				</ol>
-			</SectionWrapper>
-			<SectionWrapper
-				reveal={false}
-				analyticsSection='ideal_fit'
-				variant='tinted'
-				spacing='compact'
-			>
-				<div className='grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-16'>
-					<SectionHeading
-						eyebrow={copy.fitEyebrow}
-						title={copy.fitTitle}
-						description={copy.fitDescription}
-					/>
-					<ul className='flex flex-wrap content-start gap-2.5'>
-						{targetIcpCategories.map((category) => (
-							<li
-								key={category.value}
-								className='max-w-full rounded-none border border-border bg-background px-4 py-2.5 text-sm leading-6 text-secondary-foreground'
-							>
-								{getIcpCategoryLabel(category.value, locale)}
-							</li>
-						))}
-					</ul>
-				</div>
+				<Link
+					href='/audit'
+					className='mt-8 inline-flex min-h-11 items-center font-medium underline underline-offset-4'
+				>
+					{improvements.auditLink}
+				</Link>
 			</SectionWrapper>
 			<SectionWrapper reveal={false} analyticsSection='investment'>
 				<div className='grid gap-12 lg:grid-cols-2 lg:gap-20'>
@@ -208,22 +151,25 @@ export default async function HomePage() {
 						/>
 						<Link
 							href='/pricing'
-							className='mt-6 inline-flex min-h-11 items-center gap-2 rounded-none text-sm font-semibold text-brand-readable outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
+							className='mt-6 inline-flex min-h-11 items-center font-medium underline underline-offset-4'
 						>
 							{copy.pricingLink}
-							<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
 						</Link>
 					</div>
 					<div>
-						<h2 className='mb-3 text-lg font-semibold'>{copy.faqTitle}</h2>
+						<h2 className='vh-card-title mb-4'>{copy.faqTitle}</h2>
 						<Accordion>
 							{copy.faqs.map((faq, index) => (
 								<AccordionItem key={faq.question} value={index}>
 									<AccordionTrigger className='min-h-16 gap-4 py-5 text-base'>
 										{faq.question}
 									</AccordionTrigger>
-									<AccordionContent className='pb-5 text-sm leading-7 text-muted-foreground'>
-										{faq.answer}
+									<AccordionContent className='pb-5 text-base leading-7 text-muted-foreground'>
+										{index === 2
+											? locale === 'ar'
+												? 'أرسل استفساراً قصيراً عبر صفحة مراجعة المنصة أو اختر موعداً للمكالمة. إرسال النموذج لا يحجز مكالمة تلقائياً.'
+												: 'Send a short enquiry through the Platform Audit page, or choose a call time directly. Sending the enquiry does not book a call automatically.'
+											: faq.answer}
 									</AccordionContent>
 								</AccordionItem>
 							))}
@@ -235,7 +181,7 @@ export default async function HomePage() {
 				<BookingCTA
 					title={copy.closingTitle}
 					description={copy.closingDescription}
-					secondaryHref='#hero-audit'
+					showSecondary={false}
 				/>
 			</SectionWrapper>
 		</>

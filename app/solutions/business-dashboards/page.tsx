@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 import { SolutionPage } from '@/components/marketing/solution-page';
 import { getLocalizedSolutions } from '@/data/localized-marketing';
 import { getServerLocale } from '@/lib/locale-server';
 
-export const metadata: Metadata = {
-	title: 'Business Dashboards',
-	description:
-		'Custom dashboards from Luxa to bring sales, outstanding tasks, and team responsibilities together without collecting updates from several tools.',
-};
+export const metadata = pageMetadata(
+	'/solutions/business-dashboards',
+	'Business Dashboards',
+	'Custom dashboards from Luxa to bring sales, outstanding tasks, and team responsibilities together without collecting updates from several tools.',
+);
 
 export default async function BusinessDashboardsPage() {
 	const locale = await getServerLocale();

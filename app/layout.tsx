@@ -1,3 +1,5 @@
+import { StructuredData } from '@/components/marketing/structured-data';
+import { organisationSchema } from '@/lib/seo';
 import type { Metadata } from 'next';
 import {
 	Geist_Mono,
@@ -54,7 +56,7 @@ export const metadata: Metadata = {
 		description: site.description,
 	},
 	icons: {
-		icon: '/icon.svg',
+		icon: '/favicon.ico',
 	},
 };
 
@@ -75,13 +77,21 @@ export default async function RootLayout({
 			dir={localeConfig.dir}
 			suppressHydrationWarning
 			data-theme-mode={theme}
-			className={`${jakartaSans.variable} ${geistMono.variable} ${dancingScript.variable} ${resolvedTheme === 'dark' ? 'dark' : ''} h-full antialiased`}>
+			className={`${jakartaSans.variable} ${geistMono.variable} ${dancingScript.variable} ${resolvedTheme === 'dark' ? 'dark' : ''} h-full antialiased`}
+		>
 			<body className='flex min-h-full flex-col'>
-				<AppProviders
-					initialLocale={locale}
-					initialTheme={theme}>
+				<a
+					href='#main-content'
+					className='sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-50 focus:bg-background focus:p-4'
+				>
+					Skip to content
+				</a>
+				<StructuredData data={organisationSchema} />
+				<AppProviders initialLocale={locale} initialTheme={theme}>
 					<MarketingNavbar />
-					<main className='flex-1'>{children}</main>
+					<main id='main-content' className='flex-1'>
+						{children}
+					</main>
 					<SiteFooter />
 				</AppProviders>
 			</body>

@@ -10,8 +10,8 @@ export const funnelNavigation = {
 	en: {
 		main: [
 			{ label: 'Solutions', href: '/solutions' },
-			{ label: 'Work', href: '/case-studies' },
-			{ label: 'Request a quote', href: '/pricing' },
+			{ label: 'Selected Work', href: '/case-studies' },
+			{ label: 'Pricing', href: '/pricing' },
 		],
 		footer: [
 			{ label: 'Solutions', href: '/solutions' },
@@ -23,8 +23,8 @@ export const funnelNavigation = {
 	ar: {
 		main: [
 			{ label: 'الحلول', href: '/solutions' },
-			{ label: 'الأعمال', href: '/case-studies' },
-			{ label: 'طلب عرض سعر', href: '/pricing' },
+			{ label: 'أعمال مختارة', href: '/case-studies' },
+			{ label: 'التكلفة', href: '/pricing' },
 		],
 		footer: [
 			{ label: 'الحلول', href: '/solutions' },
@@ -46,14 +46,15 @@ export const funnelCopy = {
 				'A realistic build and investment path',
 			],
 		},
-			home: {
+		home: {
 			viewAllWork: 'View all case studies',
 			icpEyebrow: 'Industries we serve',
 			icpTitle: 'Built for operations where visibility and control matter.',
 			icpDescription:
 				'Luxa focuses on ten operating environments where fragmented tools, reporting gaps, and manual coordination create expensive friction.',
 			fitEyebrow: 'A practical fit',
-			fitTitle: 'For operations that have outgrown the tools holding them together.',
+			fitTitle:
+				'For operations that have outgrown the tools holding them together.',
 			fitDescription:
 				'Luxa is most useful when the workflow matters, the current setup is fragmented, and an off-the-shelf tool cannot close the gap.',
 			fitPoints: [
@@ -78,7 +79,11 @@ export const funnelCopy = {
 			title: 'Show us where the work gets stuck.',
 			description:
 				'Bring a task, a problem, or a product idea. We’ll ask how things work today and discuss what could help.',
-			points: ['Your current process', 'What needs to change', 'Where to start'],
+			points: [
+				'Your current process',
+				'What needs to change',
+				'Where to start',
+			],
 			primary: 'Book a Platform Audit',
 			shortPrimary: 'Book an Audit',
 			schedulePrefix: 'Prefer a conversation first?',
@@ -139,7 +144,8 @@ export const funnelCopy = {
 			schedule: 'حدّد موعد مكالمة',
 		},
 		footer: {
-			description: 'نبني برمجيات مخصصة لتقضي الفرق وقتاً أقل في البحث عن المعلومات ووقتاً أكثر في إنجاز العمل.',
+			description:
+				'نبني برمجيات مخصصة لتقضي الفرق وقتاً أقل في البحث عن المعلومات ووقتاً أكثر في إنجاز العمل.',
 			navigationLabel: 'تنقل التذييل',
 		},
 	},

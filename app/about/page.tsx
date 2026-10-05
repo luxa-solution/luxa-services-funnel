@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { FeatureGrid } from '@/components/marketing/feature-grid';
@@ -11,11 +11,11 @@ import { aboutPageCopy, localizedSite } from '@/data/localized';
 import { getLocalizedProcessSteps } from '@/data/localized-marketing';
 import { getServerLocale } from '@/lib/locale-server';
 
-export const metadata: Metadata = {
-	title: 'About',
-	description:
-		'Learn why Luxa builds custom software to help teams spend less time chasing information, and how we plan, design, and deliver the work.',
-};
+export const metadata = pageMetadata(
+	'/about',
+	'About',
+	'Learn why Luxa builds custom software to help teams spend less time chasing information, and how we plan, design, and deliver the work.',
+);
 
 export default async function AboutPage() {
 	const locale = await getServerLocale();
@@ -39,10 +39,7 @@ export default async function AboutPage() {
 					title={copy.beliefsHeading.title}
 				/>
 				<div className='mt-12'>
-					<FeatureGrid
-						features={copy.beliefs}
-						columns={2}
-					/>
+					<FeatureGrid features={copy.beliefs} columns={2} />
 				</div>
 			</SectionWrapper>
 
@@ -53,10 +50,7 @@ export default async function AboutPage() {
 					description={copy.buildHeading.description}
 				/>
 				<div className='mt-12'>
-					<FeatureGrid
-						features={copy.whatWeBuild}
-						columns={2}
-					/>
+					<FeatureGrid features={copy.whatWeBuild} columns={2} />
 				</div>
 			</SectionWrapper>
 
@@ -67,10 +61,7 @@ export default async function AboutPage() {
 					description={copy.processHeading.description}
 				/>
 				<div className='mt-12'>
-					<ProcessTimeline
-						steps={processSteps}
-						locale={locale}
-					/>
+					<ProcessTimeline steps={processSteps} locale={locale} />
 				</div>
 			</SectionWrapper>
 

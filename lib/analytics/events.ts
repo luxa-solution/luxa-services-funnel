@@ -1,6 +1,6 @@
 import type { PublicIcpCategory } from '@/data/icp-categories';
 
-export const FUNNEL_VERSION = '2026-09-hero' as const;
+export const FUNNEL_VERSION = '2026-10-platform-audit' as const;
 
 export type LeadForm = 'platform_audit' | 'quick_start' | 'quote_request';
 export type DeviceCategory = 'mobile' | 'tablet' | 'desktop';
@@ -19,11 +19,7 @@ export type RouteName =
 	| 'about'
 	| 'other';
 export type LandingSection =
-	| 'hero'
-	| 'selected_work'
-	| 'investment'
-	| 'ideal_fit'
-	| 'platform_audit';
+	'hero' | 'selected_work' | 'investment' | 'ideal_fit' | 'platform_audit';
 export type CtaLabel =
 	| 'platform_audit'
 	| 'quick_start'
@@ -43,16 +39,9 @@ export type ProjectType =
 	| 'not_sure';
 export type BudgetRange = 'audit_first' | 'starter' | 'focused' | 'expanded';
 export type Timeline =
-	| 'immediate'
-	| 'this_quarter'
-	| 'next_quarter'
-	| 'researching';
+	'immediate' | 'this_quarter' | 'next_quarter' | 'researching';
 export type FormFieldCategory =
-	| 'contact'
-	| 'platform'
-	| 'free_text'
-	| 'readiness'
-	| 'next_step';
+	'contact' | 'platform' | 'free_text' | 'readiness' | 'next_step';
 
 type CommonProperties = {
 	funnel_version: typeof FUNNEL_VERSION;
@@ -94,6 +83,7 @@ type FormStepProperties = CommonProperties & {
 };
 
 export type AnalyticsEventMap = {
+	industry_navigation: CommonProperties & { industry_slug: string };
 	booking_opened: CommonProperties;
 	booking_completed: CommonProperties;
 	page_view: CommonProperties;
@@ -108,6 +98,8 @@ export type AnalyticsEventMap = {
 	};
 	case_study_clicked: CommonProperties & {
 		cta_label: 'case_study' | 'case_studies';
+		project_slug?: string;
+		interaction?: 'context' | 'screenshot' | 'live_site';
 	};
 	book_call_clicked: CommonProperties & {
 		cta_label: 'platform_audit' | 'book_call' | 'schedule_call';
@@ -183,7 +175,8 @@ export const analyticsPropertyAllowlist: Record<
 	hero_cta_clicked: properties('cta_label'),
 	solution_cta_clicked: properties('cta_label'),
 	pricing_cta_clicked: properties('cta_label'),
-	case_study_clicked: properties('cta_label'),
+	case_study_clicked: properties('cta_label', 'project_slug', 'interaction'),
+	industry_navigation: properties('industry_slug'),
 	book_call_clicked: properties('cta_label'),
 	email_clicked: properties('cta_label'),
 	outbound_link_clicked: properties('link_type'),

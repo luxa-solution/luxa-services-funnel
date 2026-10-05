@@ -1,3 +1,5 @@
+import { StructuredData } from '@/components/marketing/structured-data';
+import { breadcrumbSchema, serviceSchema } from '@/lib/seo';
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { DashboardMockupFrame } from '@/components/marketing/dashboard-mockup-frame';
 import { FeatureGrid } from '@/components/marketing/feature-grid';
@@ -27,6 +29,19 @@ export async function SolutionPage({ solution }: SolutionPageProps) {
 
 	return (
 		<>
+			<StructuredData
+				data={breadcrumbSchema([
+					{ name: 'Luxa', path: '/' },
+					{ name: solution.title, path: solution.href },
+				])}
+			/>
+			<StructuredData
+				data={serviceSchema(
+					solution.title,
+					solution.summary,
+					'/solutions#' + solution.slug,
+				)}
+			/>
 			{/* 1. Hero */}
 			<PageHeader
 				eyebrow={solution.hero.eyebrow}
@@ -46,7 +61,8 @@ export async function SolutionPage({ solution }: SolutionPageProps) {
 					{solution.audience.map((item) => (
 						<li
 							key={item}
-							className='flex items-start gap-3 rounded-none border border-border/70 bg-card/60 px-4 py-3 text-sm leading-6 text-secondary-foreground'>
+							className='flex items-start gap-3 rounded-none border border-border/70 bg-card/60 px-4 py-3 text-sm leading-6 text-secondary-foreground'
+						>
 							<span
 								aria-hidden
 								className='mt-2 size-1.5 shrink-0 rounded-none bg-primary'
@@ -64,10 +80,7 @@ export async function SolutionPage({ solution }: SolutionPageProps) {
 					title={copy.solutionPage.problemsTitle}
 				/>
 				<div className='mt-12'>
-					<FeatureGrid
-						features={solution.problems}
-						columns={2}
-					/>
+					<FeatureGrid features={solution.problems} columns={2} />
 				</div>
 			</SectionWrapper>
 
@@ -106,10 +119,7 @@ export async function SolutionPage({ solution }: SolutionPageProps) {
 					title={copy.solutionPage.processTitle}
 				/>
 				<div className='mt-12'>
-					<ProcessTimeline
-						steps={processSteps}
-						locale={locale}
-					/>
+					<ProcessTimeline steps={processSteps} locale={locale} />
 				</div>
 			</SectionWrapper>
 
