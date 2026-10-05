@@ -6,9 +6,9 @@ The homepage now uses a product-led hero, an editorial workflow story, a large c
 
 ## Evidence
 
-Featured presents four existing capability examples: Luxa Growth & Sales Workspace, Refil, Rawdah School Management System, and Lynkz Link Analytics Portal. Five focused categories also include Rawdah Kids, Teverse, Al Muwahhid Concept, Markazul Bayaan, and Restock Platform Admin Console. Category identifiers are typed and independent from project status. Markazul Bayaan is excluded from Featured. Existing substantive case-study routes remain accessible and are included in the sitemap.
+Featured presents four existing capability examples: Luxa Growth & Sales Workspace, Refil, Rawdah School Management System, and Lynkz Link Analytics Portal. Five focused categories also include Rawdah Kids, Teverse, Al Muwahhid Concept, and Restock Platform Admin Console. Category identifiers are typed and independent from project status. Markazul Bayaan is hidden from all public listings, its detail route, and the sitemap until screenshots are available; its draft content is retained. Existing substantive case-study routes remain accessible and are included in the sitemap.
 
-Thirteen screenshot copies are resized to at most 1600px and encoded as WebP (about 675 KiB combined). Originals under public/images/temp remain local. Refil is ongoing and its app previews are labelled as launch-page previews. Teverse is a cloud consultancy website. Al Muwahhid does not claim future CMS functionality. Markazul Bayaan has an explicit image placeholder.
+Thirteen screenshot copies are resized to at most 1600px and encoded as WebP (about 675 KiB combined). Originals under public/images/temp remain local. Refil is ongoing and its app previews are labelled as launch-page previews. Teverse is a cloud consultancy website. Al Muwahhid does not claim future CMS functionality. Markazul Bayaan remains unpublished while its screenshots are unavailable.
 
 Project copy and interface labels support English and Arabic. Mobile previews use a consistent 4:3 crop with a link to the full-size image; desktop uses a wide product composition. Category panels remain mounted with crawlable copy and links; inactive panels are hidden. Below-the-fold media is lazy loaded.
 
@@ -46,3 +46,5 @@ New default visitors see the light theme. Saved dark/system preferences and them
 - Mobile navigation, enquiry validation, step back and answer preservation, hero CTA events and project events passed with zero browser errors. External tracking and lead submission requests were blocked during tests. No test leads were sent.
 - The protected Next.js instructions block is unchanged.
 - Funnel version is 2026-10-product-led-audit. No conversion uplift or Core Web Vitals improvement is claimed without production measurement.
+
+Follow-up verification: Markazul Bayaan is absent from the English/Arabic homepage and case-study HTML, the Education category now shows two projects, the sitemap excludes the draft, and its detail route returns 404. Lint, typecheck, and the production build passed after this change.

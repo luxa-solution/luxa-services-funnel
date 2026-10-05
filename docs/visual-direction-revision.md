@@ -22,8 +22,10 @@ Light is the default: warm white canvas, pale blue visual stages, deep navy type
 
 Product hero → editorial problem / workflow → wide product and capabilities → asymmetric industry stories → curated category proof → navy audit narrative → investment and FAQ → focused booking action.
 
-All product images are existing work. No new metrics, client testimonials, completed Refil workflows, or healthcare product claims are created. Markazul Bayaan retains an explicitly labelled placeholder and is excluded from Featured. Category panels contain crawlable project links and copy in initial server HTML. Interaction uses the existing Umami sanitizer with category identifiers only. No new motion library or backend contracts.
+All product images are existing work. No new metrics, client testimonials, completed Refil workflows, or healthcare product claims are created. Markazul Bayaan stays in the draft inventory and is hidden from public listings, its detail route, and the sitemap until screenshots are supplied. Category panels contain crawlable project links and copy in initial server HTML. Interaction uses the existing Umami sanitizer with category identifiers only. No new motion library or backend contracts.
 
 ## Validation
 
 Lint, typecheck, production build, and 57 tests passed. Browser checks covered 21 routes, four solution redirects, and representative layouts at 320/375/768/1024/1440px in English/Arabic and light/dark. Category result counts, four-project Featured curation, status separation, crawlable HTML links, pointer selection, RTL-aware keyboard navigation, mobile category scrolling, analytics events, and reduced motion passed. The enquiry validation/back-navigation/answer-preservation checks passed without submitting leads, and browser checks recorded no page errors. Desktop hero, individual industry visuals, and mobile English/Arabic/theme renders were inspected. Conversion and Core Web Vitals improvements remain unmeasured.
+
+Follow-up verification: Markazul Bayaan is absent from the English/Arabic homepage and case-study HTML, the Education category now shows two projects, the sitemap excludes the draft, and its detail route returns 404. Lint, typecheck, and the production build passed after this change.

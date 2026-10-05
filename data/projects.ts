@@ -15,12 +15,13 @@ export type Project = {
 	screenshots: ProjectScreenshot[];
 	url?: string;
 	featured: boolean;
+	hidden?: boolean;
 };
 
 const workspace = caseStudies.find(
 	(p) => p.slug === 'luxa-growth-sales-workspace',
 )!;
-export const projects: Project[] = [
+const projectInventory: Project[] = [
 	{
 		name: workspace.title,
 		slug: workspace.slug,
@@ -146,6 +147,7 @@ export const projects: Project[] = [
 		workCategory: 'education',
 		industry: 'Education',
 		featured: false,
+		hidden: true,
 		summary:
 			'An education and learning platform built for Markazul Bayaan. Product screenshots are awaiting publication.',
 		businessOutcome:
@@ -182,7 +184,7 @@ const existingProof: {
 ];
 for (const proof of existingProof) {
 	const study = caseStudies.find((item) => item.slug === proof.slug)!;
-	projects.push({
+	projectInventory.push({
 		name: study.title,
 		slug: study.slug,
 		status: 'Completed',
@@ -201,6 +203,9 @@ for (const proof of existingProof) {
 		featured: proof.featured,
 	});
 }
+
+// Draft projects stay in the inventory until their product evidence is available.
+export const projects = projectInventory.filter((project) => !project.hidden);
 
 const arabicProjects: Record<
 	string,
