@@ -1,34 +1,26 @@
 import type { Locale } from '@/lib/locale';
 import { getProjects } from '@/data/projects';
-import { funnelImprovements } from '@/data/funnel-improvements';
-import { ProjectShowcase } from './project-showcase';
-import { SectionHeading } from './section-heading';
+import { visualDirection } from '@/data/visual-direction';
+import { WorkBrowser } from './work-browser';
 import { SectionWrapper } from './section-wrapper';
 export function SelectedWork({ locale }: { locale: Locale }) {
-	const copy = funnelImprovements[locale];
+	const copy = visualDirection[locale].work;
 	return (
 		<SectionWrapper
 			id='selected-work'
 			analyticsSection='selected_work'
 			reveal={false}
+			className='pb-20 pt-8 md:pb-28'
 		>
-			<SectionHeading
-				eyebrow={copy.workEyebrow}
-				title={copy.workTitle}
-				description={copy.workDescription}
-			/>
-			<div className='mt-12'>
-				{getProjects(locale)
-					.filter((p) => p.featured)
-					.map((project, index) => (
-						<ProjectShowcase
-							key={project.slug}
-							project={project}
-							reverse={index % 2 === 1}
-							locale={locale}
-						/>
-					))}
+			<div className='mb-10 flex flex-wrap items-end justify-between gap-6'>
+				<h2 className='editorial-title'>
+					{locale === 'ar' ? 'أعمال مختارة.' : 'Selected work, in focus.'}
+				</h2>
+				<p className='max-w-sm text-base leading-7 text-muted-foreground'>
+					{copy.description}
+				</p>
 			</div>
+			<WorkBrowser projects={getProjects(locale)} locale={locale} />
 		</SectionWrapper>
 	);
 }

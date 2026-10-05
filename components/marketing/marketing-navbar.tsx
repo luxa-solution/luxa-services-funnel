@@ -31,10 +31,10 @@ export function MarketingNavbar() {
 		pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
 
 	return (
-		<header className='sticky top-0 z-40 border-b border-border/70 bg-background'>
+		<header className='marketing-nav-shell sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4'>
 			<nav
 				aria-label={isArabic ? 'التنقل الرئيسي' : 'Main navigation'}
-				className='mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6'
+				className='marketing-nav mx-auto flex min-h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-5'
 			>
 				<Link
 					href='/'
@@ -43,7 +43,7 @@ export function MarketingNavbar() {
 				>
 					<span
 						aria-hidden
-						className='relative inline-flex size-8 shrink-0 overflow-hidden rounded-none bg-black ring-1 ring-primary/25 ring-inset transition-transform duration-300 ease-out group-hover:rotate-3'
+						className='relative inline-flex size-8 shrink-0 overflow-hidden rounded-lg bg-black ring-1 ring-primary/25 ring-inset transition-transform duration-300 ease-out group-hover:rotate-3'
 					>
 						<Image
 							src='/images/luxa-logo.png'
@@ -73,7 +73,7 @@ export function MarketingNavbar() {
 				<div className='flex items-center gap-1.5 sm:gap-2'>
 					<ExperienceControls className='hidden sm:flex' />
 					<Button
-						className='hidden h-11 px-4 text-sm font-semibold min-[390px]:inline-flex'
+						className='marketing-button hidden h-11 px-4 text-sm font-semibold lg:inline-flex'
 						render={<Link href={cta.href} />}
 					>
 						{cta.label}
@@ -137,7 +137,7 @@ export function MarketingNavbar() {
 								<Link
 									href={cta.href}
 									onClick={() => setMobileOpen(false)}
-									className='group flex min-h-12 w-full items-center justify-center gap-2 rounded-none bg-primary px-6 text-sm font-semibold text-primary-foreground outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50'
+									className='marketing-button group flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50'
 								>
 									{cta.label}
 									<ArrowRightIcon

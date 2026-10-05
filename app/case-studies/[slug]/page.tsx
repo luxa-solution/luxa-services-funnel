@@ -38,7 +38,8 @@ export async function generateMetadata({
 	const { slug } = await params;
 	const locale = await getServerLocale();
 	const project = getProjects(locale).find(
-		(p) => p.slug === slug && p.slug !== 'luxa-growth-sales-workspace',
+		(p) =>
+			p.slug === slug && !caseStudies.some((study) => study.slug === p.slug),
 	);
 	if (project)
 		return pageMetadata(
@@ -85,7 +86,8 @@ export default async function CaseStudyDetailPage({
 	const { slug } = await params;
 	const locale = await getServerLocale();
 	const project = getProjects(locale).find(
-		(p) => p.slug === slug && p.slug !== 'luxa-growth-sales-workspace',
+		(p) =>
+			p.slug === slug && !caseStudies.some((study) => study.slug === p.slug),
 	);
 	if (project) return <ProjectDetail project={project} locale={locale} />;
 	const copy = caseStudyDetailCopy[locale];

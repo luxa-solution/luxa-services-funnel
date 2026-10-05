@@ -1,6 +1,6 @@
 import { BookingCTA } from '@/components/marketing/booking-cta';
 import { PageHeader } from '@/components/marketing/page-header';
-import { ProjectShowcase } from '@/components/marketing/project-showcase';
+import { WorkBrowser } from '@/components/marketing/work-browser';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
 import { getProjects } from '@/data/projects';
 import { funnelImprovements } from '@/data/funnel-improvements';
@@ -24,15 +24,11 @@ export default async function CaseStudiesPage() {
 				primaryCTA={localizedSite[locale].primaryCTA}
 			/>
 			<SectionWrapper reveal={false} analyticsSection='selected_work'>
-				{getProjects(locale).map((project, index) => (
-					<ProjectShowcase
-						key={project.slug}
-						project={project}
-						reverse={index % 2 === 1}
-						headingLevel={2}
-						locale={locale}
-					/>
-				))}
+				<WorkBrowser
+					projects={getProjects(locale)}
+					locale={locale}
+					headingLevel={2}
+				/>
 			</SectionWrapper>
 			<SectionWrapper spacing='compact' reveal={false}>
 				<BookingCTA showSecondary={false} />

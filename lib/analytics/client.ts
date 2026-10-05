@@ -47,6 +47,14 @@ function valueSet<T extends string>(values: readonly T[]) {
 }
 
 const categoricalValues: Record<string, ReadonlySet<string>> = {
+	work_category: valueSet([
+		'featured',
+		'education',
+		'logistics',
+		'internal_systems',
+		'saas',
+		'web_platforms',
+	]),
 	route: valueSet<RouteName>([
 		'home',
 		'solutions',

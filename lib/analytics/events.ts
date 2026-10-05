@@ -1,6 +1,7 @@
+import type { WorkFilter } from '@/data/work-categories';
 import type { PublicIcpCategory } from '@/data/icp-categories';
 
-export const FUNNEL_VERSION = '2026-10-platform-audit' as const;
+export const FUNNEL_VERSION = '2026-10-product-led-audit' as const;
 
 export type LeadForm = 'platform_audit' | 'quick_start' | 'quote_request';
 export type DeviceCategory = 'mobile' | 'tablet' | 'desktop';
@@ -83,6 +84,7 @@ type FormStepProperties = CommonProperties & {
 };
 
 export type AnalyticsEventMap = {
+	work_category_selected: CommonProperties & { work_category: WorkFilter };
 	industry_navigation: CommonProperties & { industry_slug: string };
 	booking_opened: CommonProperties;
 	booking_completed: CommonProperties;
@@ -165,6 +167,7 @@ export const analyticsPropertyAllowlist: Record<
 	AnalyticsEventName,
 	readonly string[]
 > = {
+	work_category_selected: properties('work_category'),
 	booking_opened: properties(),
 	booking_completed: properties(),
 	page_view: properties(),

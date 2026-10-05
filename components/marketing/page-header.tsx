@@ -22,7 +22,7 @@ export function PageHeader({
 	secondaryCTA,
 }: PageHeaderProps) {
 	return (
-		<header className='relative isolate overflow-hidden border-b border-border/70 bg-hero-glow'>
+		<header className='relative isolate overflow-hidden bg-hero-glow'>
 			<EditorialBackdrop />
 			<Container className='relative grid gap-10 py-16 md:py-24 lg:max-w-7xl lg:grid-cols-[minmax(0,7fr)_minmax(20rem,4fr)] lg:items-end lg:gap-24 lg:py-24'>
 				<div className='max-w-4xl'>

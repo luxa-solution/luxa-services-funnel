@@ -1,4 +1,6 @@
 import { caseStudies } from '@/data/case-studies';
+import { getLocalizedCaseStudies } from '@/data/localized-marketing';
+import type { WorkCategory } from '@/data/work-categories';
 
 export type ProjectScreenshot = { src: string; alt: string; caption: string };
 export type Project = {
@@ -6,6 +8,7 @@ export type Project = {
 	slug: string;
 	status: 'Completed' | 'Ongoing';
 	category: string;
+	workCategory: WorkCategory;
 	industry: string;
 	summary: string;
 	businessOutcome: string;
@@ -22,13 +25,15 @@ export const projects: Project[] = [
 		name: workspace.title,
 		slug: workspace.slug,
 		status: 'Completed',
-		category: 'Operations / Sales Workspace',
+		category: 'Internal Systems & Dashboards',
+		workCategory: 'internal_systems',
 		industry: workspace.industry,
 		summary: workspace.summary,
 		businessOutcome: workspace.meaning,
 		screenshots: [
 			{
 				...workspace.image,
+				src: '/images/projects/growth-workspace.webp',
 				caption: 'Internal sales operations · lead ownership and follow-up',
 			},
 		],
@@ -39,6 +44,7 @@ export const projects: Project[] = [
 		slug: 'refil',
 		status: 'Ongoing',
 		category: 'Logistics / Startup Software',
+		workCategory: 'logistics',
 		industry: 'Logistics',
 		featured: true,
 		summary:
@@ -64,8 +70,9 @@ export const projects: Project[] = [
 		slug: 'rawdah-kids',
 		status: 'Completed',
 		category: 'Education / Digital Platform',
+		workCategory: 'education',
 		industry: 'Education',
-		featured: true,
+		featured: false,
 		summary:
 			'A digital education platform that presents the institution’s learning programmes and gives families a clear starting point for exploring its offering.',
 		businessOutcome:
@@ -89,8 +96,9 @@ export const projects: Project[] = [
 		slug: 'teverse',
 		status: 'Completed',
 		category: 'Cloud Services / Business Website',
+		workCategory: 'web_platforms',
 		industry: 'Technology services',
-		featured: true,
+		featured: false,
 		summary:
 			'A website for a cloud services consultancy, organising its service offering so organisations can explore cloud, identity, and related technical support.',
 		businessOutcome:
@@ -114,8 +122,9 @@ export const projects: Project[] = [
 		slug: 'al-muwahhid-concept',
 		status: 'Completed',
 		category: 'Business Website / Digital Platform',
+		workCategory: 'web_platforms',
 		industry: 'Creative services',
-		featured: true,
+		featured: false,
 		summary:
 			'A business website that brings the studio’s design work, services, and contact entry points together, making its offering easier for prospective clients to evaluate.',
 		businessOutcome:
@@ -134,8 +143,9 @@ export const projects: Project[] = [
 		slug: 'markazul-bayaan',
 		status: 'Completed',
 		category: 'Education / Learning Platform',
+		workCategory: 'education',
 		industry: 'Education',
-		featured: true,
+		featured: false,
 		summary:
 			'An education and learning platform built for Markazul Bayaan. Product screenshots are awaiting publication.',
 		businessOutcome:
@@ -144,6 +154,53 @@ export const projects: Project[] = [
 		screenshots: [],
 	},
 ];
+
+const existingProof: {
+	slug: string;
+	workCategory: WorkCategory;
+	image: string;
+	featured: boolean;
+}[] = [
+	{
+		slug: 'rawdah-school-management-system',
+		workCategory: 'education',
+		image: 'school-management',
+		featured: true,
+	},
+	{
+		slug: 'lynkz-link-analytics-portal',
+		workCategory: 'saas',
+		image: 'lynkz-analytics',
+		featured: true,
+	},
+	{
+		slug: 'restock-platform-admin-console',
+		workCategory: 'internal_systems',
+		image: 'restock-admin',
+		featured: false,
+	},
+];
+for (const proof of existingProof) {
+	const study = caseStudies.find((item) => item.slug === proof.slug)!;
+	projects.push({
+		name: study.title,
+		slug: study.slug,
+		status: 'Completed',
+		category: study.projectType,
+		workCategory: proof.workCategory,
+		industry: study.industry,
+		summary: study.summary,
+		businessOutcome: study.meaning,
+		screenshots: [
+			{
+				...study.image,
+				src: '/images/projects/' + proof.image + '.webp',
+				caption: study.projectType + ' · actual product interface',
+			},
+		],
+		featured: proof.featured,
+	});
+}
 
 const arabicProjects: Record<
 	string,
@@ -199,11 +256,22 @@ const arabicProjects: Record<
 	},
 };
 export function getProjects(locale: import('@/lib/locale').Locale): Project[] {
+	const studies = getLocalizedCaseStudies(locale);
 	return projects.map((project) =>
 		locale === 'ar'
 			? {
 					...project,
-					...arabicProjects[project.slug],
+					...(arabicProjects[project.slug] ??
+						(() => {
+							const study = studies.find((item) => item.slug === project.slug)!;
+							return {
+								name: study.title,
+								category: study.projectType,
+								industry: study.industry,
+								summary: study.summary,
+								businessOutcome: study.meaning,
+							};
+						})()),
 					screenshots: project.screenshots.map((screenshot) => ({
 						...screenshot,
 						alt: 'واجهة ' + project.name,

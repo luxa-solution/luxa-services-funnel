@@ -1,46 +1,80 @@
 import Link from 'next/link';
 import { ArrowRightIcon } from 'lucide-react';
-import { EditorialBackdrop } from './editorial-backdrop';
 import { Container } from './container';
+import { ProductFrame } from './product-frame';
 import { Button } from '@/components/ui/button';
-import { heroCopy } from '@/data/hero';
-import { funnelImprovements } from '@/data/funnel-improvements';
+import { visualDirection } from '@/data/visual-direction';
 import { localizedSite } from '@/data/localized';
 import type { Locale } from '@/lib/locale';
 
 export function HeroSection({ locale }: { locale: Locale }) {
-	const copy = funnelImprovements[locale],
-		hero = heroCopy[locale],
+	const copy = visualDirection[locale].hero,
 		labels = localizedSite[locale];
 	return (
 		<header
 			data-analytics-section='hero'
-			className='relative isolate overflow-hidden border-b border-border/70'
+			className='product-hero relative isolate overflow-hidden'
 		>
-			<EditorialBackdrop />
-			<Container className='relative py-16 md:py-24 lg:py-24'>
-				<p className='vh-eyebrow'>{hero.eyebrow}</p>
-				<h1 className='vh-page-title mt-6 max-w-4xl'>{copy.heroTitle}</h1>
-				<p className='vh-supporting mt-6 max-w-2xl'>{copy.heroDescription}</p>
-				<div className='mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8'>
-					<Button
-						className='min-h-12 w-full px-6 text-sm sm:w-auto'
-						render={<Link href={labels.primaryCTA.href} />}
-					>
-						{labels.primaryCTA.label}
-						<ArrowRightIcon className='rtl-flip' aria-hidden />
-					</Button>
-					<Link
-						href='#selected-work'
-						className='inline-flex min-h-12 items-center gap-2 text-sm font-medium text-muted-foreground underline underline-offset-4'
-					>
-						{labels.secondaryCTA.label}
-						<ArrowRightIcon className='size-4 rtl-flip' aria-hidden />
-					</Link>
+			<Container className='hero-layout relative pb-12 pt-12 md:pb-16 md:pt-20 lg:pb-24 lg:pt-24'>
+				<div className='hero-copy relative z-10'>
+					<p className='vh-eyebrow mb-6 text-brand-readable'>
+						{locale === 'ar'
+							? 'برمجيات حول طريقة عملك'
+							: 'Software, shaped around your work'}
+					</p>
+					<h1 className='hero-title'>
+						{copy.title}{' '}
+						<span className='display-accent block'>{copy.accent}</span>
+					</h1>
+					<p className='vh-supporting mt-6 max-w-lg'>{copy.description}</p>
+					<div className='mt-8 flex flex-wrap items-center gap-x-7 gap-y-3'>
+						<Button
+							className='marketing-button min-h-13 px-6'
+							render={<Link href={labels.primaryCTA.href} />}
+						>
+							{labels.primaryCTA.label}
+							<ArrowRightIcon className='rtl-flip ms-3' aria-hidden />
+						</Button>
+						<Link href='#selected-work' className='editorial-link min-h-12'>
+							{labels.secondaryCTA.label}
+							<ArrowRightIcon className='rtl-flip size-4' aria-hidden />
+						</Link>
+					</div>
+					<p className='mt-5 max-w-md text-sm leading-6 text-muted-foreground'>
+						{copy.note}
+					</p>
 				</div>
-				<p className='mt-6 max-w-xl text-sm leading-7 text-muted-foreground'>
-					{copy.heroNote}
-				</p>
+				<figure className='hero-product-composition relative min-w-0'>
+					<div className='product-aura' aria-hidden />
+					<div className='hero-main-screen'>
+						<ProductFrame
+							src='/images/projects/school-overview.webp'
+							alt={
+								locale === 'ar'
+									? 'نظام روضة المدرسي يعرض السجلات والعمليات الأكاديمية'
+									: 'Rawdah school management interface with academic records and operations overview'
+							}
+							label='Rawdah · School management'
+							preload
+							sizes='(min-width: 1280px) 720px, (min-width: 1024px) 55vw, (min-width: 640px) 85vw, 100vw'
+						/>
+					</div>
+					<div className='hero-secondary-screen'>
+						<ProductFrame
+							src='/images/projects/growth-workspace.webp'
+							alt={
+								locale === 'ar'
+									? 'لوحة عمليات النمو والمبيعات الداخلية لـ Luxa'
+									: 'Luxa internal growth and sales operations workspace'
+							}
+							label='Luxa · Growth operations'
+							sizes='(min-width: 1024px) 380px, 55vw'
+						/>
+					</div>
+					<figcaption className='hero-proof-caption text-xs leading-5 text-muted-foreground'>
+						{copy.proof}
+					</figcaption>
+				</figure>
 			</Container>
 		</header>
 	);

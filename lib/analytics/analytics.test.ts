@@ -374,3 +374,26 @@ it('recognises the hero selected-work anchor', () => {
 		'case_studies',
 	);
 });
+
+it('restricts work-category analytics to known categories and excludes arbitrary text', () => {
+	expect(
+		sanitizeAnalyticsProperties('work_category_selected', {
+			...context,
+			work_category: 'education',
+			search: 'private@example.com',
+		}),
+	).toEqual({ ...context, work_category: 'education' });
+	for (const invalid of [
+		'Completed',
+		'Ongoing',
+		'arbitrary_category',
+		'private@example.com',
+	]) {
+		expect(
+			sanitizeAnalyticsProperties('work_category_selected', {
+				...context,
+				work_category: invalid,
+			}),
+		).toEqual(context);
+	}
+});

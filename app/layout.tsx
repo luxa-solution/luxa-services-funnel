@@ -1,11 +1,7 @@
 import { StructuredData } from '@/components/marketing/structured-data';
 import { organisationSchema } from '@/lib/seo';
 import type { Metadata } from 'next';
-import {
-	Geist_Mono,
-	Dancing_Script,
-	Plus_Jakarta_Sans,
-} from 'next/font/google';
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { AppProviders } from '@/components/app-providers';
 import { MarketingNavbar } from '@/components/marketing/marketing-navbar';
 import { SiteFooter } from '@/components/marketing/site-footer';
@@ -16,25 +12,18 @@ import { getInitialResolvedTheme } from '@/lib/theme';
 import { getServerTheme } from '@/lib/theme-server';
 import './globals.css';
 
-const jakartaSans = Plus_Jakarta_Sans({
-	variable: '--font-jakarta-sans',
-	subsets: ['latin'],
-	weight: ['400', '500', '600', '700'],
-});
+const geist = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 
 const geistMono = Geist_Mono({
 	variable: '--font-geist-mono',
 	subsets: ['latin'],
 });
 
-/**
- * Display accent only, short cursive phrases inside headings, small editorial
- * marks. Never body copy, forms, nav, or dense UI.
- */
-const dancingScript = Dancing_Script({
-	variable: '--font-dancing-script',
+const instrumentSerif = Instrument_Serif({
+	variable: '--font-instrument-serif',
 	subsets: ['latin'],
-	weight: '600',
+	weight: '400',
+	style: 'italic',
 	preload: false,
 });
 
@@ -77,7 +66,7 @@ export default async function RootLayout({
 			dir={localeConfig.dir}
 			suppressHydrationWarning
 			data-theme-mode={theme}
-			className={`${jakartaSans.variable} ${geistMono.variable} ${dancingScript.variable} ${resolvedTheme === 'dark' ? 'dark' : ''} h-full antialiased`}
+			className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} ${resolvedTheme === 'dark' ? 'dark' : ''} h-full antialiased`}
 		>
 			<body className='flex min-h-full flex-col'>
 				<a
