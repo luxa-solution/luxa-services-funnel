@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { ArrowRightIcon, CalendarClockIcon, MailIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { conversionPanelCopy, localizedSite } from '@/data/localized';
 import { mailtoHref, site } from '@/data/site';
+import { getServerLocale } from '@/lib/locale-server';
 import { cn } from '@/lib/utils';
 
 type ConversionPanelProps = {
@@ -11,11 +13,15 @@ type ConversionPanelProps = {
 };
 
 /**
- * Immediate conversion strip, three ways to act right now: start the audit,
+ * Immediate conversion strip, three ways to act right now: discuss the build,
  * schedule a call, or email. Sits directly under the homepage hero. A blurred
  * product screenshot runs behind the glass for atmosphere.
  */
-export function ConversionPanel({ className }: ConversionPanelProps) {
+export async function ConversionPanel({ className }: ConversionPanelProps) {
+	const locale = await getServerLocale();
+	const copy = conversionPanelCopy[locale];
+	const cta = localizedSite[locale];
+
 	return (
 		<div
 			className={cn(
@@ -41,18 +47,21 @@ export function ConversionPanel({ className }: ConversionPanelProps) {
 			<div className='relative mx-auto flex w-full max-w-6xl flex-col gap-5 px-6 py-7 md:flex-row md:items-center md:justify-between md:py-8'>
 				<div className='max-w-md'>
 					<h2 className='text-lg font-semibold tracking-tight'>
-						Ready to map the system?
+						{copy.title}
 					</h2>
 					<p className='mt-1 text-sm leading-6 text-muted-foreground'>
-						Send the first details, schedule a call, or start the guided audit.
+						{copy.description}
 					</p>
 				</div>
 				<div className='flex flex-col gap-3 sm:flex-row sm:items-center'>
 					<Button
-						className='h-10 px-5 text-sm font-semibold shadow-[0_0_20px_-6px_rgba(56,189,248,0.5)]'
-						render={<Link href='/audit' />}>
-						Start your audit
-						<ArrowRightIcon data-icon='inline-end' />
+						className='h-10 px-5 text-sm font-semibold shadow-[0_0_20px_-6px_color-mix(in_oklch,var(--primary)_50%,transparent)]'
+						render={<Link href={cta.primaryCTA.href} />}>
+						{cta.primaryCTA.label}
+						<ArrowRightIcon
+							data-icon='inline-end'
+							className='rtl-flip'
+						/>
 					</Button>
 					<Button
 						variant='outline'
@@ -65,14 +74,14 @@ export function ConversionPanel({ className }: ConversionPanelProps) {
 							/>
 						}>
 						<CalendarClockIcon data-icon='inline-start' />
-						Schedule a call
+						{copy.scheduleCall}
 					</Button>
 					<Button
 						variant='ghost'
 						className='h-10 px-4 text-sm font-medium text-muted-foreground hover:text-foreground'
 						render={<a href={mailtoHref} />}>
 						<MailIcon data-icon='inline-start' />
-						Email Luxa
+						{copy.emailLuxa}
 					</Button>
 				</div>
 			</div>

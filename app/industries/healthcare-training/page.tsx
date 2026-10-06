@@ -1,18 +1,20 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 import { IndustryPage } from '@/components/marketing/industry-page';
-import { industries } from '@/data/industries';
+import { getLocalizedIndustries } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
-const industry = industries.find(
-	(item) => item.slug === 'healthcare-training',
-)!;
+export const metadata = pageMetadata(
+	'/industries/healthcare-training',
+	'Luxa for Healthcare Training',
+	'Luxa builds software for hospital and clinic training teams to organise assignments, completion records, reminders, and renewals.',
+);
 
-export const metadata: Metadata = {
-	title: 'Luxa for Healthcare Training',
-	description:
-		'Training platforms for healthcare training teams, structured delivery, progress visibility, coordinator dashboards, and audit-ready training records.',
-};
+export default async function HealthcareTrainingIndustryPage() {
+	const locale = await getServerLocale();
+	const industry = getLocalizedIndustries(locale).find(
+		(item) => item.slug === 'healthcare-training',
+	)!;
 
-export default function HealthcareTrainingIndustryPage() {
 	return <IndustryPage industry={industry} />;
 }

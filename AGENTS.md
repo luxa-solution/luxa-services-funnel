@@ -90,3 +90,25 @@ Luxa is the public brand for a marketing funnel that sells custom platform work 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 
 <!-- END:nextjs-agent-rules -->
+
+## Delivery workflow
+
+For every implementation task:
+
+1. Work on the `staging` branch. Create it from `main` only when it does not yet exist.
+2. Preserve unrelated user changes and keep the task scoped to `staging`.
+3. Run the repository quality gates before completion.
+4. Commit the completed work with a conventional commit message.
+5. Push `staging` and open a pull request from `staging` to `main`.
+6. Include the pull-request URL in the final handoff.
+
+Do not commit implementation work directly to `main`.
+
+## Shape consistency
+
+- Luxa uses square corners for app surfaces and controls: cards, panels, images, buttons, fields, menus, badges, and chips. Use `rounded-none`; keep the shared radius token at zero. Do not introduce pill shapes or arbitrary corner radii.
+- Circular radio indicators are a semantic control exception, not a surface style.
+
+## UI workflow
+
+For layout, typography, spacing, or visual consistency work, read and apply [visual-hierarchy](.agents/skills/visual-hierarchy/SKILL.md). Keep hierarchy rules in that skill and shared style roles in `app/globals.css`.

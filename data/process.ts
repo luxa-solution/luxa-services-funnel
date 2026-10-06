@@ -4,25 +4,25 @@ export const processSteps: ProcessStep[] = [
 	{
 		title: 'Platform Audit',
 		description:
-			'We review your current workflow, tools, roles, and operational pain to find the highest-leverage platform opportunity.',
-		deliverable: 'Audit findings and a recommended build path',
+			'We ask how a task works today, who handles it, and where the tools make it harder. Together, we identify what needs a closer look.',
+		deliverable: 'Audit findings and recommended next steps',
 	},
 	{
 		title: 'System Blueprint',
 		description:
-			'We map the system before anyone writes code: user roles, data model, workflows, integrations, and scope boundaries.',
+			'We agree on what to build, what information it needs, who can use it, and how it connects to your existing tools.',
 		deliverable: 'A scoped blueprint with roles, workflows, and phases',
 	},
 	{
 		title: 'UX/UI Design',
 		description:
-			'We design the actual screens your team and users will work in every day, admin views, portals, and reporting surfaces.',
+			'We design the screens your team and users will work with, then review how the main tasks fit together.',
 		deliverable: 'Clickable interface designs for every core workflow',
 	},
 	{
 		title: 'Development',
 		description:
-			'We build in structured milestones with working software you can review, not a black box that appears at the end.',
+			'We build in milestones and show you working software as we go, so you can review progress and raise questions early.',
 		deliverable: 'Working platform builds at each milestone',
 	},
 	{

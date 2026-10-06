@@ -1,126 +1,54 @@
-import { CheckIcon, SparklesIcon } from 'lucide-react';
-
-import { CountUpNumber } from '@/components/marketing/count-up-number';
-import { cn } from '@/lib/utils';
+import { LayersIcon, LayoutDashboardIcon, NetworkIcon } from 'lucide-react';
+import type { Locale } from '@/lib/locale';
 import type { PricingRange } from '@/types/marketing';
-
-type PricingRangeCardProps = {
-	pricingRange: PricingRange;
-	highlighted?: boolean;
-};
 
 export function PricingRangeCard({
 	pricingRange,
-	highlighted = false,
-}: PricingRangeCardProps) {
-	let figure:
-		| { kind: 'text'; label: string }
-		| { kind: 'money'; value: number; suffix: string };
-	let rangeNote = 'Scope confirmed after audit';
-	let bestFor = pricingRange.bestFor[0] ?? 'Custom platform planning';
-
-	if (pricingRange.name === 'Audit & Scope') {
-		figure = { kind: 'text', label: 'Audit first' };
-		rangeNote = 'Blueprint before build';
-		bestFor = 'For teams that need the right system mapped before spending on build.';
-	} else if (pricingRange.name === 'Starter Build') {
-		figure = { kind: 'money', value: 8, suffix: 'k' };
-		rangeNote = 'Typical builds: $8k to $15k';
-		bestFor = 'For teams replacing spreadsheets with one controlled operating view.';
-	} else if (pricingRange.name === 'Focused Platform') {
-		figure = { kind: 'money', value: 15, suffix: 'k' };
-		rangeNote = 'Typical builds: $15k to $35k';
-		bestFor = 'For businesses bringing users, workflows, payments, and reporting together.';
-	} else if (pricingRange.name === 'Expanded Platform') {
-		figure = { kind: 'money', value: 35, suffix: 'k+' };
-		rangeNote = 'Typical builds: $35k+';
-		bestFor = 'For complex platforms with multiple roles, integrations, or phases.';
-	} else {
-		figure = { kind: 'text', label: pricingRange.range };
-	}
-
+	locale = 'en',
+}: {
+	pricingRange: PricingRange;
+	locale?: Locale;
+}) {
+	const Icon =
+		pricingRange.id === 'starter'
+			? LayoutDashboardIcon
+			: pricingRange.id === 'focused'
+				? LayersIcon
+				: NetworkIcon;
 	return (
-		<article
-			className={cn(
-				'card-lift relative flex min-h-full flex-col overflow-hidden rounded-2xl p-6 transition-all md:p-8',
-				highlighted
-					? 'surface-liquid-glass border-primary/45 shadow-[0_0_48px_-16px_rgba(56,189,248,0.35)] hover:border-primary/60'
-					: 'surface-premium border-border/80 hover:border-accent-warm/35',
-			)}>
-			<div
+		<article className='surface-glass flex h-full flex-col rounded-xl p-6'>
+			<Icon
 				aria-hidden
-				className={cn(
-					'absolute inset-x-0 top-0 h-1 bg-linear-to-r',
-					highlighted
-						? 'from-primary via-accent-violet to-accent-teal'
-						: 'from-accent-warm/80 via-primary/40 to-transparent',
-				)}
+				className='mb-6 size-6 text-brand-readable'
+				strokeWidth={1.5}
 			/>
-			<div className='flex items-center justify-between gap-3'>
-				<p className='text-xs font-semibold tracking-[0.16em] text-muted-foreground/90 uppercase'>
-					{pricingRange.name}
-				</p>
-				{highlighted ? (
-					<span className='inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-primary uppercase'>
-						<SparklesIcon className='size-2.5' />
-						Recommended
-					</span>
-				) : null}
-			</div>
-
-			<div className='mt-5 flex flex-col gap-1.5'>
-				<span className='font-mono text-4xl font-bold text-foreground md:text-5xl'>
-					{figure.kind === 'money' ? (
-						<>
-							From $
-							<CountUpNumber
-								value={figure.value}
-								suffix={figure.suffix}
-								aria-label={`From ${figure.value}${figure.suffix}`}
-							/>
-						</>
-					) : (
-						figure.label
-					)}
+			<h3 className='text-base font-semibold tracking-tight'>
+				{pricingRange.name}
+			</h3>
+			<p className='mt-3 text-2xl font-semibold tracking-tight'>
+				<bdi>{pricingRange.range}</bdi>
+				<span className='ms-2 text-xs font-normal text-muted-foreground'>
+					USD
 				</span>
-				<span className='text-xs font-semibold tracking-wide text-accent-warm uppercase'>
-					{rangeNote}
-				</span>
-			</div>
-
-			<div className='mt-5 rounded-xl border border-border/60 bg-background/35 p-4'>
-				<p className='text-[10px] font-bold tracking-widest text-muted-foreground uppercase'>
-					Best for
+			</p>
+			<p className='mt-4 flex-1 text-sm leading-6 text-muted-foreground'>
+				{pricingRange.description}
+			</p>
+			<div className='mt-6 border-t border-border pt-5'>
+				<p className='text-xs font-medium text-muted-foreground'>
+					{locale === 'ar' ? 'قد يشمل نطاق العمل' : 'Scope may include'}
 				</p>
-				<p className='mt-2 text-sm font-medium leading-6 text-secondary-foreground'>
-					{bestFor}
-				</p>
-			</div>
-
-			<div className='mt-5 flex-1 space-y-3.5'>
-				<p className='text-[10px] font-bold tracking-widest text-muted-foreground uppercase'>
-					Essentials
-				</p>
-				<ul className='space-y-2.5 text-sm text-muted-foreground'>
-					{pricingRange.includes.slice(0, 4).map((item) => (
-						<li
-							key={item}
-							className='flex items-start gap-2.5'>
-							<CheckIcon
-								className='mt-0.5 size-4 shrink-0 text-accent-teal'
+				<ul className='mt-3 space-y-2'>
+					{pricingRange.includes.slice(0, 3).map((item) => (
+						<li key={item} className='flex gap-3 text-sm leading-6'>
+							<span
 								aria-hidden
+								className='mt-2.5 size-1 shrink-0 rounded-none bg-brand-readable'
 							/>
-							<span className='text-sm leading-tight font-medium'>{item}</span>
+							{item}
 						</li>
 					))}
 				</ul>
-			</div>
-
-			<div className='mt-8 border-t border-border/40 pt-4'>
-				<p className='text-[11px] font-medium leading-relaxed text-muted-foreground/80 italic'>
-					Scope confirmed after audit. Investment follows workflow reality,
-					not a fixed package grid.
-				</p>
 			</div>
 		</article>
 	);

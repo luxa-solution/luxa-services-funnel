@@ -1,15 +1,21 @@
 import type { ReactNode } from 'react';
 
+import { EditorialBackdrop } from '@/components/marketing/editorial-backdrop';
+import type { LandingSection } from '@/lib/analytics/events';
 import { cn } from '@/lib/utils';
 
 type SectionWrapperProps = {
 	children: ReactNode;
 	className?: string;
 	/** Visual treatment for section rhythm */
-	variant?: 'default' | 'tinted' | 'glow' | 'glow-violet' | 'glow-teal';
+	variant?: 'default' | 'tinted' | 'glow' | 'glow-accent' | 'glow-teal';
 	/** Vertical spacing scale */
 	spacing?: 'default' | 'compact';
+	reveal?: boolean;
+	/** Use the shared marketing hero backdrop behind this section. */
+	patterned?: boolean;
 	id?: string;
+	analyticsSection?: LandingSection;
 	'aria-labelledby'?: string;
 };
 
@@ -18,25 +24,35 @@ export function SectionWrapper({
 	className,
 	variant = 'default',
 	spacing = 'default',
+	reveal = true,
+	patterned = false,
 	id,
+	analyticsSection,
 	'aria-labelledby': ariaLabelledby,
 }: SectionWrapperProps) {
 	return (
 		<section
 			id={id}
+			data-analytics-section={analyticsSection}
 			aria-labelledby={ariaLabelledby}
 			className={cn(
-				variant === 'tinted' && 'border-y border-border/60 bg-card/40',
+				patterned && 'relative isolate overflow-hidden bg-hero-glow',
+				variant === 'tinted' && 'section-tinted',
 				variant === 'glow' && 'bg-section-glow',
-				variant === 'glow-violet' && 'bg-section-glow-violet',
+				variant === 'glow-accent' && 'bg-section-glow-accent',
 				variant === 'glow-teal' && 'bg-section-glow-teal',
-			)}>
+			)}
+		>
+			{patterned && <EditorialBackdrop />}
 			<div
 				className={cn(
-					'section-reveal mx-auto w-full max-w-6xl px-6',
+					'mx-auto w-full max-w-7xl px-6',
+					patterned && 'relative',
+					reveal && 'section-reveal',
 					spacing === 'default' ? 'py-16 md:py-24' : 'py-12 md:py-16',
 					className,
-				)}>
+				)}
+			>
 				{children}
 			</div>
 		</section>

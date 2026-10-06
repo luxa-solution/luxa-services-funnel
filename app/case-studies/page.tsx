@@ -1,45 +1,37 @@
-import type { Metadata } from 'next';
-
 import { BookingCTA } from '@/components/marketing/booking-cta';
-import { CaseStudyCard } from '@/components/marketing/case-study-card';
 import { PageHeader } from '@/components/marketing/page-header';
+import { WorkBrowser } from '@/components/marketing/work-browser';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
-import { caseStudies } from '@/data/case-studies';
-import { site } from '@/data/site';
-
-export const metadata: Metadata = {
-	title: 'Selected Work',
-	description:
-		'How teams replaced spreadsheets, template LMS tools, and prototype platforms with custom systems built by Luxa: told through qualitative outcomes.',
-};
-
-export default function CaseStudiesPage() {
+import { getProjects } from '@/data/projects';
+import { funnelImprovements } from '@/data/funnel-improvements';
+import { localizedSite } from '@/data/localized';
+import { getServerLocale } from '@/lib/locale-server';
+import { pageMetadata } from '@/lib/seo';
+export const metadata = pageMetadata(
+	'/case-studies',
+	'Selected Work',
+	'Explore Luxa’s completed education platforms and business websites, its sales operations workspace, and ongoing LPG startup work for Refil.',
+);
+export default async function CaseStudiesPage() {
+	const locale = await getServerLocale(),
+		copy = funnelImprovements[locale];
 	return (
 		<>
 			<PageHeader
-				eyebrow='Selected Work'
-				title='What changed when the system matched the workflow.'
-				description='Real engagement patterns and qualitative outcomes: no invented metrics, no inflated claims. Just what the problem was, what we built, and what it changed.'
-				primaryCTA={site.primaryCTA}
+				eyebrow={copy.workEyebrow}
+				title={copy.workPageTitle}
+				description={copy.workPageDescription}
+				primaryCTA={localizedSite[locale].primaryCTA}
 			/>
-			<SectionWrapper>
-				<div className='grid gap-4 md:grid-cols-3'>
-					{caseStudies.map((caseStudy) => (
-						<CaseStudyCard
-							key={caseStudy.slug}
-							caseStudy={caseStudy}
-						/>
-					))}
-				</div>
-			</SectionWrapper>
-			<SectionWrapper
-				spacing='compact'
-				className='pt-0'>
-				<BookingCTA
-					title='Facing a similar problem?'
-					description="Book a Platform Audit and we'll map how your workflow could run on a system built for it."
-					showSecondary={false}
+			<SectionWrapper reveal={false} analyticsSection='selected_work'>
+				<WorkBrowser
+					projects={getProjects(locale)}
+					locale={locale}
+					headingLevel={2}
 				/>
+			</SectionWrapper>
+			<SectionWrapper spacing='compact' reveal={false}>
+				<BookingCTA showSecondary={false} />
 			</SectionWrapper>
 		</>
 	);

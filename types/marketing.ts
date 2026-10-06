@@ -69,6 +69,7 @@ export type CaseStudy = {
 	slug: string;
 	title: string;
 	href: string;
+	liveUrl?: string;
 	industry: string;
 	projectType: string;
 	summary: string;
@@ -81,14 +82,21 @@ export type CaseStudy = {
 	modules: string[];
 	stack: string[];
 	meaning: string;
+	/** Adapts the shared screenshot treatment for naturally dark product UIs. */
 	/** Product screenshot used as visual proof (cards + detail page). */
 	image: {
 		src: string;
 		alt: string;
 	};
+	snapshots?: {
+		src: string;
+		alt: string;
+		caption: string;
+	}[];
 };
 
 export type PricingRange = {
+	id: 'audit' | 'starter' | 'focused' | 'expanded';
 	name: string;
 	range: string;
 	description: string;

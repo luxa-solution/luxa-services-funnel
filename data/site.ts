@@ -1,23 +1,22 @@
 import type { CTA } from '@/types/marketing';
+import { business } from '@/data/business';
 
 export const site = {
-	name: 'Luxa',
+	name: business.brandName,
+	url: business.websiteUrl,
 	description:
-		'Luxa designs dashboards, LMS platforms, and internal systems that bring workflows, reporting, users, and payments into one operating layer.',
-	/**
-	 * Contact placeholders, swap these two values when the real inbox and
-	 * scheduling link exist. Everything on the site reads from here.
-	 */
+		'Luxa builds custom learning platforms, dashboards, internal tools, and customer portals that help teams manage records, follow up on work, and serve their users.',
+	/** Central contact details used by every booking and email CTA. */
 	contact: {
-		email: 'hello@luxa.example',
-		calendlyUrl: 'https://calendly.com/luxa/consultation',
+		email: business.contact.email,
+		calendlyUrl: business.contact.bookingUrl,
 	},
 	primaryCTA: {
-		label: 'Start Your Audit',
-		href: '/audit',
+		label: 'Book a Platform Audit',
+		href: '/book-call',
 	} satisfies CTA,
 	secondaryCTA: {
-		label: 'View Selected Work',
+		label: 'View Case Studies',
 		href: '/case-studies',
 	} satisfies CTA,
 	verticals: [

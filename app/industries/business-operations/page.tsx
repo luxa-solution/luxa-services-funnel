@@ -1,18 +1,20 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 import { IndustryPage } from '@/components/marketing/industry-page';
-import { industries } from '@/data/industries';
+import { getLocalizedIndustries } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
-const industry = industries.find(
-	(item) => item.slug === 'business-operations',
-)!;
+export const metadata = pageMetadata(
+	'/industries/business-operations',
+	'Luxa for Business Operations',
+	'Luxa builds dashboards and internal tools to connect job status, approvals, and reporting for teams managing deliveries, orders, and daily operations.',
+);
 
-export const metadata: Metadata = {
-	title: 'Luxa for Business Operations',
-	description:
-		'Dashboards and internal systems for operations teams, executive overviews, approval workflows, audit logs, and reporting that replaces spreadsheet coordination.',
-};
+export default async function BusinessOperationsIndustryPage() {
+	const locale = await getServerLocale();
+	const industry = getLocalizedIndustries(locale).find(
+		(item) => item.slug === 'business-operations',
+	)!;
 
-export default function BusinessOperationsIndustryPage() {
 	return <IndustryPage industry={industry} />;
 }

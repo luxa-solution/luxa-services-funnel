@@ -21,26 +21,28 @@ export function CTAButtonGroup({
 	return (
 		<div
 			className={cn(
-				'flex flex-col gap-3 sm:flex-row sm:items-center',
+				'flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6',
 				className,
-			)}>
+			)}
+		>
 			{primaryCTA ? (
 				<Button
 					size='lg'
-					className='h-11 px-6 text-sm font-semibold shadow-[0_0_24px_-6px_rgba(56,189,248,0.5)]'
-					render={<Link href={primaryCTA.href} />}>
+					className='min-h-12 w-full px-6 text-sm font-semibold sm:w-auto'
+					render={<Link href={primaryCTA.href} />}
+				>
 					{primaryCTA.label}
-					<ArrowRightIcon data-icon='inline-end' />
+					<ArrowRightIcon data-icon='inline-end' className='rtl-flip' />
 				</Button>
 			) : null}
 			{secondaryCTA ? (
-				<Button
-					size='lg'
-					variant='outline'
-					className='h-11 px-6 text-sm font-medium'
-					render={<Link href={secondaryCTA.href} />}>
+				<Link
+					href={secondaryCTA.href}
+					className='inline-flex min-h-12 items-center gap-2 text-sm font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50'
+				>
 					{secondaryCTA.label}
-				</Button>
+					<ArrowRightIcon aria-hidden className='size-4 rtl-flip' />
+				</Link>
 			) : null}
 		</div>
 	);

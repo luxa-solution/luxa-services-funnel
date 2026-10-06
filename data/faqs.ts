@@ -2,43 +2,43 @@ import type { FAQ } from '@/types/marketing';
 
 export const faqs: FAQ[] = [
 	{
-		question: 'Is Luxa a software agency?',
+		question: 'What could Luxa help our team do more easily?',
 		answer:
-			'Luxa is a custom platform partner focused on LMS platforms, dashboards, internal tools, and SaaS portals. We diagnose the operational problem first, then build the system that solves it.',
+			'We help teams bring learning, reporting, approvals, and customer access into systems that fit their work. That might mean improving an existing tool or building a learning platform, dashboard, internal system, or portal. We start with the task you want to make easier.',
 	},
 	{
-		question: 'Do you sell fixed packages?',
+		question: 'Can we shape the project around our priorities?',
 		answer:
-			'No. Pricing ranges are guidance only, because scope depends on workflows, roles, data, integrations, and launch expectations. The Platform Audit produces a concrete range for your specific build.',
+			'Yes. We agree the scope around what matters to your organisation, with room to discuss a smaller first phase. Pricing guidance helps you plan; the proposal explains the work and cost before you commit.',
 	},
 	{
-		question: 'What happens in a Platform Audit?',
+		question: 'How can a Platform Audit help us move forward?',
 		answer:
-			'Luxa reviews your current process, tools, and roles, identifies the highest-value platform opportunities, and recommends a scoped build path with a realistic investment range.',
+			'We talk through your current process, where it gets difficult, and what you want to change. From there, we discuss whether to improve your tools, investigate a custom build, or do more planning.',
 	},
 	{
-		question: 'Can Luxa work with our existing tools?',
+		question: 'Can we keep the tools that already work well?',
 		answer:
-			'Yes. The audit identifies which tools should stay, which workflows need custom software, and which integrations matter. Replacing everything at once is rarely the right answer.',
+			'Yes. We look at what is working, what needs to connect, and where your team still has to repeat work. Keeping useful tools can be part of the plan; we recommend replacements only where there is a clear reason.',
 	},
 	{
-		question: 'How long does a typical build take?',
+		question: 'How do we get from an idea to something our team can use?',
 		answer:
-			'It depends on scope. Focused builds often ship their first working milestone within weeks of the blueprint being approved. The audit gives you a realistic timeline before you commit.',
+			'The timing depends on the tasks, integrations, and testing involved. We agree on a delivery plan once the scope is understood, with milestones you can review along the way.',
 	},
 	{
-		question: 'Who owns the platform after launch?',
+		question: 'Will we have control of our platform as we grow?',
 		answer:
-			'You do. Luxa builds on standard, widely supported technology, Next.js, TypeScript, Postgres, and hands over code, documentation, and infrastructure access.',
+			'You do. Luxa builds on standard, widely supported technology chosen for your project, then hands over code, documentation, and infrastructure access.',
 	},
 	{
-		question: "What if we're not sure what we need yet?",
+		question: 'Can you help us turn a rough idea into a clear plan?',
 		answer:
-			"That's exactly what the Platform Audit is for. Many teams arrive with a symptom, slow reporting, spreadsheet chaos, a limiting LMS, and leave with a mapped system and a phased plan.",
+			'You can start with a problem: checking who has paid, following up on an approval, or finding the latest figures. We’ll ask questions to understand it before discussing software.',
 	},
 	{
-		question: 'Do you provide support after launch?',
+		question: 'How can we keep improving after launch?',
 		answer:
-			'Yes. Care Plans cover monitoring, fixes, and iterative improvements. Platforms evolve with the business, and most clients continue with a monthly retainer after launch.',
+			'Yes. We can agree on a Care Plan for monitoring, fixes, and further improvements. We discuss the scope and cost of ongoing support separately.',
 	},
 ];

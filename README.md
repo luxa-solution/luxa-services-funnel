@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Luxa Funnel
 
-## Getting Started
+Next.js funnel for Luxa’s custom dashboards, LMS platforms, internal tools, and SaaS portals. The primary conversion is a Platform Audit.
 
-First, run the development server:
+## Local development
+
+Requirements: Node.js 20+ and npm.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Useful checks:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+```
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
+Business-owned values live in one place:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `data/business.ts`: public email, booking URL, and investment ranges.
+- `app/globals.css`: the three brand color primitives and derived theme tokens.
+- `data/localized.ts`: shared English and Arabic interface copy.
+- `data/localized-marketing.ts`: localized solution, industry, pricing, and case-study content.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Do not repeat contact details, prices, or color literals inside components.
 
-## Deploy on Vercel
+Brand colors:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Light: `#FBFCFD`
+- Teal: `#12BBBB`
+- Dark: `#1A1D22`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Environment
+
+Lead storage:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=<server-only secret>
+```
+
+Optional production analytics:
+
+```env
+NEXT_PUBLIC_UMAMI_HOST_URL=https://analytics.example.com
+NEXT_PUBLIC_UMAMI_WEBSITE_ID=<website UUID>
+NEXT_PUBLIC_UMAMI_ENABLED=true
+```
+
+Never expose the Supabase service-role key with a `NEXT_PUBLIC_` prefix. Analytics must not receive names, emails, companies, form messages, or other lead data.
+
+## Structure
+
+- `app/`: App Router pages, metadata, server actions, and global styles.
+- `components/marketing`: reusable funnel UI.
+- `components/audit`: Platform Audit flow.
+- `components/analytics`: analytics loader and event wiring.
+- `data/`: typed business and marketing content.
+- `lib/`: locale, theme, validation, analytics, and Supabase access.
+- `supabase/migrations`: lead-capture database migrations.
+
+Campaign links are managed by the private Luxa dashboard and resolved here through
+`/go/[code]`. See `docs/campaign-link-contract.md` for the shared schema and privacy
+boundary. Apply the dashboard-owned campaign migration before publishing short links.
+
+The Platform Audit uses the dashboard-aligned ICP taxonomy documented in
+`docs/icp-category-contract.md`. It submits stable values as `icp_category`; internal
+disqualification values are not exposed publicly.
+
+## Launch
+
+1. Apply `supabase/migrations` in filename order.
+2. Set production environment variables.
+3. Run all four checks above.
+4. Submit one test audit and confirm one `lead_submissions` row.
+5. Test email, booking, theme, language, and primary CTA links.
+6. Remove or mark the test lead as spam.
+
+If lead submission fails, verify the migration, deployment logs, Supabase URL, and server-only key.
+
+## Short audit funnel (September 2026)
+
+- Hero: name, email, organisation type, and platform need submit an enquiry in place using shadcn controls. All ten ICP segments plus Other industry are available.
+- Booking buttons navigate normally to `/book-call`, which embeds the on-demand scheduler. There is no booking modal. Successful enquiries offer booking with contact details transferred through tab-scoped session storage for up to fifteen minutes; names/emails are not placed in navigation URLs.
+- `/audit`: two steps collect need/industry and name/email. Challenge and company/website are optional. Qualification can happen during the call.
+- Apply `202609110001_allow_minimal_enquiries.sql` before deploying: the existing `company` column must accept NULL. The private dashboard should display absent qualification as unknown, not disqualified; validate its handling of nullable company values before release.
+- `data/business.ts` owns the Calendly URL. It currently points at the account landing page. Replace it with the actual Platform Audit event URL to remove event selection; configure that event to require only name/email beyond the chosen time. No event URL or duration is invented by the app.
+- Analytics version `2026-09-hero` distinguishes the redesigned hero and separates `booking_opened`, `booking_completed`, and persisted `lead_form_submitted`. Booking completion comes from a Calendly message whose origin and iframe source are checked. No invitee payload is sent to analytics. Browser completion events do not measure attendance; reconcile attended/qualified calls in the existing sales workflow.
+- Test enquiry success against a staging database with the migration applied. Retry and calendar failure paths preserve the page; a direct Calendly link remains available. The app does not create an email-delivery integration or promise a response deadline.
+
+See [homepage design decisions and research](docs/homepage-overhaul.md) for the reference review and measurement plan.

@@ -1,528 +1,510 @@
 'use client';
 
-import * as React from 'react';
-import Link from 'next/link';
-import {
-	ArrowLeftIcon,
-	ArrowRightIcon,
-	CalendarClockIcon,
-	CheckCircle2Icon,
-	MailIcon,
-} from 'lucide-react';
-
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { ArrowRightIcon, CheckIcon, ShieldCheckIcon } from 'lucide-react';
+import { submitLead } from '@/app/actions/submit-lead';
+import { AuditSelect } from '@/components/audit/audit-select';
+import { BookingButton } from '@/components/audit/booking';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
-import { mailtoHref, site } from '@/data/site';
+import { enquiryCopy, enquiryProjectTypes } from '@/data/audit';
+import { quoteCopy } from '@/data/quote';
+import {
+	publicIcpCategories,
+	getPublicIcpCategoryLabel,
+	type PublicIcpCategory,
+} from '@/data/icp-categories';
+import { useLocale } from '@/lib/locale-context';
+import { useTheme } from '@/lib/theme-context';
+import { getAnalyticsContext } from '@/lib/analytics/context';
+import { trackAnalyticsEvent } from '@/lib/analytics/client';
+import { readAttribution } from '@/lib/analytics/attribution';
+import {
+	validateEnquiryFields,
+	type EnquiryFields,
+	type EnquiryFieldError,
+} from '@/lib/leads/enquiry-fields';
 
-/* -------------------------------------------------------------------------
- * Options
- * ---------------------------------------------------------------------- */
-
-const projectTypes = [
-	'LMS / education platform',
-	'Business dashboard',
-	'Internal operations tool',
-	'SaaS portal',
-	'Rebuild of an existing system',
-	'Not sure yet',
-];
-
-const segments = [
-	'Education',
-	'Healthcare training',
-	'Business operations',
-	'SaaS',
-	'Other',
-];
-
-const systemStatuses = [
-	'Spreadsheets and manual tools',
-	"Off-the-shelf software we've outgrown",
-	'A custom system that needs rework',
-	'Starting from nothing',
-];
-
-const improveFirstOptions = [
-	'Reporting and visibility',
-	'Manual admin work',
-	'Customer or learner experience',
-	'Payments and billing',
-	'All of it: needs mapping',
-];
-
-const budgetRanges = [
-	'Exploring: audit first',
-	'$8k-$15k',
-	'$15k-$35k',
-	'$35k+',
-];
-
-const timelines = [
-	'As soon as possible',
-	'This quarter',
-	'Next quarter',
-	'Researching for later',
-];
-
-const decisionStages = [
-	'I can approve this',
-	"I'm preparing the case for a decision maker",
-	'Still exploring options',
-];
-
-const nextSteps = ['Email me first', 'Schedule a call', 'Send me next steps'];
-
-/* -------------------------------------------------------------------------
- * Form state
- * ---------------------------------------------------------------------- */
-
-type FormData = {
-	name: string;
-	email: string;
-	company: string;
-	website: string;
-	projectType: string;
-	segment: string;
-	systemStatus: string;
-	problems: string;
-	improveFirst: string;
-	budget: string;
-	timeline: string;
-	decisionStage: string;
-	context: string;
-	nextStep: string;
-};
-
-const initialData: FormData = {
-	name: '',
-	email: '',
-	company: '',
-	website: '',
-	projectType: '',
-	segment: '',
-	systemStatus: '',
-	problems: '',
-	improveFirst: '',
-	budget: '',
-	timeline: '',
-	decisionStage: '',
-	context: '',
-	nextStep: '',
-};
-
-const steps = [
-	{ label: 'Your business', hint: 'Who we should reply to.' },
-	{ label: 'What you need', hint: 'The kind of system on your mind.' },
-	{ label: "What's broken", hint: 'In your own words, no jargon needed.' },
-	{ label: 'Scope & timing', hint: 'Guidance, not commitment.' },
-	{ label: 'Final context', hint: 'How you want to move next.' },
-] as const;
-
-/** Required fields per step, checked before advancing. */
-const requiredByStep: Array<Array<keyof FormData>> = [
-	['name', 'email', 'company'],
-	['projectType', 'segment', 'systemStatus'],
-	['problems', 'improveFirst'],
-	['budget', 'timeline', 'decisionStage'],
-	['nextStep'],
-];
-
-/* -------------------------------------------------------------------------
- * Field building blocks
- * ---------------------------------------------------------------------- */
-
-function RadioCards({
-	legend,
-	value,
-	onChange,
-	options,
-	columns = 2,
+export function AuditForm({
+	compact: compactProp = false,
+	intent,
 }: {
-	legend: string;
-	value: string;
-	onChange: (value: string) => void;
-	options: string[];
-	columns?: 1 | 2;
+	compact?: boolean;
+	intent?: 'quote_request';
 }) {
-	return (
-		<fieldset className='space-y-3'>
-			<legend className='text-sm font-medium'>{legend}</legend>
-			<RadioGroup
-				value={value}
-				onValueChange={(next) => onChange(String(next))}
-				className={columns === 2 ? 'grid gap-2 sm:grid-cols-2' : 'grid gap-2'}>
-				{options.map((option) => (
-					<Label
-						key={option}
-						className='flex cursor-pointer items-center gap-3 rounded-xl border border-border/80 bg-background/60 px-4 py-3 text-sm font-normal transition-colors has-data-checked:border-primary/60 has-data-checked:bg-accent/60 hover:border-border'>
-						<RadioGroupItem value={option} />
-						{option}
-					</Label>
-				))}
-			</RadioGroup>
-		</fieldset>
-	);
-}
-
-/* -------------------------------------------------------------------------
- * Multi-step audit form
- * ---------------------------------------------------------------------- */
-
-export function AuditForm() {
-	const [step, setStep] = React.useState(0);
-	const [data, setData] = React.useState<FormData>(initialData);
-	const [error, setError] = React.useState<string | null>(null);
-	const [submitted, setSubmitted] = React.useState(false);
-	const headingRef = React.useRef<HTMLParagraphElement>(null);
-
-	const set = <K extends keyof FormData>(key: K, value: FormData[K]) => {
-		setData((prev) => ({ ...prev, [key]: value }));
-		setError(null);
+	const isQuote = intent === 'quote_request';
+	const compact = compactProp || isQuote;
+	const { locale } = useLocale();
+	const { resolvedTheme } = useTheme();
+	const copy = {
+		...enquiryCopy[locale],
+		...(isQuote ? quoteCopy[locale].form : {}),
 	};
-
-	function validateStep(index: number): string | null {
-		const missing = requiredByStep[index].filter((key) => !data[key].trim());
-		if (missing.length === 0) {
-			if (index === 0 && !/^\S+@\S+\.\S+$/.test(data.email)) {
-				return "That email doesn't look complete. Mind checking it?";
-			}
-			return null;
+	const id = useId();
+	const formType = isQuote
+		? ('quote_request' as const)
+		: compact
+			? ('quick_start' as const)
+			: ('platform_audit' as const);
+	const [step, setStep] = useState(1);
+	const [values, setValues] = useState<EnquiryFields>({
+		name: '',
+		email: '',
+		need: '',
+		industry: '',
+		note: '',
+		company: '',
+	});
+	const [pending, setPending] = useState(false);
+	const [error, setError] = useState('');
+	const [fieldErrors, setFieldErrors] = useState<
+		Partial<Record<keyof EnquiryFields, EnquiryFieldError>>
+	>({});
+	const [submitted, setSubmitted] = useState(false);
+	const heading = useRef<HTMLHeadingElement>(null);
+	const successHeading = useRef<HTMLHeadingElement>(null);
+	const started = useRef(false);
+	const completed = useRef(false);
+	const busy = useRef(false);
+	const key = useRef<string | null>(null);
+	const context = useRef(() => getAnalyticsContext(locale, resolvedTheme));
+	const currentStep = useRef(step);
+	const previousStep = useRef(step);
+	useEffect(() => {
+		context.current = () => getAnalyticsContext(locale, resolvedTheme);
+		currentStep.current = step;
+	}, [locale, resolvedTheme, step]);
+	useEffect(() => {
+		if (previousStep.current !== step) heading.current?.focus();
+		previousStep.current = step;
+	}, [step]);
+	useEffect(() => {
+		if (submitted) successHeading.current?.focus();
+	}, [submitted]);
+	useEffect(() => {
+		function abandon() {
+			if (started.current && !completed.current)
+				trackAnalyticsEvent(
+					'lead_form_abandoned',
+					{
+						...context.current(),
+						form: formType,
+						step: currentStep.current,
+						step_name: compact
+							? 'quick_start'
+							: currentStep.current === 1
+								? 'platform'
+								: 'contact',
+					},
+					{ dedupeKey: id },
+				);
 		}
-		return index === 2
-			? 'A sentence or two about the problem helps us prepare properly.'
-			: 'A couple of fields still need an answer before we continue.';
+		window.addEventListener('pagehide', abandon);
+		return () => {
+			window.removeEventListener('pagehide', abandon);
+			abandon();
+		};
+	}, [compact, formType, id]);
+	function start() {
+		if (started.current) return;
+		started.current = true;
+		trackAnalyticsEvent('lead_form_started', {
+			...context.current(),
+			form: formType,
+		});
 	}
-
-	function goNext() {
-		const problem = validateStep(step);
-		if (problem) {
-			setError(problem);
-			return;
-		}
-		setError(null);
-		setStep((current) => Math.min(current + 1, steps.length - 1));
-		headingRef.current?.focus();
+	function update(field: keyof EnquiryFields, value: string) {
+		start();
+		setValues((current) => ({ ...current, [field]: value }));
+		setFieldErrors((current) => ({ ...current, [field]: undefined }));
+		setError('');
 	}
-
-	function goBack() {
-		setError(null);
-		setStep((current) => Math.max(current - 1, 0));
-		headingRef.current?.focus();
-	}
-
-	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+	async function send(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
-		const problem = validateStep(step);
-		if (problem) {
-			setError(problem);
+		if (busy.current) return;
+		start();
+		const properties = {
+			...context.current(),
+			form: formType,
+			step,
+			step_name: compact
+				? ('quick_start' as const)
+				: step === 1
+					? ('platform' as const)
+					: ('contact' as const),
+			industry_segment: values.industry
+				? (values.industry as PublicIcpCategory)
+				: undefined,
+		};
+		const invalid = validateEnquiryFields(
+			values,
+			compact ? 'hero' : step === 1 ? 'needs' : 'contact',
+		);
+		setFieldErrors(invalid);
+		const firstError = Object.keys(invalid)[0] as
+			keyof EnquiryFields | undefined;
+		if (firstError) {
+			trackAnalyticsEvent('lead_form_validation_failed', {
+				...properties,
+				field_category:
+					firstError === 'name' || firstError === 'email'
+						? 'contact'
+						: 'platform',
+				reason: invalid[firstError] === 'email' ? 'email' : 'required',
+			});
+			window.requestAnimationFrame(() =>
+				document.getElementById(`${id}-${firstError}`)?.focus(),
+			);
 			return;
 		}
-		// TODO(backend): persist the audit submission (Supabase) and send the
-		// confirmation email (Resend) once the backend phase begins. Until then
-		// this is a polished frontend flow only.
-		setSubmitted(true);
+		if (!compact && step === 1) {
+			trackAnalyticsEvent('lead_form_step_completed', properties, {
+				dedupeKey: `${id}:1`,
+			});
+			setStep(2);
+			return;
+		}
+		busy.current = true;
+		setPending(true);
+		setError('');
+		try {
+			key.current ??= crypto.randomUUID();
+			const base = {
+				idempotencyKey: key.current,
+				locale,
+				pathname: window.location.pathname,
+				attribution: readAttribution(),
+				honeypot: String(
+					new FormData(event.currentTarget).get('fax_number') ?? '',
+				),
+				fullName: values.name,
+				email: values.email,
+				projectType: values.need,
+				icp_category: values.industry as PublicIcpCategory,
+			};
+			const result = await submitLead(
+				compact
+					? {
+							...base,
+							formType: 'quick_start',
+							...(isQuote
+								? { intent: 'quote_request' as const, projectNote: values.note }
+								: {}),
+						}
+					: {
+							...base,
+							formType: 'platform_audit',
+							company: values.company,
+							problems: values.note,
+						},
+			);
+			if (!result.success) {
+				setError(result.code === 'rate_limited' ? copy.rateError : copy.error);
+				return;
+			}
+			completed.current = true;
+			trackAnalyticsEvent('lead_form_step_completed', properties, {
+				dedupeKey: `${id}:${step}`,
+			});
+			trackAnalyticsEvent(
+				'lead_form_submitted',
+				{
+					...context.current(),
+					form: formType,
+					industry_segment: values.industry as PublicIcpCategory,
+				},
+				{ dedupeKey: id },
+			);
+			setSubmitted(true);
+		} catch {
+			setError(copy.error);
+		} finally {
+			busy.current = false;
+			setPending(false);
+		}
 	}
-
-	/* ----- Success state ----- */
-	if (submitted) {
+	const inputClass =
+		'min-h-12 rounded-none bg-background/70 px-3.5 py-3 text-base transition-colors hover:border-primary/60 md:min-h-12 md:px-3.5 md:py-3 md:text-sm';
+	const errorText = (field: keyof EnquiryFields) =>
+		fieldErrors[field] === 'email'
+			? copy.emailError
+			: fieldErrors[field] === 'too_long'
+				? copy.tooLongError
+				: copy.requiredError;
+	function fieldError(field: keyof EnquiryFields) {
+		return fieldErrors[field] ? (
+			<p
+				id={`${id}-${field}-error`}
+				className='mt-2 flex gap-1.5 text-xs leading-5 text-destructive'
+				role='alert'
+			>
+				<span aria-hidden>!</span>
+				{errorText(field)}
+			</p>
+		) : null;
+	}
+	function label(field: keyof EnquiryFields, text: string, optional = false) {
 		return (
-			<div
-				role='status'
-				className='surface-liquid-glass rounded-2xl border-primary/25 p-8 md:p-10'>
-				<CheckCircle2Icon
-					className='size-8 text-accent-teal'
-					aria-hidden
+			<Label
+				htmlFor={`${id}-${field}`}
+				className='mb-2.5 flex gap-1.5 text-[13px] font-medium'
+			>
+				{text}
+				<span className='font-normal text-muted-foreground'>
+					{optional ? `(${copy.optional})` : '*'}
+				</span>
+			</Label>
+		);
+	}
+	function textField(
+		field: 'name' | 'email' | 'company',
+		title: string,
+		placeholder?: string,
+	) {
+		return (
+			<div className='min-w-0'>
+				{label(field, title, field === 'company')}
+				<Input
+					id={`${id}-${field}`}
+					name={field}
+					type={field === 'email' ? 'email' : 'text'}
+					autoComplete={
+						field === 'name'
+							? 'name'
+							: field === 'email'
+								? 'email'
+								: 'organization'
+					}
+					required={field !== 'company'}
+					value={values[field]}
+					onChange={(event) => update(field, event.target.value)}
+					placeholder={placeholder}
+					maxLength={field === 'name' ? 120 : field === 'email' ? 254 : 160}
+					aria-invalid={Boolean(fieldErrors[field])}
+					aria-describedby={
+						fieldErrors[field] ? `${id}-${field}-error` : undefined
+					}
+					className={inputClass}
 				/>
-				<h2 className='mt-4 text-2xl font-semibold tracking-tight'>
-					Your audit request is in.
-				</h2>
-				<p className='mt-3 max-w-lg leading-7 text-muted-foreground'>
-					We&apos;ll review your context and reply
-					{data.nextStep === 'Schedule a call'
-						? ' with call times'
-						: ' by email'}{' '}
-					, usually within one working day. If you&apos;d rather not wait, pick
-					a time now.
-				</p>
-				<div className='mt-6 flex flex-wrap gap-3'>
-					<Button
-						className='h-10'
-						render={
-							<a
-								href={site.contact.calendlyUrl}
-								target='_blank'
-								rel='noopener noreferrer'
-							/>
-						}>
-						<CalendarClockIcon data-icon='inline-start' />
-						Schedule the call
-					</Button>
-					<Button
-						variant='outline'
-						className='h-10'
-						render={<a href={mailtoHref} />}>
-						<MailIcon data-icon='inline-start' />
-						Email Luxa
-					</Button>
-					<Button
-						variant='ghost'
-						className='h-10'
-						render={<Link href='/book-call' />}>
-						What the call covers
-						<ArrowRightIcon data-icon='inline-end' />
-					</Button>
-				</div>
+				{fieldError(field)}
 			</div>
 		);
 	}
-
-	const isLastStep = step === steps.length - 1;
-
+	function selectField(
+		field: 'need' | 'industry',
+		title: string,
+		placeholder: string,
+		items: { value: string; label: string }[],
+	) {
+		return (
+			<div className='min-w-0'>
+				{label(field, title)}
+				<AuditSelect
+					id={`${id}-${field}`}
+					value={values[field]}
+					onValueChange={(value) => update(field, value)}
+					items={items}
+					placeholder={placeholder}
+					disabled={pending}
+					invalid={Boolean(fieldErrors[field])}
+					describedBy={fieldErrors[field] ? `${id}-${field}-error` : undefined}
+				/>
+				{fieldError(field)}
+			</div>
+		);
+	}
+	const panelClass = 'surface-glass relative rounded-xl p-5 sm:p-8';
+	if (submitted)
+		return (
+			<div className={`${panelClass} flex min-h-96 flex-col justify-center`}>
+				<span className='mb-6 flex size-12 items-center justify-center rounded-none border border-primary/25 bg-primary/10 text-brand-readable'>
+					<CheckIcon className='size-5' aria-hidden />
+				</span>
+				<h2
+					ref={successHeading}
+					tabIndex={-1}
+					className='text-3xl leading-tight font-semibold tracking-tight outline-none'
+				>
+					{copy.success}
+				</h2>
+				<p className='mt-4 text-sm leading-7 text-muted-foreground'>
+					{copy.successDescription}
+				</p>
+				<BookingButton
+					name={values.name}
+					email={values.email}
+					className='mt-7 min-h-12 w-full rounded-none'
+				/>
+			</div>
+		);
 	return (
 		<form
-			onSubmit={handleSubmit}
+			onSubmit={send}
 			noValidate
-			className='surface-premium rounded-2xl p-6 md:p-10'>
-			{/* Progress */}
-			<div className='mb-8'>
-				<div className='flex items-baseline justify-between gap-4'>
-					<p
-						ref={headingRef}
-						tabIndex={-1}
-						className='text-sm font-semibold tracking-tight outline-none'>
-						<span className='font-mono text-xs text-primary'>
-							Step {step + 1} of {steps.length}
-						</span>
-						<span className='mx-2 text-border/60'>|</span>
-						{steps[step].label}
+			className={panelClass}
+			aria-labelledby={`${id}-title`}
+		>
+			<div className='mb-6'>
+				<p
+					aria-live='polite'
+					className='mb-3 text-sm font-medium text-muted-foreground'
+				>
+					{compact
+						? copy.heroEyebrow
+						: locale === 'ar'
+							? `الخطوة ${step} من 2`
+							: `Step ${step} of 2`}
+				</p>
+				<h2
+					id={`${id}-title`}
+					ref={heading}
+					tabIndex={-1}
+					className='text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.035em] outline-none'
+				>
+					{compact ? copy.heroTitle : step === 1 ? copy.needs : copy.details}
+				</h2>
+				{compact && (
+					<p className='mt-3 text-sm leading-6 text-muted-foreground'>
+						{copy.heroDescription}
 					</p>
-					<p className='hidden text-xs text-muted-foreground sm:block'>
-						{steps[step].hint}
-					</p>
-				</div>
+				)}
+			</div>
+			{!compact && (
 				<div
+					className='mb-6 h-1 bg-muted'
 					role='progressbar'
-					aria-valuemin={1}
-					aria-valuemax={steps.length}
-					aria-valuenow={step + 1}
-					aria-label='Audit form progress'
-					className='mt-3 h-1 overflow-hidden rounded-full bg-border/60'>
+					aria-label={locale === 'ar' ? 'تقدم الاستفسار' : 'Enquiry progress'}
+					aria-valuemin={0}
+					aria-valuemax={2}
+					aria-valuenow={step}
+					aria-valuetext={
+						locale === 'ar'
+							? 'الخطوة ' + step + ' من 2'
+							: 'Step ' + step + ' of 2'
+					}
+				>
 					<div
-						className='h-full rounded-full bg-linear-to-r from-primary to-accent-violet transition-[width] duration-500 ease-out'
-						style={{ width: `${((step + 1) / steps.length) * 100}%` }}
+						className='h-full bg-primary'
+						style={{ width: (step / 2) * 100 + '%' }}
 					/>
 				</div>
-			</div>
-
-			{/* Steps */}
-			<div
-				key={step}
-				className='animate-step-in space-y-7'>
-				{step === 0 ? (
-					<div className='grid gap-6 sm:grid-cols-2'>
-						<div className='space-y-2'>
-							<Label htmlFor='audit-name'>Full name</Label>
-							<Input
-								id='audit-name'
-								name='name'
-								autoComplete='name'
-								value={data.name}
-								onChange={(e) => set('name', e.target.value)}
-								required
-							/>
-						</div>
-						<div className='space-y-2'>
-							<Label htmlFor='audit-email'>Work email</Label>
-							<Input
-								id='audit-email'
-								name='email'
-								type='email'
-								autoComplete='email'
-								value={data.email}
-								onChange={(e) => set('email', e.target.value)}
-								required
-							/>
-						</div>
-						<div className='space-y-2'>
-							<Label htmlFor='audit-company'>Company</Label>
-							<Input
-								id='audit-company'
-								name='company'
-								autoComplete='organization'
-								value={data.company}
-								onChange={(e) => set('company', e.target.value)}
-								required
-							/>
-						</div>
-						<div className='space-y-2'>
-							<Label htmlFor='audit-website'>
-								Website{' '}
-								<span className='font-normal text-muted-foreground'>
-									(optional)
-								</span>
-							</Label>
-							<Input
-								id='audit-website'
-								name='website'
-								type='url'
-								inputMode='url'
-								placeholder='https://'
-								value={data.website}
-								onChange={(e) => set('website', e.target.value)}
-							/>
-						</div>
+			)}
+			<p className='mb-4 text-xs text-muted-foreground'>
+				{locale === 'ar' ? '* حقول مطلوبة' : '* Required fields'}
+			</p>
+			<fieldset disabled={pending} className='space-y-5'>
+				<div className='hidden' aria-hidden>
+					<label htmlFor={`${id}-fax`}>Fax</label>
+					<input
+						id={`${id}-fax`}
+						name='fax_number'
+						tabIndex={-1}
+						autoComplete='off'
+					/>
+				</div>
+				{(compact || step === 2) && (
+					<div className={compact ? 'grid gap-5 sm:grid-cols-2' : 'grid gap-5'}>
+						{textField('name', copy.name, copy.namePlaceholder)}
+						{textField('email', copy.email, copy.emailPlaceholder)}
 					</div>
-				) : null}
-
-				{step === 1 ? (
+				)}
+				{(compact || step === 1) && (
 					<>
-						<RadioCards
-							legend='What kind of system do you need?'
-							value={data.projectType}
-							onChange={(v) => set('projectType', v)}
-							options={projectTypes}
-						/>
-						<RadioCards
-							legend='Which world are you operating in?'
-							value={data.segment}
-							onChange={(v) => set('segment', v)}
-							options={segments}
-						/>
-						<RadioCards
-							legend='What runs the operation today?'
-							value={data.systemStatus}
-							onChange={(v) => set('systemStatus', v)}
-							options={systemStatuses}
-						/>
+						{selectField(
+							'industry',
+							copy.industry,
+							copy.industryPlaceholder,
+							publicIcpCategories.map((category) => ({
+								value: category.value,
+								label: getPublicIcpCategoryLabel(category.value, locale)!,
+							})),
+						)}
+						{selectField(
+							'need',
+							copy.need,
+							copy.needPlaceholder,
+							enquiryProjectTypes.map((value, index) => ({
+								value,
+								label: copy.options[index],
+							})),
+						)}
+						{(!compact || isQuote) && (
+							<div>
+								{label('note', copy.note, true)}
+								<Textarea
+									id={`${id}-note`}
+									value={values.note}
+									onChange={(event) => update('note', event.target.value)}
+									rows={3}
+									maxLength={1000}
+									aria-invalid={Boolean(fieldErrors.note)}
+									aria-describedby={`${id}-note-hint${fieldErrors.note ? ` ${id}-note-error` : ''}`}
+									className='rounded-none bg-background/70 px-3.5 py-3 text-base md:text-sm'
+								/>
+								<p
+									id={`${id}-note-hint`}
+									className='mt-2 text-xs leading-5 text-muted-foreground'
+								>
+									{copy.noteHint}
+								</p>
+								{fieldError('note')}
+							</div>
+						)}
 					</>
-				) : null}
-
-				{step === 2 ? (
-					<>
-						<div className='space-y-2'>
-							<Label htmlFor='audit-problems'>
-								What&apos;s breaking down right now?
-							</Label>
-							<Textarea
-								id='audit-problems'
-								name='problems'
-								rows={5}
-								placeholder="Manual reporting, scattered spreadsheets, a template LMS you've outgrown."
-								value={data.problems}
-								onChange={(e) => set('problems', e.target.value)}
-								required
-							/>
-							<p className='text-xs leading-5 text-muted-foreground'>
-								Plain language is perfect; this is what we read before the call.
-							</p>
-						</div>
-						<RadioCards
-							legend='What must improve first?'
-							value={data.improveFirst}
-							onChange={(v) => set('improveFirst', v)}
-							options={improveFirstOptions}
-						/>
-					</>
-				) : null}
-
-				{step === 3 ? (
-					<>
-						<RadioCards
-							legend='Budget range'
-							value={data.budget}
-							onChange={(v) => set('budget', v)}
-							options={budgetRanges}
-						/>
-						<RadioCards
-							legend='Timeline'
-							value={data.timeline}
-							onChange={(v) => set('timeline', v)}
-							options={timelines}
-						/>
-						<RadioCards
-							legend='Where are you in the decision?'
-							value={data.decisionStage}
-							onChange={(v) => set('decisionStage', v)}
-							options={decisionStages}
-							columns={1}
-						/>
-						<p className='text-xs leading-5 text-muted-foreground'>
-							Ranges are guidance only. The audit turns them into a real number.
-						</p>
-					</>
-				) : null}
-
-				{step === 4 ? (
-					<>
-						<div className='space-y-2'>
-							<Label htmlFor='audit-context'>
-								Anything else we should know?{' '}
-								<span className='font-normal text-muted-foreground'>
-									(optional)
-								</span>
-							</Label>
-							<Textarea
-								id='audit-context'
-								name='context'
-								rows={4}
-								placeholder='Existing tools, team size, deadlines, compliance requirements.'
-								value={data.context}
-								onChange={(e) => set('context', e.target.value)}
-							/>
-						</div>
-						<RadioCards
-							legend='Preferred next step'
-							value={data.nextStep}
-							onChange={(v) => set('nextStep', v)}
-							options={nextSteps}
-						/>
-					</>
-				) : null}
-			</div>
-
-			{/* Error */}
-			<div
-				aria-live='polite'
-				className='min-h-6 pt-4'>
-				{error ? <p className='text-sm text-destructive'>{error}</p> : null}
-			</div>
-
-			{/* Navigation */}
-			<div className='mt-2 flex flex-col-reverse gap-3 border-t border-border/60 pt-6 sm:flex-row sm:items-center sm:justify-between'>
-				{step > 0 ? (
-					<Button
-						type='button'
-						variant='ghost'
-						className='h-10 text-muted-foreground hover:text-foreground'
-						onClick={goBack}>
-						<ArrowLeftIcon data-icon='inline-start' />
-						Back
-					</Button>
-				) : (
-					<p className='text-xs leading-5 text-muted-foreground'>
-						No commitment. We reply with honest guidance either way.
+				)}
+				{!compact && step === 2 && textField('company', copy.company)}
+				{error && (
+					<p role='alert' className='text-sm leading-6 text-destructive'>
+						{error}
 					</p>
 				)}
-				{isLastStep ? (
+				<div className='flex gap-3 pt-1'>
+					{!compact && step === 2 && (
+						<Button
+							type='button'
+							variant='outline'
+							className='min-h-12 rounded-none'
+							onClick={() => {
+								trackAnalyticsEvent('lead_form_step_back', {
+									...context.current(),
+									form: formType,
+									step,
+									step_name: 'contact',
+								});
+								setError('');
+								setFieldErrors({});
+								setStep(1);
+							}}
+						>
+							{copy.back}
+						</Button>
+					)}
 					<Button
 						type='submit'
-						className='h-11 px-8 shadow-[0_0_24px_-8px_var(--color-primary)]'>
-						Request my Platform Audit
-						<ArrowRightIcon data-icon='inline-end' />
+						className='min-h-12 flex-1 rounded-none px-4 text-sm font-semibold'
+						aria-busy={pending}
+					>
+						{pending
+							? copy.submitting
+							: !compact && step === 1
+								? copy.next
+								: copy.submit}
+						<ArrowRightIcon className='ms-auto size-4 rtl-flip' aria-hidden />
 					</Button>
-				) : (
-					<Button
-						type='button'
-						className='h-11 px-8'
-						onClick={goNext}>
-						Continue
-						<ArrowRightIcon data-icon='inline-end' />
-					</Button>
-				)}
+				</div>
+			</fieldset>
+			{compact && (
+				<p className='mt-3 text-center text-xs leading-5 text-muted-foreground'>
+					{copy.nextHint}
+				</p>
+			)}
+			<div className='mt-6 flex items-start gap-2.5 border-t border-border/70 pt-4 text-[11px] leading-5 text-muted-foreground'>
+				<ShieldCheckIcon className='mt-0.5 size-4 shrink-0' aria-hidden />
+				<p>{copy.privacy}</p>
 			</div>
+			{error && <BookingButton className='mt-4 min-h-11 w-full rounded-none' />}
 		</form>
 	);
 }

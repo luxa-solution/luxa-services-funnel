@@ -6,13 +6,13 @@ export const industries: Industry[] = [
 		title: 'Luxa for Education',
 		href: '/industries/education',
 		summary:
-			"Custom learning and admin platforms for education businesses whose delivery model doesn't fit off-the-shelf tools.",
+			'Connect student enrolment, fees, lessons, and staff records in software designed for your school or learning programme.',
 		commonNeeds: ['Learner portals', 'Cohort management', 'Admin workflows'],
 		hero: {
 			eyebrow: 'Luxa for Education',
-			title: 'Learning platforms built around how you actually teach.',
+			title: 'Who is enrolled, who has paid, and who needs help?',
 			description:
-				'Course businesses, academies, and education teams use Luxa to replace template LMS tools and spreadsheet operations with a platform shaped around their programs, learners, and staff.',
+				'These should be straightforward questions for a school or online academy. We build learning and admin platforms that connect student records with payments, lessons, and progress.',
 		},
 		pains: [
 			{
@@ -79,7 +79,7 @@ export const industries: Industry[] = [
 		title: 'Luxa for Healthcare Training',
 		href: '/industries/healthcare-training',
 		summary:
-			'Structured training platforms that give healthcare training teams reliable delivery, progress visibility, and operational rigor.',
+			'Help hospital and clinic training teams track assignments, completion, and renewals without searching through separate files.',
 		commonNeeds: [
 			'Training delivery',
 			'Progress visibility',
@@ -87,9 +87,9 @@ export const industries: Industry[] = [
 		],
 		hero: {
 			eyebrow: 'Luxa for Healthcare Training',
-			title: 'Training delivery with the rigor your programs demand.',
+			title: 'Know who has completed training before the deadline.',
 			description:
-				'Healthcare training teams use Luxa to run structured programs with clear progress tracking, coordinator oversight, and records that hold up to operational scrutiny.',
+				'When completion records sit in spreadsheets and certificates arrive by email, coordinators spend time checking who is up to date. We build tools to organise staff training, reminders, and records.',
 		},
 		pains: [
 			{
@@ -120,7 +120,7 @@ export const industries: Industry[] = [
 			'Coordinator dashboard',
 			'Requirement & renewal tracking',
 			'Assessments & sign-offs',
-			'Audit-ready training records',
+			'Training records for internal review',
 		],
 		workflow: {
 			title: 'Example: requirement tracking',
@@ -156,13 +156,13 @@ export const industries: Industry[] = [
 		title: 'Luxa for Business Operations',
 		href: '/industries/business-operations',
 		summary:
-			'Dashboards and internal systems for operations teams replacing scattered spreadsheets and manual coordination.',
+			'Connect work status, approvals, and reports for teams managing deliveries, orders, properties, or day-to-day operations.',
 		commonNeeds: ['Workflow dashboards', 'Internal tools', 'Process clarity'],
 		hero: {
 			eyebrow: 'Luxa for Business Operations',
-			title: 'Operational visibility instead of operational guesswork.',
+			title: 'Which jobs are delayed, and who is handling them?',
 			description:
-				'Operations teams use Luxa to replace spreadsheet coordination with dashboards, approval workflows, and internal tools that show the real state of the business.',
+				'A logistics manager may need delivery updates. A factory team may need order status. We build dashboards and internal tools so the answer is in the record, with someone responsible for the next step.',
 		},
 		pains: [
 			{
@@ -229,13 +229,13 @@ export const industries: Industry[] = [
 		title: 'Luxa for SaaS Founders',
 		href: '/industries/saas-founders',
 		summary:
-			'Portal and platform builds for founders who need a credible product surface, from validated MVP to scalable platform.',
+			'Customer accounts and admin tools for founders taking a software product beyond its first version.',
 		commonNeeds: ['Customer portals', 'MVP workflows', 'Admin experiences'],
 		hero: {
 			eyebrow: 'Luxa for SaaS Founders',
-			title: 'A product platform, not a prototype with a payment link.',
+			title: 'Your customers need more than the first version.',
 			description:
-				'SaaS founders use Luxa to build the platform layer their product needs: auth, billing, customer dashboards, and admin consoles engineered to survive growth.',
+				'As people start using the product, account changes, billing questions, and support take more of your time. We build the customer and admin tools that help you handle that work.',
 		},
 		pains: [
 			{
@@ -291,7 +291,7 @@ export const industries: Industry[] = [
 				},
 			],
 		},
-		caseStudySlug: 'founder-portal-mvp',
+		caseStudySlug: 'restock-platform-admin-console',
 		auditNote:
 			'Use the Platform Audit to separate what your MVP proved from what your platform now requires.',
 	},

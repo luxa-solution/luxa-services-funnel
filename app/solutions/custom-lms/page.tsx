@@ -1,16 +1,20 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 import { SolutionPage } from '@/components/marketing/solution-page';
-import { solutions } from '@/data/solutions';
+import { getLocalizedSolutions } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
-const solution = solutions.find((item) => item.slug === 'custom-lms')!;
+export const metadata = pageMetadata(
+	'/solutions/custom-lms',
+	'Custom LMS Platforms',
+	'Custom learning platforms from Luxa that connect enrolment, payments, lessons, and student progress with the way your team teaches.',
+);
 
-export const metadata: Metadata = {
-	title: 'Custom LMS Platforms',
-	description:
-		'Luxa builds custom LMS platforms for course businesses, academies, and training companies, student portals, paid enrollment, course delivery, and admin operations.',
-};
+export default async function CustomLMSPage() {
+	const locale = await getServerLocale();
+	const solution = getLocalizedSolutions(locale).find(
+		(item) => item.slug === 'custom-lms',
+	)!;
 
-export default function CustomLMSPage() {
 	return <SolutionPage solution={solution} />;
 }

@@ -1,147 +1,86 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRightIcon } from 'lucide-react';
-
-import { BookingCTA } from '@/components/marketing/booking-cta';
-import { CaseStudyCard } from '@/components/marketing/case-study-card';
 import { HeroSection } from '@/components/marketing/hero-section';
-import { IndustryCard } from '@/components/marketing/industry-card';
-import { ProcessTimeline } from '@/components/marketing/process-timeline';
+import { CapabilityStory } from '@/components/marketing/capability-story';
+import { IndustryStories } from '@/components/marketing/industry-stories';
+import { AuditStory } from '@/components/marketing/audit-story';
+import { ProblemSection } from '@/components/marketing/problem-section';
+import { SelectedWork } from '@/components/marketing/selected-work';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
-import { SolutionCard } from '@/components/marketing/solution-card';
-import { Button } from '@/components/ui/button';
-import { caseStudies } from '@/data/case-studies';
-import { industries } from '@/data/industries';
-import { processSteps } from '@/data/process';
-import { site } from '@/data/site';
-import { solutions } from '@/data/solutions';
-
-export const metadata: Metadata = {
-	title: 'Luxa | Operate with Clarity. Scale with Control.',
-	description: site.description,
-};
-
-export default function HomePage() {
+import { BookingCTA } from '@/components/marketing/booking-cta';
+import {
+	Accordion,
+	AccordionItem,
+	AccordionTrigger,
+	AccordionContent,
+} from '@/components/ui/accordion';
+import { homepageCopy } from '@/data/homepage';
+import { business, formatInvestmentAmount } from '@/data/business';
+import { getServerLocale } from '@/lib/locale-server';
+import { pageMetadata } from '@/lib/seo';
+export const metadata = pageMetadata(
+	'/',
+	'Custom Business Systems & Platforms',
+	'Luxa helps education teams, operations businesses, logistics startups, and SaaS founders reduce manual work and connect important workflows. Book a Platform Audit.',
+);
+export default async function HomePage() {
+	const locale = await getServerLocale(),
+		copy = homepageCopy[locale];
+	const minimumInvestment = formatInvestmentAmount(
+		business.investment.tiers.starter.minimumThousands,
+	);
 	return (
 		<>
-			<HeroSection
-				eyebrow='Custom business systems'
-				title={
-					<>
-						Operate with clarity. Scale with{' '}
-						<em className='serif-accent text-primary'>control</em>.
-					</>
-				}
-				description='Luxa designs dashboards, LMS platforms, and internal systems that bring workflows, reporting, users, and payments into one operating layer.'
-			/>
-
-			<SectionWrapper variant='glow-violet'>
-				<SectionHeading
-					eyebrow='Selected Work'
-					title='Proof you can inspect.'
-					description='Qualitative outcomes from real engagements: no inflated metrics, just what changed.'
-				/>
-				<div className='mt-12 grid gap-5 lg:grid-cols-3'>
-					{caseStudies.map((caseStudy) => (
-						<CaseStudyCard
-							key={caseStudy.slug}
-							caseStudy={caseStudy}
+			<HeroSection locale={locale} />
+			<ProblemSection locale={locale} />
+			<CapabilityStory locale={locale} />
+			<IndustryStories locale={locale} />
+			<SelectedWork locale={locale} />
+			<AuditStory locale={locale} />
+			<SectionWrapper reveal={false} analyticsSection='investment'>
+				<div className='grid gap-12 lg:grid-cols-2 lg:gap-20'>
+					<div>
+						<SectionHeading
+							eyebrow={copy.investmentEyebrow}
+							title={copy.investmentTitle}
+							description={copy.investmentDescription.replace(
+								'{amount}',
+								minimumInvestment,
+							)}
 						/>
-					))}
-				</div>
-			</SectionWrapper>
-
-			<SectionWrapper variant='tinted'>
-				<SectionHeading
-					eyebrow='What Luxa builds'
-					title='Four platform types. One systems-first approach.'
-					description='Every build starts from your workflow, roles, and data, not from a template.'
-				/>
-				<div className='mt-12 grid gap-4 md:grid-cols-2'>
-					{solutions.map((solution) => (
-						<SolutionCard
-							key={solution.slug}
-							solution={solution}
-						/>
-					))}
-				</div>
-			</SectionWrapper>
-
-			<SectionWrapper>
-				<SectionHeading
-					eyebrow="Who it's for"
-					title='One Luxa. Built for your vertical.'
-					description='The same disciplined platform approach, applied to the workflows that define your industry.'
-				/>
-				<div className='mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-					{industries.map((industry) => (
-						<IndustryCard
-							key={industry.slug}
-							industry={industry}
-						/>
-					))}
-				</div>
-			</SectionWrapper>
-
-			<SectionWrapper variant='glow'>
-				<SectionHeading
-					eyebrow='How we work'
-					title='A controlled process, from audit to launch.'
-					description='Diagnosis before development. Each phase produces a deliverable you can evaluate before the next begins.'
-				/>
-				<div className='mt-12'>
-					<ProcessTimeline steps={processSteps} />
-				</div>
-			</SectionWrapper>
-
-			<SectionWrapper variant='glow-teal'>
-				<div className='grid items-start gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16'>
-					<SectionHeading
-						eyebrow='Investment guidance'
-						title='Ranges, not packages.'
-						description='Custom platforms depend on scope. The Platform Audit turns these ranges into a concrete number for your build.'
-					/>
-					<div className='surface-premium rounded-2xl p-6 md:p-7'>
-						<dl className='divide-y divide-border/60'>
-							<div className='flex items-baseline justify-between gap-4 py-3.5 first:pt-0'>
-								<dt className='text-sm font-medium text-secondary-foreground'>
-									Starter Build
-								</dt>
-								<dd className='font-mono text-sm font-semibold text-foreground'>
-									From $8k
-								</dd>
-							</div>
-							<div className='flex items-baseline justify-between gap-4 py-3.5'>
-								<dt className='text-sm font-medium text-secondary-foreground'>
-									Focused Platform
-								</dt>
-								<dd className='font-mono text-sm font-semibold text-foreground'>
-									From $15k
-								</dd>
-							</div>
-							<div className='flex items-baseline justify-between gap-4 py-3.5 last:pb-0'>
-								<dt className='text-sm font-medium text-secondary-foreground'>
-									Expanded Platform
-								</dt>
-								<dd className='font-mono text-sm font-semibold text-foreground'>
-									From $35k
-								</dd>
-							</div>
-						</dl>
-						<Button
-							variant='outline'
-							className='mt-6 h-10 w-full sm:w-auto'
-							render={<Link href='/pricing' />}>
-							See what shapes the range
-							<ArrowRightIcon data-icon='inline-end' />
-						</Button>
+						<Link
+							href='/pricing'
+							className='mt-6 inline-flex min-h-11 items-center font-medium underline underline-offset-4'
+						>
+							{copy.pricingLink}
+						</Link>
+					</div>
+					<div>
+						<h2 className='vh-card-title mb-4'>{copy.faqTitle}</h2>
+						<Accordion>
+							{copy.faqs.map((faq, index) => (
+								<AccordionItem key={faq.question} value={index}>
+									<AccordionTrigger className='min-h-16 gap-4 py-5 text-base'>
+										{faq.question}
+									</AccordionTrigger>
+									<AccordionContent className='pb-5 text-base leading-7 text-muted-foreground'>
+										{index === 2
+											? locale === 'ar'
+												? 'أرسل استفساراً قصيراً عبر صفحة مراجعة المنصة أو اختر موعداً للمكالمة. إرسال النموذج لا يحجز مكالمة تلقائياً.'
+												: 'Send a short enquiry through the Platform Audit page, or choose a call time directly. Sending the enquiry does not book a call automatically.'
+											: faq.answer}
+									</AccordionContent>
+								</AccordionItem>
+							))}
+						</Accordion>
 					</div>
 				</div>
 			</SectionWrapper>
-
-			<SectionWrapper spacing='compact'>
-				<BookingCTA />
+			<SectionWrapper reveal={false} id='audit-cta' spacing='compact'>
+				<BookingCTA
+					description={copy.closingDescription}
+					showSecondary={false}
+				/>
 			</SectionWrapper>
 		</>
 	);

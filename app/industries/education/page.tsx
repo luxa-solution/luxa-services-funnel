@@ -1,16 +1,20 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 import { IndustryPage } from '@/components/marketing/industry-page';
-import { industries } from '@/data/industries';
+import { getLocalizedIndustries } from '@/data/localized-marketing';
+import { getServerLocale } from '@/lib/locale-server';
 
-const industry = industries.find((item) => item.slug === 'education')!;
+export const metadata = pageMetadata(
+	'/industries/education',
+	'Luxa for Education',
+	'Luxa builds learning and admin platforms that connect student enrolment, fees, lessons, and progress for schools and online academies.',
+);
 
-export const metadata: Metadata = {
-	title: 'Luxa for Education',
-	description:
-		'Custom learning platforms for education businesses, student portals, paid enrollment, course delivery, instructor tools, and admin operations built around your program.',
-};
+export default async function EducationIndustryPage() {
+	const locale = await getServerLocale();
+	const industry = getLocalizedIndustries(locale).find(
+		(item) => item.slug === 'education',
+	)!;
 
-export default function EducationIndustryPage() {
 	return <IndustryPage industry={industry} />;
 }
