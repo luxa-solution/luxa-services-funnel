@@ -1,4 +1,4 @@
-.page { background: #102b2b; color: #fff; font-size: 17px; line-height: 1.6; text-align: left; }
+.page { background: #102b2b; color: #fff; font-size: 17px; line-height: 1.6; text-align: start; }
 .page h1, .page h2, .page h3, .page p, .page ol { margin: 0; padding: 0; color: inherit; }
 .page h1, .page h2 { font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; font-size: clamp(32px, 4.2vw, 52px); }
 .page a { color: #7cebe7; }
@@ -8,6 +8,10 @@
 
 .header { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
 .header img { display: block; }
+.headerActions { display: flex; align-items: center; gap: 8px; }
+.language { font: inherit; font-weight: 700; color: #cff7f5; background: none; border: 0; border-radius: 12px; min-height: 44px; padding: 9px 12px; cursor: pointer; }
+.language:hover { color: #fff; }
+.language:disabled { opacity: 0.7; cursor: progress; }
 .page .headerLink { color: #fff; font-weight: 700; text-decoration: none; border: 2px solid #4f7575; border-radius: 12px; padding: 9px 20px; }
 
 .hero { display: flex; flex-wrap: wrap; gap: 48px; padding-block: 36px 88px; scroll-margin-top: 16px; }
@@ -32,7 +36,7 @@
 .small { font-size: 14px; line-height: 1.5; }
 .page .error { color: #b00018; font-weight: 600; font-size: 15px; }
 .page .error a { color: inherit; text-decoration: underline; }
-.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .page .primary { display: block; font: inherit; font-size: 19px; font-weight: 700; text-align: center; text-decoration: none; color: #062222; background: #0ac5c0; border: 0; border-radius: 12px; padding: 15px 24px; cursor: pointer; }
 .page .primary:hover { background: #2ad9d4; color: #062222; }
 .page .primary:disabled { opacity: 0.7; cursor: progress; }
@@ -48,6 +52,10 @@
 .units { display: flex; gap: 20px; font-variant-numeric: tabular-nums; }
 .units span { text-align: center; font-size: 14px; font-weight: 400; line-height: 1.1; }
 .units b { display: block; font-size: 32px; letter-spacing: -0.03em; color: #fff; }
+@media (max-width: 430px) {
+  .units { width: 100%; justify-content: space-between; gap: 6px; }
+  .units span { font-size: 13px; }
+}
 .live { font-size: 19px; font-weight: 700; }
 
 .light { background: #f4fbfb; color: #0b2222; }
@@ -55,12 +63,12 @@
 .light h2 { max-width: 760px; }
 .page .choose { font-size: 19px; color: #2f4a4a; margin: 14px 0 32px; }
 .shops { display: flex; flex-wrap: wrap; gap: 20px; }
-.shop { flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px; text-align: left; font: inherit; color: #2f4a4a; background: #fff; border: 3px solid #c5d9d9; border-radius: 22px; padding: 28px; cursor: pointer; }
+.shop { flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px; text-align: start; font: inherit; color: #2f4a4a; background: #fff; border: 3px solid #c5d9d9; border-radius: 22px; padding: 28px; cursor: pointer; }
 .shop:hover { border-color: #7f9c9c; }
 .shop[aria-pressed="true"] { border-color: #0a7f7c; }
 .page .light .shop:focus-visible { outline-color: #0b2222; }
 .shopTop { display: flex; justify-content: space-between; font-weight: 700; font-size: 21px; color: #0b2222; }
-.bubble { align-self: flex-start; background: #ddebeb; color: #0b2222; border-radius: 16px 16px 16px 4px; padding: 12px 18px; }
+.bubble { align-self: flex-start; background: #ddebeb; color: #0b2222; border-radius: 16px; border-end-start-radius: 4px; padding: 12px 18px; }
 .shop:last-child .bubble { background: #c9f4f2; }
 .page .answer { min-height: 64px; margin-top: 32px; max-width: 760px; font-size: 21px; line-height: 1.5; font-weight: 600; }
 
@@ -88,3 +96,7 @@
 .footer { border-top: 1px solid #234444; font-size: 15px; color: #cfe0e0; }
 .footer .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
 .footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+/* Arabic letters join, so they need normal spacing and taller lines. */
+.page:lang(ar) :is(h1, h2, h3, b, .cardTitle) { letter-spacing: 0; line-height: 1.35; }
+.page:lang(ar) .units b { line-height: 1.15; }
