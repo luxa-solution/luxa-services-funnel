@@ -4,8 +4,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import localFont from 'next/font/local';
 import { AppProviders } from '@/components/app-providers';
-import { MarketingNavbar } from '@/components/marketing/marketing-navbar';
-import { SiteFooter } from '@/components/marketing/site-footer';
+import { SiteFrame } from '@/components/marketing/site-frame';
 import { site } from '@/data/site';
 import { getLocaleConfig } from '@/lib/locale';
 import { getServerLocale } from '@/lib/locale-server';
@@ -75,11 +74,7 @@ export default async function RootLayout({
 				</a>
 				<StructuredData data={organisationSchema} />
 				<AppProviders initialLocale={locale} initialTheme={theme}>
-					<MarketingNavbar />
-					<main id='main-content' className='flex-1'>
-						{children}
-					</main>
-					<SiteFooter />
+					<SiteFrame>{children}</SiteFrame>
 				</AppProviders>
 			</body>
 		</html>
