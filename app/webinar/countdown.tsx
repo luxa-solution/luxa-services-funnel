@@ -1,52 +1,66 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { WEBINAR } from "../../lib/webinar";
+import type { Locale } from "../../lib/locale";
+import { useLocale } from "../../lib/locale-context";
+import { WEBINAR, timeLeft } from "../../lib/webinar";
+import { webinarCopy } from "./copy";
 import styles from "./webinar.module.css";
 
+const formats = {
+  en: { day: "en-GB", time: "en-US" },
+  ar: { day: "ar-EG-u-nu-latn", time: "ar-EG-u-nu-latn" },
+} as const;
+
 /** The start time where the visitor is, e.g. "Friday 15 January, 2:30 PM your time". */
-function visitorStartTime() {
+function visitorStartTime(locale: Locale) {
   const start = new Date(WEBINAR.startsAt);
-  const day = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" })
+  const day = new Intl.DateTimeFormat(formats[locale].day, { weekday: "long", day: "numeric", month: "long" })
     .format(start)
-    .replace(",", "");
-  const time = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(start);
-  return `${day}, ${time} your time`;
+    .replace(/[,،]/g, "");
+  const time = new Intl.DateTimeFormat(formats[locale].time, {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(start);
+  return `${day}${locale === "ar" ? "،" : ","} ${time} ${webinarCopy[locale].countdown.yourTime}`;
 }
 
 export function Countdown() {
+  const { locale } = useLocale();
+  const copy = webinarCopy[locale].countdown;
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
-    const tick = () => setNow(Date.now());
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const time = Date.now();
+      setNow(time);
+      // Wait for the next whole second, so the display never drifts or skips.
+      if (time < WEBINAR.endsAt) timer = setTimeout(tick, ((WEBINAR.endsAt - time) % 1000) + 10);
+    };
     tick();
-    const timer = setInterval(tick, 20_000);
-    return () => clearInterval(timer);
+    return () => clearTimeout(timer);
   }, []);
 
-  if (now !== null && now >= WEBINAR.endsAt) return <strong>This session has ended</strong>;
+  if (now !== null && now >= WEBINAR.endsAt) return <strong>{copy.ended}</strong>;
   if (now !== null && now >= WEBINAR.startsAt) {
-    return <a className={styles.live} href={WEBINAR.telegram}>We are live. Open Telegram</a>;
+    return <a className={styles.live} href={WEBINAR.telegram}>{copy.live}</a>;
   }
 
-  const left = now === null ? null : Math.ceil((WEBINAR.startsAt - now) / 60_000);
-  const parts = [
-    ["days", left === null ? "–" : Math.floor(left / 1440)],
-    ["hours", left === null ? "–" : Math.floor(left / 60) % 24],
-    ["minutes", left === null ? "–" : left % 60],
-  ] as const;
+  const left = now === null ? null : timeLeft(now);
   return (
     <>
       <div className={styles.countdownRow}>
-        <span>Starts in</span>
-        <div className={styles.units}>
-          {parts.map(([label, value]) => (
-            <span key={label}><b>{value}</b>{label}</span>
+        <span>{copy.startsIn}</span>
+        <div className={styles.units} role="timer">
+          {(["days", "hours", "minutes", "seconds"] as const).map((unit) => (
+            <span key={unit}><b>{left === null ? "–" : String(left[unit]).padStart(2, "0")}</b>{copy[unit]}</span>
           ))}
         </div>
       </div>
       {/* Known only in the browser, so the first render keeps an empty line. */}
-      <p className={styles.localTime}>{now === null ? "\u00a0" : visitorStartTime()}</p>
+      <p className={styles.localTime}>{now === null ? "\u00a0" : visitorStartTime(locale)}</p>
     </>
   );
 }
