@@ -61,7 +61,7 @@ export function WorkBrowser({
 							<TabsTrigger
 								key={filter}
 								value={filter}
-								className='work-category-tab h-auto min-h-12 flex-none px-0.5 py-0 data-active:text-brand-readable after:bg-primary'
+								className='work-category-tab h-auto min-h-12 flex-none px-0.5 py-0 text-muted-foreground data-active:text-brand-readable after:bg-primary'
 							>
 								{workCategoryLabels[locale][filter]}
 							</TabsTrigger>

@@ -93,6 +93,32 @@ const projectInventory: Project[] = [
 		],
 	},
 	{
+		name: 'Bryt Kids',
+		slug: 'bryt-kids',
+		status: 'Completed',
+		category: 'Education / Business Website',
+		workCategory: 'education',
+		industry: 'Education',
+		featured: true,
+		summary:
+			'A website for a parenting and education brand, bringing its services, programmes, library, journal, and podcast together so families can find the right kind of support.',
+		businessOutcome:
+			'Parents can compare coaching, homeschool support, and children’s programmes, then contact the team by form or WhatsApp.',
+		url: 'https://brytkids.vercel.app',
+		screenshots: [
+			{
+				src: '/images/projects/bryt-kids.webp',
+				alt: 'Bryt Kids services page explaining how the brand helps families, with links to support and programmes',
+				caption: 'Parenting and education · service discovery',
+			},
+			{
+				src: '/images/projects/bryt-kids-programs.webp',
+				alt: 'Bryt Kids programmes page with separate paths for parents and children',
+				caption: 'Programmes for parents and children',
+			},
+		],
+	},
+	{
 		name: 'Teverse',
 		slug: 'teverse',
 		status: 'Completed',
@@ -230,6 +256,14 @@ const arabicProjects: Record<
 			'منصة تعليمية رقمية تعرض برامج المؤسسة وتمنح الأسر نقطة بداية واضحة لاستكشاف الخيارات التعليمية.',
 		businessOutcome:
 			'تجمع معلومات البرامج والمحتوى التعليمي ونقاط بدء التسجيل في تجربة عامة مترابطة.',
+	},
+	'bryt-kids': {
+		category: 'التعليم / موقع أعمال',
+		industry: 'التعليم',
+		summary:
+			'موقع لعلامة متخصصة في التربية والتعليم، يجمع خدماتها وبرامجها ومكتبتها ومدونتها وبودكاستها لتصل الأسر إلى الدعم المناسب لها.',
+		businessOutcome:
+			'يمكن للأهل المقارنة بين الإرشاد التربوي ودعم التعليم المنزلي وبرامج الأطفال، ثم التواصل مع الفريق عبر النموذج أو واتساب.',
 	},
 	teverse: {
 		category: 'الخدمات السحابية / موقع أعمال',

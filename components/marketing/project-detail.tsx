@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { BookingCTA } from './booking-cta';
+import { ProjectReview } from './client-reviews';
 import { PageHeader } from './page-header';
 import { ProjectImage } from './project-showcase';
 import { SectionWrapper } from './section-wrapper';
@@ -69,6 +70,7 @@ export function ProjectDetail({
 							<span className='sr-only'> ({copy.newTab})</span>
 						</a>
 					)}
+					<ProjectReview projectSlug={project.slug} locale={locale} />
 					<p className='mt-6'>
 						<Link
 							href='/case-studies'
