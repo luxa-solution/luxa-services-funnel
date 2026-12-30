@@ -93,7 +93,6 @@ export function ThemeProvider({
 		html.classList.toggle('dark', nextResolvedTheme === 'dark');
 		html.style.colorScheme = nextResolvedTheme;
 		html.dataset.themeMode = nextTheme;
-		document.cookie = `${THEME_COOKIE}=${nextTheme}; path=/; max-age=31536000; samesite=lax`;
 
 		return nextResolvedTheme;
 	}, []);
@@ -165,6 +164,8 @@ export function ThemeProvider({
 
 	const setTheme = React.useCallback((nextTheme: ThemePreference) => {
 		const normalizedTheme = resolveThemePreference(nextTheme);
+		// Saved only on a real choice, so the default can change for everyone else.
+		document.cookie = `${THEME_COOKIE}=${normalizedTheme}; path=/; max-age=31536000; samesite=lax`;
 
 		runThemeTransition(() => {
 			const nextResolvedTheme = applyThemeToDocument(normalizedTheme);

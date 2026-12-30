@@ -35,7 +35,7 @@ No form values or arbitrary destination URLs are added to analytics. Property al
 
 ## Scope
 
-New default visitors see the light theme. Saved dark/system preferences and theme switching are preserved. The revised visual direction uses Geist, recurring Breathine emphasis, navy type, azure actions, intentional moderate radii, and pale blue/cyan atmosphere behind actual product screens. One navy audit section supplies contrast. Pointer-following effects and delayed reading transitions remain removed. Existing pricing, legal/contact navigation and the real enquiry/booking flow were retained.
+Visitors see the dark theme until they choose another. Only a real choice is saved, in the luxa-theme-choice cookie. The revised visual direction uses Geist, recurring Breathine emphasis, navy type, azure actions, intentional moderate radii, and pale blue/cyan atmosphere behind actual product screens. One navy audit section supplies contrast. Pointer-following effects and delayed reading transitions remain removed. Existing pricing, legal/contact navigation and the real enquiry/booking flow were retained.
 
 ## Validation
 

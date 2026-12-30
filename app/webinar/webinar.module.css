@@ -1,4 +1,4 @@
-.page { background: #102b2b; color: #fff; font-size: 17px; line-height: 1.6; text-align: start; }
+.page { color-scheme: light; background: #102b2b; color: #fff; font-size: 17px; line-height: 1.6; text-align: start; }
 .page h1, .page h2, .page h3, .page p, .page ol { margin: 0; padding: 0; color: inherit; }
 .page h1, .page h2 { font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; font-size: clamp(32px, 4.2vw, 52px); }
 .page a { color: #7cebe7; }
