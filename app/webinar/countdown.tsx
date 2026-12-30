@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Clock3 } from "lucide-react";
 import type { Locale } from "../../lib/locale";
 import { useLocale } from "../../lib/locale-context";
 import { WEBINAR, timeLeft } from "../../lib/webinar";
@@ -53,14 +54,14 @@ export function Countdown() {
     <>
       <div className={styles.countdownRow}>
         <span>{copy.startsIn}</span>
-        <div className={styles.units} role="timer">
+        <div className={styles.units} role="timer" aria-label={copy.startsIn}>
           {(["days", "hours", "minutes", "seconds"] as const).map((unit) => (
             <span key={unit}><b key={unit === "seconds" ? left?.seconds : unit} className={unit === "seconds" ? styles.tick : undefined}>{left === null ? "–" : String(left[unit]).padStart(2, "0")}</b>{copy[unit]}</span>
           ))}
         </div>
       </div>
       {/* Known only in the browser, so the first render keeps an empty line. */}
-      <p className={styles.localTime}>{now === null ? "\u00a0" : visitorStartTime(locale)}</p>
+      <p className={styles.localTime}><Clock3 size={16} aria-hidden />{now === null ? "\u00a0" : visitorStartTime(locale)}</p>
     </>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowDown, ArrowRight, AudioLines, CalendarDays, Plus } from "lucide-react";
 import { getServerLocale } from "../../lib/locale-server";
 import { WEBINAR } from "../../lib/webinar";
 import { webinarCopy } from "./copy";
@@ -54,37 +55,45 @@ export default async function WebinarPage() {
         </Link>
         <div className={styles.headerActions}>
           <LanguageToggle />
-          <a href="#register" className={styles.headerLink}>{copy.register}</a>
+          <a href="#register" className={styles.headerLink}>{copy.register}<ArrowDown size={16} aria-hidden /></a>
         </div>
       </header>
 
       <main>
-        <section id="register" className={`${styles.wrap} ${styles.hero}`}>
+        <section className={`${styles.wrap} ${styles.hero}`}>
           <div className={styles.intro}>
-            <p className={styles.when}><span>{copy.badge}</span> {copy.when}</p>
-            <h1>{copy.heading.before}<em>{copy.heading.accent}</em>{copy.heading.after}</h1>
-            <p className={styles.lead}>{copy.lead}</p>
-            <RegisterForm />
+            <p className={styles.when}>
+              <span><AudioLines size={18} aria-hidden />{copy.badge}</span>
+              <time dateTime={eventSchema.startDate}><CalendarDays size={16} aria-hidden />{copy.when}</time>
+            </p>
+            <h1 className="vh-page-title">{copy.heading.before}<em>{copy.heading.accent}</em>{copy.heading.after}</h1>
+            <p className={`vh-supporting ${styles.lead}`}>{copy.lead}</p>
+            <div id="register" className={styles.registration} tabIndex={-1}>
+              <RegisterForm />
+            </div>
           </div>
           <div className={styles.panel}>
-            <Image src="/webinar/mic.webp" alt={copy.imageAlt} width={480} height={690} priority />
+            <Image src="/webinar/mic.webp" alt={copy.imageAlt} width={480} height={690} priority unoptimized />
             <div className={styles.countdown}><Countdown /></div>
           </div>
         </section>
 
         <section className={styles.light}>
           <div className={styles.wrap}>
-            <h2 data-reveal>{copy.shops.heading}</h2>
+            <h2 className="vh-section-title" data-reveal>{copy.shops.heading}</h2>
             <p className={styles.choose}>{copy.shops.choose}</p>
             <ShopChoice />
           </div>
         </section>
 
         <section className={`${styles.wrap} ${styles.split}`}>
-          <h2 data-reveal>{copy.lessonsHeading}</h2>
+          <h2 className="vh-section-title" data-reveal>{copy.lessonsHeading}</h2>
           <ol>
-            {copy.lessons.map(({ title, text }) => (
-              <li key={title} data-reveal><h3>{title}</h3><p>{text}</p></li>
+            {copy.lessons.map(({ title, text }, index) => (
+              <li key={title} data-reveal>
+                <span aria-hidden className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
+                <div><h3 className="vh-card-title">{title}</h3><p>{text}</p></div>
+              </li>
             ))}
           </ol>
         </section>
@@ -97,10 +106,13 @@ export default async function WebinarPage() {
         </section>
 
         <section className={`${styles.wrap} ${styles.split}`}>
-          <h2 data-reveal>{copy.questionsHeading}</h2>
+          <h2 className="vh-section-title" data-reveal>{copy.questionsHeading}</h2>
           <div>
             {copy.questions.map(({ question, answer }, index) => (
-              <details key={question} data-reveal name="webinar-questions" open={index === 0}><summary>{question}</summary><p>{answer}</p></details>
+              <details key={question} data-reveal name="webinar-questions" open={index === 0}>
+                <summary>{question}<Plus size={20} aria-hidden /></summary>
+                <p>{answer}</p>
+              </details>
             ))}
           </div>
         </section>
@@ -108,7 +120,7 @@ export default async function WebinarPage() {
         <section className={styles.closing}>
           <div className={styles.wrap}>
             <div data-reveal><h2>{copy.closing.day}<br />{copy.closing.time}</h2><p>{copy.closing.note}</p></div>
-            <a href="#register" className={styles.primary}>{copy.registerFree}</a>
+            <a href="#register" className={styles.primary}>{copy.registerFree}<ArrowRight className={styles.arrow} size={20} aria-hidden /></a>
           </div>
         </section>
       </main>
