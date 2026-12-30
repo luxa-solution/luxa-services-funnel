@@ -68,9 +68,9 @@ export default async function WebinarPage() {
             </p>
             <h1 className="vh-page-title">{copy.heading.before}<em>{copy.heading.accent}</em>{copy.heading.after}</h1>
             <p className={`vh-supporting ${styles.lead}`}>{copy.lead}</p>
-            <div id="register" className={styles.registration} tabIndex={-1}>
-              <RegisterForm />
-            </div>
+          </div>
+          <div id="register" className={styles.registration} tabIndex={-1}>
+            <RegisterForm />
           </div>
           <div className={styles.panel}>
             <Image src="/webinar/mic.webp" alt={copy.imageAlt} width={480} height={690} priority unoptimized />

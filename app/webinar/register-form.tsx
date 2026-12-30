@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, CalendarPlus, Check, LoaderCircle, LockKeyhole, Send, Share2 } from "lucide-react";
+import { ArrowRight, CalendarPlus, Check, Clock3, LoaderCircle, LockKeyhole, Mail, Send, Share2, UserRound } from "lucide-react";
 import { useLocale } from "../../lib/locale-context";
 import { MARKETING_CONSENT_TEXT, WEBINAR } from "../../lib/webinar";
 import { webinarCopy, type WebinarCopy } from "./copy";
@@ -99,16 +99,25 @@ export function RegisterForm() {
   }
 
   return (
-    <form className={styles.card} onSubmit={submit} aria-label={copy.registerFree} aria-busy={status === "sending"}>
-      <div className={styles.row}>
+    <form className={styles.card} onSubmit={submit} aria-labelledby="registration-title" aria-busy={status === "sending"}>
+      <div className={styles.formHeader}>
+        <h2 id="registration-title">{copy.form.title}</h2>
+        <p>
+          <span><Send size={16} aria-hidden />{copy.form.channel}</span>
+          <span><Clock3 size={16} aria-hidden />{copy.form.duration}</span>
+        </p>
+      </div>
+      <div className={styles.fields}>
         <label className={styles.field}>
           {copy.form.name}
+          <UserRound size={18} aria-hidden />
           <input name="name" type="text" autoComplete="name" required minLength={2} maxLength={100} placeholder={copy.form.nameHint}
             onChange={() => failure?.field === "name" && setFailure(null)}
             aria-invalid={failure?.field === "name"} aria-describedby={failure?.field === "name" ? "webinar-error" : undefined} />
         </label>
         <label className={styles.field}>
           {copy.form.email}
+          <Mail size={18} aria-hidden />
           <input name="email" type="email" dir="ltr" autoComplete="email" required maxLength={254} placeholder="you@example.com"
             onChange={() => failure?.field === "email" && setFailure(null)}
             aria-invalid={failure?.field === "email"} aria-describedby={failure?.field === "email" ? "webinar-error" : undefined} />
