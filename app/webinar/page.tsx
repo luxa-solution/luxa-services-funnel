@@ -74,40 +74,40 @@ export default async function WebinarPage() {
 
         <section className={styles.light}>
           <div className={styles.wrap}>
-            <h2>{copy.shops.heading}</h2>
+            <h2 data-reveal>{copy.shops.heading}</h2>
             <p className={styles.choose}>{copy.shops.choose}</p>
             <ShopChoice />
           </div>
         </section>
 
         <section className={`${styles.wrap} ${styles.split}`}>
-          <h2>{copy.lessonsHeading}</h2>
+          <h2 data-reveal>{copy.lessonsHeading}</h2>
           <ol>
             {copy.lessons.map(({ title, text }) => (
-              <li key={title}><h3>{title}</h3><p>{text}</p></li>
+              <li key={title} data-reveal><h3>{title}</h3><p>{text}</p></li>
             ))}
           </ol>
         </section>
 
         <section className={styles.speaker}>
           <div className={styles.wrap}>
-            <div><p>{copy.speakerLabel}</p><h2>{copy.speakerName}</h2></div>
-            <p>{copy.speakerBio}</p>
+            <div data-reveal><p>{copy.speakerLabel}</p><h2>{copy.speakerName}</h2></div>
+            <p data-reveal>{copy.speakerBio}</p>
           </div>
         </section>
 
         <section className={`${styles.wrap} ${styles.split}`}>
-          <h2>{copy.questionsHeading}</h2>
+          <h2 data-reveal>{copy.questionsHeading}</h2>
           <div>
             {copy.questions.map(({ question, answer }, index) => (
-              <details key={question} name="webinar-questions" open={index === 0}><summary>{question}</summary><p>{answer}</p></details>
+              <details key={question} data-reveal name="webinar-questions" open={index === 0}><summary>{question}</summary><p>{answer}</p></details>
             ))}
           </div>
         </section>
 
         <section className={styles.closing}>
           <div className={styles.wrap}>
-            <div><h2>{copy.closing.day}<br />{copy.closing.time}</h2><p>{copy.closing.note}</p></div>
+            <div data-reveal><h2>{copy.closing.day}<br />{copy.closing.time}</h2><p>{copy.closing.note}</p></div>
             <a href="#register" className={styles.primary}>{copy.registerFree}</a>
           </div>
         </section>

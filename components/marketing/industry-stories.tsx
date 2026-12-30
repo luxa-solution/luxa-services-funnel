@@ -14,7 +14,7 @@ export function IndustryStories({ locale }: { locale: Locale }) {
 			reveal={false}
 			className='pb-24 pt-20 md:pb-32'
 		>
-			<div className='mb-12 flex flex-wrap items-end justify-between gap-6 lg:mb-16'>
+			<div data-reveal className='mb-12 flex flex-wrap items-end justify-between gap-6 lg:mb-16'>
 				<h2 className='editorial-title max-w-3xl'>
 					{copy.title}
 					<span className='display-accent block'>{copy.accent}</span>
@@ -24,7 +24,7 @@ export function IndustryStories({ locale }: { locale: Locale }) {
 				</p>
 			</div>
 			<div className='industry-composition'>
-				<article className='industry-education min-w-0'>
+				<article data-reveal className='industry-education min-w-0'>
 					<div className='px-6 pt-8 sm:px-10 sm:pt-10'>
 						<p className='vh-eyebrow text-brand-readable'>{copy.education}</p>
 						<h3 className='mt-4 max-w-lg text-2xl font-medium leading-tight sm:text-3xl'>
@@ -50,7 +50,7 @@ export function IndustryStories({ locale }: { locale: Locale }) {
 						</figcaption>
 					</figure>
 				</article>
-				<article className='industry-training min-w-0'>
+				<article data-reveal className='industry-training min-w-0'>
 					<p className='vh-eyebrow'>{copy.healthcare}</p>
 					<h3 className='mt-4 max-w-md text-2xl font-medium leading-snug'>
 						{copy.healthcareProblem}
@@ -75,7 +75,7 @@ export function IndustryStories({ locale }: { locale: Locale }) {
 						<ArrowUpRightIcon className='rtl-flip size-4' aria-hidden />
 					</Link>
 				</article>
-				<article className='industry-operation min-w-0'>
+				<article data-reveal className='industry-operation min-w-0'>
 					<div className='relative aspect-[2/1] overflow-hidden rounded-xl'>
 						<Image
 							src='/images/projects/lead-workspace.webp'
@@ -104,7 +104,7 @@ export function IndustryStories({ locale }: { locale: Locale }) {
 						<ArrowUpRightIcon className='rtl-flip size-4' aria-hidden />
 					</Link>
 				</article>
-				<article className='industry-founders min-w-0'>
+				<article data-reveal className='industry-founders min-w-0'>
 					<p className='vh-eyebrow'>{copy.founders}</p>
 					<h3 className='mt-4 max-w-md text-2xl font-medium leading-snug'>
 						{copy.foundersProblem}

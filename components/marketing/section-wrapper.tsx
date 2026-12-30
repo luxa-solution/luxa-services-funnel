@@ -45,10 +45,10 @@ export function SectionWrapper({
 		>
 			{patterned && <EditorialBackdrop />}
 			<div
+				data-reveal={reveal || undefined}
 				className={cn(
 					'mx-auto w-full max-w-7xl px-6',
 					patterned && 'relative',
-					reveal && 'section-reveal',
 					spacing === 'default' ? 'py-16 md:py-24' : 'py-12 md:py-16',
 					className,
 				)}

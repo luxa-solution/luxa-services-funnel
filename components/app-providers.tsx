@@ -6,6 +6,7 @@ import { LocaleProvider } from '@/lib/locale-context';
 import type { Locale } from '@/lib/locale';
 import { ThemeProvider } from '@/lib/theme-context';
 import type { ThemePreference } from '@/lib/theme';
+import { SiteMotion } from '@/components/motion/site-motion';
 import { UmamiAnalytics } from '@/components/analytics/umami-analytics';
 
 export function AppProviders({
@@ -19,7 +20,7 @@ export function AppProviders({
 }) {
 	return (
 		<ThemeProvider initialTheme={initialTheme}>
-			<LocaleProvider initialLocale={initialLocale}>{children}<UmamiAnalytics /></LocaleProvider>
+			<LocaleProvider initialLocale={initialLocale}>{children}<UmamiAnalytics /><SiteMotion /></LocaleProvider>
 		</ThemeProvider>
 	);
 }

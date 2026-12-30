@@ -10,7 +10,7 @@ export function CapabilityStory({ locale }: { locale: Locale }) {
 	const copy = visualDirection[locale].solutions;
 	return (
 		<SectionWrapper reveal={false} className='pb-20 pt-4 md:pb-28'>
-			<div className='capability-stage'>
+			<div data-reveal className='capability-stage'>
 				<div className='relative z-10 px-6 pt-10 sm:px-12 sm:pt-14 lg:max-w-3xl'>
 					<h2 className='editorial-title'>
 						{locale === 'ar' ? (

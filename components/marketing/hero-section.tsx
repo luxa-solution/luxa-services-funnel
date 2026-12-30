@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRightIcon } from 'lucide-react';
 import { Container } from './container';
+import { TiltFigure } from '@/components/motion/tilt-figure';
 import { ProductFrame } from './product-frame';
 import { Button } from '@/components/ui/button';
 import { visualDirection } from '@/data/visual-direction';
@@ -17,17 +18,17 @@ export function HeroSection({ locale }: { locale: Locale }) {
 		>
 			<Container className='hero-layout relative pb-12 pt-12 md:pb-16 md:pt-20 lg:pb-24 lg:pt-24'>
 				<div className='hero-copy relative z-10'>
-					<p className='vh-eyebrow mb-6 text-brand-readable'>
+					<p className='vh-eyebrow animate-rise mb-6 text-brand-readable'>
 						{locale === 'ar'
 							? 'برمجيات حول طريقة عملك'
 							: 'Software, shaped around your work'}
 					</p>
-					<h1 className='hero-title'>
+					<h1 className='hero-title animate-rise animate-rise-delay-1'>
 						{copy.title}{' '}
 						<span className='display-accent block'>{copy.accent}</span>
 					</h1>
-					<p className='vh-supporting mt-6 max-w-lg'>{copy.description}</p>
-					<div className='mt-8 flex flex-wrap items-center gap-x-7 gap-y-3'>
+					<p className='vh-supporting animate-rise animate-rise-delay-2 mt-6 max-w-lg'>{copy.description}</p>
+					<div className='animate-rise animate-rise-delay-3 mt-8 flex flex-wrap items-center gap-x-7 gap-y-3'>
 						<Button
 							className='marketing-button min-h-13 px-6'
 							render={<Link href={labels.primaryCTA.href} />}
@@ -44,7 +45,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
 						{copy.note}
 					</p>
 				</div>
-				<figure className='hero-product-composition relative min-w-0'>
+				<TiltFigure className='hero-product-composition animate-rise animate-rise-delay-2 relative min-w-0'>
 					<div className='product-aura' aria-hidden />
 					<div className='hero-main-screen'>
 						<ProductFrame
@@ -74,7 +75,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
 					<figcaption className='hero-proof-caption text-xs leading-5 text-muted-foreground'>
 						{copy.proof}
 					</figcaption>
-				</figure>
+				</TiltFigure>
 			</Container>
 		</header>
 	);

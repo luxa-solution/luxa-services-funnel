@@ -16,7 +16,7 @@ export function AuditStory({ locale }: { locale: Locale }) {
 				analyticsSection='platform_audit'
 				className='py-20 md:py-28'
 			>
-				<div className='grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-24'>
+				<div data-reveal className='grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-24'>
 					<div>
 						<p className='vh-eyebrow mb-6'>
 							{locale === 'ar' ? 'مراجعة المنصة' : 'The Platform Audit'}
@@ -32,7 +32,7 @@ export function AuditStory({ locale }: { locale: Locale }) {
 				</div>
 				<ol className='audit-path mt-16 grid gap-10 md:grid-cols-3 md:gap-12'>
 					{copy.steps.map((step, i) => (
-						<li key={step.title} className='relative'>
+						<li key={step.title} data-reveal className='relative'>
 							<span className='audit-step-number' aria-hidden>
 								0{i + 1}
 							</span>
@@ -43,7 +43,7 @@ export function AuditStory({ locale }: { locale: Locale }) {
 						</li>
 					))}
 				</ol>
-				<div className='mt-12 flex flex-wrap items-center gap-x-8 gap-y-4'>
+				<div data-reveal className='mt-12 flex flex-wrap items-center gap-x-8 gap-y-4'>
 					<Button
 						className='marketing-button min-h-13 px-6'
 						render={<Link href={cta.href} />}

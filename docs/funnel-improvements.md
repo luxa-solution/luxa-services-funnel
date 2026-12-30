@@ -35,7 +35,7 @@ No form values or arbitrary destination URLs are added to analytics. Property al
 
 ## Scope
 
-Visitors see the dark theme until they choose another. Only a real choice is saved, in the luxa-theme-choice cookie. The revised visual direction uses Geist, recurring Breathine emphasis, navy type, azure actions, intentional moderate radii, and pale blue/cyan atmosphere behind actual product screens. One navy audit section supplies contrast. Pointer-following effects and delayed reading transitions remain removed. Existing pricing, legal/contact navigation and the real enquiry/booking flow were retained.
+Visitors see the dark theme until they choose another. Only a real choice is saved, in the luxa-theme-choice cookie. The revised visual direction uses Geist, recurring Breathine emphasis, navy type, azure actions, intentional moderate radii, and pale blue/cyan atmosphere behind actual product screens. One navy audit section supplies contrast. Motion lives in components/motion and app/globals.css: sections marked data-reveal rise once as they scroll in, the hero screens drift and lean slightly, and the mouse wheel glides (Lenis). It is all off for reduced-motion visitors, and nothing is hidden without JavaScript. Existing pricing, legal/contact navigation and the real enquiry/booking flow were retained.
 
 ## Validation
 
