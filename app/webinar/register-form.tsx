@@ -114,6 +114,7 @@ export function RegisterForm() {
           <input name="name" type="text" autoComplete="name" required minLength={2} maxLength={100} placeholder={copy.form.nameHint}
             onChange={() => failure?.field === "name" && setFailure(null)}
             aria-invalid={failure?.field === "name"} aria-describedby={failure?.field === "name" ? "webinar-error" : undefined} />
+          <Check className={styles.valid} size={18} aria-hidden />
         </label>
         <label className={styles.field}>
           {copy.form.email}
@@ -121,6 +122,7 @@ export function RegisterForm() {
           <input name="email" type="email" dir="ltr" autoComplete="email" required maxLength={254} placeholder="you@example.com"
             onChange={() => failure?.field === "email" && setFailure(null)}
             aria-invalid={failure?.field === "email"} aria-describedby={failure?.field === "email" ? "webinar-error" : undefined} />
+          <Check className={styles.valid} size={18} aria-hidden />
         </label>
       </div>
       <div className={styles.trap} aria-hidden="true">

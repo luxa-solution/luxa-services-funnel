@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Alexandria, DM_Sans } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, AudioLines, CalendarDays, Plus } from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarDays, Clock3, Plus } from "lucide-react";
 import { getServerLocale } from "../../lib/locale-server";
 import { WEBINAR } from "../../lib/webinar";
 import { webinarCopy } from "./copy";
@@ -12,7 +12,27 @@ import { RegisterForm } from "./register-form";
 import { ShopChoice } from "./shop-choice";
 import styles from "./webinar.module.css";
 
-const openSans = localFont({ src: "./open-sans.woff2", weight: "400 800", display: "swap" });
+const dmSans = DM_Sans({ subsets: ["latin"] });
+const alexandria = Alexandria({ subsets: ["arabic"], preload: false });
+
+function Equalizer() {
+  return <span className={styles.equalizer} aria-hidden>{[6, 14, 21, 11, 17, 8, 4].map((height, i) =>
+    <i key={height} style={{ height, animationDelay: `-${i * 180}ms` }} />
+  )}</span>;
+}
+
+function Waves() {
+  return (
+    <svg className={styles.waves} viewBox="0 0 1440 840" preserveAspectRatio="none" aria-hidden>
+      <g fill="none" stroke="currentColor" strokeWidth=".75">
+        {Array.from({ length: 36 }, (_, i) => (
+          <path key={i} d={`M-60 ${630+i*8} C410 ${1010-i*9} 590 ${330+i*10} 865 ${458+i*8} S1260 ${120+i*12} 1510 ${230+i*6}`} />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
 const SHARE_IMAGE = "https://www.luxasolution.com/webinar/share.jpg";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -47,7 +67,7 @@ export default async function WebinarPage() {
   const locale = await getServerLocale();
   const copy = webinarCopy[locale];
   return (
-    <div className={locale === "en" ? `${openSans.className} ${styles.page}` : styles.page}>
+    <div className={`${styles.page} ${locale === "en" ? dmSans.className : alexandria.className}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }} />
       <header className={`${styles.wrap} ${styles.header}`}>
         <Link href="/" aria-label={copy.homeLabel}>
@@ -55,58 +75,72 @@ export default async function WebinarPage() {
         </Link>
         <div className={styles.headerActions}>
           <LanguageToggle />
-          <a href="#register" className={styles.headerLink}>{copy.register}<ArrowDown size={16} aria-hidden /></a>
+          <a href="#register" className={styles.headerLink}>{copy.registerFree}<ArrowDown size={16} aria-hidden /></a>
         </div>
       </header>
 
       <main>
-        <section className={`${styles.wrap} ${styles.hero}`}>
-          <div className={styles.intro}>
-            <p className={styles.when}>
-              <span><AudioLines size={18} aria-hidden />{copy.badge}</span>
-              <time dateTime={eventSchema.startDate}><CalendarDays size={16} aria-hidden />{copy.when}</time>
-            </p>
-            <h1 className="vh-page-title">{copy.heading.before}<em>{copy.heading.accent}</em>{copy.heading.after}</h1>
-            <p className={`vh-supporting ${styles.lead}`}>{copy.lead}</p>
-          </div>
-          <div id="register" className={styles.registration} tabIndex={-1}>
-            <RegisterForm />
-          </div>
-          <div className={styles.panel}>
-            <Image src="/webinar/mic.webp" alt={copy.imageAlt} width={480} height={690} priority unoptimized />
-            <div className={styles.countdown}><Countdown /></div>
+        <section className={styles.stage}>
+          <Waves />
+          <div className={`${styles.wrap} ${styles.hero}`}>
+            <div className={styles.intro}>
+              <p className={styles.topic}><Equalizer />{copy.badge}</p>
+              <h1 className="vh-page-title">{copy.heading.before}<em>{copy.heading.accent}</em>{copy.heading.after}</h1>
+              <p className={`vh-supporting ${styles.lead}`}>{copy.lead}</p>
+              <time className={styles.when} dateTime={eventSchema.startDate}>
+                <span><CalendarDays size={18} aria-hidden />{copy.day}</span>
+                <span><Clock3 size={18} aria-hidden />{copy.time}</span>
+              </time>
+              <div className={styles.panel}>
+                <div className={styles.disc}>
+                  <Image src="/webinar/mic.webp" alt={copy.imageAlt} width={480} height={690} priority unoptimized />
+                </div>
+                <div className={styles.countdown}><Countdown /></div>
+              </div>
+            </div>
+            <div id="register" className={styles.registration} tabIndex={-1}>
+              <RegisterForm />
+            </div>
           </div>
         </section>
 
         <section className={styles.light}>
-          <div className={styles.wrap}>
-            <h2 className="vh-section-title" data-reveal>{copy.shops.heading}</h2>
-            <p className={styles.choose}>{copy.shops.choose}</p>
+          <div className={`${styles.wrap} ${styles.split}`}>
+            <div data-reveal>
+              <p className={styles.topic}><Equalizer />{copy.shops.label}</p>
+              <h2 className="vh-section-title">{copy.shops.heading}</h2>
+              <p className={styles.choose}>{copy.shops.choose}</p>
+            </div>
             <ShopChoice />
           </div>
         </section>
 
         <section className={`${styles.wrap} ${styles.split}`}>
-          <h2 className="vh-section-title" data-reveal>{copy.lessonsHeading}</h2>
-          <ol>
+          <div data-reveal>
+            <p className={styles.topic}><Equalizer />{copy.outline}</p>
+            <h2 className="vh-section-title">{copy.lessonsHeading}</h2>
+            <a href="#register" className={styles.primary}>{copy.registerFree}<ArrowRight className={styles.arrow} size={18} aria-hidden /></a>
+          </div>
+          <div>
             {copy.lessons.map(({ title, text }, index) => (
-              <li key={title} data-reveal>
-                <span aria-hidden className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
-                <div><h3 className="vh-card-title">{title}</h3><p>{text}</p></div>
-              </li>
+              <details key={title} data-reveal name="webinar-lessons" open={index === 0}>
+                <summary><span aria-hidden className={styles.number}>{String(index + 1).padStart(2, "0")}</span>{title}<Plus size={20} aria-hidden /></summary>
+                <p>{text}</p>
+              </details>
             ))}
-          </ol>
+          </div>
         </section>
 
         <section className={styles.speaker}>
           <div className={styles.wrap}>
-            <div data-reveal><p>{copy.speakerLabel}</p><h2>{copy.speakerName}</h2></div>
+            <Waves />
+            <div data-reveal><p className={styles.topic}><Equalizer />{copy.speakerLabel}</p><h2>{copy.speakerName}</h2></div>
             <p data-reveal>{copy.speakerBio}</p>
           </div>
         </section>
 
         <section className={`${styles.wrap} ${styles.split}`}>
-          <h2 className="vh-section-title" data-reveal>{copy.questionsHeading}</h2>
+          <div data-reveal><p className={styles.topic}><Equalizer />{copy.faq}</p><h2 className="vh-section-title">{copy.questionsHeading}</h2></div>
           <div>
             {copy.questions.map(({ question, answer }, index) => (
               <details key={question} data-reveal name="webinar-questions" open={index === 0}>
