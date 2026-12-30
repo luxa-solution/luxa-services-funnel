@@ -38,17 +38,22 @@ export async function POST(request: Request) {
 
   const marketingConsent = body.marketing === true;
   try {
-    await saveRegistration({
+    const result = await saveRegistration({
       name,
       email,
       locale,
       marketingConsent,
       marketingConsentText: marketingConsent ? MARKETING_CONSENT_TEXT[locale] : null,
       source: "webinar-2027-01-15",
-      registeredAt: new Date().toISOString(),
-    });
-  } catch (error) {
-    console.error("Webinar registration was not saved", error instanceof Error ? error.message : "unknown error");
+    }, request.headers);
+    if (result === "rate_limited") {
+      return NextResponse.json(
+        { error: errors.rateLimited },
+        { status: 429, headers: { "Retry-After": "600" } },
+      );
+    }
+  } catch {
+    console.error("Webinar registration was not saved");
     return NextResponse.json({ error: errors.unsaved }, { status: 503 });
   }
   return NextResponse.json({ ok: true });

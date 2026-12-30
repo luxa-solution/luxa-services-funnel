@@ -12,6 +12,7 @@ export const corePaths = [
 	'/case-studies',
 	'/pricing',
 	'/audit',
+	'/webinar',
 	'/book-call',
 	'/about',
 ];

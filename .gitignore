@@ -41,3 +41,4 @@ yarn-error.log*
 next-env.d.ts
 supabase_table_schemas.json
 .qa
+/supabase/.temp/

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
+import { Globe2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { trackAnalyticsEvent } from "../../lib/analytics/client";
 import { getAnalyticsContext } from "../../lib/analytics/context";
@@ -25,7 +26,7 @@ export function LanguageToggle() {
 
   return (
     <button type="button" lang={next} className={styles.language} onClick={change} disabled={pending} aria-busy={pending}>
-      {locales[next].nativeName}
+      <Globe2 size={16} aria-hidden />{locales[next].nativeName}
     </button>
   );
 }

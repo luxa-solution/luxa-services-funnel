@@ -4,6 +4,7 @@ import type { ValidatedLeadSubmission } from '@/lib/leads/types';
 import { recentLeadSubmissionsQuery } from '@/lib/supabase/lead-queries';
 import type { ResolvedCampaignLink } from '@/lib/marketing/campaign-links';
 import { supabaseRequestHeaders } from '@/lib/supabase/request-headers';
+import type { Registration } from '@/lib/webinar';
 
 export class SupabaseConfigurationError extends Error {}
 export class SupabaseRequestError extends Error {
@@ -23,6 +24,28 @@ function config() {
 
 export function getSupabaseServiceKey() {
 	return config().serviceRoleKey;
+}
+
+export async function registerWebinar(registration: Registration, sourceHash: string) {
+	const { url, serviceRoleKey } = config();
+	const response = await fetch(`${url}/rest/v1/rpc/register_webinar`, {
+		method: 'POST',
+		headers: supabaseRequestHeaders(serviceRoleKey),
+		body: JSON.stringify({
+			p_source: registration.source,
+			p_name: registration.name,
+			p_email: registration.email,
+			p_locale: registration.locale,
+			p_consent_text: registration.marketingConsent ? registration.marketingConsentText : null,
+			p_source_hash: sourceHash,
+		}),
+		cache: 'no-store',
+		signal: AbortSignal.timeout(10000),
+	});
+	if (!response.ok) throw new SupabaseRequestError(response.status);
+	const result: unknown = await response.json();
+	if (result !== 'saved' && result !== 'rate_limited') throw new SupabaseRequestError(502);
+	return result;
 }
 
 export async function countRecentLeadSubmissions(sourceHash: string, since: Date) {

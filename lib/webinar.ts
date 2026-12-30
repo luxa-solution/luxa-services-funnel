@@ -22,7 +22,6 @@ export type Registration = {
   marketingConsent: boolean;
   marketingConsentText: string | null;
   source: "webinar-2027-01-15";
-  registeredAt: string;
 };
 
 /** Whole units until the start, counting the current second. */
