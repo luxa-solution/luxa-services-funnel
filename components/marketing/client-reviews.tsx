@@ -33,13 +33,14 @@ export function ClientReviews({ locale }: { locale: Locale }) {
 
 	return (
 		<SectionWrapper reveal={false} aria-labelledby='client-reviews-title'>
-			<h2 id='client-reviews-title' className='editorial-title'>
+			<h2 data-reveal id='client-reviews-title' className='editorial-title'>
 				{copy.title}
 			</h2>
 			<ul className='mt-10 grid gap-12 md:grid-cols-2 md:gap-16'>
 				{reviews.map((review) => (
 					<li
 						key={review.projectSlug}
+						data-reveal
 						className='flex flex-col items-start border-s-2 border-primary ps-6'
 					>
 						<figure>

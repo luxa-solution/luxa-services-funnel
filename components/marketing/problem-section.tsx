@@ -7,7 +7,7 @@ export function ProblemSection({ locale }: { locale: Locale }) {
 	const copy = visualDirection[locale].problem;
 	return (
 		<SectionWrapper reveal={false} className='py-20 md:py-28'>
-			<div className='mx-auto max-w-3xl text-center'>
+			<div data-reveal className='mx-auto max-w-3xl text-center'>
 				<h2 className='editorial-title'>
 					{copy.title}
 					<span className='display-accent block'>{copy.accent}</span>
@@ -17,7 +17,7 @@ export function ProblemSection({ locale }: { locale: Locale }) {
 				</p>
 			</div>
 			<div className='workflow-story mx-auto mt-12 max-w-5xl'>
-				<div>
+				<div data-reveal>
 					<p className='mb-5 text-sm font-medium text-muted-foreground'>
 						{copy.before}
 					</p>
@@ -35,10 +35,11 @@ export function ProblemSection({ locale }: { locale: Locale }) {
 					</div>
 				</div>
 				<ArrowRightIcon
+					data-reveal
 					className='workflow-arrow rtl-flip size-6 text-brand-readable'
 					aria-hidden
 				/>
-				<div>
+				<div data-reveal>
 					<p className='mb-5 text-sm font-medium text-brand-readable'>
 						{copy.after}
 					</p>

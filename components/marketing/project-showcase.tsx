@@ -81,6 +81,7 @@ export function ProjectShowcase({
 	return (
 		<article
 			className={cn('work-showcase min-w-0', reverse && 'work-showcase-offset')}
+			data-reveal
 			data-project-showcase={project.slug}
 		>
 			<ProjectImage project={project} locale={locale} />

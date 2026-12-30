@@ -12,7 +12,7 @@ export function SelectedWork({ locale }: { locale: Locale }) {
 			reveal={false}
 			className='pb-20 pt-8 md:pb-28'
 		>
-			<div className='mb-10 flex flex-wrap items-end justify-between gap-6'>
+			<div data-reveal className='mb-10 flex flex-wrap items-end justify-between gap-6'>
 				<h2 className='editorial-title'>
 					{locale === 'ar' ? (
 						'أعمال مختارة.'

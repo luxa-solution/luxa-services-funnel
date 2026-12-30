@@ -55,7 +55,7 @@ export function Countdown() {
         <span>{copy.startsIn}</span>
         <div className={styles.units} role="timer">
           {(["days", "hours", "minutes", "seconds"] as const).map((unit) => (
-            <span key={unit}><b>{left === null ? "–" : String(left[unit]).padStart(2, "0")}</b>{copy[unit]}</span>
+            <span key={unit}><b key={unit === "seconds" ? left?.seconds : unit} className={unit === "seconds" ? styles.tick : undefined}>{left === null ? "–" : String(left[unit]).padStart(2, "0")}</b>{copy[unit]}</span>
           ))}
         </div>
       </div>
