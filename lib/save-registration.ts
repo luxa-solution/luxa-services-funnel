@@ -1,10 +1,15 @@
+import "server-only";
+import { createHmac } from "node:crypto";
+import { getSupabaseServiceKey, registerWebinar } from "./supabase/admin";
 import type { Registration } from "./webinar";
 
-/**
- * CONNECT THIS to the place the website's other enquiries are saved
- * (the Luxa workspace). Until then it fails on purpose, so that nobody
- * is told they are registered when their details were not saved.
- */
-export async function saveRegistration(_registration: Registration): Promise<void> {
-  throw new Error("saveRegistration is not connected yet");
+export async function saveRegistration(registration: Registration, headers: Headers) {
+  const ip = headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim()
+    || headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    || headers.get("x-real-ip")?.trim()
+    || "unknown";
+  const sourceHash = createHmac("sha256", getSupabaseServiceKey())
+    .update("webinar:" + ip)
+    .digest("hex");
+  return registerWebinar(registration, sourceHash);
 }

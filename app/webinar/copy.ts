@@ -106,6 +106,7 @@ const en = {
     email: "Please check your email address.",
     ended: "This session has ended.",
     unsaved: "We could not save your registration.",
+    rateLimited: "Too many registration attempts. Try again in 10 minutes.",
     offline: "Your connection dropped, so we did not get your details.",
   },
 };
@@ -209,6 +210,7 @@ const ar: WebinarCopy = {
     email: "يرجى التحقق من بريدك الإلكتروني.",
     ended: "انتهت هذه الجلسة.",
     unsaved: "لم نتمكن من حفظ تسجيلك.",
+    rateLimited: "محاولات التسجيل كثيرة. يرجى المحاولة مرة أخرى بعد 10 دقائق.",
     offline: "انقطع اتصالك، فلم تصلنا بياناتك.",
   },
 };
