@@ -38,7 +38,7 @@ export const funnelImprovements = {
 			'Education platforms, business websites, our own sales workspace, and ongoing startup work. A small selection with clear status and product evidence.',
 		workPageTitle: 'A closer look at what Luxa has built.',
 		workPageDescription:
-			'Explore six selected projects, with their business context, current status, and available screenshots.',
+			'Explore selected projects, with their business context, current status, and available screenshots.',
 		workContext: 'View project context',
 		visit: 'Visit website',
 		completed: 'Completed',
@@ -92,7 +92,7 @@ export const funnelImprovements = {
 			'منصات تعليمية ومواقع أعمال ونظام المبيعات الخاص بنا وعمل مستمر لشركة ناشئة. مجموعة مختارة مع حالة واضحة وأدلة من الواجهات.',
 		workPageTitle: 'نظرة أقرب إلى ما بنته لوكسا.',
 		workPageDescription:
-			'استكشف ستة مشاريع مختارة مع سياق العمل والحالة الحالية ولقطات الواجهات المتاحة.',
+			'استكشف مشاريع مختارة مع سياق العمل والحالة الحالية ولقطات الواجهات المتاحة.',
 		workContext: 'سياق المشروع',
 		visit: 'زيارة الموقع',
 		completed: 'مكتمل',

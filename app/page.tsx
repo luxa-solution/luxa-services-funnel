@@ -4,6 +4,7 @@ import { CapabilityStory } from '@/components/marketing/capability-story';
 import { IndustryStories } from '@/components/marketing/industry-stories';
 import { AuditStory } from '@/components/marketing/audit-story';
 import { ProblemSection } from '@/components/marketing/problem-section';
+import { ClientReviews } from '@/components/marketing/client-reviews';
 import { SelectedWork } from '@/components/marketing/selected-work';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SectionWrapper } from '@/components/marketing/section-wrapper';
@@ -36,6 +37,7 @@ export default async function HomePage() {
 			<CapabilityStory locale={locale} />
 			<IndustryStories locale={locale} />
 			<SelectedWork locale={locale} />
+			<ClientReviews locale={locale} />
 			<AuditStory locale={locale} />
 			<SectionWrapper reveal={false} analyticsSection='investment'>
 				<div className='grid gap-12 lg:grid-cols-2 lg:gap-20'>
