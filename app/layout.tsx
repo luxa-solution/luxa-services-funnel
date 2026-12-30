@@ -36,12 +36,8 @@ export const metadata: Metadata = {
 		template: '%s | Luxa',
 	},
 	description: site.description,
-	alternates: {
-		canonical: '/',
-	},
 	openGraph: {
 		type: 'website',
-		url: '/',
 		siteName: site.name,
 		title: 'Luxa | Custom Business Systems',
 		description: site.description,

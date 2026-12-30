@@ -4,8 +4,8 @@
  */
 export const business = {
 	brandName: 'Luxa',
-	websiteUrl:
-		process.env.NEXT_PUBLIC_SITE_URL || 'https://luxa-funnel.vercel.app',
+	/** The only place the public site URL is set. No trailing slash. */
+	websiteUrl: 'https://www.luxasolution.com',
 	contact: {
 		email: 'hello@luxasolution.com',
 		bookingUrl: 'https://calendly.com/hello-luxasolution',

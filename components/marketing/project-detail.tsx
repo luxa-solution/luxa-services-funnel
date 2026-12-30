@@ -7,6 +7,7 @@ import { SectionWrapper } from './section-wrapper';
 import { StructuredData } from './structured-data';
 import { breadcrumbSchema } from '@/lib/seo';
 import type { Project } from '@/data/projects';
+import { projectStatusLabel } from '@/lib/project-status';
 import { funnelImprovements } from '@/data/funnel-improvements';
 import type { Locale } from '@/lib/locale';
 export function ProjectDetail({
@@ -30,7 +31,7 @@ export function ProjectDetail({
 				eyebrow={
 					project.category +
 					' · ' +
-					(project.status === 'Completed' ? copy.completed : copy.ongoing)
+					projectStatusLabel(project.status, locale)
 				}
 				title={project.name}
 				description={project.summary}
@@ -52,7 +53,7 @@ export function ProjectDetail({
 						<div>
 							<dt className='text-muted-foreground'>{copy.status}</dt>
 							<dd className='mt-1'>
-								{project.status === 'Completed' ? copy.completed : copy.ongoing}
+								{projectStatusLabel(project.status, locale)}
 							</dd>
 						</div>
 					</dl>

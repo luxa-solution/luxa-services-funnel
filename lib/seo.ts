@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 import { site } from '@/data/site';
 
-// Use the confirmed live hostname until the custom domain is renewed.
-export const siteUrl = (
-	process.env.NEXT_PUBLIC_SITE_URL || 'https://luxa-funnel.vercel.app'
-).replace(/\/$/, '');
+export const siteUrl = site.url;
 export const corePaths = [
 	'/',
 	'/solutions',

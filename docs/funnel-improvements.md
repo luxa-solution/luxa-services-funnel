@@ -14,7 +14,7 @@ Project copy and interface labels support English and Arabic. Mobile previews us
 
 ## SEO and publishing
 
-NEXT_PUBLIC_SITE_URL defaults to https://luxa-funnel.vercel.app. When the custom domain is renewed and routing is confirmed, set it to https://www.luxasolution.com. The business URL, canonical URLs, social metadata, structured data, robots and sitemap follow that value. Contact and booking details continue to come from data/business.ts.
+The site URL is https://www.luxasolution.com, set once as websiteUrl in data/business.ts. NEXT_PUBLIC_SITE_URL is no longer read. The old production host redirects there permanently through next.config.ts. The business URL, canonical URLs, social metadata, structured data, robots and sitemap follow websiteUrl. Contact and booking details continue to come from data/business.ts.
 
 Pages share titles, descriptions, Open Graph/Twitter cards and canonicals. Organization, WebSite, Service and project breadcrumb schemas describe only existing content. Solution redirects to the consolidated /solutions page remain intact.
 

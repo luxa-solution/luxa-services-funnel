@@ -43,6 +43,7 @@ export const funnelImprovements = {
 		visit: 'Visit website',
 		completed: 'Completed',
 		ongoing: 'Ongoing',
+		inDevelopment: 'In development',
 		openImage: 'Open full-size screenshot',
 		newTab: 'opens in a new tab',
 		placeholder: 'Product screenshot coming soon',
@@ -96,6 +97,7 @@ export const funnelImprovements = {
 		visit: 'زيارة الموقع',
 		completed: 'مكتمل',
 		ongoing: 'قيد التطوير',
+		inDevelopment: 'قيد التطوير',
 		openImage: 'فتح لقطة الواجهة بالحجم الكامل',
 		newTab: 'يفتح في علامة تبويب جديدة',
 		placeholder: 'لقطة الواجهة ستُضاف قريباً',
@@ -125,6 +127,7 @@ export const funnelImprovements = {
 		visit: string;
 		completed: string;
 		ongoing: string;
+		inDevelopment: string;
 		openImage: string;
 		newTab: string;
 		placeholder: string;
