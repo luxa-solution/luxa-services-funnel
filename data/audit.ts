@@ -30,7 +30,7 @@ export const enquiryCopy = {
 		description: 'Share a few details so we can start the conversation.',
 		pageTitle: 'Tell us what you want to change.',
 		pageDescription:
-			'A report that takes too long, an awkward enrolment process, or a new product idea. Start with what matters to you; we’ll discuss the details together.',
+			'The Platform Audit is free. A report that takes too long, an awkward enrolment process, or a new product idea. Start with what matters to you; we’ll discuss the details together.',
 		benefits: [
 			'Walk through a task your team handles today',
 			'Discuss where your current tools fall short',
@@ -107,7 +107,7 @@ export const enquiryCopy = {
 		description: 'شارك بعض التفاصيل لنبدأ الحديث.',
 		pageTitle: 'أخبرنا بما تريد تغييره.',
 		pageDescription:
-			'تقرير يستغرق وقتاً طويلاً، أو تسجيل معقد، أو فكرة منتج جديد. ابدأ بما يهمك ونناقش التفاصيل معاً.',
+			'تدقيق المنصة مجاني. تقرير يستغرق وقتاً طويلاً، أو تسجيل معقد، أو فكرة منتج جديد. ابدأ بما يهمك ونناقش التفاصيل معاً.',
 		benefits: [
 			'اشرح مهمة يتولاها فريقك اليوم',
 			'ناقش ما لا تلبيه أدواتك الحالية',

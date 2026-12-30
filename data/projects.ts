@@ -6,7 +6,7 @@ export type ProjectScreenshot = { src: string; alt: string; caption: string };
 export type Project = {
 	name: string;
 	slug: string;
-	status: 'Completed' | 'Ongoing';
+	status: 'Completed' | 'Ongoing' | 'In development';
 	category: string;
 	workCategory: WorkCategory;
 	industry: string;
@@ -159,24 +159,28 @@ const projectInventory: Project[] = [
 
 const existingProof: {
 	slug: string;
+	status: Project['status'];
 	workCategory: WorkCategory;
 	image: string;
 	featured: boolean;
 }[] = [
 	{
 		slug: 'rawdah-school-management-system',
+		status: 'In development',
 		workCategory: 'education',
 		image: 'school-management',
 		featured: true,
 	},
 	{
 		slug: 'lynkz-link-analytics-portal',
+		status: 'Completed',
 		workCategory: 'saas',
 		image: 'lynkz-analytics',
 		featured: true,
 	},
 	{
 		slug: 'restock-platform-admin-console',
+		status: 'Completed',
 		workCategory: 'internal_systems',
 		image: 'restock-admin',
 		featured: false,
@@ -187,7 +191,7 @@ for (const proof of existingProof) {
 	projectInventory.push({
 		name: study.title,
 		slug: study.slug,
-		status: 'Completed',
+		status: proof.status,
 		category: study.projectType,
 		workCategory: proof.workCategory,
 		industry: study.industry,

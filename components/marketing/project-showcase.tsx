@@ -6,6 +6,7 @@ import { funnelImprovements } from '@/data/funnel-improvements';
 import { visualDirection } from '@/data/visual-direction';
 import { workCategoryLabels } from '@/data/work-categories';
 import type { Project } from '@/data/projects';
+import { projectStatusLabel } from '@/lib/project-status';
 import { cn } from '@/lib/utils';
 
 export function ProjectImage({
@@ -90,10 +91,10 @@ export function ProjectShowcase({
 						<span aria-hidden>·</span>
 						<span
 							className={
-								project.status === 'Ongoing' ? 'text-brand-readable' : ''
+								project.status !== 'Completed' ? 'text-brand-readable' : ''
 							}
 						>
-							{project.status === 'Completed' ? copy.completed : copy.ongoing}
+							{projectStatusLabel(project.status, locale)}
 						</span>
 					</p>
 					<Heading className='mt-3 text-2xl leading-tight font-medium sm:text-3xl'>
