@@ -81,7 +81,7 @@ const en = {
     { question: "What should I bring?", answer: "Your phone, your business page and one question." },
   ],
   closing: { day: "Friday 15 January,", time: "8:30 PM", note: "Free, live on Telegram. West Africa Time." },
-  footer: { place: "Luxa Digital Solutions, Ilorin", links: "Luxa links" },
+  footer: { email: "Email Luxa", links: "Luxa links" },
   form: {
     title: "Reserve your spot",
     channel: "Live on Telegram",
@@ -198,7 +198,7 @@ const ar: WebinarCopy = {
     { question: "ماذا أُحضر معي؟", answer: "هاتفك وصفحة عملك وسؤالاً واحداً." },
   ],
   closing: { day: "الجمعة 15 يناير،", time: "8:30 مساءً", note: "مجاناً ومباشرة على تيليجرام. بتوقيت غرب أفريقيا." },
-  footer: { place: "Luxa Digital Solutions، إيلورين", links: "روابط Luxa" },
+  footer: { email: "راسل Luxa عبر البريد الإلكتروني", links: "روابط Luxa" },
   form: {
     title: "احجز مقعدك",
     channel: "مباشر على تيليجرام",
