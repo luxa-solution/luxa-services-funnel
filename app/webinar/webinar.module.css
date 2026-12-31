@@ -174,8 +174,51 @@
 .consent input { appearance: auto; flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); cursor: pointer; }
 .optional, .page .small { color: var(--muted); }
 .page .small { justify-content: center; font-size: 12px; gap: 7px; margin-top: -6px; }
-.page .error { color: #ffcfbd; font-size: 15px; }
-.page .error a { text-decoration: underline; text-underline-offset: 3px; }
+.toast {
+  --tint: #72f5ce;
+  --surface: #074739f7;
+  position: fixed;
+  z-index: 1000;
+  inset-block-start: calc(env(safe-area-inset-top, 0px) + 18px);
+  inset-inline: 0;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: min(450px, 100% - 24px);
+  padding: 12px 8px 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid color-mix(in srgb, var(--tint) 35%, transparent);
+  border-radius: 40px;
+  background: linear-gradient(155deg,#ffffff12,transparent 58%),var(--surface);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px #ffffff1a, 0 12px 38px #00131252, 0 3px 8px #00131226;
+  color: #ffffffe0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.toast[dir="rtl"] { padding-inline: 16px 8px; line-height: 1.7; }
+.toast[data-kind="error"] { --tint: #ffad9e; --surface: #662830f7; }
+.toast strong { display: block; color: white; font-size: 16px; font-weight: 650; margin-bottom: 2px; }
+.toast a { color: white; text-decoration: underline; text-underline-offset: 3px; }
+.toast :is(a,button):focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.badge,.toast button { display: grid; place-items: center; flex: none; border-radius: 50%; }
+.badge {
+  width: 38px;
+  height: 38px;
+  color: var(--surface);
+  background: var(--tint);
+  box-shadow: 0 0 0 5px color-mix(in srgb,var(--tint) 12%,transparent);
+  font: 750 24px/1 system-ui;
+}
+.toast button { width: 44px; height: 44px; color: white; cursor: pointer; background: transparent; border: none; }
+.toast button svg { width: 28px; height: 28px; padding: 5px; border-radius: 50%; background: #ffffff16; }
+.toast button:hover svg { background: #ffffff30; }
+@media(max-width: 480px) {
+  .toast { gap: 10px; border-radius: 28px; padding-inline: 13px 4px; font-size: 13px; }
+  .toast strong { font-size: 15px; }
+  .badge { width: 32px; height: 32px; }
+}
 .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .row { display: flex; flex-wrap: wrap; gap: 12px; }
 .primary, .secondary {
@@ -352,8 +395,15 @@
   .primary::before { content: ""; position: absolute; inset: 0; transform: translateX(-130%) skew(-24deg); background: linear-gradient(90deg,transparent,#ffffff55,transparent); }
   .primary:hover::before { animation: sweep .7s ease-out; }
   .field .valid, .cardTitle svg, .shop[aria-pressed="true"] .avatar { animation: pop .34s cubic-bezier(.2,1.45,.7,1); }
-  .tick, .swap, .error { animation: rise .22s ease-out; }
+  .tick, .swap { animation: rise .22s ease-out; }
+  .toast { animation: notify .42s cubic-bezier(.22,1,.36,1); }
+  .badge { animation: pop .32s .08s backwards; }
+  .toast button svg { transition: background .18s; }
   .spinner { animation: spin .8s linear infinite; }
+}
+@keyframes notify {
+  from { opacity: 0; transform: translateY(-24px) scale(.94); }
+  70% { transform: translateY(2px) scale(1.01); }
 }
 @keyframes appear { from { opacity: 0; translate: 0 14px; } }
 @keyframes pulse { to { transform: scaleY(.22); } }

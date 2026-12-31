@@ -97,12 +97,18 @@ const en = {
     role: "Role",
     selectRole: "Select role",
     roles: { owner: "Owner or founder", manager: "Manager", team_member: "Team member", self_employed: "Self-employed", student: "Student", other: "Other" },
-    retryBefore: "Try again, or ",
-    retryLink: "join on Telegram directly",
-    retryAfter: ".",
+  },
+  notice: {
+    close: "Dismiss notification",
+    success: "Registration confirmed",
+    next: "Join us on Telegram for the live session.",
+    check: "Check your details",
+    wait: "Please wait",
+    retry: "Try again or ",
+    telegram: "join on Telegram",
   },
   done: {
-    heading: "You are registered. One step left.",
+    heading: "Your spot is reserved",
     text: "The session is on our Telegram channel. Join now so that you are already there when it starts.",
     calendar: "Add to calendar",
     invite: "Invite someone",
@@ -120,7 +126,7 @@ const en = {
     ended: "This session has ended.",
     unsaved: "We could not save your registration.",
     rateLimited: "Too many registration attempts. Try again in 10 minutes.",
-    offline: "Your connection dropped, so we did not get your details.",
+    offline: "We could not confirm your registration.",
   },
 };
 
@@ -214,12 +220,18 @@ const ar: WebinarCopy = {
     role: "الدور الوظيفي",
     selectRole: "اختر الدور",
     roles: { owner: "مالك أو مؤسس", manager: "مدير", team_member: "عضو في الفريق", self_employed: "أعمل لحسابي", student: "طالب", other: "أخرى" },
-    retryBefore: "حاول مرة أخرى، أو ",
-    retryLink: "انضم مباشرة على تيليجرام",
-    retryAfter: ".",
+  },
+  notice: {
+    close: "إغلاق الإشعار",
+    success: "تم تأكيد تسجيلك",
+    next: "انضم إلينا على تيليجرام لحضور اللقاء المباشر.",
+    check: "تحقق من بياناتك",
+    wait: "يرجى الانتظار",
+    retry: "حاول مرة أخرى أو ",
+    telegram: "انضم عبر تيليجرام",
   },
   done: {
-    heading: "تم تسجيلك. بقيت خطوة واحدة.",
+    heading: "تم حجز مقعدك",
     text: "تُعقد الجلسة على قناتنا في تيليجرام. انضم الآن لتكون حاضراً عند بدايتها.",
     calendar: "أضف إلى التقويم",
     invite: "ادعُ شخصاً",
@@ -237,7 +249,7 @@ const ar: WebinarCopy = {
     ended: "انتهت هذه الجلسة.",
     unsaved: "لم نتمكن من حفظ تسجيلك.",
     rateLimited: "محاولات التسجيل كثيرة. يرجى المحاولة مرة أخرى بعد 10 دقائق.",
-    offline: "انقطع اتصالك، فلم تصلنا بياناتك.",
+    offline: "لم نتمكن من تأكيد تسجيلك.",
   },
 };
 
