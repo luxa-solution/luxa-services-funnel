@@ -80,6 +80,20 @@ describe('webinar registration', () => {
     expect(api).not.toHaveBeenCalled();
   });
 
+  it('accepts partial company details and rejects invalid values before saving', async () => {
+    api.mockImplementation(async () => Response.json('saved'));
+    for (const values of [{ companyRole: 'owner' }, { companyName: ' Studio ' }]) {
+      expect((await submit(values)).status).toBe(200);
+    }
+    expect(api.mock.calls[0][0]).toContain('/rpc/register_webinar_with_company');
+    expect(JSON.parse(String(api.mock.calls[0][1]?.body))).toMatchObject({p_company_name:null, p_company_role:'owner'});
+    expect(JSON.parse(String(api.mock.calls[1][1]?.body))).toMatchObject({p_company_name:'Studio', p_company_role:null});
+    for (const values of [{companyRole:'invalid'}, {companyName:'x'.repeat(121)}, {companyName:1}]) {
+      expect((await submit(values)).status).toBe(400);
+    }
+    expect(api).toHaveBeenCalledTimes(2);
+  });
+
   it('fails closed if Supabase is not configured', async () => {
     vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', '');
     expect((await submit()).status).toBe(503);

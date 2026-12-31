@@ -14,11 +14,13 @@ begin
   if saved.marketing_consent or saved.email <> 'example@example.org'
     then raise exception 'Invalid initial consent or address'; end if;
 
-  perform public.register_webinar(event,'Example','example@example.org','ar','Arabic consent',fingerprint);
+  perform public.register_webinar_with_company(event,'Example','example@example.org','ar','Arabic consent',fingerprint,' Studio ',null);
   select marketing_consent_at into strict initial_consent_at from public.webinar_registrations where source=event;
   perform public.register_webinar(event,'Example','example@example.org','en',null,fingerprint);
-  perform public.register_webinar(event,'Example','example@example.org','en','Other consent',fingerprint);
+  perform public.register_webinar_with_company(event,'Example','example@example.org','en','Other consent',fingerprint,'Changed','owner');
   select * into strict saved from public.webinar_registrations where source=event;
+  if saved.company_name is distinct from 'Studio' or saved.company_role is distinct from 'owner'
+    then raise exception 'Company details not preserved'; end if;
   if not saved.marketing_consent or saved.marketing_consent_text is distinct from 'Arabic consent'
     or initial_consent_at is null or saved.marketing_consent_at is distinct from initial_consent_at
     then raise exception 'Lost consent'; end if;

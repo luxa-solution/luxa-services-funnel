@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { webinarCopy } from "../../webinar/copy";
 import { resolveLocale } from "../../../lib/locale";
 import { saveRegistration } from "../../../lib/save-registration";
-import { MARKETING_CONSENT_TEXT, WEBINAR, normaliseEmail } from "../../../lib/webinar";
+import { companyRoles, MARKETING_CONSENT_TEXT, WEBINAR, normaliseEmail } from "../../../lib/webinar";
+import { SupabaseConfigurationError, SupabaseRequestError } from "../../../lib/supabase/admin";
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -36,11 +37,19 @@ export async function POST(request: Request) {
     );
   }
 
+  const companyName = body.companyName ?? "";
+  const companyRole = body.companyRole ?? "";
+  if (typeof companyName !== "string" || companyName.trim().length > 120 || companyName.includes("\0") ||
+      typeof companyRole !== "string" || (companyRole && !companyRoles.some(role => role === companyRole))) {
+    return NextResponse.json({ error: errors.company, field: "company" }, { status: 400 });
+  }
   const marketingConsent = body.marketing === true;
   try {
     const result = await saveRegistration({
       name,
       email,
+      companyName: companyName.trim(),
+      companyRole,
       locale,
       marketingConsent,
       marketingConsentText: marketingConsent ? MARKETING_CONSENT_TEXT[locale] : null,
@@ -52,8 +61,11 @@ export async function POST(request: Request) {
         { status: 429, headers: { "Retry-After": "600" } },
       );
     }
-  } catch {
-    console.error("Webinar registration was not saved");
+  } catch (error) {
+    const reason = error instanceof SupabaseConfigurationError ? "missing configuration"
+      : error instanceof SupabaseRequestError ? `Supabase HTTP ${error.status}`
+      : "request failed";
+    console.error("Webinar registration was not saved", reason);
     return NextResponse.json({ error: errors.unsaved }, { status: 503 });
   }
   return NextResponse.json({ ok: true });

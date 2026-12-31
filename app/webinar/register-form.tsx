@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CalendarPlus, Check, Clock3, LoaderCircle, LockKeyhole, Mail, Send, Share2, UserRound } from "lucide-react";
 import { useLocale } from "../../lib/locale-context";
-import { MARKETING_CONSENT_TEXT, WEBINAR } from "../../lib/webinar";
+import { companyRoles, MARKETING_CONSENT_TEXT, WEBINAR } from "../../lib/webinar";
+import { Plus } from "lucide-react";
 import { webinarCopy, type WebinarCopy } from "./copy";
 import styles from "./webinar.module.css";
 
@@ -53,6 +54,8 @@ export function RegisterForm() {
         body: JSON.stringify({
           name: data.get("name"),
           email: data.get("email"),
+          companyName: data.get("companyName"),
+          companyRole: data.get("companyRole"),
           locale,
           website: data.get("website"),
           marketing: data.get("marketing") === "on",
@@ -63,6 +66,11 @@ export function RegisterForm() {
       if (result?.field === "email" || result?.field === "name") {
         setFailure({ key: result.field, field: result.field });
         form.querySelector<HTMLInputElement>(`[name="${result.field}"]`)?.focus();
+      } else if (result?.field === "company") {
+        setFailure({ key: "company" });
+        const details = form.querySelector("details");
+        if (details) details.open = true;
+        form.querySelector<HTMLInputElement>('[name="companyName"]')?.focus();
       } else if (response.status === 410) {
         setEnded(true);
       } else {
@@ -125,6 +133,20 @@ export function RegisterForm() {
           <Check className={styles.valid} size={18} aria-hidden />
         </label>
       </div>
+      <details className={styles.company}>
+        <summary><Plus size={16} aria-hidden />{copy.form.details} <small>{copy.form.optional}</small></summary>
+        <div className={styles.companyFields}>
+          <label>{copy.form.company}
+            <input name="companyName" autoComplete="organization" dir="auto" maxLength={120} />
+          </label>
+          <label>{copy.form.role}
+            <select name="companyRole" defaultValue="">
+              <option value="">{copy.form.selectRole}</option>
+              {companyRoles.map(role => <option key={role} value={role}>{copy.form.roles[role]}</option>)}
+            </select>
+          </label>
+        </div>
+      </details>
       <div className={styles.trap} aria-hidden="true">
         <label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label>
       </div>
