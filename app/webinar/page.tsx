@@ -116,7 +116,7 @@ export default async function WebinarPage() {
               </div>
             </div>
             <div id="register" className={styles.registration} tabIndex={-1}>
-              <RegisterForm />
+              <RegisterForm font={locale === "en" ? dmSans.className : alexandria.className} />
             </div>
           </div>
         </section>

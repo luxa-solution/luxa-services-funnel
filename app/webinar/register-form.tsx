@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, CalendarPlus, Check, Clock3, LoaderCircle, LockKeyhole, Mail, Send, Share2, UserRound } from "lucide-react";
+import { ArrowRight, CalendarPlus, Check, Clock3, LoaderCircle, LockKeyhole, Mail, Plus, Send, Share2, UserRound } from "lucide-react";
 import { useLocale } from "../../lib/locale-context";
 import { companyRoles, MARKETING_CONSENT_TEXT, WEBINAR } from "../../lib/webinar";
-import { Plus } from "lucide-react";
+import { RegistrationNotice } from "./registration-notice";
 import { webinarCopy, type WebinarCopy } from "./copy";
 import styles from "./webinar.module.css";
 
@@ -22,13 +22,14 @@ const inviteUrl = (copy: WebinarCopy) =>
 
 type Failure = { key: keyof WebinarCopy["errors"]; field?: "name" | "email" };
 
-export function RegisterForm() {
+export function RegisterForm({ font }: { font: string }) {
   const { locale } = useLocale();
   const copy = webinarCopy[locale];
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [failure, setFailure] = useState<Failure | null>(null);
   const [ended, setEnded] = useState(false);
   const doneHeading = useRef<HTMLHeadingElement>(null);
+  const submitButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const check = () => setEnded(Date.now() >= WEBINAR.endsAt);
@@ -85,6 +86,7 @@ export function RegisterForm() {
   if (status === "done") {
     return (
       <div className={styles.card}>
+        <RegistrationNotice font={font} />
         <h2 ref={doneHeading} tabIndex={-1} className={styles.cardTitle}><Check size={24} aria-hidden />{copy.done.heading}</h2>
         <p>{copy.done.text}</p>
         <a className={styles.primary} href={WEBINAR.telegram}><Send size={18} aria-hidden />{copy.joinTelegram}</a>
@@ -107,7 +109,16 @@ export function RegisterForm() {
   }
 
   return (
-    <form className={styles.card} onSubmit={submit} aria-labelledby="registration-title" aria-busy={status === "sending"}>
+    <form className={styles.card} onSubmit={submit} aria-labelledby="registration-title" aria-busy={status === "sending"}
+      onInvalid={(event) => {
+        const input = event.target;
+        if (!(input instanceof HTMLInputElement) || (input.name !== "name" && input.name !== "email")) return;
+        event.preventDefault();
+        if (input === input.form?.querySelector(":invalid")) {
+          setFailure({ key: input.name, field: input.name });
+          input.focus();
+        }
+      }}>
       <div className={styles.formHeader}>
         <h2 id="registration-title">{copy.form.title}</h2>
         <p>
@@ -138,10 +149,11 @@ export function RegisterForm() {
         <div>
           <div className={styles.companyFields}>
             <label>{copy.form.company}
-              <input name="companyName" autoComplete="organization" dir="auto" maxLength={120} />
+              <input name="companyName" autoComplete="organization" dir="auto" maxLength={120}
+                onChange={() => failure?.key === "company" && setFailure(null)} />
             </label>
             <label>{copy.form.role}
-              <select name="companyRole" defaultValue="">
+              <select name="companyRole" defaultValue="" onChange={() => failure?.key === "company" && setFailure(null)}>
                 <option value="">{copy.form.selectRole}</option>
                 {companyRoles.map(role => <option key={role} value={role}>{copy.form.roles[role]}</option>)}
               </select>
@@ -156,16 +168,16 @@ export function RegisterForm() {
         <input name="marketing" type="checkbox" />
         <span>{MARKETING_CONSENT_TEXT[locale]} <span className={styles.optional}>{copy.form.optional}</span></span>
       </label>
-      <button className={styles.primary} type="submit" disabled={status === "sending"}>
+      <button ref={submitButton} className={styles.primary} type="submit" disabled={status === "sending"}>
         {status === "sending"
           ? <><LoaderCircle className={styles.spinner} size={18} aria-hidden />{copy.form.sending}</>
           : <>{copy.registerFree}<ArrowRight className={styles.arrow} size={18} aria-hidden /></>}
       </button>
       {failure && (
-        <p id="webinar-error" role="alert" className={styles.error}>
-          {copy.errors[failure.key]}
-          {!failure.field && <> {copy.form.retryBefore}<a href={WEBINAR.telegram}>{copy.form.retryLink}</a>{copy.form.retryAfter}</>}
-        </p>
+        <RegistrationNotice font={font} error={failure.key} onDismiss={() => {
+          setFailure(null);
+          submitButton.current?.focus({ preventScroll: true });
+        }} />
       )}
       <p className={styles.small}>
         <LockKeyhole size={14} aria-hidden />{copy.form.privacy}
