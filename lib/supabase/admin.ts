@@ -28,7 +28,9 @@ export function getSupabaseServiceKey() {
 
 export async function registerWebinar(registration: Registration, sourceHash: string) {
 	const { url, serviceRoleKey } = config();
-	const response = await fetch(`${url}/rest/v1/rpc/register_webinar`, {
+	const company = registration.companyName || registration.companyRole;
+	const rpc = company ? 'register_webinar_with_company' : 'register_webinar';
+	const response = await fetch(`${url}/rest/v1/rpc/${rpc}`, {
 		method: 'POST',
 		headers: supabaseRequestHeaders(serviceRoleKey),
 		body: JSON.stringify({
@@ -38,6 +40,10 @@ export async function registerWebinar(registration: Registration, sourceHash: st
 			p_locale: registration.locale,
 			p_consent_text: registration.marketingConsent ? registration.marketingConsentText : null,
 			p_source_hash: sourceHash,
+			...(company ? {
+				p_company_name: registration.companyName || null,
+				p_company_role: registration.companyRole || null,
+			} : {}),
 		}),
 		cache: 'no-store',
 		signal: AbortSignal.timeout(10000),

@@ -15,7 +15,11 @@ export const MARKETING_CONSENT_TEXT: Record<Locale, string> = {
   ar: "يمكن لـ Luxa أيضاً أن ترسل إليّ نصائح وعروضاً للأعمال عبر البريد الإلكتروني. ويمكنني إيقافها في أي وقت.",
 };
 
+export const companyRoles = ["owner", "manager", "team_member", "self_employed", "student", "other"] as const;
+
 export type Registration = {
+  companyName?: string;
+  companyRole?: string;
   name: string;
   email: string;
   locale: Locale; // the language the person registered in
