@@ -135,16 +135,18 @@ export function RegisterForm() {
       </div>
       <details className={styles.company}>
         <summary><Plus size={16} aria-hidden />{copy.form.details} <small>{copy.form.optional}</small></summary>
-        <div className={styles.companyFields}>
-          <label>{copy.form.company}
-            <input name="companyName" autoComplete="organization" dir="auto" maxLength={120} />
-          </label>
-          <label>{copy.form.role}
-            <select name="companyRole" defaultValue="">
-              <option value="">{copy.form.selectRole}</option>
-              {companyRoles.map(role => <option key={role} value={role}>{copy.form.roles[role]}</option>)}
-            </select>
-          </label>
+        <div>
+          <div className={styles.companyFields}>
+            <label>{copy.form.company}
+              <input name="companyName" autoComplete="organization" dir="auto" maxLength={120} />
+            </label>
+            <label>{copy.form.role}
+              <select name="companyRole" defaultValue="">
+                <option value="">{copy.form.selectRole}</option>
+                {companyRoles.map(role => <option key={role} value={role}>{copy.form.roles[role]}</option>)}
+              </select>
+            </label>
+          </div>
         </div>
       </details>
       <div className={styles.trap} aria-hidden="true">
