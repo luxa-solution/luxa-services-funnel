@@ -125,7 +125,7 @@ export default async function WebinarPage() {
             {copy.lessons.map(({ title, text }, index) => (
               <details key={title} data-reveal name="webinar-lessons" open={index === 0}>
                 <summary><span aria-hidden className={styles.number}>{String(index + 1).padStart(2, "0")}</span>{title}<Plus size={20} aria-hidden /></summary>
-                <p>{text}</p>
+                <div><p>{text}</p></div>
               </details>
             ))}
           </div>
@@ -145,7 +145,7 @@ export default async function WebinarPage() {
             {copy.questions.map(({ question, answer }, index) => (
               <details key={question} data-reveal name="webinar-questions" open={index === 0}>
                 <summary>{question}<Plus size={20} aria-hidden /></summary>
-                <p>{answer}</p>
+                <div><p>{answer}</p></div>
               </details>
             ))}
           </div>
