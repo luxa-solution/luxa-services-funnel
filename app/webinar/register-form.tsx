@@ -22,6 +22,25 @@ const inviteUrl = (copy: WebinarCopy) =>
 
 type Failure = { key: keyof WebinarCopy["errors"]; field?: "name" | "email" };
 
+function TelegramPlane() {
+  return (
+    <svg className={styles.plane} viewBox="0 0 280 210" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="webinar-mint" x2=".7" y2="1">
+          <stop stopColor="#e0fff8" /><stop offset="1" stopColor="#4ce6c1" />
+        </linearGradient>
+      </defs>
+      <path d="M-10 135C120 185 96 52 44 106S88 188 154 103" stroke="#89f9e390" strokeWidth="1.5" strokeDasharray="4 7" strokeLinecap="round" />
+      <g>
+        <path fill="#24af9f" d="m143 94 13 48 79-110z" />
+        <path fill="#096b68" d="m156 142 29-24-20-9 70-77z" />
+        <path fill="url(#webinar-mint)" d="M87 79 235 32l-92 62zM161 109l74-77-21 118z" />
+        <path stroke="#edfff8" d="m87 79 148-47-74 77" />
+      </g>
+    </svg>
+  );
+}
+
 export function RegisterForm({ font }: { font: string }) {
   const { locale } = useLocale();
   const copy = webinarCopy[locale];
@@ -85,9 +104,12 @@ export function RegisterForm({ font }: { font: string }) {
 
   if (status === "done") {
     return (
-      <div className={styles.card}>
-        <RegistrationNotice font={font} />
-        <h2 ref={doneHeading} tabIndex={-1} className={styles.cardTitle}><Check size={24} aria-hidden />{copy.done.heading}</h2>
+      <div className={`${styles.card} ${styles.invitation}`}>
+        <span id="registered" className={styles.registered}><Check size={21} aria-hidden />{copy.done.registered}</span>
+        <TelegramPlane />
+        <h2 ref={doneHeading} tabIndex={-1} aria-labelledby="registered invitation-title">
+          <span id="invitation-title">{copy.done.heading}<br />{copy.done.channel}</span>
+        </h2>
         <p>{copy.done.text}</p>
         <a className={styles.primary} href={WEBINAR.telegram}><Send size={18} aria-hidden />{copy.joinTelegram}</a>
         <div className={styles.row}>
