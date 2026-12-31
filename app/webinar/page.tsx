@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Alexandria, DM_Sans } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, CalendarDays, Clock3, Plus } from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarDays, Clock3, Globe2, Mail, Plus } from "lucide-react";
 import { getServerLocale } from "../../lib/locale-server";
 import { WEBINAR } from "../../lib/webinar";
 import { webinarCopy } from "./copy";
@@ -19,6 +19,23 @@ function Equalizer() {
   return <span className={styles.equalizer} aria-hidden>{[6, 14, 21, 11, 17, 8, 4].map((height, i) =>
     <i key={height} style={{ height, animationDelay: `-${i * 180}ms` }} />
   )}</span>;
+}
+
+function LinkedInIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
+      <circle cx="3" cy="3" r="2" />
+      <path d="M1.25 7h3.5v12h-3.5zM7 7h3.4v1.65C11.1 7.45 12.45 6.7 14.2 6.7c3.5 0 4.8 2.2 4.8 5.7V19h-3.6v-6.2c0-1.9-.55-3-2.2-3-1.8 0-2.6 1.25-2.6 3.05V19H7z" />
+    </svg>
+  );
+}
+
+function XIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <path d="M2 2h4.6L18 18h-4.6zM18 2l-6.7 7.6M8.7 10.4 2 18" />
+    </svg>
+  );
 }
 
 function Waves() {
@@ -161,12 +178,12 @@ export default async function WebinarPage() {
 
       <footer className={styles.footer}>
         <div className={styles.wrap}>
-          <span>{copy.footer.place}</span>
+          <span dir="ltr">© {new Date().getUTCFullYear()} Luxa</span>
           <nav aria-label={copy.footer.links}>
-            <Link href="/">luxasolution.com</Link>
-            <a href="https://www.linkedin.com/company/luxa-studio-lds/">LinkedIn</a>
-            <a href="https://x.com/luxadigitals">X</a>
-            <a href="mailto:hello@luxasolution.com">hello@luxasolution.com</a>
+            <Link href="/" aria-label={copy.homeLabel} title="luxasolution.com"><Globe2 size={19} aria-hidden /></Link>
+            <a href="https://www.linkedin.com/company/luxa-studio-lds/" aria-label="LinkedIn" title="LinkedIn"><LinkedInIcon /></a>
+            <a href="https://x.com/luxadigitals" aria-label="X" title="X"><XIcon /></a>
+            <a href="mailto:hello@luxasolution.com" aria-label={copy.footer.email} title="hello@luxasolution.com"><Mail size={19} aria-hidden /></a>
           </nav>
         </div>
       </footer>
