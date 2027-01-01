@@ -72,7 +72,7 @@ const eventSchema = {
   endDate: new Date(WEBINAR.endsAt).toISOString(),
   eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
   eventStatus: "https://schema.org/EventScheduled",
-  location: { "@type": "VirtualLocation", url: WEBINAR.telegram },
+  location: { "@type": "VirtualLocation", url: WEBINAR.url },
   image: SHARE_IMAGE,
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: WEBINAR.url, availability: "https://schema.org/InStock" },
@@ -159,10 +159,10 @@ export default async function WebinarPage() {
         <section className={`${styles.wrap} ${styles.split}`}>
           <div data-reveal><p className={styles.topic}><Equalizer />{copy.faq}</p><h2 className="vh-section-title">{copy.questionsHeading}</h2></div>
           <div>
-            {copy.questions.map(({ question, answer }, index) => (
+            {copy.questions.map(({ question, answer, channel }, index) => (
               <details key={question} data-reveal name="webinar-questions" open={index === 0}>
                 <summary>{question}<Plus size={20} aria-hidden /></summary>
-                <div><p>{answer}</p></div>
+                <div><p>{answer}{channel && <> <a className={styles.channelLink} href={WEBINAR.whatsapp}>{copy.openChannel}</a></>}</p></div>
               </details>
             ))}
           </div>
