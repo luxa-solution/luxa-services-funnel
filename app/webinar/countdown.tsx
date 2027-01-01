@@ -25,7 +25,7 @@ export function Countdown() {
 
   if (now !== null && now >= WEBINAR.endsAt) return <strong>{copy.ended}</strong>;
   if (now !== null && now >= WEBINAR.startsAt) {
-    return <a className={styles.live} href={WEBINAR.telegram}>{copy.live}</a>;
+    return <a className={styles.live} href={WEBINAR.whatsapp}>{copy.live}</a>;
   }
 
   const left = now === null ? null : timeLeft(now);

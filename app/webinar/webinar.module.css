@@ -230,9 +230,9 @@
   padding: 32px 38px;
   background: radial-gradient(circle at var(--glow) 13%,#24766b,transparent 40%),linear-gradient(147deg,#164745,#0a3130);
 }
-.plane { position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 56%; z-index: -1; }
+.channelArt { position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 51%; z-index: -1; overflow: visible; }
 .invitation:dir(rtl) { --glow: 16%; }
-.plane:dir(rtl) { transform: scaleX(-1); }
+.channelArt:dir(rtl) { transform: scaleX(-1); }
 .registered {
   display: flex;
   align-items: center;
@@ -254,7 +254,9 @@
   letter-spacing: -.055em;
   outline: none;
 }
-.page .invitation p { font-size: 16px; line-height: 1.55; color: #bcdbd6; max-width: 340px; margin: 14px 0 26px; text-wrap: pretty; }
+.page .invitation p { font-size: 16px; line-height: 1.55; color: #bcdbd6; max-width: 39ch; margin: 14px 0 26px; text-wrap: pretty; }
+.invitation strong { color: #effff9; font-weight: 630; }
+.page .channelLink { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .page .invitation .primary {
   background: linear-gradient(115deg,#8bf8df,#53e5d1);
   box-shadow: inset 0 1px #ddfff8,0 6px 24px #11c6ab16;
@@ -263,12 +265,14 @@
 .row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); position: relative; margin: 16px 0 -10px; }
 .row::before { content: ""; position: absolute; left: 50%; top: 12px; bottom: 12px; border-left: 1px solid #befff52b; }
 @media (prefers-reduced-motion: no-preference) {
-  .plane g { animation: launch .9s .1s cubic-bezier(.2,.7,.25,1) backwards; }
-  .plane > path { animation: trail .85s .1s ease-out backwards; }
+  .channelBubble, .channelRing { transform-origin: 153px 87px; }
+  .channelBubble { animation: enterChannel .78s cubic-bezier(.18,1.4,.32,1) both; }
+  .channelRing { animation: channelPulse 2.8s .25s ease-out 2; }
+  .sparkle { transform-box: fill-box; transform-origin: center; animation: pop .57s .44s backwards; }
   .registered svg { animation: pop .4s .25s backwards; }
 }
-@keyframes launch { from { opacity: 0; transform: translate(-40px,24px) rotate(-6deg); } }
-@keyframes trail { from { opacity: 0; stroke-dashoffset: 44; } }
+@keyframes enterChannel { from { opacity: 0; transform: translateY(15px) rotate(-15deg) scale(.55); } }
+@keyframes channelPulse { from { transform: scale(.78); opacity: .65; } to { transform: scale(1.16); opacity: 0; } }
 .primary, .secondary {
   position: relative;
   overflow: hidden;
@@ -294,7 +298,7 @@
   .page .card.invitation h2 { font-size: 34px; }
   .page .invitation p, .page .invitation .primary { font-size: 15px; }
   .registered { font-size: 10px; }
-  .plane { width: 53%; }
+  .channelArt { width: 53%; }
   .secondary { font-size: 12px; gap: 4px; }
 }
 .page:lang(ar) .arrow { transform: scaleX(-1); }

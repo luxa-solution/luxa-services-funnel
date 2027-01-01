@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, CalendarPlus, Check, Clock3, LoaderCircle, LockKeyhole, Mail, Plus, Send, Share2, UserRound } from "lucide-react";
+import { ArrowRight, CalendarPlus, Check, Clock3, LoaderCircle, LockKeyhole, Mail, Plus, Share2, UserRound } from "lucide-react";
 import { useLocale } from "../../lib/locale-context";
 import { companyRoles, MARKETING_CONSENT_TEXT, WEBINAR } from "../../lib/webinar";
+import { ChannelArtwork, WhatsAppIcon } from "./whatsapp";
 import { RegistrationNotice } from "./registration-notice";
 import { webinarCopy, type WebinarCopy } from "./copy";
 import styles from "./webinar.module.css";
@@ -15,31 +16,12 @@ const calendarUrl = (copy: WebinarCopy) =>
     action: "TEMPLATE",
     text: copy.title,
     dates: `${stamp(WEBINAR.startsAt)}/${stamp(WEBINAR.endsAt)}`,
-    details: `${copy.done.calendarDetails} ${WEBINAR.telegram}`,
+    details: `${copy.done.calendarDetails} ${WEBINAR.whatsapp}`,
   });
 const inviteUrl = (copy: WebinarCopy) =>
   "https://wa.me/?text=" + encodeURIComponent(`${copy.done.inviteText} ${WEBINAR.url}`);
 
 type Failure = { key: keyof WebinarCopy["errors"]; field?: "name" | "email" };
-
-function TelegramPlane() {
-  return (
-    <svg className={styles.plane} viewBox="0 0 280 210" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="webinar-mint" x2=".7" y2="1">
-          <stop stopColor="#e0fff8" /><stop offset="1" stopColor="#4ce6c1" />
-        </linearGradient>
-      </defs>
-      <path d="M-10 135C120 185 96 52 44 106S88 188 154 103" stroke="#89f9e390" strokeWidth="1.5" strokeDasharray="4 7" strokeLinecap="round" />
-      <g>
-        <path fill="#24af9f" d="m143 94 13 48 79-110z" />
-        <path fill="#096b68" d="m156 142 29-24-20-9 70-77z" />
-        <path fill="url(#webinar-mint)" d="M87 79 235 32l-92 62zM161 109l74-77-21 118z" />
-        <path stroke="#edfff8" d="m87 79 148-47-74 77" />
-      </g>
-    </svg>
-  );
-}
 
 export function RegisterForm({ font }: { font: string }) {
   const { locale } = useLocale();
@@ -106,12 +88,12 @@ export function RegisterForm({ font }: { font: string }) {
     return (
       <div className={`${styles.card} ${styles.invitation}`}>
         <span id="registered" className={styles.registered}><Check size={21} aria-hidden />{copy.done.registered}</span>
-        <TelegramPlane />
+        <ChannelArtwork />
         <h2 ref={doneHeading} tabIndex={-1} aria-labelledby="registered invitation-title">
           <span id="invitation-title">{copy.done.heading}<br />{copy.done.channel}</span>
         </h2>
-        <p>{copy.done.text}</p>
-        <a className={styles.primary} href={WEBINAR.telegram}><Send size={18} aria-hidden />{copy.joinTelegram}</a>
+        <p>{copy.done.text}<strong>{copy.done.follow}</strong>{copy.done.afterFollow}</p>
+        <a className={styles.primary} href={WEBINAR.whatsapp}><WhatsAppIcon />{copy.openChannel}</a>
         <div className={styles.row}>
           <a className={styles.secondary} href={calendarUrl(copy)} target="_blank" rel="noopener"><CalendarPlus size={16} aria-hidden />{copy.done.calendar}</a>
           <a className={styles.secondary} href={inviteUrl(copy)} target="_blank" rel="noopener"><Share2 size={16} aria-hidden />{copy.done.invite}</a>
@@ -125,7 +107,7 @@ export function RegisterForm({ font }: { font: string }) {
       <div className={styles.card}>
         <h2 className={styles.cardTitle}>{copy.ended.heading}</h2>
         <p>{copy.ended.text}</p>
-        <a className={styles.primary} href={WEBINAR.telegram}>{copy.joinTelegram}</a>
+        <a className={styles.primary} href={WEBINAR.whatsapp}>{copy.openChannel}</a>
       </div>
     );
   }
@@ -144,7 +126,7 @@ export function RegisterForm({ font }: { font: string }) {
       <div className={styles.formHeader}>
         <h2 id="registration-title">{copy.form.title}</h2>
         <p>
-          <span><Send size={16} aria-hidden />{copy.form.channel}</span>
+          <span><WhatsAppIcon size={16} />{copy.form.channel}</span>
           <span><Clock3 size={16} aria-hidden />{copy.form.duration}</span>
         </p>
       </div>

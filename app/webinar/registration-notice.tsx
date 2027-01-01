@@ -35,7 +35,7 @@ export function RegistrationNotice({ font, error, onDismiss }: Props) {
       <div role="alert" id="webinar-error" aria-atomic="true">
         <strong>{title}</strong>
         <div>{retry
-          ? <>{notice.retry}<a href={WEBINAR.telegram}>{notice.telegram}</a>.</>
+          ? <>{notice.retry}<a href={WEBINAR.whatsapp}>{notice.channel}</a>.</>
           : errors[error]}</div>
       </div>
       <button type="button" aria-label={notice.close} onClick={onDismiss}>

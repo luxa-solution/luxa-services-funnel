@@ -5,7 +5,7 @@ export const WEBINAR = {
   // 8:30 PM West Africa Time (UTC+1), 45 minutes
   startsAt: Date.UTC(2027, 0, 15, 19, 30),
   endsAt: Date.UTC(2027, 0, 15, 20, 15),
-  telegram: "https://t.me/luxasolutions",
+  whatsapp: "https://whatsapp.com/channel/0029Vb6lnPZ17EmpPBfjY60N",
   url: "https://www.luxasolution.com/webinar",
 } as const;
 
